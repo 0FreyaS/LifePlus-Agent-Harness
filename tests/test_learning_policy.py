@@ -14,8 +14,23 @@ def observe(policy, session="a", picked=2, *, features=None, stale=False):
 
 
 def promote(policy, features=None):
+    prefix = str(policy.active.seq)
     for session in ("fit", "fit", "check", "another-check"):
-        observe(policy, session, features=features)
+        observe(policy, prefix + session, features=features)
+
+
+def test_a_session_outside_the_fit_window_is_still_not_an_independent_holdout():
+    policy = Policy()
+    observe(policy, "old", 1, features={"remix": 1})
+    for _ in range(18):
+        observe(policy, "intervening", 1, features={"remix": 1})
+    observe(policy, "train")
+    observe(policy, "train")
+    observe(policy, "old")
+    assert policy.trial and policy.trial.wins == 0
+    observe(policy, "fresh")
+    observe(policy, "fresh-again")
+    assert policy.active.rules == ("live",)
 
 
 def test_fit_does_not_count_as_validation_and_inflight_cards_cannot_promote():

@@ -170,7 +170,9 @@ class Policy:
                 # Bind the ticket to this lineage and its actual training observations.
                 identity = (active.seq, proposed, tuple(c.seq for c in changed))
                 token = sha256(repr(identity).encode()).hexdigest()[:24]
-                self.trial = Trial(rule, proposed, token, {c.session for c in training}, len(changed))
+                # Validation must hold out all retained conversations, including
+                # those before the last policy change or outside the fit window.
+                self.trial = Trial(rule, proposed, token, {c.session for c in self.archive}, len(changed))
                 self.history.append({"event": "proposed", "seq": row.seq, "rule": label(rule),
                                      "version": active.seq, "support": len(changed)})
                 return
