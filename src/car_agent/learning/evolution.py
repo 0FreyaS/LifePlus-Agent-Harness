@@ -114,6 +114,14 @@ class EvolvingRepairs:
             return len(self.programs) < self.program_limit
         return rule.shape not in members and len(members) < MAX_RECEIVERS
 
+    def can_explore(self, fault: Fault, edit: str) -> bool:
+        """Cost-free capacity check for offline practice. Does not authorize a repair."""
+        trial = self.trials.get(fault.shape)
+        if trial:
+            return trial.rule.matches(fault) and trial.rule.edit == edit and self._fits(trial.rule)
+        return (edit in EDITS and len(self.trials) < MAX_TRIALS and
+                any(self._fits(Rule.induce(fault, edit, guard)) for guard in GUARDS))
+
     def _install(self, row: Episode, rule: Rule) -> None:
         if not self._fits(rule):
             raise ValueError("Invalid repair program")

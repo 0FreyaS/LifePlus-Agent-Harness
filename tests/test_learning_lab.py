@@ -42,6 +42,17 @@ def test_search_and_rejected_batch_never_mutate_the_deployed_parent():
     assert initial == candidate == before
 
 
+def test_filter_avoids_an_impossible_new_group_without_blocking_receipt_aliases():
+    engine, _ = fit(curriculum())
+    dev = lab.evaluation(8000)
+    for i, family in enumerate(("anchor", "destination", "origin")):
+        lab.teach(engine, [lab.make(9500 + 4 * i + n, family, "name") for n in range(4)])
+    assert len(engine.programs) == engine.program_limit
+    ranked = lab.prioritize(engine, dev, set())
+    assert {item["topic"][0] for item in ranked} == {"weather"}
+    assert lab.prioritize(engine, dev, set(), capacity=False)[0]["topic"][0] == "route"
+
+
 def test_test_set_is_constructed_only_after_search_and_no_evaluation_row_appears_in_export(monkeypatch):
     real_search, real_tasks = lab.improve, lab.evaluation
     searches, splits = [], set()
