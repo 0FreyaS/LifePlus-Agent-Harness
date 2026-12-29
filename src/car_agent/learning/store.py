@@ -1,0 +1,194 @@
+"""Owner- and mode-scoped journal of confirmed choices, independent of model memory."""
+from __future__ import annotations
+
+import json
+import secrets
+from datetime import timedelta
+
+from ..freshness import expired, utcnow
+from ..persistence import Database
+from .features import ACTIONS, signals
+from .policy import MAX_HISTORY, Choice, Policy
+
+RETENTION_DAYS = 90
+TOOLS = {"music": "search_music", "navigation": "maps_search", "local_life": "maps_local_search"}
+
+
+def _cutoff() -> str:
+    return (utcnow() - timedelta(days=RETENTION_DAYS)).isoformat()
+
+
+def _verified_list(result, mode, domain):
+    metadata = result.get("_freshness") or {}
+    if metadata.get("source") != TOOLS[domain] or expired(metadata):
+        return False
+    for receipt in (result, result.get("detail_result") or {}, result.get("route_result") or {}):
+        if receipt.get("error") or receipt.get("ok") is False or receipt.get("requires_clarification"):
+            return False
+        if mode == "live" and receipt and (receipt.get("simulated") or receipt.get("ok") is not True):
+            return False
+    items = result.get("items") or []
+    ids = [item.get("id") for item in items if isinstance(item, dict)]
+    return (len(ids) == len(items) and all(isinstance(i, str) and i.strip() for i in ids)
+            and len(set(ids)) == len(ids))
+
+
+async def _preferences(conn, owner, mode):
+    cursor = await conn.execute("SELECT * FROM learning_preferences WHERE user_id=? AND mode=?", (owner, mode))
+    return await cursor.fetchone()
+
+
+async def _load(conn, scope: tuple[str, str, str]) -> tuple[Policy, list[dict], int]:
+    """Rebuild on read so a review of a task or its parent also withdraws dependent versions."""
+    cursor = await conn.execute(
+        "SELECT j.*,t.session_id,t.status,r.is_bad_case AS bad,p.is_bad_case AS parent_bad "
+        "FROM learning_journal j LEFT JOIN tasks t ON t.id=j.task_id AND t.user_id=j.user_id "
+        "AND t.mode=j.mode AND t.domain=j.domain "
+        "LEFT JOIN task_reviews r ON r.task_id=t.id AND r.user_id=j.user_id "
+        "LEFT JOIN task_reviews p ON p.task_id=t.parent_task_id AND p.user_id=j.user_id "
+        "WHERE j.user_id=? AND j.mode=? AND j.domain=? AND j.recorded_at>? ORDER BY j.seq DESC LIMIT ?",
+        (*scope, _cutoff(), MAX_HISTORY))
+    policy = Policy()
+    recent, excluded = [], 0
+    for row in reversed(await cursor.fetchall()):
+        data = json.loads(row["data_json"])
+        if row["task_id"] is None:
+            policy.rollback(row["seq"], data["rollback"])
+            continue
+        skipped = row["status"] != "completed" or bool(row["bad"] or row["parent_bad"])
+        if skipped:
+            excluded += 1
+        else:
+            policy.observe(Choice(row["seq"], row["session_id"], data["signals"], data["picked"],
+                                  data["ticket"], data["version"]))
+        recent.append({"seq": row["seq"], "task_id": row["task_id"], "domain": row["domain"],
+                       "at": row["recorded_at"], "picked": data["picked"], "shown": data["shown"],
+                       "excluded": skipped})
+    return policy, recent[-10:][::-1], excluded
+
+
+async def _append(conn, scope, task_id, data):
+    cursor = await conn.execute(
+        "INSERT INTO learning_journal(user_id,mode,domain,task_id,recorded_at,data_json) "
+        "VALUES(?,?,?,?,?,?) ON CONFLICT(task_id) DO NOTHING",
+        (*scope, task_id, utcnow().isoformat(), json.dumps(data, separators=(",", ":"))))
+    if not cursor.rowcount:
+        return None
+    await conn.execute(
+        "DELETE FROM learning_journal WHERE user_id=? AND mode=? AND domain=? AND "
+        "(recorded_at<=? OR seq IN (SELECT seq FROM learning_journal WHERE user_id=? AND mode=? "
+        "AND domain=? ORDER BY seq DESC LIMIT -1 OFFSET ?))", (*scope, _cutoff(), *scope, MAX_HISTORY))
+    return cursor.lastrowid
+
+
+def _eligible(task, state, profile):
+    """A replay uses a previous task's thread. A paused/restarted profile rejects in-flight work."""
+    return (profile and profile["enabled"] and task["created_at"] >= profile["enabled_since"]
+            and task["thread_id"] == task["session_id"] + ":" + task["id"]
+            and state.get("user_id") == task["user_id"] and state.get("task_id") == task["id"]
+            and state.get("session_id") == task["session_id"] and state.get("mode") == task["mode"]
+            and state.get("domain") in ACTIONS and ACTIONS[state["domain"]] == state.get("action"))
+
+
+class LearningStore:
+    def __init__(self, db: Database):
+        self.db = db
+
+    async def configure(self, owner: str, mode: str, enabled: bool):
+        await self.db.execute(
+            "INSERT INTO learning_preferences(user_id,mode,enabled,enabled_since,salt) VALUES(?,?,?,?,?) "
+            "ON CONFLICT(user_id,mode) DO UPDATE SET enabled=excluded.enabled,enabled_since=excluded.enabled_since "
+            "WHERE learning_preferences.enabled!=excluded.enabled",
+            (owner, mode, int(enabled), utcnow().isoformat(), secrets.token_bytes(32)))
+
+    async def clear(self, owner: str, mode: str):
+        async with self.db.transaction(write=True) as conn:
+            await conn.execute("DELETE FROM learning_journal WHERE user_id=? AND mode=?", (owner, mode))
+            await conn.execute("DELETE FROM learning_preferences WHERE user_id=? AND mode=?", (owner, mode))
+
+    async def summary(self, owner: str, mode: str) -> dict:
+        async with self.db.transaction() as conn:
+            profile = await _preferences(conn, owner, mode)
+            domains, recent = {}, []
+            for domain in ACTIONS:
+                policy, rows, excluded = await _load(conn, (owner, mode, domain))
+                domains[domain] = {**policy.summary(), "excluded": excluded}
+                recent.extend(rows)
+            return {"mode": mode, "enabled": bool(profile and profile["enabled"]), "domains": domains,
+                    "recent": sorted(recent, key=lambda row: -row["seq"])[:10],
+                    "max_history": MAX_HISTORY, "retention_days": RETENTION_DAYS}
+
+    async def rollback(self, owner: str, mode: str, domain: str, version: int) -> bool:
+        scope = (owner, mode, domain)
+        async with self.db.transaction(write=True) as conn:
+            policy, _, _ = await _load(conn, scope)
+            if not version or policy.active.seq != version:
+                return False
+            await _append(conn, scope, None, {"rollback": version})
+            return True
+
+    async def offer(self, task: dict, state: dict, card: dict) -> dict | None:
+        """Annotate a fresh, immutable list. No prediction is fed into the model or resume protocol."""
+        domain = state.get("domain")
+        if (card.get("kind") != "selection" or card.get("field") or domain not in ACTIONS
+                or card.get("domain") != domain or expired(card)):
+            return None
+        receipt = state.get("tool_result") or {}
+        if card.get("candidates") != receipt.get("items") or not _verified_list(receipt, task["mode"], domain):
+            return None
+        async with self.db.transaction() as conn:
+            profile = await _preferences(conn, task["user_id"], task["mode"])
+            if not _eligible(task, state, profile):
+                return None
+            features = signals(domain, card["candidates"], state.get("slots", {}), task["query"], profile["salt"])
+            if not features:
+                return None
+            policy, _, _ = await _load(conn, (task["user_id"], task["mode"], domain))
+            return {"version": policy.active.seq, "ticket": policy.trial.token if policy.trial else "",
+                    "suggestion": policy.hint(features)}
+
+    async def record(self, task: dict, state: dict) -> dict | None:
+        """Observe only a validated, human-selected card after its leaf task actually completed."""
+        verified = state.get("execution_verification") or {}
+        domain = state.get("domain")
+        if (state.get("status") != "completed" or domain not in ACTIONS
+                or not verified.get("contract_valid") or not verified.get("positive_result")
+                or "selected_candidate" not in verified.get("evidence", [])):
+            return None
+        scope = (task["user_id"], task["mode"], domain)
+        async with self.db.transaction(write=True) as conn:
+            profile = await _preferences(conn, *scope[:2])
+            if not _eligible(task, state, profile):
+                return None
+            # The only ticket trusted here is the one the host issued before the choice.
+            cursor = await conn.execute(
+                "SELECT e.data_json FROM events e JOIN tasks t ON t.id=e.task_id "
+                "WHERE t.id=? AND t.user_id=? AND t.mode=? AND t.domain=? AND t.status='completed' "
+                "AND e.type='interrupt.required' AND json_extract(e.data_json,'$.kind')='selection' "
+                "AND json_extract(e.data_json,'$.field') IS NULL ORDER BY e.seq DESC LIMIT 1",
+                (task["id"], *scope))
+            row = await cursor.fetchone()
+            card = json.loads(row["data_json"]) if row else {}
+            offer = card.get("learning")
+            if not offer or card.get("domain") != domain or card["issued_at"] < profile["enabled_since"]:
+                return None
+            items = card["candidates"]
+            slots = state.get("slots", {})
+            choice = slots.get("selection")
+            result = state["tool_result"]
+            original = items[choice - 1] if type(choice) is int and 1 <= choice <= len(items) else None
+            returned = result.get("items") or []
+            if (not original or not _verified_list(result, task["mode"], domain)
+                    or [item.get("id") for item in returned] != [item.get("id") for item in items]):
+                return None
+            features = signals(domain, items, slots, task["query"], profile["salt"])
+            if not features:
+                return None
+            data = {"picked": choice, "signals": features, "ticket": offer["ticket"],
+                    "version": offer["version"], "shown": (offer.get("suggestion") or {}).get("index")}
+            seq = await _append(conn, scope, task["id"], data)
+            if not seq:
+                return None
+            policy, _, _ = await _load(conn, scope)
+            return {"domain": domain, "seq": seq, "version": policy.active.seq,
+                    "changes": [item for item in policy.history if item["seq"] == seq]}

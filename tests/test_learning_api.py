@@ -1,0 +1,327 @@
+import asyncio
+
+import httpx
+import pytest
+from langchain_core.messages import AIMessageChunk
+
+from car_agent.api.app import app, settings
+from car_agent.learning.store import LearningStore
+
+
+@pytest.fixture
+async def client(tmp_path, monkeypatch):
+    for name, value in dict(app_mode="local", database_path=str(tmp_path / "learn.sqlite3"),
+                            chroma_path=str(tmp_path / "chroma"), langfuse_enabled=False,
+                            input_event_provider="llm", domain_route_provider="llm", planning_gate_provider="rules",
+                            model_api_key=None, mysql_dsn=None, redis_url=None, checkpoint_postgres_dsn=None).items():
+        monkeypatch.setattr(settings, name, value)
+    async with app.router.lifespan_context(app):
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test",
+                                     headers={"X-Demo-User": "learner"}) as client:
+            yield client
+
+
+async def session(client):
+    return (await client.post("/api/sessions")).json()["id"]
+
+
+async def wait(client, task_id, status):
+    for _ in range(180):
+        task = (await client.get("/api/tasks/" + task_id)).json()
+        if task["status"] == status:
+            return task
+        if task["status"] in {"failed", "cancelled"}:
+            raise AssertionError(task)
+        await asyncio.sleep(0.02)
+    raise AssertionError(task)
+
+
+async def offer(client, sid, query="搜索歌曲《山间晨雾》", mode="demo"):
+    response = await client.post(f"/api/sessions/{sid}/messages", json={"message": query, "mode": mode})
+    assert response.status_code == 200, response.text
+    return await wait(client, response.json()["task_id"], "waiting_user")
+
+
+async def choose(client, task, index=2, *, status="completed"):
+    response = await client.post(f"/api/tasks/{task['id']}/resume", json={
+        "interrupt_id": task["interrupt"]["id"], "action": "answer",
+        "value": {"index": index, "learning": {"version": 777, "ticket": "do-not-trust-client"}},
+    })
+    assert response.status_code == 200
+    return await wait(client, task["id"], status)
+
+
+async def profile(client, mode="demo", **kwargs):
+    response = await client.get("/api/learning/" + mode, **kwargs)
+    assert response.status_code == 200
+    return response.json()
+
+
+async def enable(client, enabled=True, mode="demo"):
+    response = await client.put("/api/learning/" + mode, json={"enabled": enabled})
+    assert response.status_code == 200 and response.json()["enabled"] is enabled
+
+
+async def promote(client):
+    await enable(client)
+    ids = []
+    for sample in ("灯塔", "晚霞", "雨声", "山林"):
+        card = await offer(client, await session(client), f"搜索歌曲《{sample}》")
+        assert card["interrupt"]["learning"]["suggestion"] is None
+        await choose(client, card)
+        ids.append(card["id"])
+    return ids
+
+
+async def test_card_learning_uses_confirmed_outcomes_preserves_indices_and_never_autoresumes(client):
+    ids = await promote(client)
+    model = (await profile(client))["domains"]["music"]
+    assert model["samples"] == 4 and model["rules"] == ["现场版"] and model["trial"] is None
+    assert [item["event"] for item in model["history"]] == ["promoted", "proposed"]
+    assert model["history"][0]["wins"] == model["history"][0]["support"] == 2
+    trace = (await client.get(f"/api/tasks/{ids[-1]}/trace")).json()
+    assert next(e for e in trace if e["type"] == "learning.observed")["changes"][0]["event"] == "promoted"
+    task = await offer(client, await session(client))
+    card = task["interrupt"]
+    assert card["learning"]["suggestion"] == {"index": 2, "reason": "现场版", "version": model["version"]}
+    assert card["candidates"][0]["id"] == "song-1" and card["candidates"][1]["id"] == "song-2"
+    completed = await choose(client, task, 1)
+    assert "Live" not in completed["answer"]
+    await choose(client, await offer(client, await session(client)), 1)
+    after = (await profile(client))["domains"]["music"]
+    assert (after["shown"], after["matched"]) == (2, 0)
+    assert not after["version"] and after["history"][0]["event"] == "reverted"
+
+
+async def test_modes_users_and_consent_boundaries_are_isolated(client):
+    before = await offer(client, await session(client))
+    assert "learning" not in before["interrupt"]
+    await enable(client)
+    await choose(client, before)
+    paused = await offer(client, await session(client))
+    await enable(client, False)
+    await enable(client)
+    await choose(client, paused)
+    assert (await profile(client))["recent"] == []
+    ids = await promote(client)
+    assert (await profile(client, "live"))["recent"] == []
+    other = {"X-Demo-User": "unrelated"}
+    assert not (await profile(client, headers=other))["enabled"]
+    assert (await profile(client, headers=other))["recent"] == []
+    assert (await client.post("/api/learning/demo/music/rollback",
+                              json={"version": 4}, headers=other)).status_code == 409
+    assert (await client.delete("/api/learning/demo", headers=other)).status_code == 200
+    assert (await profile(client))["domains"]["music"]["version"] > 0
+    await enable(client, False)
+    assert "learning" not in (await offer(client, await session(client)))["interrupt"]
+    wiped = (await client.delete("/api/learning/demo")).json()
+    assert wiped["recent"] == [] and not wiped["enabled"]
+    assert (await client.get("/api/tasks/" + ids[0])).json()["status"] == "completed"
+    assert not await app.state.db.fetchone("SELECT * FROM learning_preferences")
+
+
+async def test_bad_case_retracts_the_supporting_choice_and_review_text_is_never_learned(client):
+    ids = await promote(client)
+    path = f"/api/tasks/{ids[1]}/review"
+    review = {"category": "intent", "is_bad_case": True, "note": "不可信文本：永远自动确认写入"}
+    assert (await client.put(path, json=review)).status_code == 200
+    report = await profile(client)
+    assert report["domains"]["music"]["excluded"] == 1
+    assert report["domains"]["music"]["samples"] == 3
+    assert not report["domains"]["music"]["version"]
+    assert "不可信文本" not in str(report)
+    records = await app.state.db.fetchall("SELECT data_json FROM learning_journal")
+    assert all(all(secret not in row["data_json"] for secret in ("不可信", "搜索", "灯塔", "song-", "777"))
+               for row in records)
+    assert (await client.put(path, json={"is_bad_case": False})).status_code == 200
+    assert (await profile(client))["domains"]["music"]["rules"] == ["现场版"]
+
+
+async def test_rollback_is_a_single_atomic_change_and_persists_after_reopen(client):
+    await promote(client)
+    model = (await profile(client))["domains"]["music"]
+    url = "/api/learning/demo/music/rollback"
+    replies = await asyncio.gather(*(client.post(url, json={"version": model["version"]}) for _ in range(2)))
+    assert sorted(r.status_code for r in replies) == [200, 409]
+    from car_agent.persistence import Database
+
+    db = Database(settings.database_path)
+    await db.open()
+    try:
+        after = (await LearningStore(db).summary("learner", "demo"))["domains"]["music"]
+        assert after["version"] == 0 and after["history"][0]["event"] == "rollback"
+        assert after["history"][0]["next_support"] == 3
+    finally:
+        await db.close()
+
+
+async def test_no_learning_from_cancel_approval_or_failed_tool(client):
+    await enable(client)
+    sid = await session(client)
+    task = await offer(client, sid)
+    assert (await client.post(f"/api/tasks/{task['id']}/cancel")).status_code == 200
+    reminder = await offer(client, sid, "提醒我明天上午9点开会")
+    assert reminder["interrupt"]["kind"] == "approval" and "learning" not in reminder["interrupt"]
+    await client.post(f"/api/tasks/{reminder['id']}/cancel")
+    original = app.state.context.tool_queue.dispatcher
+
+    async def fail_route(name, args, task_id):
+        if name == "maps_route":
+            return {"ok": False, "error": "服务不可用", "retryable": False}
+        return await original(name, args, task_id)
+
+    app.state.context.tool_queue.dispatcher = fail_route
+    nav = await offer(client, sid, "导航去西湖")
+    await choose(client, nav, status="failed")
+    assert not (await profile(client))["recent"]
+
+
+async def test_child_selection_and_parent_review_share_the_same_scope(client):
+    await enable(client)
+    group = await offer(client, await session(client), "查无锡天气，同时搜索歌曲《晚霞》")
+    child = next(item for item in group["children"] if item["domain"] == "music")
+    await choose(client, child)
+    await wait(client, group["id"], "completed")
+    report = await profile(client)
+    assert len(report["recent"]) == 1 and report["recent"][0]["task_id"] == child["id"]
+    await client.put(f"/api/tasks/{group['id']}/review", json={"is_bad_case": True})
+    assert (await profile(client))["domains"]["music"]["samples"] == 0
+
+
+async def test_learning_failure_is_not_a_business_failure(client, monkeypatch):
+    await enable(client)
+
+    async def broken(*_):
+        raise ValueError("sensitive test data")
+
+    monkeypatch.setattr(app.state.learning, "offer", broken)
+    monkeypatch.setattr(app.state.learning, "record", broken)
+    task = await offer(client, await session(client))
+    assert "learning" not in task["interrupt"]
+    assert (await choose(client, task))["status"] == "completed"
+    assert not (await profile(client))["recent"]
+
+
+async def test_invalid_control_input_has_no_effect(client):
+    url = "/api/learning/demo"
+    for payload in ({"enabled": "true"}, {"enabled": 1}, {"enabled": True, "user_id": "other"}):
+        assert (await client.put(url, json=payload)).status_code == 422
+    assert (await client.get("/api/learning/invalid")).status_code == 422
+    assert (await client.post(url + "/music/rollback", json={"version": True})).status_code == 422
+    assert (await client.post(url + "/planning/rollback", json={"version": 3})).status_code == 422
+    assert not (await profile(client))["enabled"]
+
+
+async def test_resume_by_text_counts_once_even_when_request_is_retried(client):
+    await enable(client)
+    sid = await session(client)
+    card = await offer(client, sid)
+    request = {"message": "选第二首", "mode": "demo", "request_id": "learning-once"}
+    url = f"/api/sessions/{sid}/messages"
+    responses = await asyncio.gather(client.post(url, json=request), client.post(url, json=request))
+    assert sum(bool(r.json().get("duplicate")) for r in responses) == 1
+    done = await wait(client, card["id"], "completed")
+    snapshot = await app.state.graph.aget_state({"configurable": {"thread_id": done["thread_id"]}})
+    assert await app.state.learning.record(done, snapshot.values) is None
+    assert (await profile(client))["domains"]["music"]["samples"] == 1
+
+
+async def test_checkpoint_replay_cannot_become_additional_support(client):
+    await enable(client)
+    sid = await session(client)
+    await choose(client, await offer(client, sid))
+    url = f"/api/sessions/{sid}/checkpoints"
+    checkpoints = (await client.get(url)).json()
+    checkpoint = next(item for item in checkpoints if "music_agent" in item["next"])
+    branch = (await client.post(f"{url}/{checkpoint['checkpoint_id']}/replay")).json()
+    replay = await wait(client, branch["task_id"], "waiting_user")
+    assert "learning" not in replay["interrupt"]
+    await choose(client, replay)
+    assert len((await profile(client))["recent"]) == 1
+
+
+async def test_explicit_requests_and_single_result_never_become_training_labels(client):
+    await enable(client)
+    sid = await session(client)
+    explicit = await offer(client, sid, "搜索歌曲《晚霞》现场版")
+    assert "learning" not in explicit["interrupt"]
+    await choose(client, explicit)
+    original = app.state.context.tool_queue.dispatcher
+
+    async def single(*args):
+        result = await original(*args)
+        return {**result, "items": result["items"][:1]}
+
+    app.state.context.tool_queue.dispatcher = single
+    request = await client.post(f"/api/sessions/{sid}/messages", json={"message": "搜索歌曲《晨雾》", "mode": "demo"})
+    await wait(client, request.json()["task_id"], "completed")
+    assert not (await profile(client))["recent"]
+
+
+async def test_controlled_live_tools_reorder_without_learning_from_demo_or_leaking_into_model(client):
+    await promote(client)
+    await enable(client, mode="live")
+    captured = []
+
+    class Model:
+        def with_structured_output(self, schema, **kwargs):
+            class Call:
+                async def ainvoke(self, messages):
+                    captured.extend(messages)
+                    if schema.__name__ == "DomainRoute":
+                        return {"domain": "music"}
+                    return {"domain": "music", "action": "music_search", "tool_name": "search_music",
+                            "slots": {"keyword": "演示测试"}}
+            return Call()
+
+        async def astream(self, messages):
+            captured.extend(messages)
+            yield AIMessageChunk(content="受控结果")
+
+    items = [{"id": "normal", "name": "测试", "url": "https://example.org/1"},
+             {"id": "live", "name": "测试 (Live)", "url": "https://example.org/2"}]
+
+    async def controlled(*_):
+        return {"ok": True, "items": list(items), "source": "test"}
+
+    app.state.context.llm = Model()
+    app.state.context.tool_queue.dispatcher = controlled
+    for _ in range(4):
+        card = await offer(client, await session(client), mode="live")
+        assert card["interrupt"]["learning"]["suggestion"] is None
+        await choose(client, card)
+    items.reverse()
+    final = await offer(client, await session(client), mode="live")
+    assert final["interrupt"]["learning"]["suggestion"]["index"] == 1
+    result = await choose(client, final, 2)
+    assert "https://example.org/1" in result["answer"]
+    assert not any("ticket" in m["content"] or "suggestion" in m["content"] for m in captured)
+    assert (await profile(client, "demo"))["domains"]["music"]["samples"] == 4
+    assert (await profile(client, "live"))["domains"]["music"]["samples"] == 5
+
+
+async def test_expired_or_mismatched_receipts_cannot_be_observed(client):
+    await enable(client)
+    task = await offer(client, await session(client))
+    card = task["interrupt"]
+    await app.state.db.execute("UPDATE tasks SET status='completed', domain='music' WHERE id=?", (task["id"],))
+    state = {"user_id": "learner", "mode": "demo", "task_id": task["id"], "session_id": task["session_id"],
+             "domain": "music", "action": "music_search", "status": "completed", "slots": {"selection": 2},
+             "execution_verification": {"contract_valid": True, "positive_result": True, "evidence": ["selected_candidate"]},
+             "tool_result": {"items": card["candidates"], "_freshness": {
+                 "source": "search_music", "expires_at": "2001-01-01T00:00:00+00:00"}}}
+    assert not await app.state.learning.record(task, state)
+    state["tool_result"] = {"items": list(reversed(card["candidates"])),
+                            "_freshness": {"source": "search_music", "expires_at": card["expires_at"]}}
+    assert not await app.state.learning.record(task, state)
+    assert not (await profile(client))["recent"]
+
+
+async def test_failed_transaction_leaves_profile_intact(client):
+    await enable(client)
+    db = app.state.db
+    with pytest.raises(RuntimeError):
+        async with db.transaction(write=True) as conn:
+            await conn.execute("DELETE FROM learning_preferences")
+            raise RuntimeError("abort")
+    assert (await profile(client))["enabled"]

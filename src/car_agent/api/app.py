@@ -1,5 +1,6 @@
 import asyncio
 import json
+import logging
 import re
 import uuid
 from contextlib import asynccontextmanager
@@ -25,6 +26,8 @@ from ..conversation import save_reference
 from ..input_events import resolve_input
 from ..harness import build_graph, CITY_NAMES
 from ..memory import MemoryRepository
+from ..learning.store import LearningStore
+from .learning import learning_router
 from ..models import ChatRequest, LocalLifeRequest, ResumeRequest, RefreshRequest, RouteReplanRequest, TaskReview
 from ..freshness import FreshnessPolicy, expired
 from ..interactions import cancel_running, effective_values, refresh_waiting, resume_waiting, owned_task, pending_interrupt
@@ -111,6 +114,7 @@ async def lifespan(app: FastAPI):
     await reminder_scheduler.start()
     app.state.reminder_scheduler = reminder_scheduler
     app.state.db = db
+    app.state.learning = LearningStore(db)
     app.state.langfuse = langfuse
     app.state.route_maps = RouteMapRenderer(settings.amap_maps_api_key)
     app.state.mcp = mcp
@@ -166,6 +170,9 @@ def user_id(request: Request, demo_header: str | None = None) -> str:
     if settings.app_mode in {"local", "demo"}:
         return demo_header or settings.demo_user_id
     raise HTTPException(503, "生产身份认证尚未接入，已拒绝使用演示身份或未验证 Bearer 令牌")
+
+
+app.include_router(learning_router(user_id))
 
 
 @app.get("/healthz", include_in_schema=False)
@@ -461,6 +468,13 @@ async def run_task(app: FastAPI, task_id: str, session_id: str, owner: str, quer
                 pending_state = effective_values(snapshot)
                 interrupt_data = context.freshness.interrupt(intr.id, value, pending_state)
                 domain = pending_state.get("domain") or task_row["domain"]
+                if interrupt_data.get("kind") == "selection":
+                    try:
+                        offer = await app.state.learning.offer(task_row, pending_state, interrupt_data)
+                        if offer:
+                            interrupt_data["learning"] = offer
+                    except Exception as exc:
+                        logging.getLogger(__name__).warning("Learning hint unavailable (%s)", type(exc).__name__)
                 now = datetime.now(timezone.utc).isoformat()
                 if not await db.execute("UPDATE tasks SET status='waiting_user',domain=?,interrupt_json=?,updated_at=? WHERE id=? AND status!='cancelled'",
                                         (domain, json.dumps(interrupt_data, ensure_ascii=False), now, task_id)):
@@ -475,6 +489,14 @@ async def run_task(app: FastAPI, task_id: str, session_id: str, owner: str, quer
             if not await db.execute("UPDATE tasks SET status=?,answer=?,domain=?,interrupt_json=NULL,updated_at=? WHERE id=? AND status!='cancelled'",
                                     (status, answer, values.get("domain", "chat"), now, task_id)):
                 return
+            if status == "completed" and values.get("slots", {}).get("selection"):
+                try:
+                    outcome = await app.state.learning.record(task_row, values)
+                    if outcome:
+                        await db.publish(task_id, "learning.observed", outcome)
+                except Exception as exc:
+                    # A learning failure cannot invalidate a successful tool receipt.
+                    logging.getLogger(__name__).warning("Learning observation skipped (%s)", type(exc).__name__)
             await db.publish(task_id, f"task.{status}", {"answer": answer})
             if not task_row.get("parent_task_id"):
                 history = await session_messages(db, session_id, completed_only=True,

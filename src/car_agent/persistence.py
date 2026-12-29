@@ -1,5 +1,6 @@
 import aiosqlite
 import asyncio
+from contextlib import asynccontextmanager
 
 
 SCHEMA = """
@@ -48,6 +49,15 @@ CREATE TABLE IF NOT EXISTS task_reviews (
   note TEXT NOT NULL DEFAULT '', updated_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS task_reviews_user_idx ON task_reviews(user_id, updated_at DESC);
+CREATE TABLE IF NOT EXISTS learning_preferences (
+  user_id TEXT NOT NULL, mode TEXT NOT NULL, enabled INTEGER NOT NULL,
+  enabled_since TEXT NOT NULL, salt BLOB NOT NULL, PRIMARY KEY(user_id, mode)
+);
+CREATE TABLE IF NOT EXISTS learning_journal (
+  seq INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL, mode TEXT NOT NULL,
+  domain TEXT NOT NULL, task_id TEXT UNIQUE, recorded_at TEXT NOT NULL, data_json TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS learning_journal_scope ON learning_journal(user_id,mode,domain,seq DESC);
 CREATE TABLE IF NOT EXISTS operations (
   idempotency_key TEXT PRIMARY KEY, task_id TEXT NOT NULL,
   tool_name TEXT NOT NULL, status TEXT NOT NULL, result_json TEXT,
@@ -145,6 +155,19 @@ class Database:
     async def close(self) -> None:
         if self.conn:
             await self.conn.close()
+
+    @asynccontextmanager
+    async def transaction(self, *, write: bool = False):
+        """Hold a consistent snapshot. Use the yielded connection for all statements."""
+        assert self.conn
+        async with self.lock:
+            try:
+                await self.conn.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+                yield self.conn
+                await self.conn.commit()
+            except BaseException:
+                await self.conn.rollback()
+                raise
 
     async def execute(self, sql: str, params: tuple = ()) -> int:
         assert self.conn
