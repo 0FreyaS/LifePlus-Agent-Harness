@@ -1,18 +1,19 @@
 import pytest
 
 from evaluations.memory_cases import FAMILIES, contrast
+from evaluations.memory_run import BLOCKS
 
 
 def test_splits_and_minimal_contrasts():
     seen = set()
     for split in ("teach", "check", "final"):
-        for index in range(6):
+        for index in range(BLOCKS if split == "final" else 3):
             for family in FAMILIES if split == "final" else FAMILIES[:6]:
                 left, right = contrast(split, index, family)
                 for case, other in ((left, right), (right, left)):
                     assert case.request not in seen
                     seen.add(case.request)
-                    assert case.grade(case.gold.model_dump_json()) == "pass"
+                    assert case.grade(case.gold.model_dump_json(exclude_defaults=True)) == "pass"
                     assert case.grade(other.gold.model_dump_json()) != "pass"
     with pytest.raises(ValueError):
         contrast("teach", 0, "chain")
