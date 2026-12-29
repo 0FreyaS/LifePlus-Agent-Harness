@@ -27,6 +27,13 @@ test('label a single earned suggestion without modifying the tool order', () => 
   }
 })
 
+test('a pending exercise drops a revoked suggestion without replacing the choice card', () => {
+  const original = structuredClone(card)
+  assert.deepEqual(hintFor(card, 7), suggestion)
+  for (const version of [0, 6, 8]) assert.equal(hintFor(card, version), null)
+  assert.deepEqual(card, original)
+})
+
 test('the exercise only answers selection cards tied to the newly issued demo session and domain', () => {
   const task = { mode: 'demo', status: 'waiting_user', session_id: 'new', domain: 'music', interrupt: card }
   assert.equal(isDemoSelection(task, 'music', 'new'), true)

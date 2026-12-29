@@ -35,7 +35,8 @@ export function candidateDetail(item: Record<string, unknown>) {
   return parts.filter(Boolean).join(' · ')
 }
 
-export function hintFor(interrupt: Interrupt) {
+export function hintFor(interrupt: Interrupt, currentVersion?: number) {
+  if (currentVersion !== undefined && interrupt.learning?.version !== currentVersion) return null
   const suggestion = interrupt.learning?.suggestion
   if (interrupt.kind !== 'selection' || interrupt.field || interrupt.expired || !suggestion) return null
   if (!Number.isSafeInteger(suggestion.index) || suggestion.index < 1 ||

@@ -159,7 +159,7 @@ export default function LearningPage({ onTask }: { onTask: () => void }) {
       <div className="learn-grid">
         <PolicyView profile={profile} domain={domain} busy={busy} onRollback={() => setConfirm('rollback')} />
         {mode === 'demo' && profile.enabled ?
-          <Practice key={domain} domain={domain} samples={policy.samples} onTask={onTask} onResult={refresh} /> :
+          <Practice key={domain} domain={domain} samples={policy.samples} version={policy.version} onTask={onTask} onResult={refresh} /> :
           <section className="learn-box learn-help">
             <h2><ShieldCheck size={18} />你掌控每一次选择</h2>
             <ol>

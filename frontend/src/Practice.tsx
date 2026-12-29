@@ -9,6 +9,7 @@ import { interruptExpired } from './freshness'
 type Props = {
   domain: Domain
   samples: number
+  version: number
   onTask: () => void
   onResult: () => Promise<void>
 }
@@ -35,7 +36,7 @@ async function waitForTask(id: string, session: string, signal: AbortSignal, fin
   throw Error('演示时间较长，请打开原会话查看进度')
 }
 
-export default function Practice({ domain, samples, onTask, onResult }: Props) {
+export default function Practice({ domain, samples, version, onTask, onResult }: Props) {
   const [task, setTask] = useState<Task | null>(null)
   const [session, setSession] = useState('')
   const [busy, setBusy] = useState(false)
@@ -100,7 +101,7 @@ export default function Practice({ domain, samples, onTask, onResult }: Props) {
     </div>
     {error && <p className="learn-error" role="alert">{error}</p>}
     {pending && !error && !interruptExpired(pending, now) ?
-      <CandidateList card={pending} busy={busy} onPick={index => void run(index)} /> :
+      <CandidateList card={pending} currentVersion={version} busy={busy} onPick={index => void run(index)} /> :
       <button type="button" className="learn-button solid learn-start" disabled={busy} onClick={() => void run()}>
         {busy ? '处理中…' : task?.status === 'completed' ? <>下一轮 · {query}<ArrowRight size={16} /></> :
           error || pending ? <><RotateCw size={15} />重新开始一轮</> : <>获取候选<ArrowRight size={16} /></>}

@@ -9,10 +9,11 @@ type Props = {
   busy: boolean
   onPick: (index: number) => void
   chatMode?: string
+  currentVersion?: number
 }
 
-export default function CandidateList({ card, busy, onPick, chatMode }: Props) {
-  const suggestion = hintFor(card)
+export default function CandidateList({ card, busy, onPick, chatMode, currentVersion }: Props) {
+  const suggestion = hintFor(card, currentVersion)
   const link = '/learning?mode=' + (chatMode === 'live' ? 'live' : 'demo') + '&domain=' + card.domain
   return <>
     <div className="candidate-list lp-choices">
