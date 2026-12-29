@@ -10,7 +10,7 @@ import json
 import os
 import re
 import sqlite3
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 from pathlib import Path
 from time import monotonic
@@ -31,7 +31,10 @@ class StopRun(RuntimeError):
 
 
 def amount(value: str) -> int:
-    decimal = Decimal(value)
+    try:
+        decimal = Decimal(value)
+    except InvalidOperation:
+        raise ValueError("Expected a numeric evaluation budget in USD") from None
     if not decimal.is_finite() or not 0 < decimal <= 18 or decimal.as_tuple().exponent < -9:
         raise ValueError("Specify a positive evaluation budget in USD, at most 18")
     return int(decimal * NANO)
@@ -92,6 +95,8 @@ def client() -> httpx.Client:
     key = os.environ.get("OPENAI_API_KEY") or dotenv_values(".env", interpolate=False).get("OPENAI_API_KEY")
     if not key or not key.strip():
         raise StopRun("OPENAI_API_KEY unavailable. No request sent.")
+    if not re.fullmatch(r"[!-~]+", key.strip()):
+        raise StopRun("Invalid API key format. No request sent.")
     return httpx.Client(headers={"Authorization": "Bearer " + key.strip()}, timeout=90, follow_redirects=False)
 
 

@@ -27,7 +27,7 @@ def test_usage_preserves_reasoning_and_distinguishes_cache_reads_and_writes():
     uncertain = measure(model, result)
     assert uncertain["low"] < usage["low"] < uncertain["high"]
     assert amount("0.012345678") == 12_345_678
-    for invalid in ("-1", "0", "NaN", "Infinity", "18.01", "0.0000000009"):
+    for invalid in ("", "unknown", "-1", "0", "NaN", "Infinity", "18.01", "0.0000000009"):
         with pytest.raises(ValueError):
             amount(invalid)
 
@@ -92,6 +92,10 @@ def test_transport_has_no_default_provider_credential_and_never_follows_redirect
     monkeypatch.setenv("MODEL_API_KEY", "unrelated")
     with pytest.raises(StopRun):
         client()
+    monkeypatch.setenv("OPENAI_API_KEY", "unusable\nprivate credential")
+    with pytest.raises(StopRun, match="Invalid API key format") as error:
+        client()
+    assert "private" not in str(error.value)
     with pytest.raises(ValueError):
         payload("unpriced", [])
     with pytest.raises(ValueError):

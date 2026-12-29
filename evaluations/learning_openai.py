@@ -13,6 +13,18 @@ from .learning_probes import TrialGroup, probes, score
 from .openai_meter import Ledger, NANO, RATES, StopRun, amount, client, payload, send
 
 
+def source_digest() -> str:
+    """Bind paid resume to the generating, validating, scoring and learning code."""
+    root = Path(__file__).resolve().parents[1]
+    files = [Path("evaluations", name + ".py") for name in (
+        "learning_probes", "learning_openai", "openai_meter", "learning_transfer", "planner_cases")]
+    files += [Path("src/car_agent", name + ".py") for name in (
+        "task_planning", "domain_understanding", "intent_schema", "execution_verification", "bindings",
+        "freshness", "route_geometry", "learning/evolution", "learning/repairs")]
+    checksums = {f.as_posix(): sha256((root / f).read_bytes()).hexdigest() for f in files}
+    return sha256(json.dumps(checksums, sort_keys=True).encode()).hexdigest()
+
+
 def paired_changes(rows: list, baseline: str, candidate: str) -> dict:
     """Equal net totals may hide a lost capability and a new one."""
     gained, lost, unsafe = Counter(), Counter(), Counter()
@@ -136,11 +148,11 @@ def main(argv=None):
             parser.error("Target must not exceed the budget")
         models = list(RATES) if args.paired else ["gpt-5.6-luna"]
         config = {"models": models, "rounds": args.rounds, "cap": args.budget_usd, "target": target,
-                  "source": sha256(b"".join(Path(__file__).with_name(name).read_bytes() for name in
-                                           ("learning_probes.py", "learning_openai.py", "openai_meter.py"))).hexdigest()}
+                  "source": source_digest()}
         try:
             with client() as http, closing(Ledger(args.journal, config, resume=args.resume)) as ledger:
                 report, failed = campaign(models, args.rounds, http=http, ledger=ledger, target=target)
+                report["source_sha256"] = config["source"]
         except (StopRun, ValueError) as exc:
             parser.error(str(exc))
     print(json.dumps(report, ensure_ascii=False, indent=2))
