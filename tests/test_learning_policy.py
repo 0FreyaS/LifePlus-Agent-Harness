@@ -9,8 +9,10 @@ from car_agent.learning.policy import Choice, Policy
 def observe(policy, session="a", picked=2, *, features=None, stale=False):
     seq = policy.archive[-1].seq + 1 if policy.archive else 1
     token = policy.trial.token if policy.trial and not stale else ""
-    policy.observe(Choice(seq, session, features or {"live": 2, "standard": 1}, picked,
-                          token, policy.active.seq))
+    features = features or {"live": 2, "standard": 1}
+    audit = policy.audit(features, session)
+    policy.observe(Choice(seq, session, features, picked, token, policy.active.seq,
+                          (policy.hint(features) or {}).get("index"), audit[0] if audit and not stale else 0))
 
 
 def promote(policy, features=None):
@@ -107,6 +109,41 @@ def test_second_revision_extends_the_first_and_manual_rollback_is_version_checke
     assert not policy.rollback(9, 4)
     assert policy.rollback(9, 8)
     assert policy.active.rules == ("live",) and not policy.rollback(10, 8)
+
+
+def test_unprompted_predictions_do_not_count_exposed_matches_or_let_an_old_session_settle():
+    policy = Policy()
+    promote(policy)
+    for n in range(4):
+        observe(policy, f"shown-{n}")
+    assert policy.hint({"live": 2}) is None
+    assert not policy.audit({"live": 2}, "shown-0")
+    observe(policy, "shown-0")
+    observe(policy, "hidden", stale=True)
+    assert not policy.checks and policy.due == {"live": 8}
+    observe(policy, "fresh", 2)
+    assert not policy.due and policy.hint({"live": 3})["index"] == 3
+    assert policy.summary()["audit"] == {"after": 4, "due": [], "checked": 1, "matched": 1}
+    assert policy.shown == policy.matched == 4
+
+
+def test_unprompted_misses_require_sequential_challenges_and_spare_unrelated_rules():
+    policy = Policy()
+    promote(policy)
+    promote(policy, {"remix": 2})
+    for n in range(4):
+        observe(policy, f"shown-{n}", features={"remix": 2})
+    assert policy.hint({"live": 2})
+    assert policy.audit({"remix": 2}, "parallel")[0] == 12
+    observe(policy, "fresh", 1, features={"remix": 2})
+    policy.observe(Choice(14, "parallel", {"remix": 2}, 1, "", 8, None, 12))
+    policy.observe(Choice(15, "late-visible", {"remix": 2}, 2, "", 8, 2))
+    policy.observe(Choice(16, "late-visible-2", {"remix": 2}, 1, "", 8, 2))
+    assert policy.checks == {13: False} and policy.due == {"remix": 13}
+    observe(policy, "fresh-2", 1, features={"remix": 2})
+    assert policy.checks == {13: False, 17: False}
+    assert not policy.due and policy.active.rules == ("live",)
+    assert policy.history[-1]["event"] == "reverted"
 
 
 def test_drift_retracts_the_responsible_rule_and_dependent_descendants():

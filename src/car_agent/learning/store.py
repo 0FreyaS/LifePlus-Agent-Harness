@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from hashlib import blake2b
 import secrets
 
 from ..freshness import expired, utcnow
@@ -38,6 +39,12 @@ async def _preferences(conn, owner, mode):
     return await cursor.fetchone()
 
 
+def _audit_ticket(task_id: str, version: int, pending: tuple[int, str, int], salt: bytes) -> str:
+    """Commit before selection without showing the expected index or the matching feature."""
+    message = json.dumps([task_id, version, pending], separators=(",", ":")).encode()
+    return blake2b(message, key=salt, digest_size=16).hexdigest()
+
+
 async def _load(conn, scope: tuple[str, str, str]) -> tuple[Policy, list[dict], int]:
     """Rebuild on read so a review of a task or its parent also withdraws dependent versions."""
     cursor = await conn.execute(
@@ -60,10 +67,10 @@ async def _load(conn, scope: tuple[str, str, str]) -> tuple[Policy, list[dict], 
             excluded += 1
         else:
             policy.observe(Choice(row["seq"], row["session_id"], data["signals"], data["picked"],
-                                  data["ticket"], data["version"]))
+                                  data["ticket"], data["version"], data["shown"], data.get("audit_from", 0)))
         recent.append({"seq": row["seq"], "task_id": row["task_id"], "domain": row["domain"],
                        "at": row["recorded_at"], "picked": data["picked"], "shown": data["shown"],
-                       "excluded": skipped})
+                       "excluded": skipped, "blind_match": policy.checks.get(row["seq"])})
     return policy, recent[-10:][::-1], excluded
 
 
@@ -179,8 +186,12 @@ class LearningStore:
             if not features:
                 return None
             policy, _, _ = await _load(conn, (task["user_id"], task["mode"], domain))
-            return {"version": policy.active.seq, "ticket": policy.trial.token if policy.trial else "",
-                    "suggestion": policy.hint(features)}
+            offer = {"version": policy.active.seq, "ticket": policy.trial.token if policy.trial else "",
+                     "suggestion": policy.hint(features)}
+            pending = policy.audit(features, task["session_id"])
+            if pending:
+                offer["audit"] = _audit_ticket(task["id"], policy.active.seq, pending, profile["salt"])
+            return offer
 
     async def record(self, task: dict, state: dict) -> dict | None:
         """Observe only a validated, human-selected card after its leaf task actually completed."""
@@ -221,6 +232,12 @@ class LearningStore:
                 return None
             data = {"picked": choice, "signals": features, "ticket": offer["ticket"],
                     "version": offer["version"], "shown": (offer.get("suggestion") or {}).get("index")}
+            if offer.get("audit") and not offer.get("suggestion"):
+                policy, _, _ = await _load(conn, scope)
+                pending = policy.audit(features, task["session_id"])
+                if (pending and policy.active.seq == offer["version"] and
+                        _audit_ticket(task["id"], policy.active.seq, pending, profile["salt"]) == offer["audit"]):
+                    data["audit_from"] = pending[0]
             seq = await _append(conn, scope, task["id"], data)
             if not seq:
                 return None

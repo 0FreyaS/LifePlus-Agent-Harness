@@ -15,6 +15,7 @@ VALIDATION_WINS = 2
 MAX_RULES = 6
 MAX_TRIAL_CARDS = 12
 TRAIN_WINDOW = 16
+AUDIT_AFTER = 4
 
 
 @dataclass(frozen=True)
@@ -25,6 +26,8 @@ class Choice:
     picked: int
     trial_token: str = ""
     served_version: int = 0
+    shown: int | None = None
+    audit_from: int = 0
 
 
 @dataclass(frozen=True)
@@ -68,6 +71,9 @@ class Policy:
     misses: dict[str, int] = field(default_factory=dict)
     shown: int = 0
     matched: int = 0
+    uses: dict[str, int] = field(default_factory=dict)
+    due: dict[str, int] = field(default_factory=dict)
+    checks: dict[int, bool] = field(default_factory=dict)
 
     @property
     def active(self) -> Version:
@@ -75,9 +81,15 @@ class Policy:
 
     def hint(self, signals: dict[str, int]) -> dict | None:
         index, rule = predict(self.active.rules, signals)
-        if not rule:
+        if not rule or rule in self.due:
             return None
         return {"index": index, "reason": label(rule), "version": self.active.seq}
+
+    def audit(self, signals: dict[str, int], session: str) -> tuple[int, str, int] | None:
+        index, rule = predict(self.active.rules, signals)
+        if rule not in self.due or not session or any(c.session == session for c in self.archive):
+            return None
+        return self.due[rule], rule, index
 
     def _finish(self, event: str, seq: int, rule: str, **details) -> None:
         if event in {"rejected", "reverted", "rollback"}:
@@ -97,7 +109,34 @@ class Policy:
         removed = self.versions.pop()
         rule = next(rule for rule in removed.rules if rule not in self.active.rules)
         self.misses.pop(rule, None)
+        self.uses.pop(rule, None)
+        self.due.pop(rule, None)
         self._finish("reverted" if automatic else "rollback", seq, rule, previous=version)
+        return True
+
+    def _measure(self, row: Choice, rule: str, current: int) -> bool:
+        """Only a committed, previously unseen holdout can settle a due check."""
+        if row.served_version != self.active.seq:
+            return False
+        matched = current == row.picked
+        if row.shown == current and not row.audit_from:
+            self.shown += 1
+            self.matched += int(matched)
+            self.uses[rule] = self.uses.get(rule, 0) + 1
+            if self.uses[rule] >= AUDIT_AFTER:
+                self.due.setdefault(rule, row.seq)
+            # A late answer to a visible card cannot settle or cancel a blind miss.
+            return rule not in self.due or self.due[rule] == row.seq
+        if (row.shown is not None or not row.audit_from or self.due.get(rule) != row.audit_from
+                or not row.session or any(c.session == row.session for c in self.archive[:-1])):
+            return False
+        self.checks[row.seq] = matched
+        if matched:
+            self.uses[rule] = 0
+            del self.due[rule]
+        else:
+            # A second independent observation must be issued after the miss.
+            self.due[rule] = row.seq
         return True
 
     def observe(self, row: Choice) -> None:
@@ -106,9 +145,7 @@ class Policy:
         self.archive.append(row)
         active = self.active
         current, rule = predict(active.rules, row.signals)
-        if rule and row.served_version == active.seq:
-            self.shown += 1
-            self.matched += int(current == row.picked)
+        if rule and self._measure(row, rule, current):
             # Attribute drift to the matching rule, even if a later revision added an unrelated rule.
             self.misses[rule] = self.misses.get(rule, 0) + 1 if current != row.picked else 0
             if self.misses[rule] >= 2:
@@ -185,4 +222,6 @@ class Policy:
         }
         return {"version": self.active.seq, "rules": [label(rule) for rule in self.active.rules],
                 "samples": len(self.archive), "shown": self.shown, "matched": self.matched,
+                "audit": {"after": AUDIT_AFTER, "due": [label(rule) for rule in self.due],
+                          "checked": len(self.checks), "matched": sum(self.checks.values())},
                 "trial": pending, "history": self.history[-12:][::-1]}

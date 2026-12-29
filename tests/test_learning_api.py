@@ -105,6 +105,52 @@ async def test_two_fresh_sessions_are_required_even_with_multiple_retries_in_one
     assert (await profile(client))["domains"]["music"]["rules"] == ["现场版"]
 
 
+async def test_hidden_audit_uses_only_the_host_commitment_and_requires_a_new_card_after_a_miss(client):
+    await promote(client)
+    for _ in range(4):
+        sid = await session(client)
+        task = await offer(client, sid)
+        assert task["interrupt"]["learning"]["suggestion"]["index"] == 2
+        await choose(client, task)
+    same = await offer(client, sid)
+    assert not same["interrupt"]["learning"]["suggestion"] and "audit" not in same["interrupt"]["learning"]
+    await choose(client, same)
+    first = await offer(client, await session(client))
+    second = await offer(client, await session(client))
+    a, b = [task["interrupt"]["learning"] for task in (first, second)]
+    assert a["suggestion"] is b["suggestion"] is None and a["audit"] != b["audit"]
+    assert "现场版" not in json.dumps(a, ensure_ascii=False) and "index" not in a
+    await choose(client, first, 1)
+    await choose(client, second, 2)
+    snapshot = await profile(client)
+    music = snapshot["domains"]["music"]
+    assert music["matched"] == music["shown"] == 4
+    assert music["audit"] == {"after": 4, "due": ["现场版"], "checked": 1, "matched": 0}
+    assert [r["blind_match"] for r in snapshot["recent"][:3]] == [None, False, None]
+    await choose(client, await offer(client, await session(client)), 1)
+    after = (await profile(client))["domains"]["music"]
+    assert after["version"] == 0 and after["audit"]["checked"] == 2 and not after["audit"]["due"]
+
+
+async def test_an_unprompted_match_restores_display_and_review_cannot_backfill_audit_credit(client):
+    await promote(client)
+    for _ in range(4):
+        shown = await offer(client, await session(client))
+        await choose(client, shown)
+    pending = await offer(client, await session(client))
+    assert "audit" in pending["interrupt"]["learning"]
+    await choose(client, pending)
+    assert (await profile(client))["domains"]["music"]["audit"]["matched"] == 1
+    restored = await offer(client, await session(client))
+    assert restored["interrupt"]["learning"]["suggestion"]["index"] == 2
+    await choose(client, restored)
+    result = await client.put(f"/api/tasks/{shown['id']}/review", json={"is_bad_case": True})
+    assert result.status_code == 200
+    music = (await profile(client))["domains"]["music"]
+    assert music["audit"]["matched"] == music["audit"]["checked"] == 0
+    assert music["shown"] == 4 and music["audit"]["due"] == ["现场版"]
+
+
 async def test_learning_stays_local_and_cannot_replace_the_stream_cursor(client, monkeypatch):
     exported = []
 
