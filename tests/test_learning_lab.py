@@ -2,12 +2,23 @@ from copy import deepcopy
 from dataclasses import replace
 from hashlib import sha256
 import json
+from pathlib import Path
 from random import Random
 
 import pytest
 
 from car_agent.learning.replay import curriculum, fit
 from evaluations import learning_lab as lab
+
+
+def test_client_embeds_only_scores_from_the_published_held_out_orders():
+    root = Path(__file__).resolve().parents[1]
+    archived = json.loads((root / "evaluations/learning/13-new-orders.json").read_text())
+    public = json.loads((root / "frontend/src/practiceStudy.json").read_text())
+    assert lab.snapshot(archived) == public
+    assert public["practice"] == 16 and public["first"] == 32
+    assert all(len(series) == 32 for series in public["scores"].values())
+    assert public["controls"] == 21 and public["errors"] == 0
 
 
 def test_gate_requires_an_improvement_and_preserves_every_success_and_control():

@@ -226,12 +226,23 @@ def experiment(seeds: int, *, shuffle=False, start_seed=0):
             "paired_correct": [{name: r["scores"][name].get("correct", 0) for name in metrics} for r in runs]}, encoded
 
 
+def snapshot(report: dict) -> dict:
+    """A compact, public view of the frozen synthetic scorecard. Never include task payloads."""
+    example = report["first_seed"]
+    return {"first": report["start_seed"], "repairable": example["kinds"]["repair"],
+            "controls": example["held_out"] - example["kinds"]["repair"],
+            "practice": example["search"]["diagnosed"]["teacher_labels"],
+            "errors": report["metrics"]["diagnosed"]["errors"],
+            "scores": {name: [row[name] for row in report["paired_correct"]] for name in report["metrics"]}}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", type=int, choices=range(1, 129), default=8, metavar="1..128")
     parser.add_argument("--shuffle-history", action="store_true", help="Vary the order of the 23 warmup episodes")
     parser.add_argument("--start-seed", type=int, default=0)
     parser.add_argument("--practice", type=Path, help="Export only the diagnosed synthetic lessons to a NEW jsonl")
+    parser.add_argument("--snapshot", type=Path, help="Write the synthetic per-seed scorecard to a NEW JSON file")
     args = parser.parse_args(argv)
     if not 0 <= args.start_seed <= 9999:
         parser.error("Start seed must be in 0..9999")
@@ -239,6 +250,10 @@ def main(argv=None):
     if args.practice:
         with args.practice.open("x", encoding="utf-8") as out:
             out.write(encoded)
+    if args.snapshot:
+        with args.snapshot.open("x", encoding="utf-8") as out:
+            json.dump(snapshot(report), out, ensure_ascii=False, indent=2)
+            out.write("\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 

@@ -8,6 +8,7 @@ import {
 } from './plannerLearning'
 import './LearningPage.css'
 import './PlannerLearningPage.css'
+import PracticeStudy from './PracticeStudy'
 
 function Strategy({ credit }: { credit: Credit }) {
   return <section className="learn-box">
@@ -225,16 +226,18 @@ function PersonalPanel() {
 export default function PlannerLearningPage() {
   const [params, setParams] = useSearchParams()
   const personal = params.get('view') === 'personal'
+  const study = params.get('view') === 'practice'
   return <div className="learn-page planner-page">
     <header className="learn-heading">
       <div><span className="learn-eyebrow">LIFEPLUS · RECURSIVE SELF-IMPROVEMENT</span>
         <div className="learn-titles"><h1>规划修复</h1><Link className="learn-entry" to="/learning">候选偏好<ChevronRight size={15} /></Link></div>
       </div>
       <div className="learn-modes" role="group" aria-label="规划学习视图">
-        <button aria-pressed={!personal} onClick={() => setParams({}, { replace: true })}>实验回放</button>
+        <button aria-pressed={!personal && !study} onClick={() => setParams({}, { replace: true })}>实验回放</button>
+        <button aria-pressed={study} onClick={() => setParams({ view: 'practice' }, { replace: true })}>自主选题</button>
         <button aria-pressed={personal} onClick={() => setParams({ view: 'personal' }, { replace: true })}>我的策略</button>
       </div>
     </header>
-    {personal ? <PersonalPanel /> : <ReplayPanel />}
+    {personal ? <PersonalPanel /> : study ? <PracticeStudy /> : <ReplayPanel />}
   </div>
 }

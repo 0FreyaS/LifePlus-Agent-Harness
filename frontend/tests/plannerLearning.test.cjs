@@ -9,6 +9,18 @@ const generated = { exports: {} }
 new Function('module', 'exports', compiled.outputText)(generated, generated.exports)
 const { changeText, comparisonText, describeStep } = generated.exports
 
+test('show paired gains, ties and losses using every archived order without filtering underperformance', () => {
+  const { pairedScores } = generated.exports
+  const { scores } = require('../src/practiceStudy.json')
+  const primary = pairedScores(scores.diagnosed, scores.random_miss)
+  assert.equal(primary.mean, 25.6875)
+  assert.equal(primary.difference, 0.28125)
+  assert.deepEqual([primary.wins, primary.ties, primary.losses], [3, 29, 0])
+  assert.equal(pairedScores(scores.diagnosed, scores.grammar_with_scope).losses, 32)
+  assert.throws(() => pairedScores([], []))
+  assert.throws(() => pairedScores([1], [1, 2]))
+})
+
 test('prospective comparisons identify the issued version and the separate retry', () => {
   assert.match(comparisonText({ kind: 'shadow', version: 4, edit: 'id', outcome: 'agreed' }), /只观察.*v4.*ID.*一致/)
   assert.match(comparisonText({ kind: 'audit', version: 7, edit: 'name', outcome: 'conflicted' }), /定期复查.*v7.*名称.*冲突/)

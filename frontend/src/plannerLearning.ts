@@ -1,6 +1,17 @@
 export const guards = {
   shape: '仅看错误结构', cue: '结合用户表述', source: '限定来源领域', source_cue: '同时限定两者',
 }
+
+export function pairedScores(current: number[], control: number[]) {
+  if (!current.length || current.length !== control.length) throw new Error('练习结果缺少配对记录')
+  const changes = current.map((score, i) => score - control[i])
+  const mean = (scores: number[]) => scores.reduce((sum, n) => sum + n, 0) / scores.length
+  return {
+    mean: mean(current), baseline: mean(control), difference: mean(changes), changes,
+    wins: changes.filter(n => n > 0).length, ties: changes.filter(n => n === 0).length,
+    losses: changes.filter(n => n < 0).length,
+  }
+}
 export const edits = {
   name: '读取选中项的名称', location: '读取选中地点的坐标', id: '读取选中项的 ID',
   details: '将证据交给 details 字段', defer: '保留模型重试',
