@@ -54,6 +54,10 @@ async def test_api_can_fork_and_replay_a_persisted_checkpoint(tmp_path):
                 )
                 assert saved.status_code == 200
                 assert saved.json()["is_bad_case"] is True
+                for invalid in ({"is_bad_case": "false"}, {"is_bad_case": 1}, {"category": "unknown"},
+                                {"note": ["text"]}, {"root_cause": "a" * 4001}):
+                    response = await client.put(f"/api/tasks/{branch['id']}/review", headers=headers, json=invalid)
+                    assert response.status_code == 422
                 assert (await client.get(f"/api/tasks/{branch['id']}/review", headers=headers)).json()["root_cause"] == "测试归因"
                 listed = await client.get("/api/tasks?review_state=bad_case&q=杭州", headers=headers)
                 assert listed.status_code == 200

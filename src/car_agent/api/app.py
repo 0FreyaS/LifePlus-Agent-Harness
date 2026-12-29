@@ -25,7 +25,7 @@ from ..conversation import save_reference
 from ..input_events import resolve_input
 from ..harness import build_graph, CITY_NAMES
 from ..memory import MemoryRepository
-from ..models import ChatRequest, LocalLifeRequest, ResumeRequest, RefreshRequest, RouteReplanRequest
+from ..models import ChatRequest, LocalLifeRequest, ResumeRequest, RefreshRequest, RouteReplanRequest, TaskReview
 from ..freshness import FreshnessPolicy, expired
 from ..interactions import cancel_running, effective_values, refresh_waiting, resume_waiting, owned_task, pending_interrupt
 from ..runtime_limits import RuntimeLimits, execution_scope
@@ -641,19 +641,14 @@ async def get_task_review(task_id: str, request: Request,
 
 
 @app.put("/api/tasks/{task_id}/review")
-async def save_task_review(task_id: str, payload: dict, request: Request,
+async def save_task_review(task_id: str, payload: TaskReview, request: Request,
                            x_demo_user: str | None = Header(default=None)):
     owner = user_id(request, x_demo_user)
     task = await request.app.state.db.fetchone("SELECT id FROM tasks WHERE id=? AND user_id=?", (task_id, owner))
     if not task:
         raise HTTPException(404, "任务不存在")
-    fields = {key: str(payload.get(key, "")).strip() for key in ("category", "root_cause", "expected_answer", "note")}
-    if any(len(value) > 4000 for value in fields.values()):
-        raise HTTPException(422, "归因字段最多 4000 字")
-    is_bad_case = bool(payload.get("is_bad_case", False))
-    allowed = {"intent", "slot", "memory", "skill", "tool", "knowledge", "policy", "response_quality", "latency", "other", ""}
-    if fields["category"] not in allowed:
-        raise HTTPException(422, "无效的问题分类")
+    fields = payload.model_dump(exclude={"is_bad_case"})
+    is_bad_case = payload.is_bad_case
     now = datetime.now(timezone.utc).isoformat()
     await request.app.state.db.execute(
         "INSERT INTO task_reviews(task_id,user_id,is_bad_case,category,root_cause,expected_answer,note,updated_at) "
