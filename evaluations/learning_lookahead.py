@@ -22,8 +22,23 @@ from .learning_lab import BATCH, ROUNDS, Sample, evaluation, inspect
 from .learning_schedule import Topic, compare, practice
 
 MISSING = frozenset({5, 13})
-ORIGINAL = (("reactive", 0), ("single", 1), ("beam", 8))
-RECOVERY = (("reactive", 0), ("beam", 8), ("adaptive", 8))
+
+
+@dataclass(frozen=True)
+class Strategy:
+    name: str
+    width: int = 0
+    recover: bool = False
+    defer: bool = False
+
+
+REACTIVE = Strategy("reactive")
+BEAM = Strategy("beam", 8)
+ADAPTIVE = Strategy("adaptive", 8, recover=True)
+ORIGINAL = (REACTIVE, Strategy("single", 1), BEAM)
+RECOVERY = (REACTIVE, BEAM, ADAPTIVE)
+DEFERRAL = (REACTIVE, Strategy("staged_reactive", defer=True),
+            ADAPTIVE, Strategy("staged_adaptive", 8, recover=True, defer=True))
 
 
 @dataclass(frozen=True)
@@ -141,16 +156,17 @@ def evaluate(seed: int, *, interrupted: bool) -> dict:
     return _evaluate(seed, MISSING if interrupted else frozenset(), ORIGINAL)
 
 
-def _evaluate(seed: int, missing: frozenset[int], arms: tuple[tuple[str, int], ...]) -> dict:
+def _evaluate(seed: int, missing: frozenset[int], arms: tuple[Strategy, ...]) -> dict:
     start = 100_000 + seed * 10_000
     initial, _ = fit(curriculum(seed + 1))
     dev = evaluation(start)
     gates = [evaluation(start + 100 * (i + 1)) for i in range(ROUNDS)]
     engines, histories = {"grammar_with_scope": None}, {"grammar_with_scope": []}
-    for name, width in arms:
+    for strategy in arms:
+        name, width = strategy.name, strategy.width
         agent, history = practice(initial, dev, gates, start + 1000, Random(seed), "reassign",
                                   planner=partial(plan, width=width) if width else None,
-                                  missing=missing, recover_on_gap=name == "adaptive")
+                                  missing=missing, recover_on_gap=strategy.recover, defer_neutral=strategy.defer)
         if any(r.session.startswith("projection-") for r in agent.archive):
             raise RuntimeError("A simulated observation entered the measured policy")
         engines[name] = agent
@@ -172,10 +188,22 @@ def _evaluate(seed: int, missing: frozenset[int], arms: tuple[tuple[str, int], .
             "projected_steps": sum(r.get("simulated", 0) for r in history),
             "rejected_batches": sum(not r["accepted"] for r in history),
         }
-        if arms == RECOVERY:
+        if arms != ORIGINAL:
             scores[name]["diagnostics"] = sum(r["scans"] for r in history)
-    focus = arms[-1][0]
-    paired = {name: compare(outcomes[name], outcomes[focus]) for name, _ in arms[:-1]}
+        if arms == DEFERRAL:
+            scores[name].update(
+                staged=sum(r.get("staged", False) for r in history),
+                rechecked=sum("recheck" in r for r in history),
+                promoted_after_recheck=sum("recheck" in r and r["accepted"] for r in history),
+            )
+    if arms == DEFERRAL:
+        pairs = (("reactive", "staged_reactive"), ("adaptive", "staged_adaptive"),
+                 ("staged_reactive", "staged_adaptive"))
+        paired = {new + "_vs_" + old: compare(outcomes[old], outcomes[new]) for old, new in pairs}
+        return {"seed": seed, "missing": sorted(missing), "scores": scores,
+                "comparisons": paired, "history": histories}
+    focus = arms[-1].name
+    paired = {arm.name: compare(outcomes[arm.name], outcomes[focus]) for arm in arms[:-1]}
     row = {"seed": seed, "scores": scores, focus + "_against": paired, "history": histories}
     if arms == RECOVERY:
         row["missing"] = sorted(missing)
@@ -200,14 +228,25 @@ def summarize(rows: list[dict], comparison: str = "beam_against") -> dict:
             "first_order": first}
 
 
-def experiment(start_seed: int, seeds: int, *, recovery: bool = False) -> dict:
+def experiment(start_seed: int, seeds: int, *, recovery: bool = False, deferral: bool = False) -> dict:
     if not 0 <= start_seed <= 9999 or not 1 <= seeds <= 128:
         raise ValueError("Choose a start seed in 0..9999 and 1..128 orders")
     report = {"scope": "synthetic_practice_lookahead", "model_calls": 0, "tool_calls": 0,
-              "start_seed": start_seed, "seeds": seeds, "interrupted_slots": sorted(MISSING)}
+              "start_seed": start_seed, "seeds": seeds}
+    orders = range(start_seed, start_seed + seeds)
+    if deferral:
+        if recovery:
+            raise ValueError("Choose a single comparison")
+        report["scope"] = "synthetic_deferred_feedback"
+        for condition, count in (("complete", 0), ("two_missing", 2), ("four_missing", 4)):
+            rows = [_evaluate(n, frozenset(Random(10000 + n).sample(range(1, ROUNDS * BATCH + 1), count)),
+                              DEFERRAL) for n in orders]
+            report[condition] = summarize(rows, "comparisons")
+            report[condition]["slots_by_seed"] = [r["missing"] for r in rows]
+        return report
+    report["interrupted_slots"] = sorted(MISSING)
     if recovery:
         report["scope"] = "synthetic_feedback_replanning"
-        orders = range(start_seed, start_seed + seeds)
         random_gaps = {n: frozenset(Random(10000 + n).sample(range(1, ROUNDS * BATCH + 1), 2))
                        for n in orders}
         report["random_slots_by_seed"] = [sorted(random_gaps[n]) for n in orders]
@@ -244,14 +283,17 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start-seed", type=int, default=0)
     parser.add_argument("--seeds", type=int, default=4)
-    parser.add_argument("--recovery", action="store_true",
-                        help="Compare replanning against both baselines with fixed and random gaps")
+    comparison = parser.add_mutually_exclusive_group()
+    comparison.add_argument("--recovery", action="store_true",
+                            help="Compare replanning against both baselines with fixed and random gaps")
+    comparison.add_argument("--deferral", action="store_true",
+                            help="Test a single extra batch of isolated partial progress")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--snapshot", type=Path, help="Write aggregate recovery metrics to a new JSON file")
     args = parser.parse_args(argv)
     if args.snapshot and not args.recovery:
         parser.error("--snapshot requires --recovery")
-    report = experiment(args.start_seed, args.seeds, recovery=args.recovery)
+    report = experiment(args.start_seed, args.seeds, recovery=args.recovery, deferral=args.deferral)
     if args.snapshot:
         with args.snapshot.open("x", encoding="utf-8") as out:
             json.dump(snapshot(report), out, ensure_ascii=False, indent=2)

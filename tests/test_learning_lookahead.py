@@ -152,3 +152,27 @@ def test_replanning_cannot_keep_a_batch_without_real_feedback(monkeypatch):
         planner=lambda *_: ([("route", "content")], 1), missing=frozenset(range(1, 5)), recover_on_gap=True)
     assert initial == candidate and history[0]["withheld"] == 4
     assert history[0]["scans"] == 3 and not history[0]["accepted"]
+
+
+
+def test_deferred_feedback_obeys_the_shared_budget_and_requires_both_gates():
+    experiment = search.experiment(128, 1, deferral=True)
+    complete = experiment["complete"]["totals"]
+    for name in ("reactive", "adaptive"):
+        assert complete[name] == complete["staged_" + name]
+    report = experiment["two_missing"]["first_order"]
+    assert report["missing"] == [6, 7]
+    assert set(report["comparisons"]) == {"staged_reactive_vs_reactive", "staged_adaptive_vs_adaptive",
+                                          "staged_adaptive_vs_staged_reactive"}
+    for name in ("reactive", "adaptive"):
+        staged, base = report["scores"]["staged_" + name], report["scores"][name]
+        assert staged["correct"] == 27 and base["correct"] == 24
+        assert base["labels"] == 14 and base["requests"] == 16
+        assert staged["labels"] == (14 if name == "reactive" else 13)
+        assert staged["requests"] == staged["labels"] + 2
+        assert staged["staged"] == staged["rechecked"] == staged["promoted_after_recheck"] == 1
+        _, pending, accepted, _ = report["history"]["staged_" + name]
+        assert not pending["accepted"] and pending["staged"]
+        assert accepted["accepted"] and accepted["recheck"] == {"lost": 0, "errors": 0}
+    with pytest.raises(ValueError):
+        search.experiment(1, 1, recovery=True, deferral=True)

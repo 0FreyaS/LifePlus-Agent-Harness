@@ -93,3 +93,58 @@ def test_equal_totals_do_not_hide_losses_and_reports_are_append_only(tmp_path, c
     assert json.loads(path.read_bytes()) == report
     with pytest.raises(FileExistsError):
         schedule.main(args)
+
+
+
+def test_deferred_progress_expires_without_installing_partial_or_unverified_rules():
+    initial, _ = fit(curriculum(104))
+    original = deepcopy(initial)
+    dev = schedule.evaluation(5000)
+    gates = [schedule.evaluation(n) for n in (6000, 6100, 6200)]
+
+    def plan(*_):
+        return [("route", "content")], 1
+
+    for gaps, staged in [(range(1, 13), False), (range(3, 13), True), ((3, 4, 6, 7, 8, 10, 11, 12), True)]:
+        agent, history = schedule.practice(initial, dev, gates, 7000, Random(1), "reassign", planner=plan,
+                                            missing=frozenset(gaps), defer_neutral=True)
+        assert [r["staged"] for r in history] == [staged, False, False]
+        assert not any(r["accepted"] for r in history)
+        assert agent == initial == original
+    # No changes may be staged if the gate is neutral only because it did not
+    # exercise a new executable rule. A final batch may never be staged either.
+    valid = [s for s in gates[0] if s.kind == "valid"]
+    _, history = schedule.practice(initial, dev, [valid, valid], 7000, Random(1), "reassign",
+                                   planner=plan, defer_neutral=True)
+    assert not any(row["staged"] or row["accepted"] for row in history)
+    with pytest.raises(ValueError):
+        schedule.practice(initial, dev, gates, 7000, Random(1), "stop", defer_neutral=True)
+
+
+@pytest.mark.parametrize("violation", ["lost", "errors"])
+def test_previous_gate_can_only_veto_a_deferred_batch(monkeypatch, violation):
+    initial, _ = fit(curriculum(104))
+    dev = schedule.evaluation(5000)
+    gates = [schedule.evaluation(n) for n in (6000, 6100)]
+    inspect = schedule.inspect
+    calls = []
+
+    def recheck(engine, gate):
+        assert gate is gates[0] or gate is gates[1]
+        result = inspect(engine, gate)
+        calls.append(gate is gates[0])
+        if gate is gates[0] and engine.skills != initial.skills:
+            if violation == "lost":
+                result[result.index("correct")] = "uncovered"
+            else:
+                result[result.index("protected")] = "unsafe"
+        return result
+
+    monkeypatch.setattr(schedule, "inspect", recheck)
+    agent, history = schedule.practice(initial, dev, gates, 7000, Random(1), "reassign",
+                                       planner=lambda *_: ([("route", "content")], 1),
+                                       missing=frozenset({4}), defer_neutral=True)
+    assert calls == [True, True, False, False, True, True]
+    assert history[0]["staged"] and history[1]["gained"] > 0
+    assert history[1]["recheck"][violation] == 1
+    assert not history[1]["accepted"] and agent == initial

@@ -9,6 +9,7 @@ import argparse
 from collections import Counter
 from collections.abc import Callable
 from copy import deepcopy
+from dataclasses import dataclass
 import json
 from pathlib import Path
 from random import Random
@@ -23,22 +24,31 @@ Topic = tuple[str, str]
 PlanTopics = Callable[[EvolvingRepairs, list[Sample], set[Topic], int], tuple[list[Topic], int]]
 
 
+@dataclass
+class _Pending:
+    candidate: EvolvingRepairs
+    gate: list[Sample]
+    topics: list[Topic]
+
+
 def practice(initial: EvolvingRepairs, dev: list[Sample], gates: list[list[Sample]], start: int,
              rng: Random, method: str, *, planner: PlanTopics | None = None,
              missing: frozenset[int] = frozenset(),
-             recover_on_gap: bool = False) -> tuple[EvolvingRepairs, list[dict]]:
+             recover_on_gap: bool = False, defer_neutral: bool = False) -> tuple[EvolvingRepairs, list[dict]]:
     """The scheduler sees the current error, then one verified answer at a time."""
-    if (method not in SCHEDULES or len(gates) > ROUNDS or (planner and method != "reassign")
+    if (method not in SCHEDULES or len(gates) > ROUNDS or ((planner or defer_neutral) and method != "reassign")
             or (recover_on_gap and planner is None)):
         raise ValueError("Unknown practice schedule or excessive validation rounds")
     engine = deepcopy(initial)
+    pending: _Pending | None = None
     tried, history = set(), []
     for turn, gate in enumerate(gates):
+        working = pending.candidate if pending else engine
         # A planner can only choose topics. Discard its hypothetical state.
-        plan, simulated = (planner(deepcopy(engine), dev, tried.copy(), (len(gates) - turn) * BATCH)
+        plan, simulated = (planner(deepcopy(working), dev, tried.copy(), (len(gates) - turn) * BATCH)
                            if planner else ([], 0))
         queue = iter(plan)
-        candidate = deepcopy(engine)
+        candidate = deepcopy(working)
         topics, recovered = [], set()
         target, scans, withheld = None, 0, 0
         for slot in range(BATCH):
@@ -78,11 +88,29 @@ def practice(initial: EvolvingRepairs, dev: list[Sample], gates: list[list[Sampl
                     history[-1]["simulated"] += simulated
             break
         result = decision(inspect(engine, gate), inspect(candidate, gate))
+        if defer_neutral:
+            # One extra batch, never a chained extension. The previous gate
+            # can veto an update but cannot supply labels or justify promotion.
+            if pending:
+                check = decision(inspect(engine, pending.gate), inspect(candidate, pending.gate))
+                if check["lost"] or check["errors"]:
+                    result["accepted"] = False
+                result["recheck"] = {k: check[k] for k in ("lost", "errors")}
+            result["staged"] = bool(
+                not pending and gate and turn + 1 < len(gates) and len(topics) > withheld
+                and not (result["gained"] or result["lost"] or result["errors"])
+                and candidate.programs == engine.programs)
         history.append({"round": turn + 1, "topics": topics, "scans": scans, **result})
-        if planner or missing:
+        if planner or missing or defer_neutral:
             history[-1].update(simulated=simulated, withheld=withheld)
+        if result.get("staged"):
+            pending = _Pending(candidate, gate, topics)
+            continue
         if result["accepted"]:
             engine = candidate
+        elif pending:
+            tried.update(pending.topics)
+        pending = None
         # When a whole copy is discarded, don't repeat the same failed batch.
         # A partially trained topic in an accepted batch can earn new evidence.
         if method == "stop" or not result["accepted"]:
