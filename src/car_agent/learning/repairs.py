@@ -43,7 +43,51 @@ _RECEIPTS = {
     "music": re.compile("歌曲|音乐|搜歌|首歌|歌单"),
     "local_life": re.compile("商家|附近|餐厅|咖啡|影院|饭店|KTV", re.I),
 }
-_FULL_LIST = re.compile("(全部|所有|完整|整份|全部的|所有的|完整的)(?:搜索|查询|检索)?(?:结果|回执|列表|候选|商家|歌曲)")
+_FULL_LIST = re.compile("(?:全部|所有|完整|整份)的?(?:搜索|查询|检索)?(?:结果|回执|列表|候选|商家|歌曲)")
+_RECEIPT_PREFIX = re.compile(r"^(?:这次|这份|本次|本轮|刚才|上述)?(?:查到的|返回的|查询到的)?")
+_ITINERARY = re.compile(r"(?:到|为|进|入)?行程(?:《[^《》\n]{1,80}》)?$")
+_WRITE_OBJECT = {
+    "weather": re.compile(r"(?:完整的?)?(?:天气|天气预报)?(?:查询|预报)?(?:完整的?)?(?:结果|回执|报告)|天气预报"),
+    "route": re.compile(r"(?:完整的?)?(?:路线|路径)?(?:结果|回执|方案|报告)|完整路线"),
+    "music": _FULL_LIST,
+    "local_life": _FULL_LIST,
+}
+_PLACE_FIELD = re.compile(r"(?:按(?:照)?|依照|用|使用)(?:所选地点的?)?(?:名称|店名|地名|坐标|经纬度)")
+_FIELD_ACTION = {
+    "destination": re.compile("导航|前往|去往|设为终点"),
+    "origin": re.compile("从|出发|设为起点"),
+    "anchor": re.compile(r"(?:查|找|搜|检索|在).{0,16}(?:附近|周边)"),
+}
+
+
+def _save_matches(kind: str, request: str) -> bool:
+    """Accept a named receipt as the save object, not a mention in the lookup."""
+    text = re.sub(r"\s+", "", request).rstrip("。.!！")
+    writes = list(_SAVE.finditer(text))
+    if len(writes) != 1 or re.search("如果|假如|才保存|是否|能否|解释|示例|[“”「」]", text):
+        return False
+    write = writes[0]
+    before, after = text[:write.start()], _ITINERARY.sub("", text[write.end():])
+    # Both 保存…到行程 and 把…保存到行程 occur in the supported requests.
+    # A missing or modified object always falls back to the model.
+    if not after:
+        moved = re.search(r"[把将]([^，,。；;把将]{1,40})$", before)
+        if not moved:
+            return False
+        after = moved.group(1)
+    return bool(_WRITE_OBJECT[kind].fullmatch(_RECEIPT_PREFIX.sub("", after)))
+
+
+def _directed_at(field: str, request: str) -> bool:
+    """A coordinate in a lookup clause cannot select a downstream field."""
+    action = _FIELD_ACTION.get(field)
+    if not action:
+        return False
+    for mention in _PLACE_FIELD.finditer(request):
+        clause = re.split(r"[，,。；;！!]|然后|接着|之后|再", request[mention.end():], maxsplit=1)[0]
+        if action.match(clause.lstrip()):
+            return True
+    return False
 
 
 @dataclass(frozen=True)
@@ -88,7 +132,7 @@ class RepairSpace:
     def grounded(self, edit: str, request: str) -> bool:
         """The model's paraphrase alone cannot authorize a broader interpretation."""
         if (edit not in self.alternatives or not isinstance(request, str) or not request or
-                re.search("不要|不按|不用|别用|忽略|禁止|无需|取消|拒绝|排除", request)):
+                re.search("不要|不按|不用|别|忽略|禁止|无需|取消|拒绝|排除|并非|不是|不使用", request)):
             return False
         if edit == "details":
             plan = self.alternatives[edit]
@@ -102,12 +146,10 @@ class RepairSpace:
             mentions = {key for key, pattern in _RECEIPTS.items() if pattern.search(request)}
             if mentions != {kind}:
                 return False
-            if kind in {"music", "local_life"}:
-                return bool(_FULL_LIST.search(request))
-            return bool(re.search("结果|回执|报告|天气预报|完整路线|路线方案", request))
+            return _save_matches(kind, request)
         if edit == "id":
             return bool(re.search("详情|详细信息|详细资料", request))
-        return _cue(request) == edit
+        return _cue(request) == edit and _directed_at(self.fault.field, request)
 
 
 def _choices(fault: Fault, query: str) -> tuple[str, ...]:

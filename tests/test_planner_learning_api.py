@@ -95,11 +95,11 @@ async def wait(client, task_id, target=("waiting_user",)):
     raise AssertionError(task["status"])
 
 
-async def request(harness, *, status="waiting_user", sid=None):
+async def request(harness, *, status="waiting_user", sid=None, message=None):
     client, transport = harness
     sid = sid or (await client.post("/api/sessions")).json()["id"]
     result = await client.post(f"/api/sessions/{sid}/messages", json={
-        "message": "查" + transport.city + "天气，然后保存结果到行程", "mode": "live"})
+        "message": message or "查" + transport.city + "天气，然后保存结果到行程", "mode": "live"})
     assert result.status_code == 200
     return await wait(client, result.json()["task_id"], (status,))
 
@@ -171,6 +171,21 @@ async def test_recovery_replaces_one_retry_only_after_evidence_and_keeps_user_ap
     assert not rolled["skills"] and rolled["changes"][0]["reason"] == "bad_case"
     await request(harness)
     assert transport.attempts == 11
+
+
+async def test_a_broader_model_paraphrase_can_neither_apply_a_rule_nor_teach_it(harness):
+    client, transport = harness
+    await learn(harness)
+    await enable(client, "assist")
+    # Both controlled drafts say "save the weather result", but the actual
+    # request narrows the save to one field. Keep the normal retry and approval.
+    group = await request(harness, message="查询天津天气结果，然后保存最高气温到行程")
+    assert transport.attempts == 10 and transport.writes == 4
+    report = await state(client)
+    assert report["pending"] == report["applied"] == 0
+    assert report["verified_pairs"] == 4
+    await confirm(harness, group, action="reject", target=("partial", "completed", "cancelled"))
+    assert transport.writes == 4
 
 
 async def test_shadow_scores_only_the_prediction_made_before_an_unseen_verified_retry(harness):

@@ -105,6 +105,45 @@ def test_repair_cannot_enlarge_an_unrelated_goal_in_a_compound_request():
         assert not weather.grounded("details", request)
 
 
+@pytest.mark.parametrize("source,path,goal,full,restricted", [
+    ("weather", "result", "保存天气结果", "查杭州天气，把查询结果保存到行程",
+     ("查杭州天气结果，保存最高气温到行程", "查天气预报，然后保存备注",
+      "看下天气结果，把降雨量存到行程", "查询天气，保存结果但去掉日期",
+      "查天气，保存完整结果到行程，另外存入一条备忘",
+      "查天气，帮我解释“保存天气结果到行程”这句话")),
+    ("navigation", "route", "保存路线结果", "规划路线，把这份路线结果存入行程",
+     ("规划完整路线，保存公里数到行程", "查路线结果，把路费保存到行程",
+      "查完整路线，保存路线的耗时", "规划路线，把路线结果保存到行程时去掉地址")),
+    ("music", "result", "保存歌曲检索结果", "搜歌后将全部结果保存到行程",
+     ("先展示全部歌曲，把喜欢的保存到行程", "搜索全部歌曲，保存前三首",
+      "搜歌后保存全部结果的歌名", "搜歌，显示完整列表后存入最新的歌")),
+    ("local_life", "result", "保存全部商家", "查附近咖啡店，保存全部商家到行程",
+     ("找附近的咖啡店，列出全部商家，保存最便宜的", "查附近的全部商家，把地址存到行程",
+      "查商家，保存全部结果里的高分店", "给我附近的完整列表，保存两家"))
+])
+def test_receipt_words_must_describe_the_object_of_the_save(source, path, goal, full, restricted):
+    space = repair_space(draft("planning", "content", path, source, goal))
+    assert space.grounded("details", full)
+    for request in restricted:
+        assert not space.grounded("details", request), request
+
+
+@pytest.mark.parametrize("field,consumer,positive,other_task", [
+    ("destination", "navigation", "查附近商场，然后按坐标导航到选中的商场",
+     "按坐标找附近商场，然后导航到选中的商场"),
+    ("origin", "navigation", "先找商场，再按坐标从选中的地点去火车站",
+     "查商场坐标，然后从商场去火车站"),
+    ("anchor", "local_life", "查公园，然后按坐标查选中地点附近的餐厅",
+     "按坐标找公园，然后到公园附近查餐厅")
+])
+def test_a_coordinate_requested_for_another_goal_cannot_authorize_this_binding(
+        field, consumer, positive, other_task):
+    space = repair_space(draft(consumer, field))
+    assert space.grounded("location", positive)
+    assert not space.grounded("location", other_task)
+    assert not space.grounded("location", positive.replace("按坐标", "别按坐标"))
+
+
 def test_rejection_refines_a_rule_and_changes_the_next_search_strategy():
     learner, fixed = EvolvingRepairs(), EvolvingRepairs(adaptive=False)
     for agent in (learner, fixed):
