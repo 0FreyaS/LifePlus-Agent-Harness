@@ -38,3 +38,5 @@ uv run --frozen --extra dev python -m evaluations.learning_schedule --start-seed
 ```
 
 [实现](../evaluations/learning_schedule.py)只使用离线演练副本，不读取或更新个人学习记录。停止信号来自当前可用的修复规则，不能替代独立验证。`diagnostics` 统计开发集选题检查次数，不含每次教学后的单题检查或独立验证开销。
+
+[下一步验证](practice-lookahead.md)从种子 103 的失败出发，对比提前推演迁移、按需转练以及中断后的重新选题。
