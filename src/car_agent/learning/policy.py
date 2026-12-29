@@ -122,14 +122,16 @@ class Policy:
             if current == row.picked != candidate:
                 self._finish("rejected", row.seq, trial.rule, reason="regression", wins=trial.wins)
                 return
+            # A duplicate session or an old card cannot earn a win, but it
+            # can still disprove the prediction on a previously unseen list.
+            if candidate != current and candidate != row.picked:
+                self._finish("rejected", row.seq, trial.rule, reason="counterexample", wins=trial.wins)
+                return
             # Never score a card already in flight before the hypothesis was frozen.
             if row.trial_token != trial.token or row.served_version != active.seq:
                 return
             trial.cards += 1
             if row.session not in trial.sessions and candidate != current:
-                if candidate != row.picked:
-                    self._finish("rejected", row.seq, trial.rule, reason="counterexample", wins=trial.wins)
-                    return
                 # A user can repeat a request within one conversation. That is
                 # one transfer observation, however many tasks it generates.
                 trial.sessions.add(row.session)

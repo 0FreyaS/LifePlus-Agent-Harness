@@ -61,6 +61,18 @@ def test_regression_even_in_same_session_blocks_promotion():
     assert not policy.active.rules and policy.trial is None
 
 
+@pytest.mark.parametrize("session,stale", [("fit", False), ("new", True), ("fit", True)])
+def test_a_third_choice_can_disprove_a_trial_even_if_it_cannot_earn_credit(session, stale):
+    policy = Policy()
+    observe(policy, "fit")
+    observe(policy, "fit")
+    observe(policy, "probe")
+    assert policy.trial.wins == 1
+    observe(policy, session, 3, stale=stale)
+    assert policy.trial is None and not policy.active.rules
+    assert policy.history[-1]["reason"] == "counterexample" and policy.required("live") == 3
+
+
 def test_silent_trial_expires_without_fresh_evidence():
     policy = Policy()
     for _ in range(14):
