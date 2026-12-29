@@ -6,10 +6,10 @@ guards. The grammar, admission criteria and execution verifier never evolve.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from hashlib import sha256
 
-from .repairs import DEFER, EDITS, Fault
+from .repairs import DEFER, EDITS, Fault, receipt_fields
 
 GUARDS = ("shape", "cue", "source", "source_cue")
 MIN_CASES = 2
@@ -58,12 +58,15 @@ class Trial:
     excluded: set[str]
     wins: int = 0
     probes: int = 0
+    anchor: Fault | None = None
+    parents: tuple[int, ...] = ()
 
 
 @dataclass
 class EvolvingRepairs:
     """Reproducible fold over evidence. Only independent model retries supply positive labels."""
     adaptive: bool = True
+    transfer: bool = True
     skills: list[tuple[int, Rule]] = field(default_factory=list)
     archive: list[Episode] = field(default_factory=list)
     trials: dict[str, Trial] = field(default_factory=dict)
@@ -71,6 +74,8 @@ class EvolvingRepairs:
     changes: list[dict] = field(default_factory=list)
     # After retirement only independent new support can reintroduce that shape.
     floors: dict[str, int] = field(default_factory=dict)
+    # Only direct, homogeneous evidence can seed another proposal.
+    anchors: dict[int, Fault] = field(default_factory=dict)
 
     @property
     def version(self) -> int:
@@ -98,6 +103,7 @@ class EvolvingRepairs:
         self.trials.clear()
         while self.skills:
             previous, rule = self.skills.pop()
+            self.anchors.pop(previous, None)
             self.floors[rule.shape] = seq
             if previous == skill:
                 self._score(rule, -3)
@@ -129,15 +135,18 @@ class EvolvingRepairs:
                 if not existing and any(draft.matches(row.fault) for draft in trial.alternatives):
                     trial.excluded.add(row.session)
                     for draft in trial.alternatives:
-                        if draft.matches(row.fault):
+                        if not trial.parents and draft.matches(row.fault):
                             self._score(draft, 1 if draft.edit == row.edit else -3)
                     if trial.rule.matches(row.fault) and not contradicts:
                         trial.wins += 1
+                        if row.fault != trial.anchor:
+                            trial.anchor = None
             if contradicts or (trial.probes >= MAX_PROBES and trial.wins < MIN_WINS):
                 self._log(row.seq, "rejected", trial.rule, wins=trial.wins,
                           reason="counterexample" if contradicts else "insufficient_transfer")
                 if not contradicts:
-                    self._score(trial.rule, -1)
+                    if not trial.parents:
+                        self._score(trial.rule, -1)
                     self.floors[trial.rule.shape] = row.seq
                 del self.trials[row.fault.shape]
             elif trial.wins >= MIN_WINS:
@@ -148,8 +157,12 @@ class EvolvingRepairs:
                 else:
                     parent = self.version
                     self.skills.append((row.seq, trial.rule))
+                    ancestry = {"parents": list(trial.parents)} if trial.parents else {}
                     self._log(row.seq, "promoted", trial.rule, parent=parent, wins=trial.wins,
-                              support=trial.support)
+                              support=trial.support, **ancestry)
+                    if self.transfer and trial.rule.edit == "details" and trial.anchor and not trial.parents:
+                        self.anchors[row.seq] = trial.anchor
+                        self._transfer(row.seq, trial.anchor)
                 del self.trials[row.fault.shape]
                 if len(self.skills) == MAX_SKILLS:
                     self.trials.clear()
@@ -190,9 +203,39 @@ class EvolvingRepairs:
         identity = (self.version, winner, tuple(e.seq for e in self.archive), tuple(self.credit.values()))
         ticket = sha256(repr(identity).encode()).hexdigest()[:24]
         support = len({r.session for r in safe[winner]})
-        self.trials[shape] = Trial(winner, rivals, ticket, support, {r.session for r in self.archive})
+        anchor = safe[winner][0].fault
+        if not all(s.fault == anchor for s in safe[winner]):
+            anchor = None
+        self.trials[shape] = Trial(winner, rivals, ticket, support, {r.session for r in self.archive},
+                                   anchor=anchor)
         self._log(seq, "proposed", winner, support=support, alternatives=len(rivals),
                   credit=self.credit.copy())
+
+    def _transfer(self, seq: int, anchor: Fault) -> None:
+        """Two separately verified receiver variants can suggest a third, never install it."""
+        forms = receipt_fields(anchor.source, anchor.path)
+        if (anchor.consumer != "planning" or anchor.field not in forms or len(forms) < 3
+                or len(self.skills) >= MAX_SKILLS or len(self.trials) >= MAX_SKILLS):
+            return
+        family = {fault.field: version for version, fault in self.anchors.items()
+                  if fault.field in forms and replace(fault, field=anchor.field) == anchor}
+        if len(family) != 2:
+            return
+        target = replace(anchor, field=next(name for name in forms if name not in family))
+        # No overwrite of existing lessons, direct trials, negative feedback
+        # or manual retirements. Only propose a previously unseen form.
+        if (self.lookup(target) or target.shape in self.trials or target.shape in self.floors
+                or any(row.fault.shape == target.shape for row in self.archive)):
+            return
+        rule = Rule.induce(target, "details", "source_cue")
+        parents = tuple(sorted(family.values()))
+        sources = {self.anchors[p] for p in parents}
+        support = len({r.session for r in self.archive if r.edit == "details" and r.fault in sources})
+        identity = ("transfer", parents, rule, tuple(e.seq for e in self.archive))
+        ticket = sha256(repr(identity).encode()).hexdigest()[:24]
+        self.trials[target.shape] = Trial(rule, (rule,), ticket, support,
+                                          {r.session for r in self.archive}, parents=parents)
+        self._log(seq, "proposed", rule, parents=list(parents), support=support, alternatives=1)
 
     def summary(self) -> dict:
         vetoes = sum(row.edit == DEFER for row in self.archive)
@@ -200,5 +243,6 @@ class EvolvingRepairs:
                 "skills": [{"version": v, **rule.describe()} for v, rule in self.skills],
                 "credit": self.credit.copy(), "changes": self.changes[-16:][::-1],
                 "trials": [{**trial.rule.describe(), "wins": trial.wins, "required": MIN_WINS,
-                            "support": trial.support, "probes": trial.probes, "limit": MAX_PROBES}
+                            "support": trial.support, "probes": trial.probes, "limit": MAX_PROBES,
+                            "parents": list(trial.parents)}
                            for trial in self.trials.values()]}

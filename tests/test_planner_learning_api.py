@@ -20,6 +20,7 @@ class Transport:
         self.attempts, self.writes = 0, 0
         self.valid_first = self.different = self.fail_write = self.bad_both = False
         self.contradiction = False
+        self.invalid_key = "content"
         self.city = "杭州"
         self.messages = []
 
@@ -32,7 +33,7 @@ class Transport:
                 if schema is GoalPlan:
                     model.attempts += 1
                     retry = len(messages) > 2
-                    key = "details" if model.valid_first or (retry and not model.bad_both) else "content"
+                    key = "details" if model.valid_first or (retry and not model.bad_both) else model.invalid_key
                     draft = {"tasks": [
                         {"id": "w", "query": "查" + model.city + "天气", "domain": "weather"},
                         {"id": "s", "query": "保存天气结果到行程", "domain": "planning",
@@ -314,6 +315,33 @@ async def test_a_verified_alternative_binding_can_only_veto_a_candidate(harness)
     assert not report["skills"] and not report["trials"]
     assert report["verified_pairs"] == 2 and report["counterexamples"] == 4
     assert report["changes"][0]["reason"] == "counterexample"
+
+
+async def test_two_verified_receivers_can_suggest_a_third_with_no_direct_use_before_validation(harness):
+    client, transport = harness
+    groups = await learn(harness)
+    transport.invalid_key = "weather_result"
+    for _ in range(4):
+        await confirm(harness, await request(harness))
+    active = await state(client)
+    assert active["version"] == 8
+    assert active["trials"][0]["parents"] == [4, 8]
+    assert active["trials"][0]["wins"] == 0
+    await enable(client, "assist")
+    transport.invalid_key = "result"
+    for _ in range(2):
+        await confirm(harness, await request(harness))
+    assert transport.attempts == 20
+    verified = await state(client)
+    assert verified["version"] == 10 and verified["changes"][0]["parents"] == [4, 8]
+    pending = await request(harness)
+    assert transport.attempts == 21 and transport.writes == 10
+    await confirm(harness, pending)
+    await client.put(f"/api/tasks/{groups[0]['id']}/review", json={"is_bad_case": True})
+    rebuilt = await state(client)
+    assert not any(item["version"] == 10 for item in rebuilt["skills"])
+    await request(harness)
+    assert transport.attempts == 23
 
 
 async def test_failed_learned_edit_is_retracted_and_store_failures_fall_back(harness, monkeypatch):

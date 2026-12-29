@@ -189,6 +189,63 @@ def test_a_scarce_fault_cannot_starve_other_repair_families():
     assert agent.version == 8 and len(agent.skills) == 2 and not agent.trials
 
 
+def receipt(agent, field, *, edit="details", source="weather", session=None, ticket=None):
+    number = len(agent.archive) + 1
+    fault = Fault("planning", field, "result", source, "unspecified")
+    agent.observe(Episode(number, session or f"wave-{number}", fault, edit,
+                          agent.ticket(fault) if ticket is None else ticket))
+    return fault
+
+
+def test_alias_transfer_proposes_an_unseen_spelling_but_never_skips_independent_validation():
+    agent = EvolvingRepairs()
+    for name in ["content"] * 4 + ["weather_result"] * 4:
+        receipt(agent, name)
+    target = Fault("planning", "result", "result", "weather", "unspecified")
+    assert agent.lookup(target) is None and agent.ticket(target)
+    assert agent.summary()["trials"][0]["parents"] == [4, 8]
+    receipt(agent, "result", session="wave-1")
+    receipt(agent, "result", ticket="")
+    assert not agent.trials[target.shape].wins
+    receipt(agent, "result")
+    assert not agent.lookup(target)
+    receipt(agent, "result")
+    assert agent.lookup(target)[0] == 12
+    assert agent.summary()["changes"][0]["parents"] == [4, 8]
+    for source in ("music", "local_life"):
+        assert not agent.lookup(Fault("planning", "result", "result", source, "unspecified"))
+    assert agent.retire(13, 4, "bad_case")
+    assert not agent.skills and not agent.trials
+
+
+def test_transfer_is_withdrawn_on_counterevidence_and_never_combines_unrelated_receipts():
+    for source, contrary in [("music", False), ("weather", True)]:
+        agent = EvolvingRepairs()
+        for _ in range(4):
+            receipt(agent, "content", source=source)
+        if contrary:
+            receipt(agent, "result", edit="defer")
+        for _ in range(4):
+            receipt(agent, "weather_result")
+        assert len(agent.skills) == 2 and not agent.trials
+    agent = EvolvingRepairs()
+    for name in ["content"] * 4 + ["weather_result"] * 4:
+        receipt(agent, name)
+    target = receipt(agent, "result", edit="defer")
+    assert not agent.trials and not agent.lookup(target)
+    assert agent.changes[-1]["reason"] == "counterexample"
+    assert len(agent.skills) == 2
+
+
+def test_transfer_ablation_with_identical_teachers_keeps_literal_matching():
+    for active in (True, False):
+        agent = EvolvingRepairs(transfer=active)
+        for field in ["content"] * 4 + ["weather_result"] * 4 + ["result"] * 2:
+            target = receipt(agent, field)
+        assert bool(agent.lookup(target)) == active
+        assert len(agent.skills) == (3 if active else 2)
+
+
 def test_conflicting_retry_and_timeouts_never_promote_a_general_rule():
     agent = EvolvingRepairs()
     for _ in range(4):

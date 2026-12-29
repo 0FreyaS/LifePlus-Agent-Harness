@@ -22,6 +22,17 @@ EDITS = {
 }
 PLACES = {"local_life", "navigation"}
 DEFER = "defer"
+
+
+def receipt_fields(source: str, path: str) -> tuple[str, ...]:
+    """Only these misspelled receivers can take the same complete receipt."""
+    if path == "route" and source in PLACES:
+        return "content", "result", "route"
+    if path == "result" and source in {"weather", "local_life", "music"}:
+        return ("content", "result", "weather_result") if source == "weather" else ("content", "result")
+    return ()
+
+
 _SAVE = re.compile("保存|存入|存到|存进|加入行程")
 _SUBSET = re.compile(
     "选中|选的|挑的|点的|这[一首家条项]|那[一首家条项]|单个|单项|某一|其中|只|仅|摘要|简写|部分|第[一二三四五六七八九十0-9]"
@@ -102,14 +113,11 @@ class RepairSpace:
 def _choices(fault: Fault, query: str) -> tuple[str, ...]:
     source, target, field, path = fault.source, fault.consumer, fault.field, fault.path
     if target == "planning":
-        if (field not in {"result", "content", "route", "weather_result"} or
+        if (field not in receipt_fields(source, path) or
                 not _SAVE.search(query) or
                 re.search(r"别|不|无需|不要|取消|提醒|删除|拒绝", query)):
             return ()
-        if ((path == "route" and source in PLACES and field in {"content", "route", "result"})
-                or (path == "result" and source in {"weather", "local_life", "music"} and field != "route"
-                    and (field != "weather_result" or source == "weather"))):
-            return ("details",)
+        return ("details",)
     if source in PLACES and target == "local_life" and field == "poi_id" and path in (
             "selected.poi_id", "selected", "selected.poiId"):
         return ("id",)
