@@ -1,0 +1,11 @@
+.candidate-list.lp-choices { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.lp-choices button { padding: 11px 13px; gap: 11px; border-radius: 9px; transition: border-color .15s, box-shadow .15s; }
+.lp-choices button:not(:disabled):hover { border-color: #50a689; box-shadow: 0 2px 8px #1748380a; }
+.lp-choices .candidate-index { width: 25px; height: 25px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.lp-choices strong { font-size: 13px; color: #202e28; white-space: normal; overflow-wrap: anywhere; }
+.lp-choices small { font-size: 11px; color: #5c6b63; white-space: normal; overflow-wrap: anywhere; }
+.lp-choices .with-hint { border-color: #8bc5af; background: #f2fbf6; }
+.lp-choices .with-hint .candidate-index { color: #fff; background: #20775d; }
+.lp-reason, .lp-explanation { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; margin-top: 8px; color: #156249; }
+.lp-choices .lp-reason svg { color: inherit; }
+.lp-explanation:hover { text-decoration: underline; }

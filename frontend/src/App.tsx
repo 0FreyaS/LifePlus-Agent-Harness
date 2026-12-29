@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { Activity, Bell, ChevronRight, CircleHelp, GitBranch, HeartPulse, ListTodo, MapPin, MessageSquareText, Plus, RefreshCw, Settings2, ShieldCheck, Sparkles, Utensils, Volume2, Wind, X } from 'lucide-react'
+import { Activity, Bell, ChevronRight, CircleHelp, GitBranch, HeartPulse, ListTodo, MapPin, MessageSquareText, Plus, RefreshCw, Settings2, ShieldCheck, Sparkles, Sprout, Utensils, Volume2, Wind, X } from 'lucide-react'
 import { api, type Health, type Interrupt, type RouteReceipt, type RunEvent, type Session, type Task, messageText } from './api'
 import RoutePage, { RoutePreview } from './RoutePreview'
 import { messageTaskId, withoutStandaloneRouteLinks } from './routeDisplay'
@@ -11,7 +11,10 @@ import DiscoverPage from './DiscoverPage'
 import { taskEventStatus } from './taskEvents'
 import { interruptExpired } from './freshness'
 import { acceptStreamSequence, applyReplyEvent } from './replyStream'
+import CandidateList from './CandidateList'
 import './TaskResults.css'
+
+const LearningPage = lazy(() => import('./LearningPage'))
 
 function App() {
   const [sessions, setSessions] = useState<Session[]>([])
@@ -22,7 +25,7 @@ function App() {
   const [unreadNotifications, setUnreadNotifications] = useState(0)
   const location = useLocation()
   const navigate = useNavigate()
-  const pageLabel = location.pathname.startsWith('/routes/') ? '出行路线' : location.pathname.startsWith('/discover') ? '本地生活' : location.pathname.startsWith('/life') ? '行程与提醒' : location.pathname.startsWith('/runs/') ? '执行链路详情' : location.pathname.startsWith('/runs') ? '执行数据' : '对话交互'
+  const pageLabel = location.pathname.startsWith('/learning') ? '学习中心' : location.pathname.startsWith('/routes/') ? '出行路线' : location.pathname.startsWith('/discover') ? '本地生活' : location.pathname.startsWith('/life') ? '行程与提醒' : location.pathname.startsWith('/runs/') ? '执行链路详情' : location.pathname.startsWith('/runs') ? '执行数据' : '对话交互'
 
   async function refresh() {
     try {
@@ -59,6 +62,7 @@ function App() {
       <nav className="main-nav">
         <NavLink to={activeSession ? `/chat/${activeSession}` : '/'} className={({ isActive }) => `nav-item ${isActive || location.pathname.startsWith('/chat') ? 'active' : ''}`}><MessageSquareText size={16} /> 对话交互</NavLink>
         <NavLink to="/runs" className={({ isActive }) => `nav-item ${isActive || location.pathname.startsWith('/runs') ? 'active' : ''}`}><GitBranch size={16} /> 执行数据</NavLink>
+        <NavLink to="/learning" title="学习中心" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}><Sprout size={16} /> 学习中心</NavLink>
         <NavLink to="/discover" title="本地生活" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}><Utensils size={16} /> 本地生活</NavLink>
         <NavLink to="/life" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}><Bell size={16} /> 行程与提醒{unreadNotifications > 0 && <span aria-label={`${unreadNotifications}条未读提醒`}> ({unreadNotifications})</span>}</NavLink>
       </nav>
@@ -68,7 +72,8 @@ function App() {
     </aside>
     <main className="main-area"><header className="topbar"><div className="breadcrumb"><span>LifePlus Agent Harness</span><ChevronRight size={14} /><strong>{pageLabel}</strong></div><div className="topbar-right"><span className="service-state"><i />服务已连接</span><span className="top-divider" /><button className="icon-button" title="帮助"><CircleHelp size={17} /></button></div></header>
       {error && <div className="global-error"><Activity size={15} />{error}<button onClick={refresh}>重试</button></div>}
-      <Routes><Route path="/" element={<Welcome onCreate={createSession} />} /><Route path="/chat/:sessionId" element={<ChatPage onTask={refresh} health={health} />} /><Route path="/routes/:taskId" element={<RoutePage />} /><Route path="/runs" element={<RunDataPage />} /><Route path="/runs/:taskId" element={<TracePage />} /><Route path="/life" element={<LifePage />} /><Route path="/discover" element={<DiscoverPage />} /><Route path="*" element={<Welcome onCreate={createSession} />} /></Routes>
+      <Routes><Route path="/" element={<Welcome onCreate={createSession} />} /><Route path="/chat/:sessionId" element={<ChatPage onTask={refresh} health={health} />} /><Route path="/routes/:taskId" element={<RoutePage />} /><Route path="/runs" element={<RunDataPage />} /><Route path="/runs/:taskId" element={<TracePage />} /><Route path="/life" element={<LifePage />} />
+        <Route path="/learning" element={<Suspense fallback={<div role="status">正在加载学习中心…</div>}><LearningPage onTask={refresh} /></Suspense>} /><Route path="/discover" element={<DiscoverPage />} /><Route path="*" element={<Welcome onCreate={createSession} />} /></Routes>
     </main>
   </div>
 }
@@ -216,7 +221,7 @@ function ChatPage({ onTask, health }: { onTask: () => void; health: Health | nul
         {active && ['queued', 'running'].includes(active.status) && <div className="live-progress"><span className="pulse-dot" /><div><strong>{recentEvent?.type === 'tool.started' ? `正在调用 ${recentEvent.tool_name}` : `正在执行${currentNode ? ` · ${currentNode}` : ''}`}</strong><span>{recentEvent?.type === 'tool.started' ? '等待工具返回结果' : '正在推进任务节点'}</span></div><button className="icon-button" title="取消任务" onClick={() => void api.cancel(active.id).then(() => setBusy(false))}><X size={16} /></button></div>}
         {rootTasks.filter(task => ['queued', 'running', 'waiting_user'].includes(task.status)).map(task => <TaskResults key={task.id} task={task} streamed={streamed} />)}
         {routes.filter(route => !displayed.some(message => message.role === 'assistant' && [route.root_task_id, route.task_id].includes(message.taskId))).map(route => <div className="message-row assistant" key={route.job_id}><div className="message-avatar assistant"><Sparkles size={14} /></div><div className="message-content with-route"><div className="message-author">LifePlus</div><RoutePreview route={routeSelections[route.job_id] || route} onRouteChange={selected => selectRoute(route.job_id, selected)} /></div></div>)}
-        {waitingTasks.map(task => <div key={task.id} className="task-clarification"><strong>{task.query}</strong><InterruptCard key={task.interrupt!.id} interrupt={task.interrupt!} busy={busy} onRefresh={() => void refreshWaiting(task)} onResume={(action, value) => void resume(task.id, task.interrupt!, action, value)} /></div>)}
+        {waitingTasks.map(task => <div key={task.id} className="task-clarification"><strong>{task.query}</strong><InterruptCard mode={task.mode} key={task.interrupt!.id} interrupt={task.interrupt!} busy={busy} onRefresh={() => void refreshWaiting(task)} onResume={(action, value) => void resume(task.id, task.interrupt!, action, value)} /></div>)}
         {error && <div className="inline-error"><CircleHelp size={15} />{error}<button onClick={() => setError('')}><X size={14} /></button></div>}
       </div>
       {active && <button className="run-preview" onClick={() => navigate(`/runs/${active.id}`)}><span className="run-preview-icon"><GitBranch size={15} /></span><span><strong>{active.status === 'waiting_user' ? 'Agent 正在等待你的输入' : active.status === 'completed' ? '任务已完成' : '查看 Agent 执行链路'}</strong><small>{recentEvent?.node || recentEvent?.tool_name || active.status} · {events.length} 条事件</small></span><ChevronRight size={16} /></button>}
@@ -230,14 +235,14 @@ function ChatPage({ onTask, health }: { onTask: () => void; health: Health | nul
   </div>
 }
 
-function InterruptCard({ interrupt, busy, onResume, onRefresh }: { interrupt: Interrupt; busy: boolean; onRefresh: () => void; onResume: (action: string, value: Record<string, unknown>) => void }) {
+function InterruptCard({ interrupt, mode, busy, onResume, onRefresh }: { interrupt: Interrupt; mode: string; busy: boolean; onRefresh: () => void; onResume: (action: string, value: Record<string, unknown>) => void }) {
   const [answer, setAnswer] = useState('')
   const [now, setNow] = useState(Date.now())
   useEffect(() => { const timer = window.setInterval(() => setNow(Date.now()), 1000); return () => window.clearInterval(timer) }, [])
   if (interruptExpired(interrupt, now)) return <div className="interrupt-card"><p>{interrupt.kind === 'approval' ? '本次操作确认已过期' : '本次候选或待补充信息已过期'}</p><button className="secondary-button" disabled={busy} onClick={onRefresh}><RefreshCw size={15} />刷新当前任务</button>{interrupt.kind === 'approval' && <button className="secondary-button" disabled={busy} onClick={() => onResume('reject', {})}>拒绝</button>}</div>
   return <div className="interrupt-card"><div className="interrupt-title"><span className="waiting-mark">{interrupt.kind === 'approval' ? <ShieldCheck size={16} /> : interrupt.kind === 'selection' ? <Settings2 size={16} /> : <CircleHelp size={16} />}</span><div><strong>{interrupt.kind === 'approval' ? '请确认操作' : interrupt.kind === 'selection' ? '选择一个结果' : '还需要一点信息'}</strong><p>{interrupt.question}</p></div></div>
     {interrupt.arguments && <pre className="action-args">{JSON.stringify(interrupt.arguments, null, 2)}</pre>}
-    {interrupt.candidates && <div className="candidate-list">{interrupt.candidates.map((item, index) => <button disabled={busy} key={String(item.id || index)} onClick={() => onResume('answer', { index: index + 1 })}><span className="candidate-index">{index + 1}</span><span><strong>{String(item.name || item.title || '候选结果')}</strong><small>{String(item.address || item.singer || item.album || '')}</small></span><ChevronRight size={15} /></button>)}</div>}
+    {interrupt.candidates && <CandidateList card={interrupt} busy={busy} chatMode={mode} onPick={index => onResume('answer', { index })} />}
     {interrupt.kind === 'approval' && <div className="interrupt-actions"><button disabled={busy} className="secondary-button" onClick={() => onResume('reject', {})}>拒绝</button><button disabled={busy} className="primary-button small" onClick={() => onResume('approve', {})}><ShieldCheck size={15} />确认执行</button></div>}
     {['clarification', 'selection'].includes(interrupt.kind) && <form className="clarify-form" onSubmit={e => { e.preventDefault(); if (answer.trim()) onResume('answer', { text: answer.trim() }) }}><input value={answer} onChange={e => setAnswer(e.target.value)} placeholder={interrupt.kind === 'selection' ? '输入序号或名称' : interrupt.field === 'city' ? '输入城市名称' : '补充信息'} /><button className="primary-button small" disabled={busy || !answer.trim()} type="submit">继续</button></form>}
   </div>
