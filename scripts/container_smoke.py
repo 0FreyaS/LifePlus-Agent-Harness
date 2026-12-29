@@ -12,6 +12,58 @@ from pathlib import Path
 import httpx
 
 
+def check_learning(client: httpx.Client) -> dict[str, bool]:
+    """Run only on the disposable smoke-test database created by check()."""
+    checks = {}
+    prefs = "/api/learning/demo"
+    planner = "/api/learning/planner"
+    checks["learning_spa"] = all(
+        '<div id="root">' in client.get(path).raise_for_status().text for path in ("/learning", "/learning/planner"))
+    checks["learning_default_off"] = not client.get(prefs).raise_for_status().json()["enabled"]
+    a, b = (client.get(f"{planner}/replay", params={"counterexample": flag}).raise_for_status().json()
+            for flag in ("true", "false"))
+    checks["matched_intervention"] = (
+        a["fixture_sha256"] == b["fixture_sha256"] and a["admitted"] == b["admitted"] + 1
+        and a["timeline"][6]["guard"] != b["timeline"][6]["guard"]
+        and all(r["model_calls"] == r["tool_calls"] == 0 for r in (a, b)))
+    client.put(prefs, json={"enabled": True}).raise_for_status()
+    hints = []
+    for number, pick in enumerate([2, 2, 2, 2, 1, 1], 1):
+        sid = client.post("/api/sessions").raise_for_status().json()["id"]
+        message = {"message": f"搜索歌曲《晴天日记{number}》", "mode": "demo"}
+        task = client.post(f"/api/sessions/{sid}/messages", json=message).raise_for_status().json()["task_id"]
+        url = "/api/tasks/" + task
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            state = client.get(url).raise_for_status().json()
+            if state["status"] == "waiting_user":
+                break
+            time.sleep(.1)
+        else:
+            raise RuntimeError("Demo selection did not arrive")
+        card = state["interrupt"]
+        if (state["mode"] != "demo" or state["session_id"] != sid or card["kind"] != "selection"
+                or card["domain"] != "music" or card.get("field") or card.get("expired")):
+            raise RuntimeError("Unexpected interruption in isolated demo")
+        hints.append((card["learning"]["suggestion"] or {}).get("index"))
+        client.post(url + "/resume", json={"interrupt_id": card["id"], "action": "answer",
+                                          "value": {"index": pick}}).raise_for_status()
+        while time.monotonic() < deadline:
+            summary = client.get(prefs).raise_for_status().json()["domains"]["music"]
+            if summary["samples"] == number:
+                break
+            time.sleep(.1)
+        else:
+            raise RuntimeError("Demo choice did not reach the learning journal")
+    checks["prospective_hint"] = hints == [None, None, None, None, 2, 2]
+    checks["preference_drift"] = not summary["rules"] and summary["history"][0]["event"] == "reverted"
+    checks["live_data_isolated"] = (not client.get("/api/learning/live").raise_for_status().json()["recent"]
+                                    and not client.get(planner + "/state").raise_for_status().json()["recent"])
+    cleared = client.delete(prefs).raise_for_status().json()
+    checks["clear_learning"] = not cleared["enabled"] and not cleared["recent"]
+    return checks
+
+
 def check(image: str, port: int) -> dict:
     name = "lifeplus-check-" + secrets.token_hex(4)
     password = secrets.token_urlsafe(32)
@@ -37,6 +89,7 @@ def check(image: str, port: int) -> dict:
                 time.sleep(0.5)
             checks["unauthenticated_html_denied"] = client.get("/").status_code == 401
             checks["unauthenticated_api_denied"] = client.get("/api/sessions").status_code == 401
+            checks["unauthenticated_learning_denied"] = client.get("/api/learning/planner/state").status_code == 401
             client.auth = ("interviewer", password)
             response = client.get("/")
             checks["frontend_served"] = response.status_code == 200 and '<div id="root">' in response.text
@@ -62,6 +115,7 @@ def check(image: str, port: int) -> dict:
             checks["isolated_demo_task_completed"] = status == "completed"
             stream = client.get(f"/api/tasks/{task}/events?after_seq=0")
             checks["sse_response"] = stream.status_code == 200 and stream.headers.get("content-type", "").startswith("text/event-stream") and "data:" in stream.text
+            checks.update(check_learning(client))
         resources = subprocess.run(["docker", "exec", name, "python", "-c",
             "import json,os; from car_agent.api.app import root,frontend_dist; "
             "print(json.dumps({'root':str(root),'frontend':(frontend_dist/'index.html').is_file(),"
