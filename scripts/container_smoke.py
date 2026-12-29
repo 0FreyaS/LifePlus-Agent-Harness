@@ -19,16 +19,25 @@ def check_learning(client: httpx.Client) -> dict[str, bool]:
     planner = "/api/learning/planner"
     checks["learning_spa"] = all(
         '<div id="root">' in client.get(path).raise_for_status().text for path in ("/learning", "/learning/planner"))
-    checks["learning_default_off"] = not client.get(prefs).raise_for_status().json()["enabled"]
+    profile = client.get(prefs).raise_for_status().json()
+    if profile["enabled"] or profile["recent"]:
+        raise RuntimeError("Learning smoke test requires an empty disposable profile")
+    checks["learning_default_off"] = client.get(planner + "/state").raise_for_status().json()["state"] == "off"
     a, b = (client.get(f"{planner}/replay", params={"counterexample": flag}).raise_for_status().json()
             for flag in ("true", "false"))
     checks["matched_intervention"] = (
         a["fixture_sha256"] == b["fixture_sha256"] and a["admitted"] == b["admitted"] + 1
         and a["timeline"][6]["guard"] != b["timeline"][6]["guard"]
         and all(r["model_calls"] == r["tool_calls"] == 0 for r in (a, b)))
+    checks["frozen_comparison"] = all(
+        result["held_out"] == 49 and result["repairable"] == 15
+        and result["methods"]["adaptive_search"]["repaired"] == expected
+        and result["methods"]["adaptive_search"]["untouched"] == 9
+        and result["methods"]["adaptive_search"]["blocked"] == 25
+        for result, expected in ((a, 9), (b, 7)))
     client.put(prefs, json={"enabled": True}).raise_for_status()
-    hints = []
-    for number, pick in enumerate([2, 2, 2, 2, 1, 1], 1):
+    hints, audits, states = [], [], {}
+    for number, pick in enumerate([2] * 4 + [3] * 12, 1):
         sid = client.post("/api/sessions").raise_for_status().json()["id"]
         message = {"message": f"搜索歌曲《晴天日记{number}》", "mode": "demo"}
         task = client.post(f"/api/sessions/{sid}/messages", json=message).raise_for_status().json()["task_id"]
@@ -45,18 +54,32 @@ def check_learning(client: httpx.Client) -> dict[str, bool]:
         if (state["mode"] != "demo" or state["session_id"] != sid or card["kind"] != "selection"
                 or card["domain"] != "music" or card.get("field") or card.get("expired")):
             raise RuntimeError("Unexpected interruption in isolated demo")
-        hints.append((card["learning"]["suggestion"] or {}).get("index"))
+        if [item["id"] for item in card["candidates"]] != ["song-1", "song-2", "song-3"]:
+            raise RuntimeError("Demo choices have been reordered or replaced")
+        offer = card["learning"]
+        hints.append((offer["suggestion"] or {}).get("index"))
+        if offer.get("audit"):
+            audits.append(number)
         client.post(url + "/resume", json={"interrupt_id": card["id"], "action": "answer",
                                           "value": {"index": pick}}).raise_for_status()
         while time.monotonic() < deadline:
             summary = client.get(prefs).raise_for_status().json()["domains"]["music"]
             if summary["samples"] == number:
+                states[number] = summary
                 break
             time.sleep(.1)
         else:
             raise RuntimeError("Demo choice did not reach the learning journal")
-    checks["prospective_hint"] = hints == [None, None, None, None, 2, 2]
-    checks["preference_drift"] = not summary["rules"] and summary["history"][0]["event"] == "reverted"
+    checks["prospective_hint"] = hints[:6] == [None] * 4 + [2, 2]
+    checks["preference_drift"] = (not states[6]["rules"] and states[6]["history"][0]["event"] == "reverted")
+    checks["fresh_contrast"] = (not states[8]["trial"] and states[9]["trial"]["support"] == 3
+                                and states[9]["trial"]["wins"] == 0 and states[10]["trial"]["wins"] == 1)
+    checks["relearned_preference"] = (states[11]["rules"] == ["混音版"]
+                                       and states[11]["history"][0]["replaces"] == "现场版"
+                                       and hints[6:15] == [None] * 5 + [3] * 4)
+    checks["periodic_blind_check"] = (audits == [16] and hints[15] is None
+                                       and states[15]["audit"]["due"] == ["混音版"]
+                                       and states[16]["audit"] == {"after": 4, "due": [], "checked": 1, "matched": 1})
     checks["live_data_isolated"] = (not client.get("/api/learning/live").raise_for_status().json()["recent"]
                                     and not client.get(planner + "/state").raise_for_status().json()["recent"])
     cleared = client.delete(prefs).raise_for_status().json()
