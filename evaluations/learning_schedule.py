@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from collections.abc import Callable
 from copy import deepcopy
 import json
 from pathlib import Path
@@ -18,20 +19,29 @@ from .learning_lab import BATCH, ROUNDS, Sample, decision, evaluation, improve, 
 from .learning_transfer import forecast
 
 SCHEDULES = ("stop", "reassign", "random_reassign")
+Topic = tuple[str, str]
+PlanTopics = Callable[[EvolvingRepairs, list[Sample], set[Topic], int], tuple[list[Topic], int]]
 
 
 def practice(initial: EvolvingRepairs, dev: list[Sample], gates: list[list[Sample]], start: int,
-             rng: Random, method: str) -> tuple[EvolvingRepairs, list[dict]]:
+             rng: Random, method: str, *, planner: PlanTopics | None = None,
+             missing: frozenset[int] = frozenset()) -> tuple[EvolvingRepairs, list[dict]]:
     """The scheduler sees the current error, then one verified answer at a time."""
-    if method not in SCHEDULES or len(gates) > ROUNDS:
+    if method not in SCHEDULES or len(gates) > ROUNDS or (planner and method != "reassign"):
         raise ValueError("Unknown practice schedule or excessive validation rounds")
     engine = deepcopy(initial)
     tried, history = set(), []
     for turn, gate in enumerate(gates):
+        # A planner can only choose topics. Discard its hypothetical state.
+        plan, simulated = (planner(deepcopy(engine), dev, tried.copy(), (len(gates) - turn) * BATCH)
+                           if planner else ([], 0))
+        queue = iter(plan)
         candidate = deepcopy(engine)
         topics, recovered = [], set()
-        target, scans = None, 0
+        target, scans, withheld = None, 0, 0
         for slot in range(BATCH):
+            if target is None:
+                target = next(queue, None)
             if target is None:
                 ranked = prioritize(candidate, dev, tried | recovered)
                 scans += 1
@@ -40,9 +50,13 @@ def practice(initial: EvolvingRepairs, dev: list[Sample], gates: list[list[Sampl
                 choice = rng.choice(ranked) if method == "random_reassign" else ranked[0]
                 target = choice["topic"]
             # Slots remain aligned with the fixed schedule even after an early break.
-            example = make(start + turn * BATCH + slot, *target)
-            teach(candidate, [example])
             topics.append(target)
+            position = turn * BATCH + slot
+            if position + 1 in missing:
+                withheld += 1
+                continue
+            example = make(start + position, *target)
+            teach(candidate, [example])
             # A deployed rule would already act on this input. This check does
             # not count as a new win or look at any validation labels.
             if forecast(example.draft, example.request, candidate) is not None:
@@ -53,9 +67,13 @@ def practice(initial: EvolvingRepairs, dev: list[Sample], gates: list[list[Sampl
         if not topics:
             if history:
                 history[-1]["scans"] += scans
+                if planner:
+                    history[-1]["simulated"] += simulated
             break
         result = decision(inspect(engine, gate), inspect(candidate, gate))
         history.append({"round": turn + 1, "topics": topics, "scans": scans, **result})
+        if planner or missing:
+            history[-1].update(simulated=simulated, withheld=withheld)
         if result["accepted"]:
             engine = candidate
         # When a whole copy is discarded, don't repeat the same failed batch.
