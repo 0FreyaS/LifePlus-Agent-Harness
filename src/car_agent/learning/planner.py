@@ -9,9 +9,8 @@ from hashlib import sha256
 from ..freshness import utcnow
 from ..persistence import Database
 from .evolution import Episode, EvolvingRepairs
-from .policy import MAX_HISTORY
+from .journal import MAX_HISTORY, RETENTION_DAYS, compact, cutoff
 from .repairs import DEFER, Fault, RepairSpace, repair_space
-from .store import RETENTION_DAYS, _cutoff
 
 LOG = logging.getLogger(__name__)
 AUDIT_AFTER = 4
@@ -50,7 +49,7 @@ async def _profile(conn, scope):
 
 
 async def _rebuild(conn, scope):
-    cursor = await conn.execute(_EVIDENCE, (*scope, _cutoff(), MAX_HISTORY))
+    cursor = await conn.execute(_EVIDENCE, (*scope, cutoff(), MAX_HISTORY))
     groups = {}
     for row in await cursor.fetchall():
         groups.setdefault(row["seq"], []).append(row)
@@ -103,10 +102,7 @@ async def _append(conn, scope, task_id, data):
         (*scope, task_id, utcnow().isoformat(), json.dumps(data, separators=(",", ":"))))
     if not row.rowcount:
         return False
-    await conn.execute(
-        "DELETE FROM planner_lessons WHERE user_id=? AND namespace=? AND "
-        "(recorded_at<=? OR seq IN (SELECT seq FROM planner_lessons WHERE user_id=? AND namespace=? "
-        "ORDER BY seq DESC LIMIT -1 OFFSET ?))", (*scope, _cutoff(), *scope, MAX_HISTORY))
+    await compact(conn, scope, planner=True)
     return True
 
 

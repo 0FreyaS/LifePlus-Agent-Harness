@@ -173,7 +173,7 @@ export default function LearningPage({ onTask }: { onTask: () => void }) {
         <Journal profile={profile} domain={domain} />
       </div>
       <footer className="learn-footer">
-        <span>每个领域仅使用近 {profile.retention_days} 天的最后 {profile.max_history} 条选择与回退记录。暂停保留现有记录。</span>
+        <span>每个领域最多使用近 {profile.retention_days} 天的 {profile.max_history} 条记录。旧记录分批移出，暂停保留现有记录。</span>
         <button className="learn-text" disabled={busy || (!profile.enabled && !profile.recent.length)}
           onClick={() => { setConfirm('clear'); document.querySelector('.learn-domains')?.scrollIntoView({ block: 'center' }) }}>
           <Trash2 size={14} />清空{mode === 'demo' ? '演示' : '真实模式'}学习</button>

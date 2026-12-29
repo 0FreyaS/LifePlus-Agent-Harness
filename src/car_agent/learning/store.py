@@ -3,19 +3,14 @@ from __future__ import annotations
 
 import json
 import secrets
-from datetime import timedelta
 
 from ..freshness import expired, utcnow
 from ..persistence import Database
 from .features import ACTIONS, signals
-from .policy import MAX_HISTORY, MIN_SUPPORT, VALIDATION_WINS, Choice, Policy
+from .journal import MAX_HISTORY, RETENTION_DAYS, compact, cutoff
+from .policy import MIN_SUPPORT, VALIDATION_WINS, Choice, Policy
 
-RETENTION_DAYS = 90
 TOOLS = {"music": "search_music", "navigation": "maps_search", "local_life": "maps_local_search"}
-
-
-def _cutoff() -> str:
-    return (utcnow() - timedelta(days=RETENTION_DAYS)).isoformat()
 
 
 def _verified_list(result, mode, domain):
@@ -52,7 +47,7 @@ async def _load(conn, scope: tuple[str, str, str]) -> tuple[Policy, list[dict], 
         "LEFT JOIN task_reviews r ON r.task_id=t.id AND r.user_id=j.user_id "
         "LEFT JOIN task_reviews p ON p.task_id=t.parent_task_id AND p.user_id=j.user_id "
         "WHERE j.user_id=? AND j.mode=? AND j.domain=? AND j.recorded_at>? ORDER BY j.seq DESC LIMIT ?",
-        (*scope, _cutoff(), MAX_HISTORY))
+        (*scope, cutoff(), MAX_HISTORY))
     policy = Policy()
     recent, excluded = [], 0
     for row in reversed(await cursor.fetchall()):
@@ -79,10 +74,7 @@ async def _append(conn, scope, task_id, data):
         (*scope, task_id, utcnow().isoformat(), json.dumps(data, separators=(",", ":"))))
     if not cursor.rowcount:
         return None
-    await conn.execute(
-        "DELETE FROM learning_journal WHERE user_id=? AND mode=? AND domain=? AND "
-        "(recorded_at<=? OR seq IN (SELECT seq FROM learning_journal WHERE user_id=? AND mode=? "
-        "AND domain=? ORDER BY seq DESC LIMIT -1 OFFSET ?))", (*scope, _cutoff(), *scope, MAX_HISTORY))
+    await compact(conn, scope, planner=False)
     return cursor.lastrowid
 
 
