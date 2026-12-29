@@ -105,6 +105,31 @@ async def test_two_fresh_sessions_are_required_even_with_multiple_retries_in_one
     assert (await profile(client))["domains"]["music"]["rules"] == ["现场版"]
 
 
+@pytest.mark.parametrize("phase", ["trial", "audit"])
+async def test_excluding_a_choice_does_not_make_its_session_an_independent_holdout(client, phase):
+    await enable(client)
+    exposed = await session(client)
+    old = await offer(client, exposed)
+    await choose(client, old, 1)
+    review = await client.put(f"/api/tasks/{old['id']}/review", json={"is_bad_case": True})
+    assert review.status_code == 200
+    for _ in range(2 if phase == "trial" else 8):
+        await choose(client, await offer(client, await session(client)))
+    repeat = await offer(client, exposed)
+    learning = repeat["interrupt"]["learning"]
+    assert learning["suggestion"] is None and "audit" not in learning
+    await choose(client, repeat)
+    music = (await profile(client))["domains"]["music"]
+    assert music["excluded"] == 1
+    if phase == "trial":
+        assert music["trial"]["wins"] == 0
+    else:
+        assert music["audit"]["checked"] == 0 and music["audit"]["due"]
+    await choose(client, await offer(client, await session(client)))
+    music = (await profile(client))["domains"]["music"]
+    assert (music["trial"]["wins"] if phase == "trial" else music["audit"]["matched"]) == 1
+
+
 async def test_relearning_requires_post_withdrawal_cards_and_reviews_can_remove_the_change_point(client):
     await promote(client)
     first = await offer(client, await session(client))

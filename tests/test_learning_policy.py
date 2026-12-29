@@ -207,6 +207,24 @@ def test_change_point_needs_fresh_unprompted_contrasts_and_two_new_holdouts():
     assert policy.history[-1]["replaces"] == "现场版"
 
 
+def test_excluded_sessions_do_not_supply_the_three_new_contrasts_or_settle_a_frozen_trial():
+    policy = shifted_policy()
+    policy.excluded_sessions.add("withdrawn")
+    pair = {"live": 1, "remix": 2}
+    for session in ("withdrawn", "a", "b"):
+        observe(policy, session, features=pair)
+    assert policy.trial is None
+    observe(policy, "c", features=pair)
+    assert policy.trial and policy.trial.support == 3
+    policy.excluded_sessions.add("later-review")
+    observe(policy, "later-review", features=pair)
+    assert policy.trial.wins == 0
+    observe(policy, "d", features=pair)
+    observe(policy, "e", features=pair)
+    assert policy.active.rules == ("remix",)
+    assert "withdrawn" not in json.dumps(policy.summary())
+
+
 @pytest.mark.parametrize("options", [{"manual": True}, {"protected": True}])
 def test_relearning_cannot_waive_unrelated_regressions_or_follow_manual_withdrawal(options):
     policy = shifted_policy(**options)

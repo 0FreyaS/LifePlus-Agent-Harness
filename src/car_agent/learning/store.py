@@ -65,6 +65,8 @@ async def _load(conn, scope: tuple[str, str, str]) -> tuple[Policy, list[dict], 
         skipped = row["status"] != "completed" or bool(row["bad"] or row["parent_bad"])
         if skipped:
             excluded += 1
+            if row["session_id"]:
+                policy.excluded_sessions.add(row["session_id"])
         else:
             policy.observe(Choice(row["seq"], row["session_id"], data["signals"], data["picked"],
                                   data["ticket"], data["version"], data["shown"], data.get("audit_from", 0),

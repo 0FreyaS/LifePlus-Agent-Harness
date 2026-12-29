@@ -100,6 +100,9 @@ class Policy:
     due: dict[str, int] = field(default_factory=dict)
     checks: dict[int, bool] = field(default_factory=dict)
     changes: dict[str, ChangePoint] = field(default_factory=dict)
+    # Derived during replay. A withdrawn choice supplies no label, but a
+    # conversation that saw it can no longer count as a new validation session.
+    excluded_sessions: set[str] = field(default_factory=set, repr=False)
 
     def change_from(self, signals: dict[str, int]) -> int:
         """Stamp new cards at issue time. Older in-flight answers cannot start a shift."""
@@ -117,7 +120,8 @@ class Policy:
 
     def audit(self, signals: dict[str, int], session: str) -> tuple[int, str, int] | None:
         index, rule = predict(self.active.rules, signals)
-        if rule not in self.due or not session or any(c.session == session for c in self.archive):
+        if (rule not in self.due or not session or session in self.excluded_sessions
+                or any(c.session == session for c in self.archive)):
             return None
         return self.due[rule], rule, index
 
@@ -158,7 +162,8 @@ class Policy:
             # A late answer to a visible card cannot settle or cancel a blind miss.
             return rule not in self.due or self.due[rule] == row.seq
         if (row.shown is not None or not row.audit_from or self.due.get(rule) != row.audit_from
-                or not row.session or any(c.session == row.session for c in self.archive[:-1])):
+                or not row.session or row.session in self.excluded_sessions
+                or any(c.session == row.session for c in self.archive[:-1])):
             return False
         self.checks[row.seq] = matched
         if matched:
@@ -203,7 +208,8 @@ class Policy:
                 return
             trial.cards += 1
             fresh_contrast = not trial.change or trial.change.contrast(row, trial.rule)
-            if row.session and row.session not in trial.sessions and candidate != current and fresh_contrast:
+            if (row.session and row.session not in trial.sessions and row.session not in self.excluded_sessions
+                    and candidate != current and fresh_contrast):
                 # A user can repeat a request within one conversation. That is
                 # one transfer observation, however many tasks it generates.
                 trial.sessions.add(row.session)
@@ -246,7 +252,7 @@ class Policy:
                     continue
                 support = len(changed)
                 if change:
-                    old_sessions = {c.session for c in self.archive if c.seq <= change.seq}
+                    old_sessions = self.excluded_sessions | {c.session for c in self.archive if c.seq <= change.seq}
                     support = len({c.session for c in changed if c.session and c.session not in old_sessions
                                    and c.served_version == active.seq and change.contrast(c, rule)})
                     if support < max(CHANGE_SUPPORT, self.required(rule)):
