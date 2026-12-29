@@ -25,9 +25,11 @@ PlanTopics = Callable[[EvolvingRepairs, list[Sample], set[Topic], int], tuple[li
 
 def practice(initial: EvolvingRepairs, dev: list[Sample], gates: list[list[Sample]], start: int,
              rng: Random, method: str, *, planner: PlanTopics | None = None,
-             missing: frozenset[int] = frozenset()) -> tuple[EvolvingRepairs, list[dict]]:
+             missing: frozenset[int] = frozenset(),
+             recover_on_gap: bool = False) -> tuple[EvolvingRepairs, list[dict]]:
     """The scheduler sees the current error, then one verified answer at a time."""
-    if method not in SCHEDULES or len(gates) > ROUNDS or (planner and method != "reassign"):
+    if (method not in SCHEDULES or len(gates) > ROUNDS or (planner and method != "reassign")
+            or (recover_on_gap and planner is None)):
         raise ValueError("Unknown practice schedule or excessive validation rounds")
     engine = deepcopy(initial)
     tried, history = set(), []
@@ -54,6 +56,11 @@ def practice(initial: EvolvingRepairs, dev: list[Sample], gates: list[list[Sampl
             position = turn * BATCH + slot
             if position + 1 in missing:
                 withheld += 1
+                # This batch needs a new verified repair to survive. When its
+                # optimistic schedule slips, re-rank from the observed state.
+                # Never reclaim the slot, predict the next gap or erase evidence.
+                if recover_on_gap and not recovered:
+                    target, queue = None, iter(())
                 continue
             example = make(start + position, *target)
             teach(candidate, [example])

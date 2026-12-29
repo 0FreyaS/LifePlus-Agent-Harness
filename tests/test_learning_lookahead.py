@@ -84,3 +84,55 @@ def test_all_proposals_are_frozen_before_final_examples_and_reports_have_no_payl
     assert not steps
     with pytest.raises(ValueError):
         search.experiment(0, 129)
+
+
+
+def test_replanning_reacts_only_after_a_gap_and_does_not_grant_extra_lessons():
+    report = search.experiment(103, 1, recovery=True)
+    complete = report["complete"]["first_order"]
+    assert complete["history"]["adaptive"] == complete["history"]["beam"]
+    gaps = report["interrupted"]["first_order"]
+    adaptive, beam = (gaps["history"][m] for m in ("adaptive", "beam"))
+    assert adaptive[0] == beam[0]
+    assert adaptive[1]["topics"][0] == beam[1]["topics"][0]
+    assert adaptive[1]["topics"][1:] == [("anchor", "name")] * 3
+    assert adaptive[1]["accepted"] and not beam[1]["accepted"]
+    assert gaps["adaptive_against"]["beam"] == {"gained": 9, "lost": 6, "delta": 3}
+    assert gaps["scores"]["adaptive"]["labels"] == gaps["scores"]["beam"]["labels"] == 14
+    assert gaps["scores"]["adaptive"]["requests"] == 16
+    assert report["random_slots_by_seed"] == [sorted(Random(10103).sample(range(1, 17), 2))]
+    assert report["random"]["first_order"]["missing"] == report["random_slots_by_seed"][0]
+
+
+def test_gap_replanning_keeps_earlier_evidence_and_cannot_see_future_gaps(monkeypatch):
+    original, observed = lab.prioritize, []
+    initial, _ = lab.fit(lab.curriculum(104))
+
+    def observe(candidate, *args, **kwargs):
+        observed.append([e.session for e in candidate.archive if e.session.isdigit()])
+        return original(candidate, *args, **kwargs)
+
+    monkeypatch.setattr(lab, "prioritize", observe)
+    for gaps in ({2}, {2, 4}):
+        observed.clear()
+        _, history = lab.practice(
+            initial, lab.evaluation(1000), [lab.evaluation(2000)], 3000, Random(1), "reassign",
+            planner=lambda *_: ([("route", "content")], 1), missing=frozenset(gaps), recover_on_gap=True)
+        assert observed and observed[0] == ["3000"]
+        assert all("3001" not in prior for prior in observed)
+        if len(gaps) == 1:
+            prefix = history[0]["topics"][:3]
+        else:
+            assert history[0]["topics"][:3] == prefix
+    with pytest.raises(ValueError):
+        lab.practice(initial, [], [], 1000, Random(0), "reassign", recover_on_gap=True)
+
+
+def test_replanning_cannot_keep_a_batch_without_real_feedback(monkeypatch):
+    initial, _ = lab.fit(lab.curriculum(104))
+    monkeypatch.setattr(lab, "teach", lambda *_: pytest.fail("invented a lesson"))
+    candidate, history = lab.practice(
+        initial, lab.evaluation(1000), [lab.evaluation(2000)], 3000, Random(1), "reassign",
+        planner=lambda *_: ([("route", "content")], 1), missing=frozenset(range(1, 5)), recover_on_gap=True)
+    assert initial == candidate and history[0]["withheld"] == 4
+    assert history[0]["scans"] == 3 and not history[0]["accepted"]

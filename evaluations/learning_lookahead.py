@@ -22,6 +22,8 @@ from .learning_lab import BATCH, ROUNDS, Sample, evaluation, inspect
 from .learning_schedule import Topic, compare, practice
 
 MISSING = frozenset({5, 13})
+ORIGINAL = (("reactive", 0), ("single", 1), ("beam", 8))
+RECOVERY = (("reactive", 0), ("beam", 8), ("adaptive", 8))
 
 
 @dataclass(frozen=True)
@@ -136,20 +138,28 @@ def plan(engine: EvolvingRepairs, dev: list[Sample], tried: set[Topic], budget: 
 
 
 def evaluate(seed: int, *, interrupted: bool) -> dict:
+    return _evaluate(seed, MISSING if interrupted else frozenset(), ORIGINAL)
+
+
+def _evaluate(seed: int, missing: frozenset[int], arms: tuple[tuple[str, int], ...]) -> dict:
     start = 100_000 + seed * 10_000
     initial, _ = fit(curriculum(seed + 1))
     dev = evaluation(start)
     gates = [evaluation(start + 100 * (i + 1)) for i in range(ROUNDS)]
     engines, histories = {"grammar_with_scope": None}, {"grammar_with_scope": []}
-    for name, width in (("reactive", 0), ("single", 1), ("beam", 8)):
+    for name, width in arms:
         agent, history = practice(initial, dev, gates, start + 1000, Random(seed), "reassign",
                                   planner=partial(plan, width=width) if width else None,
-                                  missing=MISSING if interrupted else frozenset())
+                                  missing=missing, recover_on_gap=name == "adaptive")
         if any(r.session.startswith("projection-") for r in agent.archive):
             raise RuntimeError("A simulated observation entered the measured policy")
         engines[name] = agent
         histories[name] = history
     final = evaluation(start + 2000, final=True)
+    ids = [s.probe.key for group in (dev, *gates, final) for s in group]
+    ids += [str(start + 1000 + i) for i in range(ROUNDS * BATCH)]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Split overlap")
     outcomes = {name: inspect(engine, final) for name, engine in engines.items()}
     scores = {}
     for name, values in outcomes.items():
@@ -162,33 +172,49 @@ def evaluate(seed: int, *, interrupted: bool) -> dict:
             "projected_steps": sum(r.get("simulated", 0) for r in history),
             "rejected_batches": sum(not r["accepted"] for r in history),
         }
-    paired = {name: compare(outcomes[name], outcomes["beam"]) for name in ("reactive", "single")}
-    return {"seed": seed, "scores": scores, "beam_against": paired, "history": histories}
+        if arms == RECOVERY:
+            scores[name]["diagnostics"] = sum(r["scans"] for r in history)
+    focus = arms[-1][0]
+    paired = {name: compare(outcomes[name], outcomes[focus]) for name, _ in arms[:-1]}
+    row = {"seed": seed, "scores": scores, focus + "_against": paired, "history": histories}
+    if arms == RECOVERY:
+        row["missing"] = sorted(missing)
+    return row
 
 
-def summarize(rows: list[dict]) -> dict:
+def summarize(rows: list[dict], comparison: str = "beam_against") -> dict:
     first = rows[0]
     totals = {name: {k: sum(row["scores"][name][k] for row in rows) for k in metrics}
               for name, metrics in first["scores"].items()}
     comparisons = {}
-    for name in first["beam_against"]:
-        values = [row["beam_against"][name] for row in rows]
+    for name in first[comparison]:
+        values = [row[comparison][name] for row in rows]
         comparisons[name] = {
             "wins": sum(pair["delta"] > 0 for pair in values),
             "ties": sum(pair["delta"] == 0 for pair in values),
             "losses": sum(pair["delta"] < 0 for pair in values),
             "gained": sum(pair["gained"] for pair in values), "lost": sum(pair["lost"] for pair in values),
         }
-    return {"totals": totals, "beam_against": comparisons,
+    return {"totals": totals, comparison: comparisons,
             "correct_by_seed": {name: [row["scores"][name]["correct"] for row in rows] for name in totals},
             "first_order": first}
 
 
-def experiment(start_seed: int, seeds: int) -> dict:
+def experiment(start_seed: int, seeds: int, *, recovery: bool = False) -> dict:
     if not 0 <= start_seed <= 9999 or not 1 <= seeds <= 128:
         raise ValueError("Choose a start seed in 0..9999 and 1..128 orders")
     report = {"scope": "synthetic_practice_lookahead", "model_calls": 0, "tool_calls": 0,
               "start_seed": start_seed, "seeds": seeds, "interrupted_slots": sorted(MISSING)}
+    if recovery:
+        report["scope"] = "synthetic_feedback_replanning"
+        orders = range(start_seed, start_seed + seeds)
+        random_gaps = {n: frozenset(Random(10000 + n).sample(range(1, ROUNDS * BATCH + 1), 2))
+                       for n in orders}
+        report["random_slots_by_seed"] = [sorted(random_gaps[n]) for n in orders]
+        for condition, fixed in (("complete", frozenset()), ("interrupted", MISSING), ("random", None)):
+            rows = [_evaluate(n, fixed if fixed is not None else random_gaps[n], RECOVERY) for n in orders]
+            report[condition] = summarize(rows, "adaptive_against")
+        return report
     for interrupted in (False, True):
         rows = [evaluate(n, interrupted=interrupted) for n in range(start_seed, start_seed + seeds)]
         report["interrupted" if interrupted else "complete"] = summarize(rows)
@@ -199,9 +225,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start-seed", type=int, default=0)
     parser.add_argument("--seeds", type=int, default=4)
+    parser.add_argument("--recovery", action="store_true",
+                        help="Compare replanning against both baselines with fixed and random gaps")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
-    result = json.dumps(experiment(args.start_seed, args.seeds), ensure_ascii=False, indent=2)
+    result = json.dumps(experiment(args.start_seed, args.seeds, recovery=args.recovery),
+                        ensure_ascii=False, indent=2)
     if args.output:
         with args.output.open("x", encoding="utf-8") as out:
             out.write(result + "\n")
