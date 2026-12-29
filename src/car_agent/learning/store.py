@@ -67,7 +67,8 @@ async def _load(conn, scope: tuple[str, str, str]) -> tuple[Policy, list[dict], 
             excluded += 1
         else:
             policy.observe(Choice(row["seq"], row["session_id"], data["signals"], data["picked"],
-                                  data["ticket"], data["version"], data["shown"], data.get("audit_from", 0)))
+                                  data["ticket"], data["version"], data["shown"], data.get("audit_from", 0),
+                                  data.get("change_from", 0)))
         recent.append({"seq": row["seq"], "task_id": row["task_id"], "domain": row["domain"],
                        "at": row["recorded_at"], "picked": data["picked"], "shown": data["shown"],
                        "excluded": skipped, "blind_match": policy.checks.get(row["seq"])})
@@ -191,6 +192,8 @@ class LearningStore:
             pending = policy.audit(features, task["session_id"])
             if pending:
                 offer["audit"] = _audit_ticket(task["id"], policy.active.seq, pending, profile["salt"])
+            if change := policy.change_from(features):
+                offer["change_from"] = change
             return offer
 
     async def record(self, task: dict, state: dict) -> dict | None:
@@ -232,6 +235,8 @@ class LearningStore:
                 return None
             data = {"picked": choice, "signals": features, "ticket": offer["ticket"],
                     "version": offer["version"], "shown": (offer.get("suggestion") or {}).get("index")}
+            if offer.get("change_from"):
+                data["change_from"] = offer["change_from"]
             if offer.get("audit") and not offer.get("suggestion"):
                 policy, _, _ = await _load(conn, scope)
                 pending = policy.audit(features, task["session_id"])

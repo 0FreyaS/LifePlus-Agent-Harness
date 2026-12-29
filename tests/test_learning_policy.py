@@ -12,7 +12,8 @@ def observe(policy, session="a", picked=2, *, features=None, stale=False):
     features = features or {"live": 2, "standard": 1}
     audit = policy.audit(features, session)
     policy.observe(Choice(seq, session, features, picked, token, policy.active.seq,
-                          (policy.hint(features) or {}).get("index"), audit[0] if audit and not stale else 0))
+                          (policy.hint(features) or {}).get("index"), audit[0] if audit and not stale else 0,
+                          policy.change_from(features) if not stale else 0))
 
 
 def promote(policy, features=None):
@@ -169,6 +170,60 @@ def test_only_relevant_unambiguous_signals_are_available():
     assert not signals("planning", music, {}, "", b"x")
     assert not signals("music", [{"name": "live remix"}, music[0]], {}, "", b"x")
     assert not signals("music", [{}, music[0]], {}, "", b"x")
+
+
+def shifted_policy(*, manual=False, protected=False):
+    policy = Policy()
+    if protected:
+        observe(policy, "unrelated", 1, features={"standard": 1, "remix": 2})
+    promote(policy)
+    observe(policy, "old-winner", 1, features={"live": 1, "remix": 2})
+    if manual:
+        policy.rollback(len(policy.archive) + 1, policy.active.seq)
+    else:
+        for user in ("miss-1", "miss-2"):
+            observe(policy, user, 2, features={"live": 1, "remix": 2})
+    assert not policy.active.rules
+    return policy
+
+
+def test_change_point_needs_fresh_unprompted_contrasts_and_two_new_holdouts():
+    policy = shifted_policy()
+    pair = {"live": 1, "remix": 2}
+    for name in ("a", "a", "old-winner", "b"):
+        observe(policy, name, features=pair)
+    observe(policy, "old-card", features=pair, stale=True)
+    observe(policy, "missing", features={"remix": 2})
+    assert policy.trial is None
+    observe(policy, "c", features=pair)
+    assert policy.trial.support == 3
+    observe(policy, "other", features={"remix": 2})
+    observe(policy, "a", features=pair)
+    observe(policy, "stale", features=pair, stale=True)
+    assert policy.trial.wins == 0
+    observe(policy, "d", features=pair)
+    observe(policy, "e", features=pair)
+    assert policy.active.rules == ("remix",)
+    assert policy.history[-1]["replaces"] == "现场版"
+
+
+@pytest.mark.parametrize("options", [{"manual": True}, {"protected": True}])
+def test_relearning_cannot_waive_unrelated_regressions_or_follow_manual_withdrawal(options):
+    policy = shifted_policy(**options)
+    for i in range(8):
+        observe(policy, f"new-{i}", 2, features={"live": 1, "remix": 2})
+    assert not policy.trial and not policy.active.rules
+
+
+def test_a_post_change_contradiction_vetoes_the_replacement():
+    policy = shifted_policy()
+    for i in range(3):
+        observe(policy, f"new-{i}", 2, features={"live": 1, "remix": 2})
+    assert policy.trial
+    observe(policy, "counter", 1, features={"live": 1, "remix": 2})
+    for i in range(20):
+        observe(policy, f"next-{i}", 2, features={"live": 1, "remix": 2})
+    assert not policy.trial and not policy.active.rules
 
 
 @pytest.mark.parametrize("missing", [None, "1", True, float("nan"), float("inf"), -1])

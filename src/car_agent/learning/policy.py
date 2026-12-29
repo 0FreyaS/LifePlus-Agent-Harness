@@ -16,6 +16,7 @@ MAX_RULES = 6
 MAX_TRIAL_CARDS = 12
 TRAIN_WINDOW = 16
 AUDIT_AFTER = 4
+CHANGE_SUPPORT = 3
 
 
 @dataclass(frozen=True)
@@ -28,6 +29,19 @@ class Choice:
     served_version: int = 0
     shown: int | None = None
     audit_from: int = 0
+    change_from: int = 0
+
+
+@dataclass(frozen=True)
+class ChangePoint:
+    """A measured withdrawal of one preference, never a general history reset."""
+    old: str
+    seq: int
+
+    def contrast(self, row: Choice, rule: str) -> bool:
+        return (row.seq > self.seq and row.change_from == self.seq and row.shown is None
+                and self.old in row.signals and row.signals[self.old] != row.picked
+                and row.signals.get(rule) == row.picked)
 
 
 @dataclass(frozen=True)
@@ -45,6 +59,7 @@ class Trial:
     support: int
     wins: int = 0
     cards: int = 0
+    change: ChangePoint | None = None
 
 
 def predict(rules: tuple[str, ...], signals: dict[str, int]) -> tuple[int, str]:
@@ -54,9 +69,19 @@ def predict(rules: tuple[str, ...], signals: dict[str, int]) -> tuple[int, str]:
     return 1, ""
 
 
-def regresses(previous: tuple[str, ...], proposed: tuple[str, ...], archive: list[Choice]) -> bool:
-    return any(predict(previous, row.signals)[0] == row.picked != predict(proposed, row.signals)[0]
-               for row in archive)
+def regresses(previous: tuple[str, ...], proposed: tuple[str, ...], archive: list[Choice],
+              change: ChangePoint | None = None) -> bool:
+    for row in archive:
+        before, incumbent = predict(previous, row.signals)
+        after, winner = predict(proposed, row.signals)
+        if before == row.picked != after:
+            # Only the old preference's historical advantage over this
+            # alternative may expire. Protect every other rule and choice.
+            if (change and row.seq < change.seq and not incumbent and winner not in previous
+                    and row.signals.get(change.old) == row.picked):
+                continue
+            return True
+    return False
 
 
 @dataclass
@@ -74,6 +99,11 @@ class Policy:
     uses: dict[str, int] = field(default_factory=dict)
     due: dict[str, int] = field(default_factory=dict)
     checks: dict[int, bool] = field(default_factory=dict)
+    changes: dict[str, ChangePoint] = field(default_factory=dict)
+
+    def change_from(self, signals: dict[str, int]) -> int:
+        """Stamp new cards at issue time. Older in-flight answers cannot start a shift."""
+        return max((point.seq for point in self.changes.values() if point.old in signals), default=0)
 
     @property
     def active(self) -> Version:
@@ -151,6 +181,10 @@ class Policy:
             if self.misses[rule] >= 2:
                 while rule in self.active.rules:
                     self.rollback(row.seq, self.active.seq, automatic=True)
+                # Only the rule responsible for the misses opens a comparison.
+                # Place identities are not comparable preference dimensions.
+                if not rule.startswith("poi/"):
+                    self.changes[rule.rpartition("/")[0]] = ChangePoint(rule, row.seq)
                 return
 
         if self.trial:
@@ -168,18 +202,21 @@ class Policy:
             if row.trial_token != trial.token or row.served_version != active.seq:
                 return
             trial.cards += 1
-            if row.session not in trial.sessions and candidate != current:
+            fresh_contrast = not trial.change or trial.change.contrast(row, trial.rule)
+            if row.session and row.session not in trial.sessions and candidate != current and fresh_contrast:
                 # A user can repeat a request within one conversation. That is
                 # one transfer observation, however many tasks it generates.
                 trial.sessions.add(row.session)
                 trial.wins += 1
                 if trial.wins >= VALIDATION_WINS:
-                    if regresses(active.rules, trial.rules, self.archive):
+                    if regresses(active.rules, trial.rules, self.archive, trial.change):
                         self._finish("rejected", row.seq, trial.rule, reason="regression", wins=trial.wins)
                         return
                     self.versions.append(Version(row.seq, trial.rules))
+                    self.changes.pop(trial.rule.rpartition("/")[0], None)
                     self._finish("promoted", row.seq, trial.rule, previous=active.seq,
-                                 wins=trial.wins, support=trial.support)
+                                 wins=trial.wins, support=trial.support,
+                                 replaces=label(trial.change.old) if trial.change else None)
                     return
             if trial.cards >= MAX_TRIAL_CARDS:
                 self._finish("rejected", row.seq, trial.rule, reason="insufficient_transfer", wins=trial.wins)
@@ -202,22 +239,38 @@ class Policy:
                     continue
                 if any(predict(proposed, c.signals)[0] != c.picked for c in changed):
                     continue
-                if regresses(active.rules, proposed, self.archive):
+                change = self.changes.get(rule.rpartition("/")[0])
+                if change and rule == change.old:
+                    change = None
+                if change and not change.contrast(row, rule):
+                    continue
+                support = len(changed)
+                if change:
+                    old_sessions = {c.session for c in self.archive if c.seq <= change.seq}
+                    support = len({c.session for c in changed if c.session and c.session not in old_sessions
+                                   and c.served_version == active.seq and change.contrast(c, rule)})
+                    if support < max(CHANGE_SUPPORT, self.required(rule)):
+                        continue
+                if regresses(active.rules, proposed, self.archive, change):
                     continue
                 # Bind the ticket to this lineage and its actual training observations.
                 identity = (active.seq, proposed, tuple(c.seq for c in changed))
+                if change:
+                    identity += (change,)
                 token = sha256(repr(identity).encode()).hexdigest()[:24]
                 # Validation must hold out all retained conversations, including
                 # those before the last policy change or outside the fit window.
-                self.trial = Trial(rule, proposed, token, {c.session for c in self.archive}, len(changed))
+                self.trial = Trial(rule, proposed, token, {c.session for c in self.archive}, support, change=change)
                 self.history.append({"event": "proposed", "seq": row.seq, "rule": label(rule),
-                                     "version": active.seq, "support": len(changed)})
+                                     "version": active.seq, "support": support,
+                                     "replaces": label(change.old) if change else None})
                 return
 
     def summary(self) -> dict:
         trial = self.trial
         pending = None if not trial else {
             "rule": label(trial.rule), "support": trial.support, "wins": trial.wins,
+            "replaces": label(trial.change.old) if trial.change else None,
             "required": VALIDATION_WINS, "cards": trial.cards, "limit": MAX_TRIAL_CARDS,
         }
         return {"version": self.active.seq, "rules": [label(rule) for rule in self.active.rules],
