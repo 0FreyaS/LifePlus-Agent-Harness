@@ -22,6 +22,17 @@ EDITS = {
 }
 PLACES = {"local_life", "navigation"}
 DEFER = "defer"
+_SAVE = re.compile("保存|存入|存到|存进|加入行程")
+_SUBSET = re.compile(
+    "选中|选的|挑的|点的|这[一首家条项]|那[一首家条项]|单个|单项|某一|其中|只|仅|摘要|简写|部分|第[一二三四五六七八九十0-9]"
+)
+_RECEIPTS = {
+    "weather": re.compile("天气|气象|预报"),
+    "route": re.compile("路线|路径|路书"),
+    "music": re.compile("歌曲|音乐|搜歌|首歌|歌单"),
+    "local_life": re.compile("商家|附近|餐厅|咖啡|影院|饭店|KTV", re.I),
+}
+_FULL_LIST = re.compile("(全部|所有|完整|整份|全部的|所有的|完整的)(?:搜索|查询|检索)?(?:结果|回执|列表|候选|商家|歌曲)")
 
 
 @dataclass(frozen=True)
@@ -65,23 +76,34 @@ class RepairSpace:
 
     def grounded(self, edit: str, request: str) -> bool:
         """The model's paraphrase alone cannot authorize a broader interpretation."""
-        if not isinstance(request, str) or not request or re.search("不要|不按|不用|别用|忽略|禁止|无需", request):
+        if (edit not in self.alternatives or not isinstance(request, str) or not request or
+                re.search("不要|不按|不用|别用|忽略|禁止|无需|取消|拒绝|排除", request)):
             return False
         if edit == "details":
-            save = re.search("保存|存入|存到|存进|加入行程", request)
-            subset = re.compile("选中|选的|挑的|这一|这首|这家|单个|单项|只存|仅保存|第[一二三四五六七八九十0-9]")
             plan = self.alternatives[edit]
-            return bool(save and not re.search("别|不|取消|删除|拒绝", request)
-                        and not subset.search(request)
-                        and not any(subset.search(task.query) for task in plan.tasks if task.domain == "planning"))
-        return len(self.alternatives) == 1 or _cue(request) == edit
+            # A full-receipt write needs positive evidence for one source.
+            # Multi-source saves, selected subsets and uncertain requests use
+            # the ordinary planner retry and still require approval.
+            if (len(plan.tasks) != 2 or not _SAVE.search(request) or re.search("别|不|删除", request)
+                    or _SUBSET.search(request) or any(_SUBSET.search(t.query) for t in plan.tasks)):
+                return False
+            kind = "route" if self.fault.path == "route" else self.fault.source
+            mentions = {key for key, pattern in _RECEIPTS.items() if pattern.search(request)}
+            if mentions != {kind}:
+                return False
+            if kind in {"music", "local_life"}:
+                return bool(_FULL_LIST.search(request))
+            return bool(re.search("结果|回执|报告|天气预报|完整路线|路线方案", request))
+        if edit == "id":
+            return bool(re.search("详情|详细信息|详细资料", request))
+        return _cue(request) == edit
 
 
 def _choices(fault: Fault, query: str) -> tuple[str, ...]:
     source, target, field, path = fault.source, fault.consumer, fault.field, fault.path
     if target == "planning":
         if (field not in {"result", "content", "route", "weather_result"} or
-                not re.search(r"保存|存入|存到|存进|加入行程", query) or
+                not _SAVE.search(query) or
                 re.search(r"别|不|无需|不要|取消|提醒|删除|拒绝", query)):
             return ()
         if ((path == "route" and source in PLACES and field in {"content", "route", "result"})

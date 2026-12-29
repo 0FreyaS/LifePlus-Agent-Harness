@@ -82,6 +82,29 @@ def test_a_model_paraphrase_cannot_expand_the_scope_of_the_original_request():
     assert not coords.grounded("location", "查附近商家，再导航")
 
 
+def test_a_sole_syntactic_alternative_is_not_evidence_of_user_intent():
+    point = repair_space(draft(path="selected.coordinates"))
+    assert point.grounded("location", "先找家咖啡店，再按经纬度导航")
+    for request in ("搜咖啡店后按店名导航", "先搜店再导航", "用坐标还是名称都行"):
+        assert not point.grounded("location", request)
+    detail = repair_space(draft("local_life", "poi_id", "selected.poi_id", cue="查看商家详情"))
+    assert detail.grounded("id", "找家咖啡店，看看我选的店的详情")
+    assert not detail.grounded("id", "找附近的咖啡店，然后查天气")
+    save = repair_space(draft("planning", "content", "result", "music", "保存全部检索结果"))
+    assert save.grounded("details", "找几首歌，将完整的搜索结果保存到行程")
+    for request in ("搜歌，把那首保存到行程", "把我点的歌存到行程", "搜几首歌，保存到行程",
+                    "搜歌保存结果中的某一首", "请保存摘要", "查天气，保存天气完整结果"):
+        assert not save.grounded("details", request)
+
+
+def test_repair_cannot_enlarge_an_unrelated_goal_in_a_compound_request():
+    weather = repair_space(draft("planning", "content", "result", "weather", "保存天气结果"))
+    assert weather.grounded("details", "查杭州天气，然后将结果保存到行程")
+    for request in ("查路线，保存完整路线", "看下天气，搜歌后保存所有歌曲",
+                    "查气温，只保存最高温度", "只把天气的日期保存到行程"):
+        assert not weather.grounded("details", request)
+
+
 def test_rejection_refines_a_rule_and_changes_the_next_search_strategy():
     learner, fixed = EvolvingRepairs(), EvolvingRepairs(adaptive=False)
     for agent in (learner, fixed):
