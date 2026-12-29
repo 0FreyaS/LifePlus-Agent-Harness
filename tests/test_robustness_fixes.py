@@ -70,6 +70,29 @@ async def test_runtime_checks_selected_shape_existence_and_receiver_type():
         await bind({"items": []}, "s.selected", "details")
 
 
+@pytest.mark.parametrize("answer", [None, True, "1", 1.5, 0, -1, 3])
+def test_multiple_alternatives_need_an_actual_selection_to_feed_a_dependency(answer):
+    from car_agent.bindings import resolve_binding
+
+    state = {"tool_result": {"items": [{"name": "甲"}, {"name": "乙"}]},
+             "slots": {"selection": answer} if answer is not None else {}}
+    with pytest.raises(ValueError, match="有效绑定证据"):
+        resolve_binding(state, "destination", "s.selected.name")
+    assert resolve_binding(state, "destination", "s.result.items.1.name") == "乙"
+
+
+def test_single_evidence_is_available_without_auto_picking_a_list_or_invalid_coordinates():
+    from car_agent.bindings import resolve_binding
+
+    receipt = {"items": [{"name": "西湖", "location": "999,31"}]}
+    assert resolve_binding({"tool_result": receipt}, "destination", "s.selected.name") == "西湖"
+    with pytest.raises(ValueError, match="有效坐标"):
+        resolve_binding({"tool_result": receipt}, "destination", "s.selected.location")
+    for bad in ({"error": "unknown"}, {"ok": False}, {"simulated": True}):
+        with pytest.raises(ValueError, match="可信证据"):
+            resolve_binding({"mode": "live", "tool_result": {**receipt, **bad}}, "destination", "s.selected.name")
+
+
 def test_event_prompt_distinguishes_unique_cancel_and_quoted_language():
     prompt = event_messages("测试", [], [])[0]["content"]
     assert "应cancel该唯一task_id" in prompt
