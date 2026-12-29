@@ -134,7 +134,11 @@ function ChatPage({ onTask, health }: { onTask: () => void; health: Health | nul
       setEvents(current => current.some(item => item.event_id === event.event_id) ? current : [...current, event])
       setStreamed(current => applyReplyEvent(current, event))
       if (event.type === 'group.updated') {
-        updateRoot(rootId, { status: event.status, children: event.children })
+        if (event.children?.some((child: Task) => child.status === 'waiting_user')) {
+          void refreshHistory().catch(() => undefined)
+        } else {
+          updateRoot(rootId, { status: event.status, children: event.children })
+        }
       }
       if (event.type.startsWith('task.')) {
         const status = taskEventStatus(event.type)

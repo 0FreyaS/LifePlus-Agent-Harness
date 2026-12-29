@@ -47,6 +47,12 @@ def task_view(row: dict) -> dict:
     return item
 
 
+def _child_progress(row: dict) -> dict:
+    """Group events describe progress. The current interrupt is obtained from the task API."""
+    return {key: row.get(key) for key in ("id", "parent_task_id", "session_id", "query", "mode",
+            "status", "domain", "answer", "created_at", "updated_at", "last_seq", "plan_json")}
+
+
 class TaskCoordinator:
     def __init__(self, app: Any, run_task: Callable[..., Awaitable]):
         self.app = app
@@ -230,7 +236,7 @@ class TaskCoordinator:
             await self.db.execute("UPDATE tasks SET status=?,answer=?,updated_at=? WHERE id=?",
                                   (status, answer, datetime.now(timezone.utc).isoformat(), parent_id))
             await self.db.publish(parent_id, "group.updated", {
-                "status": status, "children": [task_view(row) for row in rows],
+                "status": status, "children": [_child_progress(row) for row in rows],
                 "completed": statuses.count("completed"), "total": len(rows),
             })
             if status in TERMINAL:

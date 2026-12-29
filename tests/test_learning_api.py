@@ -247,6 +247,11 @@ async def test_child_selection_and_parent_review_share_the_same_scope(client):
     await enable(client)
     group = await offer(client, await session(client), "查无锡天气，同时搜索歌曲《晚霞》")
     child = next(item for item in group["children"] if item["domain"] == "music")
+    trace = (await client.get(f"/api/tasks/{group['id']}/trace")).json()
+    updates = [item for item in trace if item["type"] == "group.updated"]
+    assert updates and all("interrupt" not in c and "interrupt_json" not in c
+                           for update in updates for c in update["children"])
+    assert child["interrupt"]["learning"]
     await choose(client, child)
     await wait(client, group["id"], "completed")
     report = await profile(client)
