@@ -10,10 +10,11 @@ from ..freshness import utcnow
 from ..persistence import Database
 from .evolution import Episode, EvolvingRepairs
 from .policy import MAX_HISTORY
-from .repairs import Fault, RepairSpace, repair_space
+from .repairs import DEFER, Fault, RepairSpace, repair_space
 from .store import RETENTION_DAYS, _cutoff
 
 LOG = logging.getLogger(__name__)
+AUDIT_AFTER = 4
 
 # A correction is only a *candidate* at parse time. Join the actual outcome on
 # every read so a failed operation, withdrawn approval or review can't teach it.
@@ -55,6 +56,7 @@ async def _rebuild(conn, scope):
         groups.setdefault(row["seq"], []).append(row)
     engine = EvolvingRepairs()
     counts = {"applied": 0, "excluded": 0, "pending": 0, "verified_applications": 0}
+    consecutive: dict[int, int] = {}
     recent = []
     for seq, children in groups.items():
         root = children[0]
@@ -69,6 +71,7 @@ async def _rebuild(conn, scope):
         state = "excluded"
         if applied:
             counts["applied"] += 1
+            consecutive[applied] = consecutive.get(applied, 0) + 1
             if bad or (root["status"] in {"failed", "partial"} and
                        any(child["child_status"] == "failed" for child in children)):
                 engine.retire(seq, applied, "bad_case" if bad else "execution_failed")
@@ -77,16 +80,20 @@ async def _rebuild(conn, scope):
             counts["verified_applications"] += 1
             state = "applied"
         elif proven:
-            engine.observe(Episode(seq, root["session_id"], Fault(**data["fault"]),
-                                   data["edit"], data["ticket"]))
-            state = "verified_pair"
+            fault = Fault(**data["fault"])
+            hit = engine.lookup(fault)
+            if hit:
+                consecutive[hit[0]] = 0
+            engine.observe(Episode(seq, root["session_id"], fault, data["edit"], data["ticket"]))
+            state = "counterexample" if data["edit"] == DEFER else "verified_pair"
         elif not bad and root["status"] in {"running", "waiting_user", "queued", "blocked"}:
             counts["pending"] += 1
             state = "pending"
         else:
             counts["excluded"] += 1
         recent.append({"seq": seq, "task_id": root["task_id"], "state": state, "edit": data["edit"]})
-    return engine, {**counts, "recent": recent[-10:][::-1]}
+    return engine, {**counts, "recent": recent[-10:][::-1], "audit_after": AUDIT_AFTER,
+                    "due": [v for v, _ in engine.skills if consecutive.get(v, 0) >= AUDIT_AFTER]}
 
 
 async def _append(conn, scope, task_id, data):
@@ -179,7 +186,7 @@ class RecoveryAttempt:
     async def _stage(self, conn, edit, applied):
         return await _append(conn, self.scope, self.task_id, {
             "fault": asdict(self.space.fault), "edit": edit, "ticket": self.ticket,
-            "applied": applied, "goals": len(self.space.alternatives[edit].tasks),
+            "applied": applied, "goals": len(next(iter(self.space.alternatives.values())).tasks),
         })
 
     async def invalid(self, raw):
@@ -193,10 +200,12 @@ class RecoveryAttempt:
                 if not self.space:
                     return None
                 self.since = profile["enabled_since"]
-                engine, _ = await _rebuild(conn, self.scope)
+                engine, stats = await _rebuild(conn, self.scope)
                 self.ticket = engine.ticket(self.space.fault)
                 hit = engine.lookup(self.space.fault)
-                if not hit or profile["state"] != "assist":
+                # Periodic unaided retries check for drift. This reuses the normal
+                # retry budget and never rewards the optimizer with its own output.
+                if not hit or profile["state"] != "assist" or hit[0] in stats["due"]:
                     return None
                 version, rule = hit
                 plan = self.space.supported(rule.edit)
@@ -215,7 +224,7 @@ class RecoveryAttempt:
             return
         try:
             edit = self.space.match_retry(plan)
-            if not edit or not self.space.supported(edit):
+            if not edit or (edit != DEFER and not self.space.supported(edit)):
                 return
             async with self.db.transaction(write=True) as conn:
                 profile = await self._eligible(conn)

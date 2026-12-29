@@ -19,6 +19,7 @@ class Transport:
     def __init__(self):
         self.attempts, self.writes = 0, 0
         self.valid_first = self.different = self.fail_write = self.bad_both = False
+        self.contradiction = False
         self.city = "杭州"
         self.messages = []
 
@@ -38,6 +39,8 @@ class Transport:
                          "depends_on": ["w"], "bind_slots": {key: "w.result"}}]}
                     if retry and model.different:
                         draft["tasks"][0]["query"] += "，改查明天"
+                    if retry and model.contradiction:
+                        draft["tasks"][1]["bind_slots"]["details"] = "w.slots"
                     raw = AIMessage(content=json.dumps(draft))
                     try:
                         return {"raw": raw, "parsed": schema.model_validate(draft), "parsing_error": None}
@@ -230,6 +233,40 @@ async def test_a_pending_approval_cannot_create_experience_across_a_consent_chan
     await enable(client, "assist")
     await confirm(harness, task)
     assert not (await state(client))["recent"]
+
+
+async def test_assist_periodically_withholds_a_skill_and_retires_it_on_independent_contradiction(harness):
+    client, transport = harness
+    await learn(harness)
+    await enable(client, "assist")
+    for _ in range(4):
+        await confirm(harness, await request(harness))
+    before = await state(client)
+    assert before["due"] == [4] and before["verified_pairs"] == 4
+    assert transport.attempts == 8 + 4
+    transport.contradiction = True
+    task = await request(harness)
+    assert transport.attempts == 14 and transport.writes == 8
+    await confirm(harness, task)
+    after = await state(client)
+    assert after["verified_pairs"] == 4 and after["counterexamples"] == 1
+    assert not after["skills"] and after["changes"][0]["reason"] == "counterexample"
+    assert not after["due"]
+
+
+async def test_a_verified_alternative_binding_can_only_veto_a_candidate(harness):
+    client, transport = harness
+    await enable(client)
+    for _ in range(2):
+        await confirm(harness, await request(harness))
+    assert (await state(client))["trials"]
+    transport.contradiction = True
+    for _ in range(4):
+        await confirm(harness, await request(harness))
+    report = await state(client)
+    assert not report["skills"] and not report["trials"]
+    assert report["verified_pairs"] == 2 and report["counterexamples"] == 4
+    assert report["changes"][0]["reason"] == "counterexample"
 
 
 async def test_failed_learned_edit_is_retracted_and_store_failures_fall_back(harness, monkeypatch):

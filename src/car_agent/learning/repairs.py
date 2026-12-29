@@ -21,6 +21,7 @@ EDITS = {
     "location": "读取选中地点的坐标",
 }
 PLACES = {"local_life", "navigation"}
+DEFER = "defer"
 
 
 @dataclass(frozen=True)
@@ -46,6 +47,12 @@ class RepairSpace:
         for edit, plan in self.alternatives.items():
             if recovered == plan:
                 return edit
+        # A *different* binding on the same goals/edges is evidence against
+        # automatic repair. It can veto an edit but never teach a new action.
+        exclude = {"tasks": {"__all__": {"bind_slots"}}}
+        reference = next(iter(self.alternatives.values()))
+        if recovered.model_dump(exclude=exclude) == reference.model_dump(exclude=exclude):
+            return DEFER
         return None
 
     def supported(self, edit: str) -> GoalPlan | None:

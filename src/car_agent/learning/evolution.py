@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from hashlib import sha256
 
-from .repairs import EDITS, Fault
+from .repairs import DEFER, EDITS, Fault
 
 GUARDS = ("shape", "cue", "source", "source_cue")
 MIN_CASES = 2
@@ -108,7 +108,8 @@ class EvolvingRepairs:
         return False
 
     def observe(self, row: Episode) -> None:
-        if row.edit not in EDITS or not row.session or (self.archive and row.seq <= self.archive[-1].seq):
+        if ((row.edit not in EDITS and row.edit != DEFER) or not row.session
+                or (self.archive and row.seq <= self.archive[-1].seq)):
             raise ValueError("Expected ordered, independently verified recovery episodes")
         self.archive.append(row)
         existing = self.lookup(row.fault)
@@ -163,7 +164,8 @@ class EvolvingRepairs:
         # becomes training evidence for a more specific child, never its test.
         candidates: dict[Rule, list[Episode]] = {}
         uncovered = [row for row in self.archive
-                     if row.fault.shape == shape and row.seq > self.floors.get(shape, 0) and not self.lookup(row.fault)]
+                     if row.edit != DEFER and row.fault.shape == shape and row.seq > self.floors.get(shape, 0)
+                     and not self.lookup(row.fault)]
         for row in uncovered:
             for guard in GUARDS:
                 rule = Rule.induce(row.fault, row.edit, guard)
@@ -193,7 +195,8 @@ class EvolvingRepairs:
                   credit=self.credit.copy())
 
     def summary(self) -> dict:
-        return {"version": self.version, "verified_pairs": len(self.archive),
+        vetoes = sum(row.edit == DEFER for row in self.archive)
+        return {"version": self.version, "verified_pairs": len(self.archive) - vetoes, "counterexamples": vetoes,
                 "skills": [{"version": v, **rule.describe()} for v, rule in self.skills],
                 "credit": self.credit.copy(), "changes": self.changes[-16:][::-1],
                 "trials": [{**trial.rule.describe(), "wins": trial.wins, "required": MIN_WINS,
