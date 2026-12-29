@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check, ChevronRight, Coffee, History, ListChecks, MapPin, Music2, Pause, Play, RefreshCw, RotateCcw, ShieldCheck, Sprout, Trash2 } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from './api'
-import { describeChange, domains, modes, type Domain, type Mode, type Profile } from './learning'
+import { describeChange, describeChoice, domains, modes, type Domain, type Mode, type Profile } from './learning'
 import Practice from './Practice'
 import './LearningPage.css'
 
@@ -13,7 +13,8 @@ const modeOptions = Object.keys(modes) as Mode[]
 function PolicyView({ profile, domain, onRollback, busy }: {
   profile: Profile; domain: Domain; onRollback: () => void; busy: boolean
 }) {
-  const { version, trial, rules, samples, shown, matched, excluded } = profile.domains[domain]
+  const { version, trial, rules, samples, shown, matched, excluded, audit } = profile.domains[domain]
+  const checking = profile.enabled && audit.due.length > 0
   const latest = profile.domains[domain].history[0]
   const retry = latest && ['rollback', 'reverted', 'rejected'].includes(latest.event)
   const current = !profile.enabled ? -1 : trial ? 2 : version ? 3 : samples && !retry ? 1 : 0
@@ -23,33 +24,36 @@ function PolicyView({ profile, domain, onRollback, busy }: {
       {version > 0 && <button className="learn-text" disabled={busy} onClick={onRollback}><RotateCcw size={14} />回退 v{version}</button>}
     </div>
     <ol className="learn-flow" aria-label="学习流程">
-      {['收集选择', '提出规则', '跨会话验证', '显示推荐'].map((label, index) =>
+      {['收集选择', '提出规则', '跨会话验证', checking ? '无提示复查' : '显示推荐'].map((label, index) =>
         <li key={label} className={current >= index ? 'passed' : ''} aria-current={index === current ? 'step' : undefined}>
           <span>{current > index ? <Check size={15} /> : index + 1}</span>{label}
         </li>)}
     </ol>
     <div className="learn-state" aria-live="polite">
+      {checking && <><h3>无提示复查 · v{version}</h3>
+        <p>有 {audit.due.length} 条规则等待复查。匹配时暂时隐藏推荐，只用新会话的选择核对预测。连续两次偏离会自动回退。</p></>}
       {trial ? <>
         <h3>验证中 · {trial.rule}</h3>
         <p>{trial.support} 次选择支持这条规则。已在 {trial.wins} / {trial.required} 个新会话中优于原策略。</p>
         <progress aria-label="验证通过的新会话" value={trial.wins} max={trial.required} />
         <small>静默验证期间隐藏新规则，已观察 {trial.cards} / {trial.limit} 次选择。</small>
-      </> : rules.length ? <h3>{profile.enabled ? '推荐依据' : '已保存的规则'} · v{version}</h3> :
+      </> : rules.length ? !checking && <h3>{profile.enabled ? '推荐依据' : '已保存的规则'} · v{version}</h3> :
         <><h3>{!profile.enabled ? '学习尚未开启' : latest?.event === 'reverted' ? '已自动撤回偏好' :
           samples ? '正在寻找稳定偏好' : '从第一次选择开始'}</h3>
           <p>{retry ? '再次提出「' + latest.rule + '」至少需要 ' + latest.next_support + ' 次新选择支持。' :
             '当相同特征能纠正至少 ' + profile.min_support + ' 次默认预测，系统会提出规则。'}
             随后还要在 {profile.validation_wins} 个新会话中通过验证。</p>
         </>}
-      {rules.length > 0 && <>
+      {rules.length > 0 && !checking && <>
         <div className="learn-rules">{rules.map((rule, i) => <span key={i}>{i + 1} · {rule}</span>)}</div>
-        <p>按顺序匹配第一条适用规则。同一规则连续两次与实际选择不符时，自动回退。</p>
+        <p>每条规则提示 {audit.after} 次后，暂时隐藏推荐进行复查。连续两次偏离选择时自动回退。</p>
       </>}
       <small>初始预测取候选首项，仅作内部比较。推荐保留原顺序，最终由你选择。</small>
     </div>
-    <dl className="learn-stats">
+    <dl className="learn-stats learn-choice-stats">
       <div><dt>有效选择</dt><dd>{samples}</dd></div>
-      <div><dt>推荐一致</dt><dd title="已有推荐且任务完成的选择中，与推荐相同的次数">{shown ? matched + ' / ' + shown : '—'}</dd></div>
+      <div><dt>有提示一致</dt><dd title="推荐与选择一致的次数 / 已完成的推荐次数">{shown ? matched + ' / ' + shown : '—'}</dd></div>
+      <div><dt>无提示一致</dt><dd title="复查一致次数 / 有效复查次数">{audit.checked ? audit.matched + ' / ' + audit.checked : '—'}</dd></div>
       <div><dt>已排除</dt><dd>{excluded}</dd></div>
     </dl>
   </section>
@@ -74,8 +78,8 @@ function Journal({ profile, domain }: { profile: Profile; domain: Domain }) {
           <span>{domains[row.domain]} · 选了第 {row.picked} 项
             <small>{new Date(row.at).toLocaleString('zh-CN', { hour12: false })}</small>
           </span>
-          <span className={row.excluded ? 'learn-amber' : ''}>
-            {row.excluded ? '已排除' : row.shown ? '推荐第 ' + row.shown + ' 项' : '未推荐'}
+          <span className={row.excluded || row.blind_match === false ? 'learn-amber' : ''}>
+            {describeChoice(row)}
           </span><ArrowUpRight size={14} />
         </Link>) : <p>有选择记录后，点进对应的执行详情即可复盘。将任务标成 Bad Case 可以排除这条记录。</p>}
     </section>

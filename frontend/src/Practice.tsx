@@ -95,7 +95,7 @@ export default function Practice({ domain, samples, version, onTask, onResult }:
     <div className="learn-row">
       <h2><FlaskConical size={17} />试一轮</h2><span className="learn-chip">模拟工具</span>
     </div>
-    <p>每轮创建一个独立演示会话，选择会计入演示学习。{examples[domain]}</p>
+    <p>每轮创建一个独立演示会话，选择会计入演示学习。{samples === 0 ? examples[domain] : '请按现在的偏好选择。'}</p>
     <div className="learn-prompt" aria-live="polite">
       {task?.status === 'completed' ? <><Check size={16} />{task.answer}</> : task?.query || query}
     </div>

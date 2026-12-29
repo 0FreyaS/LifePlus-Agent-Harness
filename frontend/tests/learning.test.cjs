@@ -10,6 +10,15 @@ const generated = { exports: {} }
 new Function('module', 'exports', compiled.outputText)(generated, generated.exports)
 const { candidateDetail, describeChange, hintFor, isDemoSelection, demoQuery } = generated.exports
 
+test('unprompted checks stay distinct from early examples, exposed choices and excluded observations', () => {
+  const { describeChoice } = generated.exports
+  assert.equal(describeChoice({ blind_match: null }), '未推荐')
+  assert.equal(describeChoice({ shown: 3 }), '推荐第 3 项')
+  assert.equal(describeChoice({ blind_match: false }), '无提示 · 偏离')
+  assert.equal(describeChoice({ blind_match: true }), '无提示 · 一致')
+  assert.equal(describeChoice({ excluded: true, blind_match: true }), '已排除')
+})
+
 const suggestion = { index: 2, reason: '现场版', version: 7 }
 const card = { kind: 'selection', candidates: [{ name: '原版' }, { name: '现场版' }], domain: 'music',
   learning: { version: 7, suggestion } }
