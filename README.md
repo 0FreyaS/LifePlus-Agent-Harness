@@ -1,6 +1,6 @@
 # LifePlus
 
-**生活健康与出行服务智能体：支持多轮对话、并行任务、信息澄清与可视化执行链路。使用Langfuse辅助测评**
+**一个能从用户选择和规划失败中学习的生活服务智能体。支持多轮对话、并行任务、人工确认和执行回放。**
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/Workflow-LangGraph-1C3C3C)
@@ -9,6 +9,14 @@
 ![Docker](https://img.shields.io/badge/Deploy-Docker-2496ED?logo=docker&logoColor=white)
 
 基于 **LangGraph + Agent Harness + MCP** 构建，将用户需求转为可执行任务，通过真实模型与工具完成天气查询、地点检索、路线规划、音乐检索和日常对话，并在前端展示执行进度与结果。
+
+## 一条反例能改变下一次规划吗？
+
+当用户要求按店名导航，规划器却传入了整个地点对象，改成名称和改成坐标都能通过类型检查。LifePlus 从独立重试和工具回执中提取修复规则，再用新会话比较哪些条件更可靠。一次反例可以改变下一种错误的修复提案顺序。
+
+打开 **学习中心 → 规划修复 → 实验回放**，排除或采纳第 3 轮反例，再看第 7 轮。23 轮合成回放中，两种设置面对相同的 49 个新任务，在其中 15 个可修复任务上分别修复 7 和 9 个。这个实验只验证策略行为。真实模型的错误频率、准确率和费用另计。
+
+[无需 API Key 的本地试用](docs/learning.md#本地试用) · [策略级 RSI 的实现和边界](docs/learning.md) · [逐条对照与 32 种顺序](evaluations/learning/04-paired-feedback.json)
 
 
 ## 核心功能
@@ -25,6 +33,8 @@
 | Langfuse 评测与追踪 | 记录 Agent Trace、模型 Generation、Token/延迟、Guardrail 与 MCP Tool 证据，支持后续 Dataset、Experiment 和 Evaluator 评测 |
 | 工具执行治理 | 本域工具与参数契约、权限校验、并发限制、超时预算、有限重试及 Dead Letter |
 | 规划契约与修复 | 校验目标、依赖、绑定接收字段和证据路径；结构化输出失败最多一次修复，提供脱敏字段诊断 |
+| 自主学习与反馈 | 从完成的选择中学习偏好，跨会话静默验证，保留候选顺序，偏好变化时自动撤回 |
+| 规划修复与 RSI | 学习单字段修复及提案条件，支持只观察、辅助修复、定期独立复查和按版本回退。两项学习默认关闭 |
 
 当前接入 **11 个 MCP 工具、7 个领域**。音乐检索不代表播放，路线规划不代表启动设备导航；健康内容仅供一般生活参考，不提供诊断。
 

@@ -1,5 +1,9 @@
 # LifePlus 评测集 v1
 
+## 自主学习实验
+
+[学习实验说明与边界](../docs/learning.md) · [最新合成回放](learning/04-paired-feedback.json)。使用 `python -m evaluations.learning_replay --orders 32 --output /tmp/lifeplus-NEW.json` 离线复算。含同一条反馈的消融、固定与自适应提案顺序、纯语法以及范围挑战。文件必须为新路径。这部分不请求在线模型，不进入历史 DeepSeek 总报告。
+
 ## 当前唯一汇总入口（2026-10-30）
 
 [测试总文档](../测试回报/测试总文档.md) · [测试数据集及逐文件说明](../测试回报/测试数据集/README.md)。以DeepSeek Flash关闭思考为基准，领域、槽位、工具、规划、澄清、完整任务、容错与工程回归统一列出；实测与待测分开。下文保留旧评测方法和复现背景，不将旧版本成绩迁移为当前模型指标。
