@@ -8,6 +8,8 @@
 - [容量与迁移](learning/07-packed-rehearsal.json)使用 `python -m evaluations.learning_openai --rounds 32`。默认使用合成教师，无供应商调用。每轮前 39 题教学，再对 15 题分别发出带故障草稿和无草稿请求。两种测试都冻结学习。旧版[混合实验](learning/06-mixed-rehearsal.json)保留原样。
 - [推荐影响与偏好变化](../docs/preference-study.md)使用 `python -m evaluations.learning_preferences`，复算 12 种模拟条件，含无提示对照及副作用。
 
+- [自主选题实验](../docs/practice-lab.md)按漏修定位可练题型，比较固定标签预算下的策略。可单独导出合成教学轨迹。性能对照仅测内存策略重建。
+
 ### 可选的独立规划模型测量
 
 只向 OpenAI Responses API 发送生成的两步请求与规划提示。不会加载用户数据库、历史对话或 DeepSeek 凭据。默认模型为 [GPT-5.6 Luna](https://developers.openai.com/api/docs/models/gpt-5.6-luna)。`--paired` 额外在 [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) 上执行相同请求，各自学习，独立记账。每轮每个模型最多 69 次请求。开始前核对[标准单价](https://developers.openai.com/api/docs/pricing)、[缓存计费](https://developers.openai.com/api/docs/guides/prompt-caching)及 `openai_meter.py` 中的费率。以下示例会产生费用。
