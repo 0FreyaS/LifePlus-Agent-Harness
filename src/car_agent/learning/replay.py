@@ -137,17 +137,18 @@ def fit(examples: list[Example], adaptive=True) -> tuple[EvolvingRepairs, list[d
         if not space:
             raise ValueError(f"No observed planner fault in {example.case}")
         # Freeze before accessing the independent retry.
-        ticket = engine.trial.ticket if engine.trial else ""
+        ticket = engine.ticket(space.fault)
         recovered = example.teacher()
         edit = space.match_retry(recovered)
         if not edit or not space.supported(edit) or not example.checks(recovered):
             raise ValueError(f"Recovery did not pass host verification in {example.case}")
         before = len(engine.changes)
         engine.observe(Episode(index, example.case, space.fault, edit, ticket))
+        trial = engine.trials.get(space.fault.shape)
         timeline.append({"case": example.case, "edit": edit, "shape": space.fault.shape,
                          "version": engine.version, "credit": engine.credit.copy(),
                          "changes": engine.changes[before:],
-                         "probe_wins": engine.trial.wins if engine.trial else None})
+                         "probe_wins": trial.wins if trial else None})
     return engine, timeline
 
 

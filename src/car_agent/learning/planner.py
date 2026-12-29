@@ -194,7 +194,7 @@ class RecoveryAttempt:
                     return None
                 self.since = profile["enabled_since"]
                 engine, _ = await _rebuild(conn, self.scope)
-                self.ticket = engine.trial.ticket if engine.trial else ""
+                self.ticket = engine.ticket(self.space.fault)
                 hit = engine.lookup(self.space.fault)
                 if not hit or profile["state"] != "assist":
                     return None

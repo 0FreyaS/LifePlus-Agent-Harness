@@ -66,7 +66,7 @@ class EvolvingRepairs:
     adaptive: bool = True
     skills: list[tuple[int, Rule]] = field(default_factory=list)
     archive: list[Episode] = field(default_factory=list)
-    trial: Trial | None = None
+    trials: dict[str, Trial] = field(default_factory=dict)
     credit: dict[str, int] = field(default_factory=lambda: dict.fromkeys(GUARDS, 0))
     changes: list[dict] = field(default_factory=list)
     # After retirement only independent new support can reintroduce that shape.
@@ -78,6 +78,10 @@ class EvolvingRepairs:
 
     def lookup(self, fault: Fault) -> tuple[int, Rule] | None:
         return next((item for item in self.skills if item[1].matches(fault)), None)
+
+    def ticket(self, fault: Fault) -> str:
+        trial = self.trials.get(fault.shape)
+        return trial.ticket if trial else ""
 
     def _score(self, rule: Rule, delta: int):
         if self.adaptive:
@@ -91,7 +95,7 @@ class EvolvingRepairs:
         """Remove a version and any descendants evaluated against it."""
         if not skill or not any(identifier == skill for identifier, _ in self.skills):
             return False
-        self.trial = None
+        self.trials.clear()
         while self.skills:
             previous, rule = self.skills.pop()
             self.floors[rule.shape] = seq
@@ -111,7 +115,9 @@ class EvolvingRepairs:
         if existing and existing[1].edit != row.edit:
             self.retire(row.seq, existing[0], "counterexample")
             return
-        trial = self.trial
+        # Different fault shapes cannot edit the same binding. Each has its own
+        # frozen comparison so a rare fault never monopolizes the next probes.
+        trial = self.trials.get(row.fault.shape)
         if trial:
             eligible = row.ticket == trial.ticket and row.session not in trial.excluded
             # Contradictions always veto a proposed generalization. In-flight
@@ -132,7 +138,7 @@ class EvolvingRepairs:
                 if not contradicts:
                     self._score(trial.rule, -1)
                     self.floors[trial.rule.shape] = row.seq
-                self.trial = None
+                del self.trials[row.fault.shape]
             elif trial.wins >= MIN_WINS:
                 # Do not accept a mutation which contradicts any verified
                 # example, including those observed with a stale ticket.
@@ -143,19 +149,21 @@ class EvolvingRepairs:
                     self.skills.append((row.seq, trial.rule))
                     self._log(row.seq, "promoted", trial.rule, parent=parent, wins=trial.wins,
                               support=trial.support)
-                self.trial = None
+                del self.trials[row.fault.shape]
+                if len(self.skills) == MAX_SKILLS:
+                    self.trials.clear()
             else:
                 return
-        self._propose(row.seq)
+        self._propose(row.seq, row.fault.shape)
 
-    def _propose(self, seq: int):
-        if len(self.skills) >= MAX_SKILLS:
+    def _propose(self, seq: int, shape: str):
+        if len(self.skills) >= MAX_SKILLS or len(self.trials) >= MAX_SKILLS:
             return
         # Synthesize guards from failure/correction pairs. A counterexample
         # becomes training evidence for a more specific child, never its test.
         candidates: dict[Rule, list[Episode]] = {}
         uncovered = [row for row in self.archive
-                     if row.seq > self.floors.get(row.fault.shape, 0) and not self.lookup(row.fault)]
+                     if row.fault.shape == shape and row.seq > self.floors.get(shape, 0) and not self.lookup(row.fault)]
         for row in uncovered:
             for guard in GUARDS:
                 rule = Rule.induce(row.fault, row.edit, guard)
@@ -180,14 +188,14 @@ class EvolvingRepairs:
         identity = (self.version, winner, tuple(e.seq for e in self.archive), tuple(self.credit.values()))
         ticket = sha256(repr(identity).encode()).hexdigest()[:24]
         support = len({r.session for r in safe[winner]})
-        self.trial = Trial(winner, rivals, ticket, support, {r.session for r in self.archive})
+        self.trials[shape] = Trial(winner, rivals, ticket, support, {r.session for r in self.archive})
         self._log(seq, "proposed", winner, support=support, alternatives=len(rivals),
                   credit=self.credit.copy())
 
     def summary(self) -> dict:
-        trial = self.trial
         return {"version": self.version, "verified_pairs": len(self.archive),
                 "skills": [{"version": v, **rule.describe()} for v, rule in self.skills],
                 "credit": self.credit.copy(), "changes": self.changes[-16:][::-1],
-                "trial": None if not trial else {**trial.rule.describe(), "wins": trial.wins,
-                    "required": MIN_WINS, "support": trial.support, "probes": trial.probes, "limit": MAX_PROBES}}
+                "trials": [{**trial.rule.describe(), "wins": trial.wins, "required": MIN_WINS,
+                            "support": trial.support, "probes": trial.probes, "limit": MAX_PROBES}
+                           for trial in self.trials.values()]}

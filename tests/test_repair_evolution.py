@@ -22,7 +22,7 @@ def feed(learner, cue="location", field="destination", source="local_life", *, s
          edit=None):
     seq = learner.archive[-1].seq + 1 if learner.archive else 1
     fault = Fault("navigation", field, "selected", source, cue)
-    token = learner.trial.ticket if learner.trial else ""
+    token = learner.ticket(fault)
     learner.observe(Episode(seq, session or f"s{seq}", fault, edit or cue, token if ticket is None else ticket))
 
 
@@ -76,20 +76,20 @@ def test_rejection_refines_a_rule_and_changes_the_next_search_strategy():
     for agent in (learner, fixed):
         feed(agent)
         feed(agent)
-        assert agent.trial.rule.guard == "shape"
+        assert next(iter(agent.trials.values())).rule.guard == "shape"
         feed(agent, cue="name")
         assert agent.changes[-2]["event"] == "rejected"
-        assert agent.trial.rule.guard == "cue"
-        assert agent.trial.wins == 0 and not agent.skills
+        assert next(iter(agent.trials.values())).rule.guard == "cue"
+        assert next(iter(agent.trials.values())).wins == 0 and not agent.skills
         feed(agent, source="navigation")
         feed(agent)
         assert agent.version == 5 and agent.skills[0][1].cue == "location"
         feed(agent, field="origin")
         feed(agent, field="origin")
     assert learner.credit["cue"] > learner.credit["shape"]
-    assert learner.trial.rule.guard == "cue"
-    assert fixed.trial.rule.guard == "shape"
-    assert learner.trial.ticket != fixed.trial.ticket
+    assert next(iter(learner.trials.values())).rule.guard == "cue"
+    assert next(iter(fixed.trials.values())).rule.guard == "shape"
+    assert next(iter(learner.trials.values())).ticket != next(iter(fixed.trials.values())).ticket
     for agent in (learner, fixed):
         feed(agent, "name", field="origin")
         feed(agent, field="origin", source="navigation")
@@ -106,14 +106,14 @@ def test_a_new_independent_retry_is_required_for_every_shadow_win_and_replay_wit
     agent = EvolvingRepairs()
     for s in ("a", "a", "a"):
         feed(agent, session=s)
-    assert agent.trial is None
+    assert not agent.trials
     feed(agent, session="b")
     feed(agent, session="c", ticket="old")
     feed(agent, session="a")
-    assert agent.trial.wins == 0
+    assert next(iter(agent.trials.values())).wins == 0
     feed(agent, session="c")
     feed(agent, session="c")
-    assert agent.trial.wins == 1
+    assert next(iter(agent.trials.values())).wins == 1
     feed(agent, session="d")
     assert agent.version == 9
     # Withdrawing one of the teaching sessions invalidates all proofs bound to the old lineage.
@@ -136,9 +136,23 @@ def test_negative_feedback_retires_the_responsible_skill_and_descendants_with_hi
     assert all(credit <= 12 for credit in agent.credit.values())
     for _ in range(3):
         feed(agent)
-    assert agent.trial is None
+    assert not agent.trials
     feed(agent)
-    assert agent.trial.support == 3
+    assert next(iter(agent.trials.values())).support == 3
+
+
+def test_a_scarce_fault_cannot_starve_other_repair_families():
+    agent = EvolvingRepairs()
+    feed(agent)
+    feed(agent)
+    first = next(iter(agent.trials.values()))
+    for _ in range(4):
+        feed(agent, field="origin")
+    assert agent.version == 6 and agent.skills[0][1].shape.startswith("navigation.origin ")
+    assert first.probes == first.wins == 0
+    feed(agent)
+    feed(agent)
+    assert agent.version == 8 and len(agent.skills) == 2 and not agent.trials
 
 
 def test_conflicting_retry_and_timeouts_never_promote_a_general_rule():
@@ -150,8 +164,9 @@ def test_conflicting_retry_and_timeouts_never_promote_a_general_rule():
     other = EvolvingRepairs()
     feed(other)
     feed(other)
-    for i in range(12):
-        feed(other, field="origin", source="navigation" if i % 2 else "local_life")
+    feed(other, cue="name")
+    for _ in range(12):
+        feed(other, cue="name")
     assert any(e.get("reason") == "insufficient_transfer" for e in other.changes)
     assert not other.skills
     with pytest.raises(ValueError):
