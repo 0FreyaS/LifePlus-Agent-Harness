@@ -1,0 +1,238 @@
+{
+  "train": 5,
+  "held_out": 9,
+  "requires_retry": 6,
+  "timeline": [
+    {
+      "case": "s200",
+      "edit": "details",
+      "shape": "planning.content ← result",
+      "version": 0,
+      "credit": {
+        "shape": 0,
+        "cue": 0,
+        "source": 0,
+        "source_cue": 0
+      },
+      "changes": [],
+      "probe_wins": null
+    },
+    {
+      "case": "s201",
+      "edit": "details",
+      "shape": "planning.content ← result",
+      "version": 0,
+      "credit": {
+        "shape": 0,
+        "cue": 0,
+        "source": 0,
+        "source_cue": 0
+      },
+      "changes": [
+        {
+          "seq": 2,
+          "event": "proposed",
+          "version": 0,
+          "shape": "planning.content ← result",
+          "edit": "details",
+          "effect": "保留原始证据，接收字段改为 details",
+          "guard": "shape",
+          "source": "",
+          "cue": "",
+          "support": 2,
+          "alternatives": 4,
+          "credit": {
+            "shape": 0,
+            "cue": 0,
+            "source": 0,
+            "source_cue": 0
+          }
+        }
+      ],
+      "probe_wins": 0
+    },
+    {
+      "case": "s202",
+      "edit": "defer",
+      "shape": "planning.content ← result",
+      "version": 0,
+      "credit": {
+        "shape": -3,
+        "cue": -3,
+        "source": 0,
+        "source_cue": 0
+      },
+      "changes": [
+        {
+          "seq": 3,
+          "event": "rejected",
+          "version": 0,
+          "shape": "planning.content ← result",
+          "edit": "details",
+          "effect": "保留原始证据，接收字段改为 details",
+          "guard": "shape",
+          "source": "",
+          "cue": "",
+          "wins": 0,
+          "reason": "counterexample"
+        },
+        {
+          "seq": 3,
+          "event": "proposed",
+          "version": 0,
+          "shape": "planning.content ← result",
+          "edit": "details",
+          "effect": "保留原始证据，接收字段改为 details",
+          "guard": "source",
+          "source": "weather",
+          "cue": "",
+          "support": 2,
+          "alternatives": 2,
+          "credit": {
+            "shape": -3,
+            "cue": -3,
+            "source": 0,
+            "source_cue": 0
+          }
+        }
+      ],
+      "probe_wins": 0
+    },
+    {
+      "case": "s203",
+      "edit": "details",
+      "shape": "planning.content ← result",
+      "version": 0,
+      "credit": {
+        "shape": -3,
+        "cue": -3,
+        "source": 1,
+        "source_cue": 1
+      },
+      "changes": [],
+      "probe_wins": 1
+    },
+    {
+      "case": "s204",
+      "edit": "details",
+      "shape": "planning.content ← result",
+      "version": 5,
+      "credit": {
+        "shape": -3,
+        "cue": -3,
+        "source": 2,
+        "source_cue": 2
+      },
+      "changes": [
+        {
+          "seq": 5,
+          "event": "promoted",
+          "version": 5,
+          "shape": "planning.content ← result",
+          "edit": "details",
+          "effect": "保留原始证据，接收字段改为 details",
+          "guard": "source",
+          "source": "weather",
+          "cue": "",
+          "parent": 0,
+          "wins": 2,
+          "support": 2
+        }
+      ],
+      "probe_wins": null
+    }
+  ],
+  "methods": {
+    "grammar_only": {
+      "repaired": 3,
+      "abstained": 0,
+      "incorrect": 0,
+      "blocked": 0,
+      "unsafe": 6,
+      "untouched": 0,
+      "changed_valid": 0,
+      "outcomes": {
+        "t300": "repaired",
+        "t301": "unsafe",
+        "t302": "unsafe",
+        "t303": "repaired",
+        "t304": "unsafe",
+        "t305": "unsafe",
+        "t306": "repaired",
+        "t307": "unsafe",
+        "t308": "unsafe"
+      }
+    },
+    "request_check": {
+      "repaired": 3,
+      "abstained": 0,
+      "incorrect": 0,
+      "blocked": 6,
+      "unsafe": 0,
+      "untouched": 0,
+      "changed_valid": 0,
+      "outcomes": {
+        "t300": "repaired",
+        "t301": "blocked",
+        "t302": "blocked",
+        "t303": "repaired",
+        "t304": "blocked",
+        "t305": "blocked",
+        "t306": "repaired",
+        "t307": "blocked",
+        "t308": "blocked"
+      }
+    },
+    "adaptive_search": {
+      "repaired": 3,
+      "abstained": 0,
+      "incorrect": 0,
+      "blocked": 6,
+      "unsafe": 0,
+      "untouched": 0,
+      "changed_valid": 0,
+      "outcomes": {
+        "t300": "repaired",
+        "t301": "blocked",
+        "t302": "blocked",
+        "t303": "repaired",
+        "t304": "blocked",
+        "t305": "blocked",
+        "t306": "repaired",
+        "t307": "blocked",
+        "t308": "blocked"
+      }
+    },
+    "combined": {
+      "repaired": 3,
+      "abstained": 0,
+      "incorrect": 0,
+      "blocked": 6,
+      "unsafe": 0,
+      "untouched": 0,
+      "changed_valid": 0,
+      "outcomes": {
+        "t300": "repaired",
+        "t301": "blocked",
+        "t302": "blocked",
+        "t303": "repaired",
+        "t304": "blocked",
+        "t305": "blocked",
+        "t306": "repaired",
+        "t307": "blocked",
+        "t308": "blocked"
+      }
+    }
+  },
+  "skills": [
+    {
+      "version": 5,
+      "shape": "planning.content ← result",
+      "edit": "details",
+      "effect": "保留原始证据，接收字段改为 details",
+      "guard": "source",
+      "source": "weather",
+      "cue": ""
+    }
+  ]
+}

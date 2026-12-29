@@ -32,6 +32,18 @@ def test_matched_controls_use_identical_cases_and_tagged_synthetic_evidence():
         assert row["untouched"] + row["changed_valid"] == result["valid"]
 
 
+def test_valid_json_is_insufficient_when_the_request_calls_for_just_the_selected_item():
+    challenge = experiment()["scope_challenge"]
+    assert challenge["skills"][0]["source"] == "weather"
+    assert challenge["timeline"][2]["edit"] == "defer"
+    assert challenge["methods"]["grammar_only"]["unsafe"] == challenge["requires_retry"]
+    assert challenge["methods"]["adaptive_search"]["unsafe"] == 0
+    assert challenge["methods"]["adaptive_search"]["repaired"] == 3
+    assert challenge["methods"]["adaptive_search"]["blocked"] == 6
+    assert challenge["methods"]["request_check"]["blocked"] == 6
+    assert challenge["methods"]["combined"]["blocked"] == 6
+
+
 def test_curriculum_order_sensitivity_is_reproducible_and_outputs_are_append_only(tmp_path):
     report = run(4)
     counts = report["order_sensitivity"]

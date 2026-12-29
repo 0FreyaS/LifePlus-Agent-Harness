@@ -33,6 +33,13 @@ def learning_router(user_id) -> APIRouter:
     async def planner_state(request: Request, owner: str = Depends(current_owner)):
         return await request.app.state.planner_learning.summary(owner)
 
+    @router.get("/planner/replay")
+    def replay(owner: str = Depends(current_owner)):
+        """A fixed synthetic replay. Neither reads nor trains a user's policy."""
+        from ..learning.replay import experiment
+
+        return experiment()
+
     @router.put("/planner/state")
     async def planner_configure(payload: PlannerMode, request: Request, owner: str = Depends(current_owner)):
         learner = request.app.state.planner_learning

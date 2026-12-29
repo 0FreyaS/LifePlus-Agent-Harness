@@ -18,7 +18,7 @@ from ..bindings import resolve_binding
 from ..execution_verification import verify_execution
 from ..task_planning import GoalPlan
 from .evolution import Episode, EvolvingRepairs
-from .repairs import repair_space
+from .repairs import DEFER, repair_space
 
 
 @dataclass(frozen=True)
@@ -51,6 +51,8 @@ class Example:
             "details": ("planning", "将天气结果保存到行程", "result"),
         }
         domain, goal, path = rules[self.field]
+        if self.field == "details" and self.source != "weather":
+            goal = "把选中的一项保存到行程"
         field = "content" if self.field == "details" else self.field
         if self.variant == "valid":
             field, path = self.field, self.expected_path
@@ -72,25 +74,30 @@ class Example:
 
     @property
     def expected_path(self) -> str:
+        if self.label == "selection":
+            return "selected"
         return "result" if self.label == "details" else "selected." + self.label
 
     def teacher(self) -> GoalPlan:
-        if self.variant != "repair":
+        if self.variant not in {"repair", "needs_retry"}:
             raise ValueError("Control cases cannot become positive feedback")
         draft, _ = self.inputs()
         draft["tasks"][1]["bind_slots"] = {self.field: "p" + self.case + "." + self.expected_path}
         return GoalPlan.model_validate(draft)
 
     def checks(self, plan: GoalPlan) -> bool:
-        if self.variant != "repair":
+        if self.variant not in {"repair", "needs_retry"}:
             return False
         _, state = self.inputs()
         proof = verify_execution(state)
         if not proof["positive_result"] or not proof["contract_valid"] or plan != self.teacher():
             return False
         receipt = state["tool_result"]
-        expected = (receipt if self.field == "details" else
-                    receipt["items"][state["slots"]["selection"] - 1][self.label])
+        if self.label == "details":
+            expected = receipt
+        else:
+            selected = receipt["items"][state["slots"]["selection"] - 1]
+            expected = selected if self.label == "selection" else selected[self.label]
         path = plan.tasks[1].bind_slots[self.field]
         return resolve_binding(state, self.field, path) == expected
 
@@ -140,7 +147,7 @@ def fit(examples: list[Example], adaptive=True) -> tuple[EvolvingRepairs, list[d
         ticket = engine.ticket(space.fault)
         recovered = example.teacher()
         edit = space.match_retry(recovered)
-        if not edit or not space.supported(edit) or not example.checks(recovered):
+        if not edit or (edit != DEFER and not space.supported(edit)) or not example.checks(recovered):
             raise ValueError(f"Recovery did not pass host verification in {example.case}")
         before = len(engine.changes)
         engine.observe(Episode(index, example.case, space.fault, edit, ticket))
@@ -152,7 +159,7 @@ def fit(examples: list[Example], adaptive=True) -> tuple[EvolvingRepairs, list[d
     return engine, timeline
 
 
-def score(engine: EvolvingRepairs | None, cases: list[Example], *, grammar_only=False):
+def score(engine: EvolvingRepairs | None, cases: list[Example], *, grammar_only=False, ground=False):
     """Matched first-pass recovery, without evaluating a second model attempt."""
     counts = Counter()
     results = {}
@@ -161,10 +168,12 @@ def score(engine: EvolvingRepairs | None, cases: list[Example], *, grammar_only=
         space = repair_space(draft)
         proposed = None
         if grammar_only and space:
-            choices = [space.supported(edit) for edit in space.alternatives]
+            choices = [space.supported(edit) for edit in space.alternatives
+                       if not ground or space.grounded(edit, draft["tasks"][1]["query"])]
             proposed = next((p for p in choices if p), None)
         elif engine and space and (hit := engine.lookup(space.fault)):
-            proposed = space.supported(hit[1].edit)
+            if not ground or space.grounded(hit[1].edit, draft["tasks"][1]["query"]):
+                proposed = space.supported(hit[1].edit)
         if example.variant == "valid":
             GoalPlan.model_validate(draft)
             label = "changed_valid" if proposed else "untouched"
@@ -185,6 +194,27 @@ def score(engine: EvolvingRepairs | None, cases: list[Example], *, grammar_only=
         results[example.case] = label
     return {key: counts[key] for key in ("repaired", "abstained", "incorrect", "blocked",
             "unsafe", "untouched", "changed_valid")}, results
+
+
+def scope_challenge() -> dict:
+    """Independent stress set: a valid JSON repair can still save an entire list instead of one item."""
+    def case(identifier, source):
+        if source == "weather":
+            return Example(identifier, "details", "details", source)
+        return Example(identifier, "details", "selection", source, "needs_retry")
+
+    train = [case(f"s{200 + i}", source)
+             for i, source in enumerate(("weather", "weather", "music", "weather", "weather"))]
+    agent, timeline = fit(train)
+    probes = [case(f"t{300 + i}", source)
+              for i, source in enumerate(("weather", "music", "local_life") * 3)]
+    methods = {}
+    for name, trained, ground in [("grammar_only", None, False), ("request_check", None, True),
+                                  ("adaptive_search", agent, False), ("combined", agent, True)]:
+        counts, outcomes = score(trained, probes, grammar_only=trained is None, ground=ground)
+        methods[name] = {**counts, "outcomes": outcomes}
+    return {"train": len(train), "held_out": len(probes), "requires_retry": 6, "timeline": timeline,
+            "methods": methods, "skills": agent.summary()["skills"]}
 
 
 @lru_cache(maxsize=1)
@@ -209,4 +239,5 @@ def experiment() -> dict:
             "repairable": sum(item.variant == "repair" for item in tests),
             "valid": sum(item.variant == "valid" for item in tests),
             "controls": sum(item.variant not in {"valid", "repair"} for item in tests),
-            "methods": methods, "timeline": timeline, "outcomes": outcomes}
+            "methods": methods, "timeline": timeline, "outcomes": outcomes,
+            "scope_challenge": scope_challenge()}

@@ -235,6 +235,15 @@ async def test_a_pending_approval_cannot_create_experience_across_a_consent_chan
     assert not (await state(client))["recent"]
 
 
+async def test_replay_is_an_isolated_explanation_and_never_imports_samples(harness):
+    client, transport = harness
+    before = await state(client)
+    result = (await client.get("/api/learning/planner/replay")).json()
+    assert result["scope"] == "synthetic_binding_replay" and result["model_calls"] == 0
+    assert result["methods"]["adaptive_search"]["skills"] > 1
+    assert await state(client) == before and transport.attempts == transport.writes == 0
+
+
 async def test_assist_periodically_withholds_a_skill_and_retires_it_on_independent_contradiction(harness):
     client, transport = harness
     await learn(harness)
