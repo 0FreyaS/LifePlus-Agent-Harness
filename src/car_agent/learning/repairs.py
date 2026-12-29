@@ -63,6 +63,19 @@ class RepairSpace:
         plan = self.alternatives.get(edit)
         return plan.model_copy(deep=True) if plan else None
 
+    def grounded(self, edit: str, request: str) -> bool:
+        """The model's paraphrase alone cannot authorize a broader interpretation."""
+        if not isinstance(request, str) or not request or re.search("不要|不按|不用|别用|忽略|禁止|无需", request):
+            return False
+        if edit == "details":
+            save = re.search("保存|存入|存到|存进|加入行程", request)
+            subset = re.compile("选中|选的|挑的|这一|这首|这家|单个|单项|只存|仅保存|第[一二三四五六七八九十0-9]")
+            plan = self.alternatives[edit]
+            return bool(save and not re.search("别|不|取消|删除|拒绝", request)
+                        and not subset.search(request)
+                        and not any(subset.search(task.query) for task in plan.tasks if task.domain == "planning"))
+        return len(self.alternatives) == 1 or _cue(request) == edit
+
 
 def _choices(fault: Fault, query: str) -> tuple[str, ...]:
     source, target, field, path = fault.source, fault.consumer, fault.field, fault.path

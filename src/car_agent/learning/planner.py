@@ -172,16 +172,21 @@ class RecoveryAttempt:
         self.space: RepairSpace | None = None
         self.ticket = ""
         self.since = ""
+        self.request = ""
 
     async def _eligible(self, conn):
         profile = await _profile(conn, self.scope)
         if not profile or profile["state"] == "off":
             return None
         cursor = await conn.execute(
-            "SELECT 1 FROM tasks WHERE id=? AND user_id=? AND mode='live' AND parent_task_id IS NULL "
+            "SELECT query FROM tasks WHERE id=? AND user_id=? AND mode='live' AND parent_task_id IS NULL "
             "AND created_at>=? AND status IN ('queued','running')",
             (self.task_id, self.scope[0], profile["enabled_since"]))
-        return profile if await cursor.fetchone() else None
+        task = await cursor.fetchone()
+        if task:
+            self.request = task["query"]
+            return profile
+        return None
 
     async def _stage(self, conn, edit, applied):
         return await _append(conn, self.scope, self.task_id, {
@@ -209,7 +214,8 @@ class RecoveryAttempt:
                     return None
                 version, rule = hit
                 plan = self.space.supported(rule.edit)
-                if not plan or not await self._stage(conn, rule.edit, version):
+                if (not plan or not self.space.grounded(rule.edit, self.request)
+                        or not await self._stage(conn, rule.edit, version)):
                     return None
             await self.db.publish(self.task_id, "learning.planner.repaired",
                                   {"version": version, "edit": rule.edit, "guard": rule.guard})
@@ -224,7 +230,8 @@ class RecoveryAttempt:
             return
         try:
             edit = self.space.match_retry(plan)
-            if not edit or (edit != DEFER and not self.space.supported(edit)):
+            if not edit or (edit != DEFER and (not self.space.supported(edit)
+                                               or not self.space.grounded(edit, self.request))):
                 return
             async with self.db.transaction(write=True) as conn:
                 profile = await self._eligible(conn)

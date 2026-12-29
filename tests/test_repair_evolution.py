@@ -71,6 +71,17 @@ def test_no_automatic_repair_of_unknown_fields_writes_approval_or_multiple_error
     assert repair_space(draft()).supported("name") is None
 
 
+def test_a_model_paraphrase_cannot_expand_the_scope_of_the_original_request():
+    save = repair_space(draft("planning", "content", "result", "music", "保存歌曲到行程"))
+    assert save.grounded("details", "搜歌然后把全部结果保存到行程")
+    for request in ("搜歌然后不要保存", "搜歌，保存我选中的那首", "搜索歌曲", "搜歌保存第2项"):
+        assert not save.grounded("details", request)
+    coords = repair_space(draft())
+    assert coords.grounded("location", "查附近商家，再按坐标导航")
+    assert not coords.grounded("location", "查附近商家，再按店名导航")
+    assert not coords.grounded("location", "查附近商家，再导航")
+
+
 def test_rejection_refines_a_rule_and_changes_the_next_search_strategy():
     learner, fixed = EvolvingRepairs(), EvolvingRepairs(adaptive=False)
     for agent in (learner, fixed):
