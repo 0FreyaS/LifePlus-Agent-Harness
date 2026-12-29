@@ -44,14 +44,33 @@ def test_fit_does_not_count_as_validation_and_inflight_cards_cannot_promote():
     assert policy.hint({"live": 1}) is None
     observe(policy, "new", stale=True)
     assert policy.trial.wins == 0
-    observe(policy, "new")
-    observe(policy, "new")
+    observe(policy, "other")
+    observe(policy, "other")
     assert policy.trial.wins == 1 and not policy.active.rules
     observe(policy, "independent")
     assert policy.active.rules == ("live",) and policy.active.seq == 8
     assert policy.hint({"live": 3}) == {"index": 3, "version": 8, "reason": "现场版"}
     assert policy.hint({"remix": 1}) is None
     assert policy.summary()["shown"] == 0
+
+
+@pytest.mark.parametrize("prior", ["stale", "irrelevant", "prompted"])
+def test_exposed_sessions_cannot_become_holdouts_later_in_the_same_trial(prior):
+    policy = Policy()
+    observe(policy, "fit")
+    observe(policy, "fit")
+    if prior == "prompted":
+        policy.observe(Choice(3, "exposed", {"live": 2}, 2, policy.trial.token, shown=1))
+    elif prior == "irrelevant":
+        observe(policy, "exposed", 1, features={"remix": 1})
+    else:
+        observe(policy, "exposed", stale=True)
+    observe(policy, "exposed")
+    assert policy.trial and policy.trial.wins == 0
+    observe(policy, "independent")
+    assert policy.trial.wins == 1
+    observe(policy, "exposed", 3)
+    assert not policy.trial and policy.history[-1]["reason"] == "counterexample"
 
 
 def test_counterexample_rejects_candidate_and_hardens_future_proposals():

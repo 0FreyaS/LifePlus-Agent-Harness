@@ -203,16 +203,16 @@ class Policy:
             if candidate != current and candidate != row.picked:
                 self._finish("rejected", row.seq, trial.rule, reason="counterexample", wins=trial.wins)
                 return
+            # Every observed card exposes the conversation, even if it was
+            # issued before the trial or cannot distinguish the two policies.
+            fresh = bool(row.session) and row.session not in trial.sessions and row.session not in self.excluded_sessions
+            trial.sessions.add(row.session)
             # Never score a card already in flight before the hypothesis was frozen.
             if row.trial_token != trial.token or row.served_version != active.seq:
                 return
             trial.cards += 1
             fresh_contrast = not trial.change or trial.change.contrast(row, trial.rule)
-            if (row.session and row.session not in trial.sessions and row.session not in self.excluded_sessions
-                    and candidate != current and fresh_contrast):
-                # A user can repeat a request within one conversation. That is
-                # one transfer observation, however many tasks it generates.
-                trial.sessions.add(row.session)
+            if fresh and row.shown is None and candidate != current and fresh_contrast:
                 trial.wins += 1
                 if trial.wins >= VALIDATION_WINS:
                     if regresses(active.rules, trial.rules, self.archive, trial.change):

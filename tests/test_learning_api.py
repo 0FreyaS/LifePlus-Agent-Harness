@@ -105,6 +105,24 @@ async def test_two_fresh_sessions_are_required_even_with_multiple_retries_in_one
     assert (await profile(client))["domains"]["music"]["rules"] == ["现场版"]
 
 
+async def test_late_pretrial_card_cannot_turn_its_conversation_into_a_new_holdout(client):
+    await enable(client)
+    sid = await session(client)
+    old = await offer(client, sid)
+    assert not old["interrupt"]["learning"]["ticket"]
+    for _ in range(2):
+        await choose(client, await offer(client, await session(client)))
+    await choose(client, old)
+    next_card = await offer(client, sid)
+    assert next_card["interrupt"]["learning"]["ticket"]
+    await choose(client, next_card)
+    await choose(client, await offer(client, await session(client)))
+    model = (await profile(client))["domains"]["music"]
+    assert model["version"] == 0 and model["trial"]["wins"] == 1
+    await choose(client, await offer(client, await session(client)))
+    assert (await profile(client))["domains"]["music"]["rules"] == ["现场版"]
+
+
 @pytest.mark.parametrize("phase", ["trial", "audit"])
 async def test_excluding_a_choice_does_not_make_its_session_an_independent_holdout(client, phase):
     await enable(client)
