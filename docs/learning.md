@@ -1,6 +1,6 @@
 # LifePlus 如何从一次纠错改变下一次规划
 
-[60 秒学习中心演示](assets/videos/lifeplus-learning.mp4) · [分段复核](showcase.md#学习中心) · [自主选题](practice-lab.md) · [反馈中断与证据暂存](practice-lookahead.md)
+[60 秒学习中心演示](assets/videos/lifeplus-learning.mp4) · [分段复核](showcase.md#学习中心) · [自主选题](practice-lab.md) · [反馈中断与证据暂存](practice-lookahead.md) · [独立重试实测](learning-retry-results.md) · [失败示例选择](learning-memory.md)
 
 当模型把整个地点对象传给导航终点时，读取名称和读取坐标都可能通过类型校验。假设前两次成功重试都选择了坐标，第三次用户明确要求按店名导航。下一次遇到相似的**起点**错误，系统应该先试哪种修复条件？
 
