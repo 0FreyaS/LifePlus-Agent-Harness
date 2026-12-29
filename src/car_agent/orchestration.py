@@ -16,9 +16,9 @@ TERMINAL = {"completed", "partial", "failed", "cancelled", "interrupted"}
 
 
 async def session_messages(db, session_id: str, completed_only: bool = False,
-                           max_age_seconds: float | None = None) -> list[dict]:
+                           max_age_seconds: float | None = None, *, include_mode: bool = False) -> list[dict]:
     rows = await db.fetchall(
-        "SELECT id,query,answer,status,created_at,updated_at FROM tasks WHERE session_id=? AND parent_task_id IS NULL "
+        "SELECT id,query,answer,status,mode,created_at,updated_at FROM tasks WHERE session_id=? AND parent_task_id IS NULL "
         "ORDER BY created_at,id", (session_id,))
     result = []
     for row in rows:
@@ -28,7 +28,8 @@ async def session_messages(db, session_id: str, completed_only: bool = False,
             continue
         result.append({"id": row["id"] + ":user", "role": "user", "content": row["query"], "_time": row["created_at"]})
         if row.get("answer") and row["status"] in TERMINAL:
-            result.append({"id": row["id"] + ":assistant", "role": "assistant", "content": row["answer"], "_time": row["updated_at"]})
+            result.append({"id": row["id"] + ":assistant", "role": "assistant", "content": row["answer"],
+                           "_time": row["updated_at"], **({"mode": row["mode"]} if include_mode else {})})
     turns = await db.fetchall("SELECT request_id,message,created_at FROM conversation_inputs WHERE session_id=? ORDER BY created_at", (session_id,))
     result.extend({"id": "input:" + turn["request_id"] + ":user", "role": "user", "content": turn["message"], "_time": turn["created_at"]}
                   for turn in turns if max_age_seconds is None or recent(turn["created_at"], max_age_seconds))

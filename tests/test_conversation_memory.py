@@ -45,6 +45,23 @@ async def wait(client, identifier, status):
 
 
 @pytest.mark.asyncio
+async def test_history_retains_the_mode_of_each_reply_without_adding_it_to_model_context(client):
+    from car_agent.orchestration import session_messages
+
+    db = app.state.db
+    session = (await client.post("/api/sessions")).json()["id"]
+    for i, mode in enumerate(("demo", "live")):
+        stamp = f"2026-10-28T01:30:0{i}+00:00"
+        await db.execute(
+            "INSERT INTO tasks(id,session_id,user_id,query,status,mode,created_at,updated_at,answer) "
+            "VALUES(?,?,'conversation-test','q','completed',?,?,?,'same reply')",
+            (f"reply-{i}", session, mode, stamp, stamp))
+    messages = (await client.get(f"/api/sessions/{session}/messages")).json()
+    assert [m["mode"] for m in messages if m["role"] == "assistant"] == ["demo", "live"]
+    assert all("mode" not in m for m in await session_messages(db, session, completed_only=True))
+
+
+@pytest.mark.asyncio
 async def test_weather_followup_retains_city_but_requeries_date(client):
     first, session = await send(client, "杭州今天天气怎么样")
     await wait(client, first["task_id"], "completed")

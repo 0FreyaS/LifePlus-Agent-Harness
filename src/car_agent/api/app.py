@@ -271,7 +271,7 @@ async def list_sessions(request: Request, x_demo_user: str | None = Header(defau
 async def messages(session_id: str, request: Request, x_demo_user: str | None = Header(default=None)):
     owner = user_id(request, x_demo_user)
     await ensure_session(request, session_id, owner)
-    return await session_messages(request.app.state.db, session_id)
+    return await session_messages(request.app.state.db, session_id, include_mode=True)
 
 
 @app.post("/api/sessions/{session_id}/messages")
