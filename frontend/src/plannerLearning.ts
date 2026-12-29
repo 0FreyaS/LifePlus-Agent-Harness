@@ -14,7 +14,7 @@ export type RepairRule = {
 }
 export type Mutation = RepairRule & {
   seq: number; version: number; event: 'proposed' | 'promoted' | 'retired' | 'rejected'
-  support?: number; wins?: number; reason?: string; parent?: number; previous?: number
+  support?: number; wins?: number; reason?: string; parent?: number; previous?: number; parents?: number[]
 }
 export type Step = {
   case: string; included: boolean; shape: string; source: string; field: string; edit: keyof typeof edits; credit: Credit
@@ -40,7 +40,7 @@ export type PlannerState = {
   state: PlannerMode; credit: Credit; version: number; verified_pairs: number; counterexamples: number
   applied: number; verified_applications: number; pending: number; excluded: number; audit_after: number; due: number[]
   changes: Mutation[]; skills: (RepairRule & { version: number })[]
-  trials: (RepairRule & { wins: number; required: number; support: number })[]
+  trials: (RepairRule & { wins: number; required: number; support: number; parents: number[] })[]
   comparisons: Record<keyof typeof comparisons, { agreed: number; conflicted: number }>
   recent: { seq: number; task_id: string; state: keyof typeof states; edit: keyof typeof edits; comparison: Comparison | null }[]
   retention_days: number; max_history: number
@@ -52,9 +52,10 @@ export function changeText(row: Mutation): string {
     dependent_version: '上游规则已撤回', insufficient_transfer: '验证期内证据不足', regression: '与历史证据冲突',
   }
   const reason = reasons[row.reason || ''] || '证据变化'
+  const origin = row.parents?.length ? '由 ' + row.parents.map(v => 'v' + v).join(' 与 ') + ' 迁移 · ' : ''
   switch (row.event) {
-    case 'proposed': return '提出修复 · ' + guards[row.guard] + ' · ' + row.support + ' 个会话支持'
-    case 'promoted': return '通过 ' + row.wins + ' 个新会话验证 · v' + row.parent + ' → v' + row.version
+    case 'proposed': return origin + '提出修复 · ' + guards[row.guard] + ' · ' + row.support + ' 个会话支持'
+    case 'promoted': return origin + '通过 ' + row.wins + ' 个新会话验证 · v' + row.parent + ' → v' + row.version
     case 'rejected': return reason + '，放弃「' + guards[row.guard] + '」'
     case 'retired': return reason + '，撤回 v' + row.previous
   }

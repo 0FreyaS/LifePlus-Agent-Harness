@@ -178,7 +178,11 @@ function PersonalPanel() {
             <p>{skill.effect} · {guards[skill.guard]} {skill.source} {skill.cue}</p>
             {info.due.includes(skill.version) && <small>下次将交回模型独立复查。</small>}
           </div>)}
-          {info.trials.map(item => <p key={item.shape}>验证中 · {item.effect} · {item.wins} / {item.required}</p>)}
+          {info.trials.map(item => <div key={item.shape} className="learn-state planner-veto">
+            <code>{item.shape}</code>
+            <p>验证中 · {item.effect} · {item.wins} / {item.required}</p>
+            {!!item.parents.length && <small>根据 {item.parents.map(v => 'v' + v).join(' 与 ')} 提出。仍需新会话验证后才能应用。</small>}
+          </div>)}
           {!!info.version && <button className="learn-text" disabled={busy} onClick={() => setConfirm('rollback')}><RotateCcw size={14} />回退 v{info.version}</button>}
         </section>
         <div className="planner-feedback">

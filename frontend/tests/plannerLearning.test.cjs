@@ -19,6 +19,8 @@ test('explain counterexamples, version lineage and retirement separately', () =>
   assert.match(changeText({ event: 'promoted', wins: 2, parent: 5, version: 10 }), /2 个新会话.*v5 → v10/)
   assert.match(changeText({ event: 'retired', previous: 10, reason: 'execution_failed' }), /执行失败.*v10/)
   assert.match(changeText({ event: 'retired', previous: 5, reason: 'bad_case' }), /人工标注.*v5/)
+  assert.match(changeText({ event: 'proposed', guard: 'source_cue', parents: [4, 8], support: 8 }), /v4 与 v8 迁移.*提出修复/)
+  assert.match(changeText({ event: 'promoted', wins: 2, parents: [4, 8], parent: 8, version: 10 }), /迁移.*2 个新会话.*v10/)
 })
 test('the same invalid binding has distinct interpretations across retries', () => {
   assert.match(describeStep({ field: 'destination', edit: 'name' }), /终点.*名称/)
