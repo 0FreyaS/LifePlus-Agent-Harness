@@ -16,7 +16,7 @@
 
 打开 **学习中心 → 规划修复 → 实验回放**，排除或采纳第 3 轮反例，再看第 7 轮。23 轮合成回放中，两种设置面对相同的 49 个新任务，在其中 15 个可修复任务上分别修复 7 和 9 个。这个实验只验证策略行为。真实模型的错误频率、准确率和费用另计。
 
-[自主选题与失败复盘](docs/practice-lab.md) · [无需 API Key 的本地试用](docs/learning.md#本地试用) · [策略级 RSI 的实现和边界](docs/learning.md) · [逐条对照与 32 种顺序](evaluations/learning/04-paired-feedback.json)
+[自主选题与失败复盘](docs/practice-lab.md) · [反馈中断后如何重新选题](docs/practice-lookahead.md) · [无需 API Key 的本地试用](docs/learning.md#本地试用) · [策略级 RSI 的实现和边界](docs/learning.md) · [逐条对照与 32 种顺序](evaluations/learning/04-paired-feedback.json)
 
 **如果我最近开始听混音版呢？** 开启演示学习，连续四轮选现场版，再改选混音版。系统先撤回旧偏好，随后在新会话中验证变化。每次都由用户选择。查看[带提示与无提示的配对实验](docs/preference-study.md)，了解推荐如何掩盖偏好变化。
 

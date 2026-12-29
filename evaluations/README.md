@@ -9,6 +9,7 @@
 - [推荐影响与偏好变化](../docs/preference-study.md)使用 `python -m evaluations.learning_preferences`，复算 12 种模拟条件，含无提示对照及副作用。
 
 - [自主选题实验](../docs/practice-lab.md)按漏修定位可练题型，比较固定标签预算下的策略。可单独导出合成教学轨迹。性能对照仅测内存策略重建。
+- [练习预算](../docs/practice-budget.md)比较提前停止与标签再分配。[迁移与反馈缺失](../docs/practice-lookahead.md)比较推演路径、中断时重新选题、配对增减和真实收到的标签量。命令及归档核对方式见各实验末尾。
 
 ### 可选的独立规划模型测量
 
