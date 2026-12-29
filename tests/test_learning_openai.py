@@ -8,7 +8,7 @@ from pydantic import ValidationError
 
 from car_agent.learning.repairs import repair_space
 from car_agent.task_planning import GoalPlan
-from evaluations.learning_openai import campaign, main, source_digest
+from evaluations.learning_openai import campaign, main, matched_models, source_digest
 from evaluations.learning_probes import TrialGroup, make, probes, score
 from evaluations.openai_meter import Ledger, NANO, RATES
 
@@ -108,9 +108,33 @@ def test_paired_campaign_is_resume_safe_and_one_providers_labels_never_teach_the
         assert report["groups"]["gpt-6.2-sol"]["test"]["local_predictions"]["transfer"] == {"abstained": 15}
         assert report["groups"]["gpt-6.2-sol"]["clean"]["contract_valid"] == 0
         assert report["groups"]["gpt-5.6-luna"]["clean"]["passed"] == 15
+        clean = report["matched_models"]["clean"]
+        assert clean["pairs"] == 15 and clean["both_passed"] == clean["neither_passed"] == 0
+        assert clean["only_passed"] == {"gpt-5.6-luna": 15, "gpt-6.2-sol": 0}
+        assert not any(clean["unpaired"].values())
         assert report["estimate_usd"][0] == report["estimate_usd"][1] < 1
         assert not report["target_reached"]
     assert "出行备忘".encode() not in journal.read_bytes()
+
+
+def test_partial_pairs_do_not_bias_scores_or_matched_costs():
+    def response(model, query, passed, price):
+        return {"id": f"{model}/{query}", "score": {"phase": query.split("/")[1], "passed": passed},
+                "usage": {"low": price, "high": price * 2}}
+
+    rows = [response("a", "0/test/one", True, 1), response("b", "0/test/one", True, 3),
+            response("a", "0/test/two", False, 2), response("b", "0/test/two", False, 4),
+            response("a", "1/test/one", True, 999), response("b", "1/clean/one", False, 888)]
+    result = matched_models(rows, ["a", "b"])
+    assert result["test"] == {
+        "pairs": 2, "both_passed": 1, "neither_passed": 1, "only_passed": {"a": 0, "b": 0},
+        "unpaired": {"a": 1, "b": 0}, "paired_estimate_usd": {"a": [3/NANO, 6/NANO], "b": [7/NANO, 14/NANO]},
+    }
+    assert result["clean"]["pairs"] == 0 and result["clean"]["unpaired"] == {"a": 0, "b": 1}
+    assert result["fit"]["pairs"] == 0
+    assert matched_models(rows[::-1], ["a", "b"]) == result
+    with pytest.raises(ValueError, match="Duplicate"):
+        matched_models(rows + rows[:1], ["a", "b"])
 
 
 def test_ambiguous_billing_stops_before_a_second_call(tmp_path):

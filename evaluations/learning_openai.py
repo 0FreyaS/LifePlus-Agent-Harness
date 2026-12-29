@@ -46,6 +46,33 @@ def paired_changes(rows: list, baseline: str, candidate: str) -> dict:
             "net_correct": gained.total() - lost.total()}
 
 
+def matched_models(rows: list[dict], models: list[str]) -> dict:
+    """Compare only the same round, prompt type and task with two settled responses."""
+    left, right = models
+    by_model = {model: {} for model in models}
+    for row in rows:
+        model, run, phase, key = row["id"].split("/")
+        identity = (run, phase, key)
+        if identity in by_model[model] or phase != row["score"]["phase"]:
+            raise ValueError("Duplicate probe or mismatched phase in paired results")
+        by_model[model][identity] = row
+    result = {}
+    for phase in ("fit", "test", "clean"):
+        keys = {m: {k for k in by_model[m] if k[1] == phase} for m in models}
+        paired = keys[left] & keys[right]
+        passed = {m: {k for k in paired if by_model[m][k]["score"]["passed"]} for m in models}
+        usd = {m: [sum(by_model[m][k]["usage"][bound] for k in paired) / NANO
+                   for bound in ("low", "high")] for m in models}
+        result[phase] = {
+            "pairs": len(paired), "unpaired": {m: len(keys[m] - paired) for m in models},
+            "both_passed": len(passed[left] & passed[right]),
+            "neither_passed": len(paired - passed[left] - passed[right]),
+            "only_passed": {left: len(passed[left] - passed[right]), right: len(passed[right] - passed[left])},
+            "paired_estimate_usd": usd,
+        }
+    return result
+
+
 def summarize(rows: list, *, live: bool) -> dict:
     groups = {}
     for model in sorted({r["id"].split("/")[0] for r in rows}):
@@ -115,7 +142,10 @@ def campaign(models, rounds, *, http=None, ledger=None, target=0):
     except StopRun as exc:
         reason = str(exc)
         failure = reason not in {"Target reached", "Next maximum cost exceeds remaining budget"}
-    report = summarize(ledger.entries() if live else rehearsed, live=live)
+    rows = ledger.entries() if live else rehearsed
+    report = summarize(rows, live=live)
+    if live and len(models) == 2:
+        report["matched_models"] = matched_models(rows, models)
     report["stop_reason"] = reason
     if live:
         low, high, pending = ledger.totals()
