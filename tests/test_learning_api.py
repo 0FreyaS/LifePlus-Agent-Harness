@@ -325,3 +325,31 @@ async def test_failed_transaction_leaves_profile_intact(client):
             await conn.execute("DELETE FROM learning_preferences")
             raise RuntimeError("abort")
     assert (await profile(client))["enabled"]
+
+
+@pytest.mark.parametrize("query,expected,other", [
+    ("找附近的咖啡店", "咖啡店 · 评分最高", "找附近的餐厅"),
+    ("导航去西湖", "曾反复选择的同一地点", "导航去东湖"),
+])
+async def test_recommendation_is_scoped_to_category_or_recurring_place(client, query, expected, other):
+    await enable(client)
+    for _ in range(4):
+        task = await offer(client, await session(client), query)
+        completed = await choose(client, task)
+        assert task["interrupt"]["candidates"][1]["name"] in completed["answer"]
+    target = await offer(client, await session(client), query)
+    assert target["interrupt"]["learning"]["suggestion"]["reason"] == expected
+    control = await offer(client, await session(client), other)
+    assert control["interrupt"]["learning"]["suggestion"] is None
+
+
+def test_demo_search_and_detail_share_the_same_venue_evidence():
+    from car_agent.adapters.demo import DemoServices
+
+    demo = DemoServices()
+    result = demo.query("maps_local_search", {"category": "cafe", "sort_by": "rating", "min_rating": 4.4})
+    assert result["simulated"] and [i["id"] for i in result["items"]] == ["local-2", "local-3"]
+    for item in result["items"]:
+        detail = demo.query("maps_place_detail", {"poi_id": item["id"]})
+        assert detail["simulated"] and detail["item"].items() >= item.items()
+    assert demo.query("maps_place_detail", {"poi_id": "unknown"})["error"]

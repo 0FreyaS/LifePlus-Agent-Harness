@@ -1,16 +1,33 @@
-from datetime import date
+"""Small simulated inputs for the same selection and verification path as live tools."""
+
+
+def _venues() -> list[dict]:
+    return [
+        {"id": f"local-{index}", "name": f"演示商家 {index}", "address": f"示例路 {index} 号",
+         "location": location, "distance_m": distance, "rating": rating, "cost": cost, "photos": []}
+        for index, (location, distance, rating, cost) in enumerate((
+            ("120.22,31.47", 350, 4.3, 48),
+            ("120.21,31.47", 620, 4.9, 65),
+            ("120.20,31.47", 890, 4.5, 32),
+        ), 1)
+    ]
 
 
 class DemoServices:
     def query(self, tool_name: str, args: dict) -> dict:
         if tool_name == "maps_local_search":
-            return {"items": [{"id": f"local-{index}", "name": f"演示商家{index}", "address": "演示地址",
-                               "location": f"120.2{index},31.47", "rating": None, "cost": None, "photos": []}
-                              for index in range(1, 4)], "center": "120.26,31.47", "category": args["category"],
+            items = [v for v in _venues() if v["distance_m"] <= args.get("radius_m", 3000)
+                     and v["rating"] >= (args.get("min_rating") or 0)
+                     and v["cost"] <= (args.get("max_cost") or 10000)]
+            if args.get("sort_by") == "rating":
+                items.sort(key=lambda v: -v["rating"])
+            return {"items": items[:args.get("limit", 6)], "center": "120.26,31.47", "category": args["category"],
                     "source": "固定演示数据", "simulated": True}
         if tool_name == "maps_place_detail":
-            return {"item": {"id": args["poi_id"], "name": "演示商家", "address": "演示地址", "location": "120.21,31.47",
-                             "rating": None, "cost": None, "phone": None, "opening_hours": None, "photos": []}, "simulated": True}
+            venue = next((v for v in _venues() if v["id"] == args["poi_id"]), None)
+            if not venue:
+                return {"error": "找不到该演示商家", "retryable": False, "simulated": True}
+            return {"item": {**venue, "phone": None, "opening_hours": None}, "simulated": True}
         if tool_name == "maps_weather":
             city = args["city"]
             return {"city": city, "date": args["forecast_date"], "day_weather": "晴转多云",
@@ -25,8 +42,8 @@ class DemoServices:
         if tool_name == "search_music":
             keyword = args["keyword"]
             return {"items": [
-                {"id": "song-1", "name": keyword, "singer": "周杰伦", "album": "示例专辑"},
-                {"id": "song-2", "name": f"{keyword} (Live)", "singer": "周杰伦", "album": "现场版"},
+                {"id": "song-1", "name": keyword, "singer": "演示歌手", "album": "示例专辑"},
+                {"id": "song-2", "name": f"{keyword} (Live)", "singer": "演示歌手", "album": "现场版"},
             ], "source": "固定演示数据", "simulated": True}
         if tool_name == "maps_route":
             return {"origin": args.get("origin", ""), "destination": args.get("destination", ""),

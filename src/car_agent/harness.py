@@ -884,6 +884,8 @@ def build_graph(checkpointer):
             chosen = state.get("slots", {}).get("selection", 1)
             song = items[min(max(int(chosen) - 1, 0), len(items) - 1)] if items else None
             answer = f"找到歌曲：{song.get('name')} - {song.get('singer', '')}。" if song else "没有找到歌曲候选。"
+            if result.get("simulated"):
+                answer += "（离线演示数据）"
             final_status = "completed"
         elif domain == "wellbeing":
             answer = result.get("text", "暂时没有找到可靠的相关资料。")
