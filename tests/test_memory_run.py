@@ -1,6 +1,7 @@
 import pytest
 
 from evaluations import memory_run as run
+from evaluations.memory_replay import export, verify
 from evaluations.openai_meter import Ledger, StopRun, NANO
 
 
@@ -24,6 +25,8 @@ def test_full_replay_and_protocol_lock(monkeypatch, tmp_path):
     assert len(final) < 2 * 16 * 4
     assert sum(len(r["score"]["arms"]) for r in final) == 128
     ledger.close()
+    marks = export(path)
+    assert sum(verify(card)["observations"] for card in marks.values()) == len(rows)
     with pytest.raises(StopRun):
         run.continuation(path, False)
     ledger, target = run.continuation(path, True)

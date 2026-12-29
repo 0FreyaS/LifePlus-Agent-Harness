@@ -47,7 +47,7 @@ def compare(pairs):
                 excluded_items=sum(map(len, pairs))-len(items), arms=result)
 
 
-def memory(rows):
+def memory(rows, *, with_usage=True):
     pairs = defaultdict(lambda: defaultdict(dict))
     by_split = defaultdict(list)
     feedback = defaultdict(lambda: defaultdict(dict))
@@ -74,7 +74,7 @@ def memory(rows):
         learner.teach(teach)
         learner.validate(check)
     groups = {"seen": FAMILIES[:6], "held_out": FAMILIES[6:], **{f: [f] for f in FAMILIES}}
-    return dict(history=learner.history, usage={k: usage(v) for k, v in by_split.items()},
+    return dict(history=learner.history, usage={k: usage(v) for k, v in by_split.items()} if with_usage else None,
                 final={k: compare([v for (_, f), v in pairs.items() if f in families])
                        for k, families in groups.items()})
 
