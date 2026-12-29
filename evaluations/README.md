@@ -2,7 +2,26 @@
 
 ## 自主学习实验
 
-[学习实验说明与边界](../docs/learning.md) · [最新合成回放](learning/04-paired-feedback.json)。使用 `python -m evaluations.learning_replay --orders 32 --output /tmp/lifeplus-NEW.json` 离线复算。含同一条反馈的消融、固定与自适应提案顺序、纯语法以及范围挑战。文件必须为新路径。这部分不请求在线模型，不进入历史 DeepSeek 总报告。
+[学习实验说明与边界](../docs/learning.md) · [单条反例回放](learning/04-paired-feedback.json)。使用 `python -m evaluations.learning_replay --orders 32 --output /tmp/lifeplus-NEW.json` 离线复算。含同一条反馈的消融、固定与自适应提案顺序、纯语法以及范围挑战。文件必须为新路径。这部分不请求在线模型，不进入历史 DeepSeek 总报告。
+
+- [历史首稿迁移](learning/05-historical-transfer.json)使用 `python -m evaluations.learning_transfer`，需要完整检出历史归档。复算前核对校验和。
+- [容量与迁移](learning/07-packed-rehearsal.json)使用 `python -m evaluations.learning_openai --rounds 32`。默认使用合成教师，无供应商调用。每轮前 39 题教学，再对 15 题分别发出带故障草稿和无草稿请求。两种测试都冻结学习。旧版[混合实验](learning/06-mixed-rehearsal.json)保留原样。
+- [推荐影响与偏好变化](../docs/preference-study.md)使用 `python -m evaluations.learning_preferences`，复算 12 种模拟条件，含无提示对照及副作用。
+
+### 可选的独立规划模型测量
+
+只向 OpenAI Responses API 发送生成的两步请求与规划提示。不会加载用户数据库、历史对话或 DeepSeek 凭据。默认模型为 [GPT-5.6 Luna](https://developers.openai.com/api/docs/models/gpt-5.6-luna)。`--paired` 额外在 [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) 上执行相同请求，各自学习，独立记账。每轮每个模型最多 69 次请求。开始前核对[标准单价](https://developers.openai.com/api/docs/pricing)、[缓存计费](https://developers.openai.com/api/docs/guides/prompt-caching)及 `openai_meter.py` 中的费率。以下示例会产生费用。
+
+```bash
+# 只在私有环境设置 OPENAI_API_KEY。每次新实验使用新的本地文件。
+mkdir -p evaluations/runs
+uv run --frozen --extra dev python -m evaluations.learning_openai --run-live \
+  --rounds 1 --budget-usd 0.25 --journal evaluations/runs/learning-01.sqlite3
+```
+
+- `fit` 只有与独立预期一致、能通过合成回执验证的单处修复才会教学。`test` 评估注入故障的修复机会。`clean` 仅给原请求，按任务、依赖、绑定和必要词项评分，合法但语义出错的计划不会被主动改写。两者的本地预测只在有对应错误时计入。报告区分模型本身的 `passed` 与本地策略的 `local_predictions`。没有真实业务工具调用。
+- `--target-usd` 以估算下界作为提前停止目标，上界受 `--budget-usd` 和逐请求最大预留约束。未达到目标也可能提前停下。按服务器返回的总 token、输入、缓存和输出记账，推理 token 包含在输出中。报告分模型、分阶段给出 P50/P95，未结算请求单列。估算不包含税费或账户折扣，不能替代账单。
+- 日志只保存请求指纹、用量和结构化得分。相同配置与代码下加 `--resume` 可跳过已结算请求。有未结算请求时停止，先对照供应商用量核实。更换日志会建立新的独立预算。中途停止后各组数量可能不同，比较时须对齐样本，不能把部分轮次算作完整配对。
 
 ## 当前唯一汇总入口（2026-10-30）
 
