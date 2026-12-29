@@ -56,6 +56,7 @@ async def _rebuild(conn, scope):
     engine = EvolvingRepairs()
     counts = {"applied": 0, "excluded": 0, "pending": 0, "verified_applications": 0}
     consecutive: dict[int, int] = {}
+    seen_sessions: set[str] = set()
     comparisons = {kind: {"agreed": 0, "conflicted": 0} for kind in ("shadow", "audit")}
     recent = []
     for seq, children in groups.items():
@@ -64,6 +65,12 @@ async def _rebuild(conn, scope):
         if root["task_id"] is None:
             engine.retire(seq, data["rollback"], "manual")
             continue
+        # The training archive omits our own edits and pending/withdrawn
+        # outcomes. Those conversations are still exposed, never holdouts.
+        session = root["session_id"]
+        fresh = bool(session) and session not in seen_sessions
+        if session:
+            seen_sessions.add(session)
         bad = root["bad"] or any(child["child_bad"] for child in children)
         applied = data["applied"]
         comparison = None
@@ -87,13 +94,13 @@ async def _rebuild(conn, scope):
             # Only an independently issued prediction for the original
             # surviving skill can settle an audit. Never backfill predictions
             # for old rows after a review, a rollback or an out-of-order result.
-            if (forecast and hit and hit[0] == forecast["version"] and hit[1].edit == forecast["edit"]
-                    and all(row.session != root["session_id"] for row in engine.archive)):
+            if fresh and forecast and hit and hit[0] == forecast["version"] and hit[1].edit == forecast["edit"]:
                 outcome = "agreed" if forecast["edit"] == data["edit"] else "conflicted"
                 comparisons[forecast["kind"]][outcome] += 1
                 comparison = {**forecast, "outcome": outcome}
                 consecutive[hit[0]] = 0
-            engine.observe(Episode(seq, root["session_id"], fault, data["edit"], data["ticket"]))
+            # Empty tickets can supply counterexamples but never earn validation credit.
+            engine.observe(Episode(seq, session, fault, data["edit"], data["ticket"] if fresh else ""))
             state = "counterexample" if data["edit"] == DEFER else "verified_pair"
         elif not bad and root["status"] in {"running", "waiting_user", "queued", "blocked"}:
             counts["pending"] += 1

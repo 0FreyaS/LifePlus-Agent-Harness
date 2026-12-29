@@ -292,14 +292,36 @@ async def test_repeat_sessions_cannot_discharge_a_due_audit(harness):
     client, _ = harness
     groups = await learn(harness)
     await enable(client, "assist")
+    assisted = []
     for _ in range(4):
-        await confirm(harness, await request(harness))
-    await confirm(harness, await request(harness, sid=groups[0]["session_id"]))
-    report = await state(client)
-    assert report["due"] == [4] and report["comparisons"]["audit"]["agreed"] == 0
+        group = await request(harness)
+        assisted.append(group)
+        await confirm(harness, group)
+    # Neither a teacher's session nor one exposed only to our own edit is fresh.
+    for previous in (groups[0], assisted[-1]):
+        await confirm(harness, await request(harness, sid=previous["session_id"]))
+        report = await state(client)
+        assert report["due"] == [4] and report["comparisons"]["audit"]["agreed"] == 0
     await confirm(harness, await request(harness))
     report = await state(client)
     assert report["due"] == [] and report["comparisons"]["audit"]["agreed"] == 1
+
+
+async def test_a_session_exposed_to_assistance_cannot_validate_a_different_proposal(harness):
+    client, transport = harness
+    await learn(harness)
+    await enable(client, "assist")
+    exposed = await request(harness)
+    await confirm(harness, exposed)
+    transport.invalid_key = "weather_result"
+    for _ in range(2):
+        await confirm(harness, await request(harness))
+    assert (await state(client))["trials"][0]["wins"] == 0
+    await confirm(harness, await request(harness, sid=exposed["session_id"]))
+    assert (await state(client))["trials"][0]["wins"] == 0
+    for _ in range(2):
+        await confirm(harness, await request(harness))
+    assert len((await state(client))["skills"]) == 2
 
 
 async def test_a_verified_alternative_binding_can_only_veto_a_candidate(harness):
