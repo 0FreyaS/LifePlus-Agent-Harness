@@ -94,9 +94,9 @@ async def wait(client, task_id, target=("waiting_user",)):
     raise AssertionError(task["status"])
 
 
-async def request(harness, *, status="waiting_user"):
+async def request(harness, *, status="waiting_user", sid=None):
     client, transport = harness
-    sid = (await client.post("/api/sessions")).json()["id"]
+    sid = sid or (await client.post("/api/sessions")).json()["id"]
     result = await client.post(f"/api/sessions/{sid}/messages", json={
         "message": "查" + transport.city + "天气，然后保存结果到行程", "mode": "live"})
     assert result.status_code == 200
@@ -157,6 +157,7 @@ async def test_recovery_replaces_one_retry_only_after_evidence_and_keeps_user_ap
     report = await state(client)
     assert report["verified_pairs"] == 4  # never train on our own edit
     assert report["applied"] == report["verified_applications"] == 1
+    assert not report["recent"][0]["comparison"]
     trace = (await client.get(f"/api/tasks/{group['id']}/trace")).json()
     assert sum(item["type"] == "learning.planner.repaired" for item in trace) == 1
     assert next(item for item in trace if item["type"] == "model.structured.invalid")["will_retry"] is False
@@ -169,6 +170,27 @@ async def test_recovery_replaces_one_retry_only_after_evidence_and_keeps_user_ap
     assert not rolled["skills"] and rolled["changes"][0]["reason"] == "bad_case"
     await request(harness)
     assert transport.attempts == 11
+
+
+async def test_shadow_scores_only_the_prediction_made_before_an_unseen_verified_retry(harness):
+    client, transport = harness
+    groups = await learn(harness)
+    empty = {"agreed": 0, "conflicted": 0}
+    assert (await state(client))["comparisons"] == {"shadow": empty, "audit": empty}
+    forecast = await request(harness)
+    assert transport.attempts == 10  # no substitution in observation mode
+    assert (await state(client))["comparisons"]["shadow"] == empty
+    await confirm(harness, forecast)
+    report = await state(client)
+    assert report["comparisons"]["shadow"] == {"agreed": 1, "conflicted": 0}
+    assert report["recent"][0]["comparison"] == {
+        "kind": "shadow", "version": 4, "edit": "details", "outcome": "agreed"}
+    await confirm(harness, await request(harness, sid=forecast["session_id"]))
+    assert (await state(client))["comparisons"] == report["comparisons"]
+    # Withdrawing a training case also withdraws its counterfactual score.
+    await client.put(f"/api/tasks/{groups[0]['id']}/review", json={"is_bad_case": True})
+    after = await state(client)
+    assert not after["skills"] and after["comparisons"]["shadow"] == empty
 
 
 async def test_review_of_any_supporting_child_withdraws_its_effect_and_version_conflicts(harness):
@@ -259,8 +281,24 @@ async def test_assist_periodically_withholds_a_skill_and_retires_it_on_independe
     await confirm(harness, task)
     after = await state(client)
     assert after["verified_pairs"] == 4 and after["counterexamples"] == 1
+    assert after["comparisons"]["audit"] == {"agreed": 0, "conflicted": 1}
+    assert after["recent"][0]["comparison"]["outcome"] == "conflicted"
     assert not after["skills"] and after["changes"][0]["reason"] == "counterexample"
     assert not after["due"]
+
+
+async def test_repeat_sessions_cannot_discharge_a_due_audit(harness):
+    client, _ = harness
+    groups = await learn(harness)
+    await enable(client, "assist")
+    for _ in range(4):
+        await confirm(harness, await request(harness))
+    await confirm(harness, await request(harness, sid=groups[0]["session_id"]))
+    report = await state(client)
+    assert report["due"] == [4] and report["comparisons"]["audit"]["agreed"] == 0
+    await confirm(harness, await request(harness))
+    report = await state(client)
+    assert report["due"] == [] and report["comparisons"]["audit"]["agreed"] == 1
 
 
 async def test_a_verified_alternative_binding_can_only_veto_a_candidate(harness):

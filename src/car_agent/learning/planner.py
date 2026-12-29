@@ -56,6 +56,7 @@ async def _rebuild(conn, scope):
     engine = EvolvingRepairs()
     counts = {"applied": 0, "excluded": 0, "pending": 0, "verified_applications": 0}
     consecutive: dict[int, int] = {}
+    comparisons = {kind: {"agreed": 0, "conflicted": 0} for kind in ("shadow", "audit")}
     recent = []
     for seq, children in groups.items():
         root = children[0]
@@ -65,6 +66,7 @@ async def _rebuild(conn, scope):
             continue
         bad = root["bad"] or any(child["child_bad"] for child in children)
         applied = data["applied"]
+        comparison = None
         proven = (not bad and root["status"] == "completed" and len(children) == data["goals"]
                   and all(_positive(child) for child in children))
         state = "excluded"
@@ -81,7 +83,15 @@ async def _rebuild(conn, scope):
         elif proven:
             fault = Fault(**data["fault"])
             hit = engine.lookup(fault)
-            if hit:
+            forecast = data.get("forecast")
+            # Only an independently issued prediction for the original
+            # surviving skill can settle an audit. Never backfill predictions
+            # for old rows after a review, a rollback or an out-of-order result.
+            if (forecast and hit and hit[0] == forecast["version"] and hit[1].edit == forecast["edit"]
+                    and all(row.session != root["session_id"] for row in engine.archive)):
+                outcome = "agreed" if forecast["edit"] == data["edit"] else "conflicted"
+                comparisons[forecast["kind"]][outcome] += 1
+                comparison = {**forecast, "outcome": outcome}
                 consecutive[hit[0]] = 0
             engine.observe(Episode(seq, root["session_id"], fault, data["edit"], data["ticket"]))
             state = "counterexample" if data["edit"] == DEFER else "verified_pair"
@@ -90,8 +100,10 @@ async def _rebuild(conn, scope):
             state = "pending"
         else:
             counts["excluded"] += 1
-        recent.append({"seq": seq, "task_id": root["task_id"], "state": state, "edit": data["edit"]})
+        recent.append({"seq": seq, "task_id": root["task_id"], "state": state, "edit": data["edit"],
+                       "comparison": comparison})
     return engine, {**counts, "recent": recent[-10:][::-1], "audit_after": AUDIT_AFTER,
+                    "comparisons": comparisons,
                     "due": [v for v, _ in engine.skills if consecutive.get(v, 0) >= AUDIT_AFTER]}
 
 
@@ -169,6 +181,7 @@ class RecoveryAttempt:
         self.ticket = ""
         self.since = ""
         self.request = ""
+        self.forecast = None
 
     async def _eligible(self, conn):
         profile = await _profile(conn, self.scope)
@@ -188,6 +201,7 @@ class RecoveryAttempt:
         return await _append(conn, self.scope, self.task_id, {
             "fault": asdict(self.space.fault), "edit": edit, "ticket": self.ticket,
             "applied": applied, "goals": len(next(iter(self.space.alternatives.values())).tasks),
+            "forecast": self.forecast,
         })
 
     async def invalid(self, raw):
@@ -206,12 +220,17 @@ class RecoveryAttempt:
                 hit = engine.lookup(self.space.fault)
                 # Periodic unaided retries check for drift. This reuses the normal
                 # retry budget and never rewards the optimizer with its own output.
-                if not hit or profile["state"] != "assist" or hit[0] in stats["due"]:
+                if not hit:
                     return None
                 version, rule = hit
                 plan = self.space.supported(rule.edit)
-                if (not plan or not self.space.grounded(rule.edit, self.request)
-                        or not await self._stage(conn, rule.edit, version)):
+                if not plan or not self.space.grounded(rule.edit, self.request):
+                    return None
+                if profile["state"] == "shadow" or version in stats["due"]:
+                    self.forecast = {"version": version, "edit": rule.edit,
+                                     "kind": "shadow" if profile["state"] == "shadow" else "audit"}
+                    return None
+                if not await self._stage(conn, rule.edit, version):
                     return None
             await self.db.publish(self.task_id, "learning.planner.repaired",
                                   {"version": version, "edit": rule.edit, "guard": rule.guard})
