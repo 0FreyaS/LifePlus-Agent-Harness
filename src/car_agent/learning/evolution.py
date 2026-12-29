@@ -89,6 +89,9 @@ class EvolvingRepairs:
     floors: dict[str, int] = field(default_factory=dict)
     # Only direct, homogeneous evidence can seed another proposal.
     anchors: dict[int, Fault] = field(default_factory=dict)
+    # A shape becomes dirty only when a new uncovered positive example arrives.
+    # Retirement advances its floor, so it cannot uncover earlier examples.
+    unresolved: set[str] = field(default_factory=set, repr=False)
 
     @property
     def skills(self) -> list[tuple[int, Rule]]:
@@ -160,6 +163,7 @@ class EvolvingRepairs:
             self._remove(previous, rule)
             self.anchors.pop(previous, None)
             self.floors[rule.shape] = seq
+            self.unresolved.discard(rule.shape)
             if previous == skill:
                 self._score(rule, -3)
             self._log(seq, "retired", rule, previous=previous,
@@ -177,6 +181,8 @@ class EvolvingRepairs:
         if existing and existing[1].edit != row.edit:
             self.retire(row.seq, existing[0], "counterexample")
             return
+        if not existing and row.edit != DEFER:
+            self.unresolved.add(row.fault.shape)
         # Different fault shapes cannot edit the same binding. Each has its own
         # frozen comparison so a rare fault never monopolizes the next probes.
         trial = self.trials.get(row.fault.shape)
@@ -226,7 +232,7 @@ class EvolvingRepairs:
         self._propose(row.seq, row.fault.shape)
 
     def _propose(self, seq: int, shape: str):
-        if len(self.trials) >= MAX_TRIALS:
+        if shape not in self.unresolved or len(self.trials) >= MAX_TRIALS:
             return
         # Synthesize guards from failure/correction pairs. A counterexample
         # becomes training evidence for a more specific child, never its test.
@@ -234,6 +240,9 @@ class EvolvingRepairs:
         uncovered = [row for row in self.archive
                      if row.edit != DEFER and row.fault.shape == shape and row.seq > self.floors.get(shape, 0)
                      and not self.lookup(row.fault)]
+        if not uncovered:
+            self.unresolved.discard(shape)
+            return
         for row in uncovered:
             for guard in GUARDS:
                 rule = Rule.induce(row.fault, row.edit, guard)
