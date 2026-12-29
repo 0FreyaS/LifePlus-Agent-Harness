@@ -326,6 +326,7 @@ async def test_two_verified_receivers_can_suggest_a_third_with_no_direct_use_bef
     active = await state(client)
     assert active["version"] == 8
     assert active["trials"][0]["parents"] == [4, 8]
+    assert active["programs"] == 1 and active["program_limit"] == 8 and len(active["skills"]) == 2
     assert active["trials"][0]["wins"] == 0
     await enable(client, "assist")
     transport.invalid_key = "result"
@@ -334,6 +335,7 @@ async def test_two_verified_receivers_can_suggest_a_third_with_no_direct_use_bef
     assert transport.attempts == 20
     verified = await state(client)
     assert verified["version"] == 10 and verified["changes"][0]["parents"] == [4, 8]
+    assert verified["programs"] == 2 and len(verified["skills"]) == 3
     pending = await request(harness)
     assert transport.attempts == 21 and transport.writes == 10
     await confirm(harness, pending)

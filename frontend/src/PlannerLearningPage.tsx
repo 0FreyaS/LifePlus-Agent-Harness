@@ -173,6 +173,7 @@ function PersonalPanel() {
             <div><dt>已核验应用</dt><dd>{info.applied ? info.verified_applications + ' / ' + info.applied : '—'}</dd></div>
           </dl>
           {info.skills.length === 0 && <p>同类错误需要至少 2 个独立会话提供一致的重试结果，再由 2 个新会话验证。自行修复的结果不能当作教学样本。</p>}
+          {info.skills.length > 0 && <p>{info.skills.length} 条绑定修复已分别验证，占用 {info.programs} / {info.program_limit} 组执行条件。未验证的写法仍交回模型重试。</p>}
           {info.skills.map(skill => <div className="learn-state planner-veto" key={skill.version}>
             <code>v{skill.version} · {skill.shape}</code>
             <p>{skill.effect} · {guards[skill.guard]} {skill.source} {skill.cue}</p>

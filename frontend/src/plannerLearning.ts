@@ -38,6 +38,7 @@ export function comparisonText(row: Comparison) {
 }
 export type PlannerState = {
   state: PlannerMode; credit: Credit; version: number; verified_pairs: number; counterexamples: number
+  programs: number; program_limit: number
   applied: number; verified_applications: number; pending: number; excluded: number; audit_after: number; due: number[]
   changes: Mutation[]; skills: (RepairRule & { version: number })[]
   trials: (RepairRule & { wins: number; required: number; support: number; parents: number[] })[]

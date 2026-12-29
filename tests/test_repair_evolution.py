@@ -246,6 +246,38 @@ def test_transfer_ablation_with_identical_teachers_keeps_literal_matching():
         assert len(agent.skills) == (3 if active else 2)
 
 
+def test_shared_receipt_conditions_preserve_exact_membership_guards_and_individual_rollback():
+    shared, single = EvolvingRepairs(), EvolvingRepairs(pack=False)
+    for name in ["content"] * 4 + ["weather_result"] * 4 + ["result"] * 2:
+        for agent in (shared, single):
+            receipt(agent, name)
+        assert shared.skills == single.skills
+        for field in ("content", "weather_result", "result", "route", "unseen"):
+            for source in ("weather", "music"):
+                fault = Fault("planning", field, "result", source, "unspecified")
+                assert shared.lookup(fault) == single.lookup(fault)
+    assert [version for version, _ in shared.skills] == [4, 8, 10]
+    assert shared.summary()["programs"] == 2  # The derived source_cue stays separate.
+    assert single.summary()["programs"] == 3
+    assert shared.retire(11, 8, "manual")
+    assert shared.summary()["programs"] == 1
+    assert [version for version, _ in shared.skills] == [4]
+    assert shared.lookup(Fault("planning", "weather_result", "result", "weather", "unspecified")) is None
+    assert shared.lookup(Fault("planning", "result", "result", "weather", "unspecified")) is None
+
+
+def test_full_condition_table_can_only_accept_new_exact_members_of_existing_groups():
+    agent = EvolvingRepairs(transfer=False, program_limit=1)
+    for name in ["content"] * 4 + ["weather_result"] * 4 + ["result"] * 4:
+        receipt(agent, name)
+    assert len(agent.skills) == 3 and agent.summary()["programs"] == 1
+    for _ in range(4):
+        feed(agent)
+    assert not agent.trials and len(agent.skills) == 3
+    assert agent.retire(17, 4, "manual")
+    assert not agent.programs
+
+
 def test_conflicting_retry_and_timeouts_never_promote_a_general_rule():
     agent = EvolvingRepairs()
     for _ in range(4):

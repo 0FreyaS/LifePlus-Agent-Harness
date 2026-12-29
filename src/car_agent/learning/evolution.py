@@ -15,7 +15,16 @@ GUARDS = ("shape", "cue", "source", "source_cue")
 MIN_CASES = 2
 MIN_WINS = 2
 MAX_PROBES = 12
-MAX_SKILLS = 8
+MAX_PROGRAMS = 8
+MAX_TRIALS = 8
+MAX_RECEIVERS = 3
+# Each path has a fixed vocabulary. The source and user cue, when required,
+# remain part of the condition. Membership still requires an exact shape.
+RECEIPT_FAMILIES = {
+    Fault("planning", field_name, path, source, "").shape: "receipt/" + path
+    for source, path in (("weather", "result"), ("navigation", "route"))
+    for field_name in receipt_fields(source, path)
+}
 
 
 @dataclass(frozen=True)
@@ -67,7 +76,11 @@ class EvolvingRepairs:
     """Reproducible fold over evidence. Only independent model retries supply positive labels."""
     adaptive: bool = True
     transfer: bool = True
-    skills: list[tuple[int, Rule]] = field(default_factory=list)
+    pack: bool = True
+    program_limit: int = MAX_PROGRAMS
+    # Index by shared condition, then by *exactly* the validated receiver.
+    # A program may have up to three verified aliases, never a wildcard.
+    programs: dict[tuple[str, ...], dict[str, tuple[int, Rule]]] = field(default_factory=dict)
     archive: list[Episode] = field(default_factory=list)
     trials: dict[str, Trial] = field(default_factory=dict)
     credit: dict[str, int] = field(default_factory=lambda: dict.fromkeys(GUARDS, 0))
@@ -78,11 +91,42 @@ class EvolvingRepairs:
     anchors: dict[int, Fault] = field(default_factory=dict)
 
     @property
+    def skills(self) -> list[tuple[int, Rule]]:
+        return sorted(item for program in self.programs.values() for item in program.values())
+
+    @property
     def version(self) -> int:
-        return self.skills[-1][0] if self.skills else 0
+        return max((version for version, _ in self.skills), default=0)
 
     def lookup(self, fault: Fault) -> tuple[int, Rule] | None:
-        return next((item for item in self.skills if item[1].matches(fault)), None)
+        hits = (program[fault.shape] for program in self.programs.values() if fault.shape in program)
+        return min((item for item in hits if item[1].matches(fault)), key=lambda item: item[0], default=None)
+
+    def _condition(self, rule: Rule) -> tuple[str, ...]:
+        family = rule.shape
+        if self.pack and rule.edit == "details":
+            family = RECEIPT_FAMILIES.get(rule.shape, family)
+        return family, rule.edit, rule.guard, rule.source, rule.cue
+
+    def _fits(self, rule: Rule) -> bool:
+        members = self.programs.get(self._condition(rule))
+        if members is None:
+            return len(self.programs) < self.program_limit
+        return rule.shape not in members and len(members) < MAX_RECEIVERS
+
+    def _install(self, row: Episode, rule: Rule) -> None:
+        if not self._fits(rule):
+            raise ValueError("Invalid repair program")
+        self.programs.setdefault(self._condition(rule), {})[rule.shape] = row.seq, rule
+
+    def _remove(self, version: int, rule: Rule):
+        for key, members in list(self.programs.items()):
+            if members.get(rule.shape) == (version, rule):
+                del members[rule.shape]
+                if not members:
+                    del self.programs[key]
+                return
+        raise ValueError("Missing version")
 
     def ticket(self, fault: Fault) -> str:
         trial = self.trials.get(fault.shape)
@@ -101,8 +145,8 @@ class EvolvingRepairs:
         if not skill or not any(identifier == skill for identifier, _ in self.skills):
             return False
         self.trials.clear()
-        while self.skills:
-            previous, rule = self.skills.pop()
+        for previous, rule in reversed(self.skills):
+            self._remove(previous, rule)
             self.anchors.pop(previous, None)
             self.floors[rule.shape] = seq
             if previous == skill:
@@ -150,28 +194,28 @@ class EvolvingRepairs:
                     self.floors[trial.rule.shape] = row.seq
                 del self.trials[row.fault.shape]
             elif trial.wins >= MIN_WINS:
+                del self.trials[row.fault.shape]
                 # Do not accept a mutation which contradicts any verified
                 # example, including those observed with a stale ticket.
                 if any(trial.rule.matches(r.fault) and trial.rule.edit != r.edit for r in self.archive):
                     self._log(row.seq, "rejected", trial.rule, wins=trial.wins, reason="regression")
                 else:
                     parent = self.version
-                    self.skills.append((row.seq, trial.rule))
+                    self._install(row, trial.rule)
                     ancestry = {"parents": list(trial.parents)} if trial.parents else {}
                     self._log(row.seq, "promoted", trial.rule, parent=parent, wins=trial.wins,
                               support=trial.support, **ancestry)
                     if self.transfer and trial.rule.edit == "details" and trial.anchor and not trial.parents:
                         self.anchors[row.seq] = trial.anchor
                         self._transfer(row.seq, trial.anchor)
-                del self.trials[row.fault.shape]
-                if len(self.skills) == MAX_SKILLS:
-                    self.trials.clear()
+                if len(self.programs) == self.program_limit:
+                    self.trials = {k: t for k, t in self.trials.items() if self._fits(t.rule)}
             else:
                 return
         self._propose(row.seq, row.fault.shape)
 
     def _propose(self, seq: int, shape: str):
-        if len(self.skills) >= MAX_SKILLS or len(self.trials) >= MAX_SKILLS:
+        if len(self.trials) >= MAX_TRIALS:
             return
         # Synthesize guards from failure/correction pairs. A counterexample
         # becomes training evidence for a more specific child, never its test.
@@ -186,7 +230,7 @@ class EvolvingRepairs:
         safe = {}
         for rule, support in candidates.items():
             needed = MIN_CASES + int(rule.shape in self.floors)
-            if len({row.session for row in support}) < needed:
+            if len({row.session for row in support}) < needed or not self._fits(rule):
                 continue
             if any(rule.matches(r.fault) and rule.edit != r.edit for r in self.archive):
                 continue
@@ -215,7 +259,7 @@ class EvolvingRepairs:
         """Two separately verified receiver variants can suggest a third, never install it."""
         forms = receipt_fields(anchor.source, anchor.path)
         if (anchor.consumer != "planning" or anchor.field not in forms or len(forms) < 3
-                or len(self.skills) >= MAX_SKILLS or len(self.trials) >= MAX_SKILLS):
+                or len(self.trials) >= MAX_TRIALS):
             return
         family = {fault.field: version for version, fault in self.anchors.items()
                   if fault.field in forms and replace(fault, field=anchor.field) == anchor}
@@ -228,6 +272,8 @@ class EvolvingRepairs:
                 or any(row.fault.shape == target.shape for row in self.archive)):
             return
         rule = Rule.induce(target, "details", "source_cue")
+        if not self._fits(rule):
+            return
         parents = tuple(sorted(family.values()))
         sources = {self.anchors[p] for p in parents}
         support = len({r.session for r in self.archive if r.edit == "details" and r.fault in sources})
@@ -240,6 +286,7 @@ class EvolvingRepairs:
     def summary(self) -> dict:
         vetoes = sum(row.edit == DEFER for row in self.archive)
         return {"version": self.version, "verified_pairs": len(self.archive) - vetoes, "counterexamples": vetoes,
+                "programs": len(self.programs), "program_limit": self.program_limit,
                 "skills": [{"version": v, **rule.describe()} for v, rule in self.skills],
                 "credit": self.credit.copy(), "changes": self.changes[-16:][::-1],
                 "trials": [{**trial.rule.describe(), "wins": trial.wins, "required": MIN_WINS,
