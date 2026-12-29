@@ -14,7 +14,7 @@ def observe(policy, session="a", picked=2, *, features=None, stale=False):
 
 
 def promote(policy, features=None):
-    for session in ("fit", "fit", "check", "check"):
+    for session in ("fit", "fit", "check", "another-check"):
         observe(policy, session, features=features)
 
 
@@ -28,8 +28,10 @@ def test_fit_does_not_count_as_validation_and_inflight_cards_cannot_promote():
     assert policy.trial.wins == 0
     observe(policy, "new")
     observe(policy, "new")
-    assert policy.active.rules == ("live",) and policy.active.seq == 7
-    assert policy.hint({"live": 3}) == {"index": 3, "version": 7, "reason": "现场版"}
+    assert policy.trial.wins == 1 and not policy.active.rules
+    observe(policy, "independent")
+    assert policy.active.rules == ("live",) and policy.active.seq == 8
+    assert policy.hint({"live": 3}) == {"index": 3, "version": 8, "reason": "现场版"}
     assert policy.hint({"remix": 1}) is None
     assert policy.summary()["shown"] == 0
 

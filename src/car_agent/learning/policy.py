@@ -131,6 +131,9 @@ class Policy:
                 if candidate != row.picked:
                     self._finish("rejected", row.seq, trial.rule, reason="counterexample", wins=trial.wins)
                     return
+                # A user can repeat a request within one conversation. That is
+                # one transfer observation, however many tasks it generates.
+                trial.sessions.add(row.session)
                 trial.wins += 1
                 if trial.wins >= VALIDATION_WINS:
                     if regresses(active.rules, trial.rules, self.archive):

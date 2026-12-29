@@ -93,6 +93,17 @@ async def test_card_learning_uses_confirmed_outcomes_preserves_indices_and_never
     assert not after["version"] and after["history"][0]["event"] == "reverted"
 
 
+async def test_two_fresh_sessions_are_required_even_with_multiple_retries_in_one(client):
+    await enable(client)
+    training, probe = await session(client), await session(client)
+    for sid in (training, training, probe, probe):
+        await choose(client, await offer(client, sid))
+    report = (await profile(client))["domains"]["music"]
+    assert report["trial"]["wins"] == 1 and report["version"] == 0
+    await choose(client, await offer(client, await session(client)))
+    assert (await profile(client))["domains"]["music"]["rules"] == ["现场版"]
+
+
 async def test_modes_users_and_consent_boundaries_are_isolated(client):
     before = await offer(client, await session(client))
     assert "learning" not in before["interrupt"]
