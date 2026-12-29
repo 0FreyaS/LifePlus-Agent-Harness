@@ -1,3 +1,4 @@
+import type { PlannerMode, PlannerState, Replay } from './plannerLearning'
 import type { Mode, Domain, Profile, Suggestion } from './learning'
 import { fetchEventSource } from '@microsoft/fetch-event-source'
 
@@ -25,7 +26,17 @@ async function request<T>(url: string, init: RequestInit = {}): Promise<T> {
   return response.json()
 }
 
+const plannerPath = '/api/learning/planner'
 export const api = {
+  plannerReplay: (counterexample: boolean) => request<Replay>(plannerPath + '/replay?counterexample=' + counterexample),
+  plannerLearning: () => request<PlannerState>(plannerPath + '/state'),
+  setPlannerLearning: (state: PlannerMode) => request<PlannerState>(plannerPath + '/state', {
+    method: 'PUT', body: JSON.stringify({ state }),
+  }),
+  clearPlannerLearning: () => request<PlannerState>(plannerPath + '/state', { method: 'DELETE' }),
+  rollbackPlanner: (version: number) => request<PlannerState>(plannerPath + '/rollback', {
+    method: 'POST', body: JSON.stringify({ version }),
+  }),
   learning: (mode: Mode) => request<Profile>(`/api/learning/${mode}`),
   configureLearning: (mode: Mode, enabled: boolean) => request<Profile>(`/api/learning/${mode}`, {
     method: 'PUT', body: JSON.stringify({ enabled }),

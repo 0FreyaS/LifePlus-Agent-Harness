@@ -1,0 +1,22 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const ts = require('typescript')
+const source = fs.readFileSync(path.join(__dirname, '../src/plannerLearning.ts'), 'utf8')
+const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } })
+const generated = { exports: {} }
+new Function('module', 'exports', compiled.outputText)(generated, generated.exports)
+const { changeText, describeStep } = generated.exports
+
+test('explain counterexamples, version lineage and retirement separately', () => {
+  assert.match(changeText({ event: 'rejected', reason: 'counterexample', guard: 'shape' }), /新反例.*错误结构/)
+  assert.match(changeText({ event: 'promoted', wins: 2, parent: 5, version: 10 }), /2 个新会话.*v5 → v10/)
+  assert.match(changeText({ event: 'retired', previous: 10, reason: 'execution_failed' }), /执行失败.*v10/)
+  assert.match(changeText({ event: 'retired', previous: 5, reason: 'bad_case' }), /人工标注.*v5/)
+})
+test('the same invalid binding has distinct interpretations across retries', () => {
+  assert.match(describeStep({ field: 'destination', edit: 'name' }), /终点.*名称/)
+  assert.match(describeStep({ field: 'origin', edit: 'location' }), /起点.*坐标/)
+  assert.match(describeStep({ field: 'poi_id' }), /商家详情/)
+})

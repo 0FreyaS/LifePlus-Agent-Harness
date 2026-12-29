@@ -1,0 +1,43 @@
+.planner-page .learn-hero { gap: 20px; }
+.planner-page .learn-hero .learn-modes { flex: none; max-width: 100%; background: #dce9e2; }
+.planner-page .learn-hero button { padding: 8px 12px; }
+.planner-grid, .planner-veto, .planner-page .learn-confirm { margin-top: 16px; }
+.planner-page code { color: #235f4e; font: 500 12px/1.6 'DM Mono', monospace; overflow-wrap: anywhere; }
+.replay-range, .planner-jumps, .strategy-rows > div, .planner-score > div {
+  display: flex; align-items: center; gap: 10px;
+}
+.replay-range { margin: 14px 0; }
+.replay-range input { cursor: pointer; accent-color: #1d755b; flex: 1; min-width: 0; }
+.replay-range button, .planner-jumps button { min-height: 33px; padding: 5px 9px; }
+.planner-jumps { margin: 14px 0 0; flex-wrap: wrap; gap: 6px; }
+.planner-jumps button { font-variant-numeric: tabular-nums; min-width: 34px; }
+.planner-jumps [aria-pressed=true] { background: #1e6a53; border-color: #1e6a53; color: #fff; }
+.planner-jumps [aria-pressed=true]:hover:not(:disabled) { background: #10543e; }
+.planner-event { color: #17604b; margin-top: 9px; font-weight: 550; }
+.planner-event.rejected { color: #9a4a23; }
+.strategy-rows { margin: 17px 0; display: grid; gap: 14px; }
+.strategy-rows span:first-child { min-width: 7em; }
+.strategy-rows strong, .planner-score strong { min-width: 2.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.strategy-track { height: 9px; background: #eef2ef; position: relative; flex: 1; border-radius: 3px; }
+.strategy-track::after { content: ''; position: absolute; left: 50%; bottom: -3px; top: -3px; width: 1px; background: #a8bbb1; }
+.strategy-track i { position: absolute; left: 50%; height: 100%; background: #268460; border-radius: 2px; }
+.strategy-track i.loss { background: #c97a43; left: auto; right: 50%; }
+.planner-score { margin: 17px 0; display: grid; gap: 12px; }
+.planner-score > div span { width: 8em; }
+.planner-score strong { min-width: 4em; }
+.planner-score progress { width: 100%; min-width: 0; height: 9px; flex: 1; accent-color: #8a9e94; }
+.planner-score .focus { color: #176250; font-weight: 650; }
+.planner-score .focus progress { accent-color: #1f775b; }
+.planner-page .learn-changes small { display: block; overflow-wrap: anywhere; }
+.planner-page .planner-note { margin-top: 18px; font-size: 12px; }
+@media (max-width: 490px) {
+  .planner-page .learn-hero button { padding-inline: 8px; font-size: 12px; }
+  .planner-page .learn-heading { gap: 14px; }
+  .planner-page .learn-hero-title { align-items: flex-start; }
+  .planner-page .learn-eyebrow { letter-spacing: .04em; }
+  .planner-page .learn-button { padding-inline: 6px; }
+  .planner-jumps { gap: 4px; }
+  .planner-jumps button { min-width: 29px; }
+  .strategy-rows span:first-child { min-width: 6.2em; }
+  .planner-score > div span { width: 7em; }
+}

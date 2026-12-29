@@ -119,7 +119,7 @@ export default function LearningPage({ onTask }: { onTask: () => void }) {
 
   return <div className="learn-page">
     <header className="learn-heading">
-      <div><span className="learn-eyebrow">LIFEPLUS · PREFERENCE LEARNING</span><h1>学习中心</h1></div>
+      <div><span className="learn-eyebrow">LIFEPLUS · PREFERENCE LEARNING</span><div className="learn-titles"><h1>学习中心</h1><Link className="learn-entry" to="/learning/planner">规划修复 · RSI<ChevronRight size={15} /></Link></div></div>
       <div className="learn-controls">
         <div className="learn-modes" role="group" aria-label="学习数据范围">
           {modeOptions.map(m => <button key={m} aria-pressed={mode === m} disabled={busy}

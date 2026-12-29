@@ -1,0 +1,64 @@
+export const guards = {
+  shape: '仅看错误结构', cue: '结合用户表述', source: '限定来源领域', source_cue: '同时限定两者',
+}
+export const edits = {
+  name: '读取选中项的名称', location: '读取选中地点的坐标', id: '读取选中项的 ID',
+  details: '将证据交给 details 字段', defer: '保留模型重试',
+}
+export const plannerModes = { off: '关闭', shadow: '只观察', assist: '辅助修复' }
+export type PlannerMode = keyof typeof plannerModes
+export type Guard = keyof typeof guards
+export type Credit = Record<Guard, number>
+export type RepairRule = {
+  guard: Guard; shape: string; source: string; cue: string; effect: string; edit: keyof typeof edits
+}
+export type Mutation = RepairRule & {
+  seq: number; version: number; event: 'proposed' | 'promoted' | 'retired' | 'rejected'
+  support?: number; wins?: number; reason?: string; parent?: number; previous?: number
+}
+export type Step = {
+  case: string; shape: string; source: string; field: string; edit: keyof typeof edits; credit: Credit
+  version: number; skills: number; changes: Mutation[]; guard: Guard | null; probe_wins: number | null
+}
+export type ReplayScore = { repaired: number; incorrect: number; unsafe: number; blocked: number; rejected: number; untouched: number }
+export type Replay = {
+  train: number; held_out: number; repairable: number; valid: number; controls: number
+  counterexample: boolean; timeline: Step[]; fixture_sha256: string
+  methods: Record<'adaptive_search' | 'fixed_search' | 'grammar_only' | 'no_learning', ReplayScore>
+  scope_challenge: { requires_retry: number; methods: Record<'adaptive_search' | 'grammar_only' | 'combined' | 'request_check', ReplayScore> }
+}
+export const states = {
+  verified_pair: '已核验', counterexample: '反例', applied: '已应用', pending: '待回执', excluded: '已排除',
+}
+export type PlannerState = {
+  state: PlannerMode; credit: Credit; version: number; verified_pairs: number; counterexamples: number
+  applied: number; verified_applications: number; pending: number; excluded: number; audit_after: number; due: number[]
+  changes: Mutation[]; skills: (RepairRule & { version: number })[]
+  trials: (RepairRule & { wins: number; required: number; support: number })[]
+  recent: { seq: number; task_id: string; state: keyof typeof states; edit: keyof typeof edits }[]
+  retention_days: number; max_history: number
+}
+
+export function changeText(row: Mutation): string {
+  const reasons: Record<string, string> = {
+    counterexample: '新反例', bad_case: '人工标注', execution_failed: '执行失败', manual: '手动撤回',
+    dependent_version: '上游规则已撤回', insufficient_transfer: '验证期内证据不足', regression: '与历史证据冲突',
+  }
+  const reason = reasons[row.reason || ''] || '证据变化'
+  switch (row.event) {
+    case 'proposed': return '提出修复 · ' + guards[row.guard] + ' · ' + row.support + ' 个会话支持'
+    case 'promoted': return '通过 ' + row.wins + ' 个新会话验证 · v' + row.parent + ' → v' + row.version
+    case 'rejected': return reason + '，放弃「' + guards[row.guard] + '」'
+    case 'retired': return reason + '，撤回 v' + row.previous
+  }
+}
+
+export function describeStep(step: Step): string {
+  const fields: Record<string, string> = {
+    destination: '终点', origin: '起点', anchor: '搜索参考点', poi_id: '商家 ID', details: '保存内容',
+  }
+  const field = fields[step.field] || step.field
+  if (step.field === 'details') return '保存任务用了无效的接收字段，重试改成 details 并保留原始证据。'
+  if (step.field === 'poi_id') return '商家详情引用了不存在的 poi_id，重试从选中项读取 id。'
+  return '规划器把整个地点对象传给了' + field + '。重试改为' + (step.edit === 'name' ? '读取名称' : '读取坐标') + '。'
+}

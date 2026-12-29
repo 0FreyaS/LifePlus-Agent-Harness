@@ -15,6 +15,7 @@ import CandidateList from './CandidateList'
 import './TaskResults.css'
 
 const LearningPage = lazy(() => import('./LearningPage'))
+const PlannerLearningPage = lazy(() => import('./PlannerLearningPage'))
 
 function App() {
   const [sessions, setSessions] = useState<Session[]>([])
@@ -73,6 +74,7 @@ function App() {
     <main className="main-area"><header className="topbar"><div className="breadcrumb"><span>LifePlus Agent Harness</span><ChevronRight size={14} /><strong>{pageLabel}</strong></div><div className="topbar-right"><span className="service-state"><i />服务已连接</span><span className="top-divider" /><button className="icon-button" title="帮助"><CircleHelp size={17} /></button></div></header>
       {error && <div className="global-error"><Activity size={15} />{error}<button onClick={refresh}>重试</button></div>}
       <Routes><Route path="/" element={<Welcome onCreate={createSession} />} /><Route path="/chat/:sessionId" element={<ChatPage onTask={refresh} health={health} />} /><Route path="/routes/:taskId" element={<RoutePage />} /><Route path="/runs" element={<RunDataPage />} /><Route path="/runs/:taskId" element={<TracePage />} /><Route path="/life" element={<LifePage />} />
+        <Route path="/learning/planner" element={<Suspense fallback={<div role="status">正在加载规划修复…</div>}><PlannerLearningPage /></Suspense>} />
         <Route path="/learning" element={<Suspense fallback={<div role="status">正在加载学习中心…</div>}><LearningPage onTask={refresh} /></Suspense>} /><Route path="/discover" element={<DiscoverPage />} /><Route path="*" element={<Welcome onCreate={createSession} />} /></Routes>
     </main>
   </div>
