@@ -1,0 +1,251 @@
+"""Real coordinator, queue, approval and verifier with controlled model/tool transport."""
+import asyncio
+import json
+
+import httpx
+import pytest
+from langchain_core.messages import AIMessage, AIMessageChunk
+from pydantic import ValidationError
+
+from car_agent.api.app import app, settings
+from car_agent.learning.planner import PlannerLearning
+from car_agent.task_planning import GoalPlan
+
+STATE = "/api/learning/planner/state"
+ROLLBACK = "/api/learning/planner/rollback"
+
+
+class Transport:
+    def __init__(self):
+        self.attempts, self.writes = 0, 0
+        self.valid_first = self.different = self.fail_write = self.bad_both = False
+        self.city = "杭州"
+        self.messages = []
+
+    def with_structured_output(self, schema, **kwargs):
+        model = self
+
+        class Call:
+            async def ainvoke(self, messages):
+                model.messages.extend(messages)
+                if schema is GoalPlan:
+                    model.attempts += 1
+                    retry = len(messages) > 2
+                    key = "details" if model.valid_first or (retry and not model.bad_both) else "content"
+                    draft = {"tasks": [
+                        {"id": "w", "query": "查" + model.city + "天气", "domain": "weather"},
+                        {"id": "s", "query": "保存天气结果到行程", "domain": "planning",
+                         "depends_on": ["w"], "bind_slots": {key: "w.result"}}]}
+                    if retry and model.different:
+                        draft["tasks"][0]["query"] += "，改查明天"
+                    raw = AIMessage(content=json.dumps(draft))
+                    try:
+                        return {"raw": raw, "parsed": schema.model_validate(draft), "parsing_error": None}
+                    except ValidationError as exc:
+                        return {"raw": raw, "parsed": None, "parsing_error": exc}
+                if schema.__name__ == "WeatherExecutionDecision":
+                    return {"action": "weather_lookup", "tool_name": "maps_weather", "slots": {"city": model.city}}
+                assert schema.__name__ == "PlanningExecutionDecision"
+                return {"action": "save_itinerary", "tool_name": "save_itinerary",
+                        "slots": {"title": "天气记录", "details": {"city": "未验证"}}}
+        return Call()
+
+    async def astream(self, messages):
+        yield AIMessageChunk(content="天气已查询。")
+
+    async def dispatch(self, name, arguments, task_id):
+        if name == "maps_weather":
+            return {"ok": True, "city": self.city, "date": arguments["forecast_date"],
+                    "day_weather": "雨", "low": 10, "high": 20}
+        assert name == "save_itinerary"
+        self.writes += 1
+        if self.fail_write:
+            return {"ok": False, "error": "服务不可用", "retryable": False}
+        return {"ok": True, "status": "saved", "item_id": task_id}
+
+
+@pytest.fixture
+async def harness(tmp_path, monkeypatch):
+    for name, value in dict(app_mode="local", database_path=str(tmp_path / "planner.sqlite3"),
+                            chroma_path=str(tmp_path / "chroma"), langfuse_enabled=False,
+                            input_event_provider="llm", domain_route_provider="llm", planning_gate_provider="rules",
+                            model_api_key=None, mysql_dsn=None, redis_url=None, checkpoint_postgres_dsn=None).items():
+        monkeypatch.setattr(settings, name, value)
+    transport = Transport()
+    async with app.router.lifespan_context(app):
+        app.state.context.llm = transport
+        app.state.context.tool_queue.dispatcher = transport.dispatch
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test",
+                                     headers={"X-Demo-User": "tester"}) as client:
+            yield client, transport
+
+
+async def wait(client, task_id, target=("waiting_user",)):
+    for _ in range(260):
+        task = (await client.get("/api/tasks/" + task_id)).json()
+        if task["status"] in target:
+            return task
+        if task["status"] in ("failed", "partial", "cancelled", "interrupted"):
+            raise AssertionError((task["status"], task.get("answer")))
+        await asyncio.sleep(.02)
+    raise AssertionError(task["status"])
+
+
+async def request(harness, *, status="waiting_user"):
+    client, transport = harness
+    sid = (await client.post("/api/sessions")).json()["id"]
+    result = await client.post(f"/api/sessions/{sid}/messages", json={
+        "message": "查" + transport.city + "天气，然后保存结果到行程", "mode": "live"})
+    assert result.status_code == 200
+    return await wait(client, result.json()["task_id"], (status,))
+
+
+async def confirm(harness, group, *, action="approve", target=("completed",)):
+    client, transport = harness
+    child = next(c for c in group["children"] if c["domain"] == "planning")
+    card = child["interrupt"]
+    assert card["kind"] == "approval" and card["arguments"]["details"]["city"] == transport.city
+    response = await client.post(f"/api/tasks/{child['id']}/resume",
+                                 json={"interrupt_id": card["id"], "action": action, "value": {}})
+    assert response.status_code == 200
+    return await wait(client, group["id"], target)
+
+
+async def state(client):
+    response = await client.get(STATE)
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+async def enable(client, mode="shadow"):
+    res = await client.put(STATE, json={"state": mode})
+    assert res.status_code == 200 and res.json()["state"] == mode
+
+
+async def learn(harness):
+    client, transport = harness
+    await enable(client)
+    groups = []
+    for index, city in enumerate(["杭州", "沈阳", "昆明", "天津"]):
+        transport.city = city
+        group = await request(harness)
+        groups.append(group)
+        before = await state(client)
+        assert before["verified_pairs"] == index and before["pending"] == 1
+        assert transport.writes == index
+        await confirm(harness, group)
+    learned = await state(client)
+    assert learned["verified_pairs"] == 4 and learned["version"] == 4
+    assert learned["skills"][0]["edit"] == "details"
+    assert learned["changes"][0]["wins"] == 2
+    return groups
+
+
+async def test_recovery_replaces_one_retry_only_after_evidence_and_keeps_user_approval(harness):
+    client, transport = harness
+    await learn(harness)
+    assert transport.attempts == 8
+    await enable(client, "assist")
+    transport.city = "大理"
+    group = await request(harness)
+    assert transport.attempts == 9 and transport.writes == 4
+    completed = await confirm(harness, group)
+    assert transport.writes == 5 and completed["status"] == "completed"
+    report = await state(client)
+    assert report["verified_pairs"] == 4  # never train on our own edit
+    assert report["applied"] == report["verified_applications"] == 1
+    trace = (await client.get(f"/api/tasks/{group['id']}/trace")).json()
+    assert sum(item["type"] == "learning.planner.repaired" for item in trace) == 1
+    assert next(item for item in trace if item["type"] == "model.structured.invalid")["will_retry"] is False
+    assert not any("ticket" in m["content"] or "learning.planner" in m["content"] for m in transport.messages)
+    stored = await app.state.db.fetchall("SELECT data_json FROM planner_lessons")
+    for secret in ("杭州", "沈阳", "大理", "天气", "查询", "任务", "行程"):
+        assert secret not in str(stored) and secret not in str(report)
+    await client.put(f"/api/tasks/{group['id']}/review", json={"is_bad_case": True})
+    rolled = await state(client)
+    assert not rolled["skills"] and rolled["changes"][0]["reason"] == "bad_case"
+    await request(harness)
+    assert transport.attempts == 11
+
+
+async def test_review_of_any_supporting_child_withdraws_its_effect_and_version_conflicts(harness):
+    client, transport = harness
+    groups = await learn(harness)
+    await client.put(f"/api/tasks/{groups[1]['children'][0]['id']}/review", json={"is_bad_case": True})
+    report = await state(client)
+    assert report["verified_pairs"] == 3 and report["excluded"] == 1 and not report["skills"]
+    assert (await client.post(ROLLBACK, json={"version": 4})).status_code == 409
+    await client.put(f"/api/tasks/{groups[1]['children'][0]['id']}/review", json={"is_bad_case": False})
+    assert (await state(client))["version"] == 4
+    replies = await asyncio.gather(*(client.post(ROLLBACK, json={"version": 4}) for _ in range(2)))
+    assert sorted(r.status_code for r in replies) == [200, 409]
+    assert not (await state(client))["skills"]
+    assert transport.attempts == 8
+
+
+async def test_no_positive_label_from_rejected_write_unrelated_retry_or_valid_first_answer(harness):
+    client, transport = harness
+    assert (await state(client))["state"] == "off"
+    await confirm(harness, await request(harness))
+    await enable(client)
+    await confirm(harness, await request(harness), action="reject", target=("partial", "completed", "cancelled"))
+    transport.different = True
+    await confirm(harness, await request(harness))
+    transport.different = False
+    transport.valid_first = True
+    await confirm(harness, await request(harness))
+    transport.valid_first = False
+    transport.bad_both = True
+    await request(harness, status="failed")
+    assert (await state(client))["verified_pairs"] == 0
+    assert transport.attempts == 9
+
+
+async def test_learning_is_private_scoped_and_card_settings_do_not_grant_repair_consent(harness, monkeypatch):
+    client, _ = harness
+    await client.put("/api/learning/live", json={"enabled": True})
+    assert (await state(client))["state"] == "off"
+    for payload in ({"state": "on"}, {"state": "assist", "user_id": "other"}, {"state": 1}):
+        assert (await client.put(STATE, json=payload)).status_code == 422
+    await enable(client)
+    await confirm(harness, await request(harness))
+    other = {"X-Demo-User": "other"}
+    assert (await client.get(STATE, headers=other)).json()["verified_pairs"] == 0
+    await client.delete(STATE, headers=other)
+    monkeypatch.setattr(settings, "planner_model_name", "different")
+    assert (await PlannerLearning(app.state.db, settings).summary("tester"))["state"] == "off"
+    assert (await state(client))["verified_pairs"] == 1
+    cleared = (await client.delete(STATE)).json()
+    assert cleared["state"] == "off" and not cleared["recent"]
+    assert not await app.state.db.fetchone("SELECT * FROM planner_lessons")
+    assert (await client.get("/api/learning/live")).json()["enabled"]
+
+
+async def test_a_pending_approval_cannot_create_experience_across_a_consent_change(harness):
+    client, _ = harness
+    await enable(client)
+    task = await request(harness)
+    assert (await state(client))["pending"] == 1
+    await enable(client, "off")
+    await enable(client, "assist")
+    await confirm(harness, task)
+    assert not (await state(client))["recent"]
+
+
+async def test_failed_learned_edit_is_retracted_and_store_failures_fall_back(harness, monkeypatch):
+    client, transport = harness
+    await learn(harness)
+    await enable(client, "assist")
+    transport.fail_write = True
+    group = await request(harness)
+    await confirm(harness, group, target=("failed", "partial"))
+    report = await state(client)
+    assert not report["version"] and report["changes"][0]["reason"] == "execution_failed"
+
+    async def broken(*args):
+        raise RuntimeError("failed learning projection")
+
+    monkeypatch.setattr("car_agent.learning.planner._rebuild", broken)
+    transport.fail_write = False
+    await confirm(harness, await request(harness))
+    assert transport.attempts == 11

@@ -107,6 +107,10 @@ class TaskCoordinator:
                     for parameter in planner_signature.parameters.values())
                 if gate_options and not accepts_gate:
                     gate_options = {}
+                if mode == "live" and "recovery" in planner_signature.parameters:
+                    learner = getattr(self.app.state, "planner_learning", None)
+                    if learner:
+                        gate_options["recovery"] = learner.attempt(owner, task_id)
                 if context.planner_variant == "compact":
                     plan = await plan_tasks(query, mode, context.model_for("planner"), brief,
                                             variant="compact", **gate_options)

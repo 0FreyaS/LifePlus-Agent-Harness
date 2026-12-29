@@ -27,6 +27,7 @@ from ..input_events import resolve_input
 from ..harness import build_graph, CITY_NAMES
 from ..memory import MemoryRepository
 from ..learning.store import LearningStore
+from ..learning.planner import PlannerLearning
 from .learning import learning_router
 from ..models import ChatRequest, LocalLifeRequest, ResumeRequest, RefreshRequest, RouteReplanRequest, TaskReview
 from ..freshness import FreshnessPolicy, expired
@@ -115,6 +116,7 @@ async def lifespan(app: FastAPI):
     app.state.reminder_scheduler = reminder_scheduler
     app.state.db = db
     app.state.learning = LearningStore(db)
+    app.state.planner_learning = PlannerLearning(db, settings)
     app.state.langfuse = langfuse
     app.state.route_maps = RouteMapRenderer(settings.amap_maps_api_key)
     app.state.mcp = mcp

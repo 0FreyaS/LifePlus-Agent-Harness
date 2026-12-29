@@ -58,6 +58,15 @@ CREATE TABLE IF NOT EXISTS learning_journal (
   domain TEXT NOT NULL, task_id TEXT UNIQUE, recorded_at TEXT NOT NULL, data_json TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS learning_journal_scope ON learning_journal(user_id,mode,domain,seq DESC);
+CREATE TABLE IF NOT EXISTS planner_learning (
+  user_id TEXT NOT NULL, namespace TEXT NOT NULL, state TEXT NOT NULL, enabled_since TEXT NOT NULL,
+  PRIMARY KEY(user_id,namespace)
+);
+CREATE TABLE IF NOT EXISTS planner_lessons (
+  seq INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL, namespace TEXT NOT NULL,
+  task_id TEXT UNIQUE, recorded_at TEXT NOT NULL, data_json TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS planner_lessons_scope ON planner_lessons(user_id,namespace,seq DESC);
 CREATE TABLE IF NOT EXISTS operations (
   idempotency_key TEXT PRIMARY KEY, task_id TEXT NOT NULL,
   tool_name TEXT NOT NULL, status TEXT NOT NULL, result_json TEXT,

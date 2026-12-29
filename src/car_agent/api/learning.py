@@ -18,11 +18,39 @@ class Rollback(BaseModel):
     version: StrictInt = Field(gt=0)
 
 
+class PlannerMode(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    state: Literal["off", "shadow", "assist"]
+
+
 def learning_router(user_id) -> APIRouter:
     router = APIRouter(prefix="/api/learning", tags=["learning"])
 
     def current_owner(request: Request, x_demo_user: str | None = Header(default=None)):
         return user_id(request, x_demo_user)
+
+    @router.get("/planner/state")
+    async def planner_state(request: Request, owner: str = Depends(current_owner)):
+        return await request.app.state.planner_learning.summary(owner)
+
+    @router.put("/planner/state")
+    async def planner_configure(payload: PlannerMode, request: Request, owner: str = Depends(current_owner)):
+        learner = request.app.state.planner_learning
+        await learner.configure(owner, payload.state)
+        return await learner.summary(owner)
+
+    @router.delete("/planner/state")
+    async def planner_clear(request: Request, owner: str = Depends(current_owner)):
+        learner = request.app.state.planner_learning
+        await learner.clear(owner)
+        return await learner.summary(owner)
+
+    @router.post("/planner/rollback")
+    async def planner_rollback(payload: Rollback, request: Request, owner: str = Depends(current_owner)):
+        learner = request.app.state.planner_learning
+        if not await learner.rollback(owner, payload.version):
+            raise HTTPException(409, "修复策略已更新，请刷新后再回退。")
+        return await learner.summary(owner)
 
     @router.get("/{mode}")
     async def summary(mode: Mode, request: Request, owner: str = Depends(current_owner)):

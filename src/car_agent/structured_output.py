@@ -35,10 +35,11 @@ def validation_diagnostics(error: BaseException) -> list[dict]:
 
 
 async def invoke_structured(llm: Any, schema: Any, messages: list[dict], *, stage: str,
-                            report: Callable[..., None] | None = None):
+                            report: Callable[..., None] | None = None, recovery=None):
     model = llm.with_structured_output(schema, method="json_mode", include_raw=True)
     current = list(messages)
     for attempt in range(2):
+        draft = None
         scope = current_scope()
         if scope:
             await consume(scope.db, scope.task_id, "model_calls", scope.limits.model_calls)
@@ -60,6 +61,7 @@ async def invoke_structured(llm: Any, schema: Any, messages: list[dict], *, stag
                     }
                     config = {"callbacks": [handler], "run_name": names.get(stage, "generate-structured-output")}
             value = await model.ainvoke(current, config=config) if config else await model.ainvoke(current)
+            draft = value
             if isinstance(value, dict) and {"raw", "parsed", "parsing_error"} <= value.keys():
                 usage = getattr(value["raw"], "usage_metadata", None) or {}
                 if value["parsing_error"]:
@@ -69,14 +71,19 @@ async def invoke_structured(llm: Any, schema: Any, messages: list[dict], *, stag
             await record("model.attempt.completed", stage=stage, attempt=attempt + 1, span_id=span_id,
                          elapsed_ms=round((monotonic() - started) * 1000), usage=usage,
                          usage_known=bool(usage), framework_traced=True)
+            if attempt and recovery and stage == "plan":
+                await recovery.recovered(value)
             return value
         except (OutputParserException, ValidationError) as exc:
             diagnostic = validation_diagnostics(exc)
             await record("model.attempt.failed", stage=stage, attempt=attempt + 1, span_id=span_id,
                          elapsed_ms=round((monotonic() - started) * 1000), error_type=type(exc).__name__,
                          usage=usage, usage_known=bool(usage), framework_traced=True)
+            fixed = await recovery.invalid(draft) if recovery and stage == "plan" and not attempt else None
             await record("model.structured.invalid", fallback=report, stage=stage, attempt=attempt + 1,
-                         error_type=type(exc).__name__, will_retry=attempt == 0, diagnostics=diagnostic)
+                         error_type=type(exc).__name__, will_retry=attempt == 0 and fixed is None, diagnostics=diagnostic)
+            if fixed is not None:
+                return schema.model_validate(fixed.model_dump())
             if attempt:
                 raise
             # Error text is diagnostic data, not a new business instruction or a source of slots.
