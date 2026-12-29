@@ -19,7 +19,14 @@ CONDITIONS = {"stable": "live", "switch": "remix"}
 VERSIONS = {"standard": "", "live": " (Live)", "remix": " (Remix)"}
 
 
-class AlwaysVisible(Policy):
+class NoRelearning(Policy):
+    """Hold all previous correct choices fixed across changes in preference."""
+    def observe(self, row):
+        super().observe(row)
+        self.changes.clear()
+
+
+class AlwaysVisible(NoRelearning):
     """Same gates and rollback. Never withhold a hint to request an audit."""
     def _measure(self, row, rule, current):
         measured = super()._measure(row, rule, current)
@@ -75,7 +82,8 @@ def play(cards: list[Card], target: str, compliance: float, policy: Policy | Non
         if policy is None:
             continue
         policy.observe(Choice(card.seq, session, features, picked, policy.trial.token if policy.trial else "",
-                              policy.active.seq, shown, audit[0] if audit else 0))
+                              policy.active.seq, shown, audit[0] if audit else 0,
+                              policy.change_from(features)))
         if card.seq == HALF:
             score["held"] = "live" in policy.active.rules
         if (card.seq > HALF and score["held"] and score["time_to_retire"] is None
@@ -96,7 +104,8 @@ def aggregate(rows: list[dict]) -> dict:
 
 
 def run(seeds=SEEDS) -> dict:
-    methods = {"first": lambda: None, "always_visible": AlwaysVisible, "periodic_audit": Policy}
+    methods = {"first": lambda: None, "always_visible": AlwaysVisible, "periodic_audit": NoRelearning,
+               "relearn": Policy}
     rows = []
     for condition, target in CONDITIONS.items():
         for noise in (0, 0.1):

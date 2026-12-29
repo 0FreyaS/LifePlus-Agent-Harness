@@ -17,6 +17,7 @@ def test_observer_models_see_the_same_unmodified_cards_but_never_the_unexposed_l
     checked = play(original, "remix", 1, Policy())
     assert checked["held"] and checked["time_to_retire"] is not None
     assert checked["silent"] >= 2 and checked["conflicting"] < exposed["conflicting"]
+    assert checked["target"] and checked["retained_target"]
 
 
 def test_paired_choice_simulator_keeps_the_unprompted_oracle_independent_of_compliance():
@@ -31,6 +32,10 @@ def test_paired_choice_simulator_keeps_the_unprompted_oracle_independent_of_comp
         if key == ("stable", 0):
             assert methods["periodic_audit"]["predicted"] == 8 * 24
             assert not methods["periodic_audit"]["retired"]
+        if row["condition"] == "stable":
+            assert methods["periodic_audit"] == methods["relearn"]
+        if key == ("switch", 0):
+            assert methods["relearn"]["target"] == 8 and not methods["periodic_audit"]["target"]
         for stats in methods.values():
             assert stats["retired"] <= stats["held"] <= 8
             assert stats["confirmed"] <= stats["silent"]
