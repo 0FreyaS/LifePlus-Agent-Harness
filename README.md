@@ -41,6 +41,14 @@
 
 ## 功能演示
 
+### 一次纠错，改变下一次规划
+
+[![播放 60 秒学习中心演示，展示规划反例、独立验证和偏好重学](docs/assets/videos/lifeplus-learning-poster.jpg)](docs/assets/videos/lifeplus-learning.mp4)
+
+[观看或下载 1080p 视频](docs/assets/videos/lifeplus-learning.mp4) · [中文字幕](docs/assets/videos/lifeplus-learning.srt) · [章节与实验依据](docs/assets/videos/lifeplus-learning-chapters.json) · [动手复现](docs/learning.md#本地试用)
+
+前 40 秒用普通话讲解第 3 轮反例怎样改变第 7 轮提案，以及系统如何自己选题、验证和淘汰改动。后 20 秒用字幕和配乐演示从现场版改选混音版时，旧推荐如何撤回。画面来自本地学习中心和示意动画，使用合成规划任务与演示工具，无法据此测量真实模型的准确率或延迟。
+
 ### 全流程视频
 
 https://github.com/user-attachments/assets/c0949cfa-de63-4e2f-b7e6-9a1c90ad8b65
