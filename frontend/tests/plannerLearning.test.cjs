@@ -7,7 +7,12 @@ const source = fs.readFileSync(path.join(__dirname, '../src/plannerLearning.ts')
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } })
 const generated = { exports: {} }
 new Function('module', 'exports', compiled.outputText)(generated, generated.exports)
-const { changeText, describeStep } = generated.exports
+const { changeText, comparisonText, describeStep } = generated.exports
+
+test('prospective comparisons identify the issued version and the separate retry', () => {
+  assert.match(comparisonText({ kind: 'shadow', version: 4, edit: 'id', outcome: 'agreed' }), /只观察.*v4.*ID.*一致/)
+  assert.match(comparisonText({ kind: 'audit', version: 7, edit: 'name', outcome: 'conflicted' }), /定期复查.*v7.*名称.*冲突/)
+})
 
 test('explain counterexamples, version lineage and retirement separately', () => {
   assert.match(changeText({ event: 'rejected', reason: 'counterexample', guard: 'shape' }), /新反例.*错误结构/)

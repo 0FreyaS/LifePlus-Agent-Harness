@@ -29,6 +29,10 @@
 .planner-score .focus { color: #176250; font-weight: 650; }
 .planner-score .focus progress { accent-color: #1f775b; }
 .planner-page .learn-changes small { display: block; overflow-wrap: anywhere; }
+.planner-feedback { display: grid; gap: 16px; min-width: 0; }
+.planner-feedback .learn-row { margin-top: 10px; font-variant-numeric: tabular-nums; }
+.planner-feedback .learn-amber { color: #9a4a23; }
+.planner-page .learn-choice > span:nth-child(2), .planner-page .learn-choice > svg { flex: none; }
 .planner-page .planner-note { margin-top: 18px; font-size: 12px; }
 @media (max-width: 490px) {
   .planner-page .learn-hero button { padding-inline: 8px; font-size: 12px; }

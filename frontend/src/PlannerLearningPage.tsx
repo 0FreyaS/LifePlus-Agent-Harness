@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, FlaskConical, GitBra
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from './api'
 import {
-  changeText, describeStep, edits, guards, plannerModes, states,
+  changeText, comparisons, comparisonText, describeStep, edits, guards, plannerModes, states,
   type Credit, type Guard, type PlannerMode, type PlannerState, type Replay,
 } from './plannerLearning'
 import './LearningPage.css'
@@ -180,7 +180,20 @@ function PersonalPanel() {
           {info.trials.map(item => <p key={item.shape}>验证中 · {item.effect} · {item.wins} / {item.required}</p>)}
           {!!info.version && <button className="learn-text" disabled={busy} onClick={() => setConfirm('rollback')}><RotateCcw size={14} />回退 v{info.version}</button>}
         </section>
-        <Strategy credit={info.credit} />
+        <div className="planner-feedback">
+          <Strategy credit={info.credit} />
+          <section className="learn-box">
+            <h2><FlaskConical size={17} />与独立重试的对照</h2>
+            <p>先预测再重试，只统计有完整执行回执的新会话。一致次数不代表任务准确率。</p>
+            {(Object.keys(comparisons) as (keyof typeof comparisons)[]).map(key => {
+              const { agreed, conflicted } = info.comparisons[key]
+              return <div className="learn-row" key={key}><span>{comparisons[key]}</span>
+                {agreed + conflicted === 0 ? <small>暂无对照</small> :
+                  <span>一致 {agreed} · <span className={conflicted ? 'learn-amber' : ''}>冲突 {conflicted}</span></span>}
+              </div>
+            })}
+          </section>
+        </div>
         <section className="learn-box">
           <h2><History size={17} />策略变化</h2>
           {info.changes.length === 0 ? <p>规则被提出、验证、否决或撤回时，记录会出现在这里。</p> :
@@ -191,7 +204,8 @@ function PersonalPanel() {
           <h2>最近任务</h2>
           <p>待回执 {info.pending} · 已排除 {info.excluded}。父任务或子任务标为 Bad Case 后，会重新评估依赖它的规则。</p>
           {info.recent.map(row => <Link key={row.seq} className="learn-choice" to={'/runs/' + row.task_id}>
-            <span>{edits[row.edit]}</span><span>{states[row.state]}</span><ArrowUpRight size={15} /></Link>)}
+            <span>{edits[row.edit]}{row.comparison && <small>{comparisonText(row.comparison)}</small>}</span>
+            <span>{states[row.state]}</span><ArrowUpRight size={15} /></Link>)}
         </section>
       </div>
       <div className="learn-footer">

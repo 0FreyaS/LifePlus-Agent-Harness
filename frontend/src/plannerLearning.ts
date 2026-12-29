@@ -30,12 +30,19 @@ export type Replay = {
 export const states = {
   verified_pair: '已核验', counterexample: '反例', applied: '已应用', pending: '待回执', excluded: '已排除',
 }
+export const comparisons = { shadow: '只观察', audit: '定期复查' }
+type Comparison = { kind: keyof typeof comparisons; version: number; edit: keyof typeof edits; outcome: 'agreed' | 'conflicted' }
+export function comparisonText(row: Comparison) {
+  return comparisons[row.kind] + ' · v' + row.version + ' 预测「' + edits[row.edit] + '」，' +
+    (row.outcome === 'agreed' ? '与重试一致' : '与重试冲突')
+}
 export type PlannerState = {
   state: PlannerMode; credit: Credit; version: number; verified_pairs: number; counterexamples: number
   applied: number; verified_applications: number; pending: number; excluded: number; audit_after: number; due: number[]
   changes: Mutation[]; skills: (RepairRule & { version: number })[]
   trials: (RepairRule & { wins: number; required: number; support: number })[]
-  recent: { seq: number; task_id: string; state: keyof typeof states; edit: keyof typeof edits }[]
+  comparisons: Record<keyof typeof comparisons, { agreed: number; conflicted: number }>
+  recent: { seq: number; task_id: string; state: keyof typeof states; edit: keyof typeof edits; comparison: Comparison | null }[]
   retention_days: number; max_history: number
 }
 
