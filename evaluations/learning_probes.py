@@ -39,6 +39,7 @@ class Probe:
     evidence: dict
     terms: tuple[str, ...]
     field: str
+    selected_attribute: str
 
     def messages(self, clean=False):
         user = self.request
@@ -77,8 +78,7 @@ class Probe:
         selected = receipt["items"][self.evidence["slots"]["selection"] - 1]
         if self.family == "subset":
             return value == selected
-        expected = "id" if self.field == "poi_id" else "name" if "名称" in self.request else "location"
-        return value == selected[expected]
+        return value == selected[self.selected_attribute]
 
 
 def make(number: int, family: str, error: str) -> Probe:
@@ -140,7 +140,8 @@ def make(number: int, family: str, error: str) -> Probe:
     draft = deepcopy(gold)
     draft["tasks"][1]["bind_slots"] = {incoming: f"{source_id}.{bad_path}"}
     request = start + LINKS[number % len(LINKS)] + end
-    return Probe(str(number), family, request, draft, GoalPlan.model_validate(gold), state, terms, field)
+    attribute = error if family in {"destination", "origin", "anchor", "poi_id"} else ""
+    return Probe(str(number), family, request, draft, GoalPlan.model_validate(gold), state, terms, field, attribute)
 
 
 def probes(round_index: int):

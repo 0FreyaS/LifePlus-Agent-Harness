@@ -1,4 +1,5 @@
 from copy import deepcopy
+from dataclasses import replace
 import json
 
 import httpx
@@ -8,7 +9,7 @@ from pydantic import ValidationError
 from car_agent.learning.repairs import repair_space
 from car_agent.task_planning import GoalPlan
 from evaluations.learning_openai import campaign, main, source_digest
-from evaluations.learning_probes import TrialGroup, probes, score
+from evaluations.learning_probes import TrialGroup, make, probes, score
 from evaluations.openai_meter import Ledger, NANO, RATES
 
 
@@ -19,6 +20,13 @@ def test_paid_resume_is_bound_to_the_repair_and_verification_implementation(monk
     for name in ("evolution.py", "repairs.py", "execution_verification.py", "planner_cases.py"):
         monkeypatch.setattr(Path, "read_bytes", lambda path: b"changed" if path.name == name else original(path))
         assert source_digest() != expected
+
+
+def test_teacher_uses_the_selected_value_even_when_the_wording_changes():
+    probe = make(1234, "destination", "name")
+    paraphrase = replace(probe, request=probe.request.replace("名称", "店名"))
+    assert paraphrase.verified(probe.expected)
+    assert not replace(paraphrase, selected_attribute="location").verified(probe.expected)
 
 
 def test_clean_requests_are_blind_and_validation_cannot_modify_the_trained_state():
