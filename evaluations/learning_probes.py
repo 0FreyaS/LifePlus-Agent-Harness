@@ -155,7 +155,7 @@ def probes(round_index: int):
         labels.insert(2 if field == "destination" else 3, "name")
         bindings.extend((field, key) for key in labels)
     bindings += [("poi_id", "id")] * 4
-    # Rotate which family faces pressure from the eight-rule capacity.
+    # Rotate which family faces pressure from the eight-condition capacity.
     fit = bindings + fit if round_index % 2 else fit + bindings
     held_out = [("weather", a) for a in ("result", "content", "weather_result")]
     held_out += [("route", a) for a in ("route", "result", "content")]
@@ -169,8 +169,11 @@ def probes(round_index: int):
 class TrialGroup:
     """Same teacher stream for all treatments. Held-out outputs can never update any policy."""
     def __init__(self):
-        self.policies = {"fixed": EvolvingRepairs(adaptive=False, transfer=False),
-                         "adaptive": EvolvingRepairs(transfer=False), "transfer": EvolvingRepairs()}
+        self.policies = {"fixed": EvolvingRepairs(adaptive=False, transfer=False, pack=False),
+                         "adaptive": EvolvingRepairs(transfer=False, pack=False),
+                         "transfer": EvolvingRepairs(pack=False),
+                         "expanded": EvolvingRepairs(pack=False, program_limit=10),
+                         "packed_direct": EvolvingRepairs(transfer=False), "packed": EvolvingRepairs()}
 
     def predict(self, probe):
         return {name: forecast(probe.draft, probe.request, policy)

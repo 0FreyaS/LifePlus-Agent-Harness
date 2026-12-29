@@ -50,6 +50,13 @@ def test_rehearsal_separates_cost_free_oracle_predictions_and_refuses_implicit_s
     assert transfer["compared"] == 30 and transfer["net_correct"] == 0
     assert sum(transfer["gained"].values()) == sum(transfer["lost"].values()) > 0
     assert not transfer["new_errors"]
+    for comparison in ("packing", "transfer_packed"):
+        changes = report["groups"]["oracle"]["test"]["paired"][comparison]
+        assert changes["net_correct"] == 4
+        assert not changes["new_errors"] and not changes["lost"]
+    assert report["groups"]["oracle"]["test"]["local_predictions"]["packed"]["correct"] == 20
+    matched = report["groups"]["oracle"]["test"]["paired"]["versus_expanded"]
+    assert not matched["gained"] and not matched["lost"] and not matched["new_errors"]
     for flags in (["--paired"], ["--run-live"], ["--budget-usd", "0.2"],
                   ["--run-live", "--journal", "out.sqlite3", "--target-usd", "1", "--budget-usd", "0.1"]):
         with pytest.raises(SystemExit):

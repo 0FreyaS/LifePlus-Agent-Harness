@@ -50,7 +50,10 @@ def summarize(rows: list, *, live: bool) -> dict:
             if phase != "fit":
                 stats[phase]["paired"] = {
                     "adaptation": paired_changes(subset, "fixed", "adaptive"),
-                    "transfer": paired_changes(subset, "adaptive", "transfer")}
+                    "transfer": paired_changes(subset, "adaptive", "transfer"),
+                    "packing": paired_changes(subset, "transfer", "packed"),
+                    "versus_expanded": paired_changes(subset, "expanded", "packed"),
+                    "transfer_packed": paired_changes(subset, "packed_direct", "packed")}
             if live and subset:
                 times = sorted(r["usage"]["elapsed_ms"] for r in subset)
                 stats[phase]["elapsed_ms"] = {f"p{p}": times[math.ceil(p / 100 * len(times)) - 1] for p in (50, 95)}
