@@ -64,7 +64,6 @@ class Trial:
     alternatives: tuple[Rule, ...]
     ticket: str
     support: int
-    excluded: set[str]
     wins: int = 0
     probes: int = 0
     anchor: Fault | None = None
@@ -82,6 +81,9 @@ class EvolvingRepairs:
     # A program may have up to three verified aliases, never a wildcard.
     programs: dict[tuple[str, ...], dict[str, tuple[int, Rule]]] = field(default_factory=dict)
     archive: list[Episode] = field(default_factory=list)
+    # Hold out whole conversations, including episodes observed by a different
+    # trial or with a stale ticket. Never expose these identifiers in summaries.
+    _sessions: set[str] = field(init=False, repr=False)
     trials: dict[str, Trial] = field(default_factory=dict)
     credit: dict[str, int] = field(default_factory=lambda: dict.fromkeys(GUARDS, 0))
     changes: list[dict] = field(default_factory=list)
@@ -92,6 +94,9 @@ class EvolvingRepairs:
     # A shape becomes dirty only when a new uncovered positive example arrives.
     # Retirement advances its floor, so it cannot uncover earlier examples.
     unresolved: set[str] = field(default_factory=set, repr=False)
+
+    def __post_init__(self):
+        self._sessions = {row.session for row in self.archive}
 
     @property
     def skills(self) -> list[tuple[int, Rule]]:
@@ -176,6 +181,8 @@ class EvolvingRepairs:
         if ((row.edit not in EDITS and row.edit != DEFER) or not row.session
                 or (self.archive and row.seq <= self.archive[-1].seq)):
             raise ValueError("Expected ordered, independently verified recovery episodes")
+        fresh = row.session not in self._sessions
+        self._sessions.add(row.session)
         self.archive.append(row)
         existing = self.lookup(row.fault)
         if existing and existing[1].edit != row.edit:
@@ -187,14 +194,13 @@ class EvolvingRepairs:
         # frozen comparison so a rare fault never monopolizes the next probes.
         trial = self.trials.get(row.fault.shape)
         if trial:
-            eligible = row.ticket == trial.ticket and row.session not in trial.excluded
+            eligible = row.ticket == trial.ticket and fresh
             # Contradictions always veto a proposed generalization. In-flight
             # cards, duplicate sessions and training cases earn no credit.
             contradicts = trial.rule.matches(row.fault) and trial.rule.edit != row.edit
             if eligible:
                 trial.probes += 1
                 if not existing and any(draft.matches(row.fault) for draft in trial.alternatives):
-                    trial.excluded.add(row.session)
                     for draft in trial.alternatives:
                         if not trial.parents and draft.matches(row.fault):
                             self._score(draft, 1 if draft.edit == row.edit else -3)
@@ -270,8 +276,7 @@ class EvolvingRepairs:
         anchor = safe[winner][0].fault
         if not all(s.fault == anchor for s in safe[winner]):
             anchor = None
-        self.trials[shape] = Trial(winner, rivals, ticket, support, {r.session for r in self.archive},
-                                   anchor=anchor)
+        self.trials[shape] = Trial(winner, rivals, ticket, support, anchor=anchor)
         self._log(seq, "proposed", winner, support=support, alternatives=len(rivals),
                   credit=self.credit.copy())
 
@@ -299,8 +304,7 @@ class EvolvingRepairs:
         support = len({r.session for r in self.archive if r.edit == "details" and r.fault in sources})
         identity = ("transfer", parents, rule, tuple(e.seq for e in self.archive))
         ticket = sha256(repr(identity).encode()).hexdigest()[:24]
-        self.trials[target.shape] = Trial(rule, (rule,), ticket, support,
-                                          {r.session for r in self.archive}, parents=parents)
+        self.trials[target.shape] = Trial(rule, (rule,), ticket, support, parents=parents)
         self._log(seq, "proposed", rule, parents=list(parents), support=support, alternatives=1)
 
     def summary(self) -> dict:

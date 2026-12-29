@@ -185,7 +185,8 @@ def test_a_new_independent_retry_is_required_for_every_shadow_win_and_replay_wit
     feed(agent, session="a")
     assert next(iter(agent.trials.values())).wins == 0
     feed(agent, session="c")
-    feed(agent, session="c")
+    assert next(iter(agent.trials.values())).wins == 0
+    feed(agent, session="e")
     assert next(iter(agent.trials.values())).wins == 1
     feed(agent, session="d")
     assert agent.version == 9
@@ -195,6 +196,22 @@ def test_a_new_independent_retry_is_required_for_every_shadow_win_and_replay_wit
         if observation.session != "b":
             rebuilt.observe(observation)
     assert rebuilt.version == 0
+
+
+def test_retry_after_exposure_to_another_fault_only_counts_as_negative_evidence():
+    agent = EvolvingRepairs()
+    feed(agent)
+    feed(agent)
+    feed(agent, field="origin", session="other-fault")
+    feed(agent, session="other-fault")
+    trial = next(iter(agent.trials.values()))
+    assert trial.wins == trial.probes == 0
+    assert not any(agent.credit.values())
+    feed(agent, session="other-fault", cue="name")
+    rejected, proposed = agent.changes[-2:]
+    assert rejected["event"] == "rejected" and rejected["reason"] == "counterexample"
+    assert proposed["guard"] == "cue" and proposed["event"] == "proposed"
+    assert not agent.skills and next(iter(agent.trials.values())).wins == 0
 
 
 def test_negative_feedback_retires_the_responsible_skill_and_descendants_with_higher_threshold():
