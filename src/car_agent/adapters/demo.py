@@ -44,6 +44,7 @@ class DemoServices:
             return {"items": [
                 {"id": "song-1", "name": keyword, "singer": "演示歌手", "album": "示例专辑"},
                 {"id": "song-2", "name": f"{keyword} (Live)", "singer": "演示歌手", "album": "现场版"},
+                {"id": "song-3", "name": f"{keyword} (Remix)", "singer": "演示歌手", "album": "混音版"},
             ], "source": "固定演示数据", "simulated": True}
         if tool_name == "maps_route":
             return {"origin": args.get("origin", ""), "destination": args.get("destination", ""),

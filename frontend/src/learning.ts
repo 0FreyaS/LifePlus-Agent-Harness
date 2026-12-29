@@ -6,10 +6,11 @@ export const domains: Record<Domain, string> = { music: '音乐', local_life: '�
 export const modes: Record<Mode, string> = { demo: '离线演示', live: '真实模型' }
 
 export type Suggestion = { index: number; version: number; reason: string }
-export type Trial = { rule: string; support: number; wins: number; required: number; cards: number; limit: number }
+export type Trial = { rule: string; support: number; wins: number; required: number; cards: number; limit: number; replaces?: string | null }
 export type Change = {
   seq: number; event: 'proposed' | 'promoted' | 'rejected' | 'rollback' | 'reverted'
   rule: string; version: number; next_support?: number; support?: number; previous?: number
+  replaces?: string | null
   wins?: number; reason?: 'regression' | 'counterexample' | 'insufficient_transfer'
 }
 export type Policy = {
@@ -55,6 +56,12 @@ export function hintFor(interrupt: Interrupt, currentVersion?: number) {
 }
 
 export function describeChange(change: Change) {
+  if (change.replaces) {
+    if (change.event === 'proposed') return ['提出新偏好', '撤回「' + change.replaces + '」后，' +
+      change.support + ' 个新会话在两项同时出现时支持此选择']
+    if (change.event === 'promoted') return ['偏好已更新', '从「' + change.replaces + '」切换，另经 ' +
+      change.wins + ' 个新会话验证 · v' + change.version]
+  }
   switch (change.event) {
     case 'proposed': return ['提出规则', change.support + ' 次选择支持，开始静默验证']
     case 'promoted': return ['规则生效', change.wins + ' 个新会话验证通过 · v' + change.version]

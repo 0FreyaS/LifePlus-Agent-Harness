@@ -105,6 +105,32 @@ async def test_two_fresh_sessions_are_required_even_with_multiple_retries_in_one
     assert (await profile(client))["domains"]["music"]["rules"] == ["现场版"]
 
 
+async def test_relearning_requires_post_withdrawal_cards_and_reviews_can_remove_the_change_point(client):
+    await promote(client)
+    first = await offer(client, await session(client))
+    assert first["interrupt"]["candidates"][2]["id"] == "song-3"
+    await choose(client, first, 3)
+    await choose(client, await offer(client, await session(client)), 3)
+    for n in range(5):
+        task = await offer(client, await session(client))
+        assert not task["interrupt"]["learning"]["suggestion"]
+        assert task["interrupt"]["learning"]["change_from"] > 0
+        await choose(client, task, 3)
+        music = (await profile(client))["domains"]["music"]
+        if n < 2:
+            assert not music["trial"]
+        if n in (2, 3):
+            assert music["trial"]["replaces"] == "现场版"
+            assert music["trial"]["wins"] == n - 2
+    assert music["rules"] == ["混音版"] and music["history"][0]["replaces"] == "现场版"
+    pending = await offer(client, await session(client))
+    assert pending["interrupt"]["learning"]["suggestion"]["index"] == 3
+    result = await client.put(f"/api/tasks/{first['id']}/review", json={"is_bad_case": True})
+    assert result.status_code == 200
+    assert (await profile(client))["domains"]["music"]["rules"] == ["现场版"]
+    assert "learning" not in (await client.get("/api/tasks/" + pending["id"])).json()["interrupt"]
+
+
 async def test_hidden_audit_uses_only_the_host_commitment_and_requires_a_new_card_after_a_miss(client):
     await promote(client)
     for _ in range(4):

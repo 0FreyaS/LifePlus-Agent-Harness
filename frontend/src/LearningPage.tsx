@@ -34,7 +34,8 @@ function PolicyView({ profile, domain, onRollback, busy }: {
         <p>有 {audit.due.length} 条规则等待复查。匹配时暂时隐藏推荐，只用新会话的选择核对预测。连续两次偏离会自动回退。</p></>}
       {trial ? <>
         <h3>验证中 · {trial.rule}</h3>
-        <p>{trial.support} 次选择支持这条规则。已在 {trial.wins} / {trial.required} 个新会话中优于原策略。</p>
+        <p>{trial.replaces ? '撤回「' + trial.replaces + '」后，' + trial.support + ' 个新会话在两项同时出现时支持新偏好。'
+          : trial.support + ' 次选择支持这条规则。'}已在 {trial.wins} / {trial.required} 个新会话中优于原策略。</p>
         <progress aria-label="验证通过的新会话" value={trial.wins} max={trial.required} />
         <small>静默验证期间隐藏新规则，已观察 {trial.cards} / {trial.limit} 次选择。</small>
       </> : rules.length ? !checking && <h3>{profile.enabled ? '推荐依据' : '已保存的规则'} · v{version}</h3> :

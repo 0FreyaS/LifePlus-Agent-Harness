@@ -66,4 +66,6 @@ test('tell rejection, automatic drift rollback and user rollback apart', () => {
   assert.match(describeChange({ event: 'rejected', reason: 'regression', next_support: 4 })[1], /原有正确选择.*4/)
   assert.equal(describeChange({ event: 'reverted' })[0], '自动回退')
   assert.equal(describeChange({ event: 'rollback' })[0], '手动回退')
+  assert.match(describeChange({ event: 'proposed', replaces: '现场版', support: 3 })[1], /现场版.*3 个新会话/)
+  assert.match(describeChange({ event: 'promoted', replaces: '现场版', wins: 2, version: 11 })[1], /现场版.*2 .*v11/)
 })
