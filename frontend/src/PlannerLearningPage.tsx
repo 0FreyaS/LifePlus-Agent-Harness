@@ -55,11 +55,11 @@ function ReplayPanel() {
     <div className="learn-hero enabled">
       <div>
         <div className="learn-hero-title"><FlaskConical size={17} />改变一次反馈，观察后续策略</div>
-        <p>只改变第 3 轮的重试结果。{data.train} 轮合成故障回放，使用实际校验逻辑，不调用模型或工具，也不写入个人学习记录。</p>
+        <p>第 3 轮要求按名称导航。只改变是否采纳这条反例。{data.train} 轮合成回放使用实际校验逻辑，不调用模型或工具，也不写入个人学习记录。</p>
       </div>
-      <div className="learn-modes" role="group" aria-label="第 3 轮重试结果">
-        <button aria-pressed={counterexample} onClick={() => setCounterexample(true)}>要求名称</button>
-        <button aria-pressed={!counterexample} onClick={() => setCounterexample(false)}>仍用坐标</button>
+      <div className="learn-modes" role="group" aria-label="第 3 轮反馈">
+        <button aria-pressed={counterexample} onClick={() => setCounterexample(true)}>采纳反例</button>
+        <button aria-pressed={!counterexample} onClick={() => setCounterexample(false)}>排除反例</button>
       </div>
     </div>
     <div className="learn-grid planner-grid">
@@ -75,6 +75,7 @@ function ReplayPanel() {
         <div className="learn-state" aria-live="polite">
           <code>{step.shape}</code>
           <p>{describeStep(step)}</p>
+          {!step.included && <div className="planner-event rejected">已排除此条反馈，规则和得分保持不变。</div>}
           {step.changes.map((row, index) => <div key={index} className={'planner-event ' + row.event}>{changeText(row)}</div>)}
           {step.guard && <small>正在验证「{guards[step.guard]}」 · 已命中 {step.probe_wins} / 2 个新会话</small>}
           {!step.guard && !step.changes.length && <small>保留本次经验，等待更多独立证据。</small>}
@@ -86,7 +87,7 @@ function ReplayPanel() {
       <Strategy credit={step.credit} />
       <section className="learn-box">
         <h2><ShieldCheck size={17} />冻结后再测试</h2>
-        <p>完整 {data.train} 轮后，四种方法面对相同的 {data.held_out} 个新任务。表中统计首次规划出错后，能在本地直接修复的数量。</p>
+        <p>{data.train} 轮中采纳 {data.admitted} 条反馈。冻结策略后，四种方法面对相同的 {data.held_out} 个新任务。下表统计能在本地直接修复的数量。</p>
         <div className="planner-score">
           {(Object.keys(names) as (keyof typeof names)[]).map(key =>
             <div key={key} className={key === 'adaptive_search' ? 'focus' : ''}>

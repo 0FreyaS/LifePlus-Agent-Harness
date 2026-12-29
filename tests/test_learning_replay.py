@@ -48,17 +48,24 @@ def test_the_counterfactual_flips_only_one_example_and_replays_the_same_evaluati
     with_evidence = experiment()
     alternative = experiment(counterexample=False)
     assert with_evidence["timeline"][:2] == alternative["timeline"][:2]
+    assert all(a["edit"] == b["edit"] for a, b in zip(with_evidence["timeline"], alternative["timeline"]))
     assert [a["case"] for a, b in zip(with_evidence["timeline"], alternative["timeline"])
-            if a["edit"] != b["edit"]] == ["r03"]
+            if a["included"] != b["included"]] == ["r03"]
+    assert with_evidence["admitted"] == alternative["admitted"] + 1 == 23
+    assert alternative["timeline"][2]["changes"] == []
     assert with_evidence["timeline"][6]["guard"] == "cue"
     assert alternative["timeline"][6]["guard"] == "shape"
     assert with_evidence["outcomes"]["grammar_only"] == alternative["outcomes"]["grammar_only"]
-    assert with_evidence["fixture_sha256"] != alternative["fixture_sha256"]
+    assert with_evidence["fixture_sha256"] == alternative["fixture_sha256"]
 
 
 def test_curriculum_order_sensitivity_is_reproducible_and_outputs_are_append_only(tmp_path):
     report = run(4)
     counts = report["order_sensitivity"]
+    changes = report["without_feedback"]["changed_outcomes"]
+    assert not changes["no_learning"] and not changes["grammar_only"]
+    assert len(changes["adaptive_search"]) == 2
+    assert all(row == {"without": "abstained", "with": "repaired"} for row in changes["adaptive_search"].values())
     assert sum(counts[k] for k in ("wins", "losses", "ties")) == 4
     output = tmp_path / "results.json"
     main(["--orders", "4", "--output", str(output)])

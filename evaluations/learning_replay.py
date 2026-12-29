@@ -13,6 +13,17 @@ def run(repeats: int = 32):
     if not 1 <= repeats <= 256:
         raise ValueError("Use 1–256 paired curricula")
     result = experiment()
+    without = experiment(counterexample=False)
+    if result["fixture_sha256"] != without["fixture_sha256"]:
+        raise ValueError("The intervention cannot change the underlying tasks")
+    intervention = {
+        "excluded": "r03", "admitted": without["admitted"], "fixture_sha256": without["fixture_sha256"],
+        "round_7_guard": without["timeline"][6]["guard"], "methods": without["methods"],
+        "changed_outcomes": {
+            method: {case: {"without": without["outcomes"][method][case], "with": outcome}
+                     for case, outcome in outcomes.items() if without["outcomes"][method][case] != outcome}
+            for method, outcomes in result["outcomes"].items()},
+    }
     tests = held_out()
     rows = []
     for seed in range(1, repeats + 1):
@@ -29,7 +40,7 @@ def run(repeats: int = 32):
                "losses": sum(x < 0 for x in deltas), "mean_delta": mean(deltas)}
     for name in ("fixed", "adaptive"):
         summary[name] = {key: mean(row[name][key] for row in rows) for key in rows[0][name]}
-    return {**result, "order_sensitivity": summary, "paired_orders": rows}
+    return {**result, "without_feedback": intervention, "order_sensitivity": summary, "paired_orders": rows}
 
 
 def main(argv=None):

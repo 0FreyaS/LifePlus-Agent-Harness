@@ -17,12 +17,12 @@ export type Mutation = RepairRule & {
   support?: number; wins?: number; reason?: string; parent?: number; previous?: number
 }
 export type Step = {
-  case: string; shape: string; source: string; field: string; edit: keyof typeof edits; credit: Credit
+  case: string; included: boolean; shape: string; source: string; field: string; edit: keyof typeof edits; credit: Credit
   version: number; skills: number; changes: Mutation[]; guard: Guard | null; probe_wins: number | null
 }
 export type ReplayScore = { repaired: number; incorrect: number; unsafe: number; blocked: number; rejected: number; untouched: number }
 export type Replay = {
-  train: number; held_out: number; repairable: number; valid: number; controls: number
+  train: number; admitted: number; held_out: number; repairable: number; valid: number; controls: number
   counterexample: boolean; timeline: Step[]; fixture_sha256: string
   methods: Record<'adaptive_search' | 'fixed_search' | 'grammar_only' | 'no_learning', ReplayScore>
   scope_challenge: { requires_retry: number; methods: Record<'adaptive_search' | 'grammar_only' | 'combined' | 'request_check', ReplayScore> }

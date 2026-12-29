@@ -6,7 +6,7 @@ outputs are used only by the scorer after the final learner is frozen.
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass
 from functools import lru_cache
 from hashlib import sha256
 from json import dumps
@@ -135,7 +135,7 @@ def held_out() -> list[Example]:
     return probes
 
 
-def fit(examples: list[Example], adaptive=True) -> tuple[EvolvingRepairs, list[dict]]:
+def fit(examples: list[Example], adaptive=True, *, excluded=frozenset()) -> tuple[EvolvingRepairs, list[dict]]:
     engine = EvolvingRepairs(adaptive=adaptive)
     timeline = []
     for index, example in enumerate(examples, 1):
@@ -150,9 +150,11 @@ def fit(examples: list[Example], adaptive=True) -> tuple[EvolvingRepairs, list[d
         if not edit or (edit != DEFER and not space.supported(edit)) or not example.checks(recovered):
             raise ValueError(f"Recovery did not pass host verification in {example.case}")
         before = len(engine.changes)
-        engine.observe(Episode(index, example.case, space.fault, edit, ticket))
+        included = example.case not in excluded
+        if included:
+            engine.observe(Episode(index, example.case, space.fault, edit, ticket))
         trial = engine.trials.get(space.fault.shape)
-        timeline.append({"case": example.case, "edit": edit, "shape": space.fault.shape,
+        timeline.append({"case": example.case, "included": included, "edit": edit, "shape": space.fault.shape,
                          "source": example.source, "field": example.field,
                          "version": engine.version, "credit": engine.credit.copy(), "skills": len(engine.skills),
                          "changes": engine.changes[before:],
@@ -223,11 +225,11 @@ def scope_challenge() -> dict:
 def experiment(*, counterexample: bool = True) -> dict:
     """Freeze the curriculum and compare matched controls on identical unseen tasks."""
     train = curriculum()
-    if not counterexample:
-        # The only intervention changes the third classroom example, never the held-out cases.
-        train[2] = replace(train[2], label="location")
-    adaptive, timeline = fit(train)
-    fixed, _ = fit(train, adaptive=False)
+    # The request, failed draft, independent correction, verifier and test set
+    # are identical. Vary only whether the third piece of feedback is admitted.
+    excluded = frozenset() if counterexample else frozenset({"r03"})
+    adaptive, timeline = fit(train, excluded=excluded)
+    fixed, _ = fit(train, adaptive=False, excluded=excluded)
     tests = held_out()
     if {case.case for case in tests} & {case.case for case in train}:
         raise ValueError("Overlapping sessions")
@@ -238,9 +240,11 @@ def experiment(*, counterexample: bool = True) -> dict:
         counts, outcomes[label] = score(engine, tests, grammar_only=label == "grammar_only")
         methods[label] = {**counts, "skills": len(engine.skills) if engine else 0,
                           "rejected": sum(c["event"] == "rejected" for c in engine.changes) if engine else 0}
-    fixture = dumps([asdict(item) for item in train + tests], sort_keys=True).encode()
+    fixture = dumps([{"spec": asdict(item), "inputs": item.inputs()} for item in train + tests],
+                    sort_keys=True).encode()
     return {"scope": "synthetic_binding_replay", "counterexample": counterexample, "model_calls": 0, "tool_calls": 0,
-            "fixture_sha256": sha256(fixture).hexdigest(), "train": len(train), "held_out": len(tests),
+            "fixture_sha256": sha256(fixture).hexdigest(), "train": len(train), "admitted": len(adaptive.archive),
+            "held_out": len(tests),
             "repairable": sum(item.variant == "repair" for item in tests),
             "valid": sum(item.variant == "valid" for item in tests),
             "controls": sum(item.variant not in {"valid", "repair"} for item in tests),
