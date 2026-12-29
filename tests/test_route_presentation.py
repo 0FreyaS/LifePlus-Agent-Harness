@@ -349,3 +349,47 @@ def test_replan_receipt_cannot_silently_change_the_mode_or_endpoints():
     for key, value in [("origin", "120,30"), ("destination", "121,31"), ("travel_mode", "driving")]:
         bad = {**state, "tool_result": {"route_result": {**result, key: value}, "items": [{"name": "地点"}]}}
         assert "replanned_route_mismatch" in verify_execution(bad)["problems"]
+
+
+@pytest.mark.parametrize("action", ["navigation_route", "navigation_followup"])
+def test_route_verification_compares_coordinates_numerically(action):
+    from car_agent.execution_verification import verify_execution
+
+    result = {**receipt(), "navigation_url": "https://uri.amap.com/navigation"}
+    state = {"domain": "navigation", "action": action, "mode": "live",
+             "slots": {"route_requested": True, "travel_mode": "walking",
+                       "origin": "120.148200,30.239500", "destination": "120.155100,30.242000"},
+             "tool_result": {"route_result": result, "items": [{"name": "地点"}]}}
+    assert verify_execution(state)["contract_valid"]
+    result["destination"] = "120.155101,30.242000"
+    assert verify_execution(state)["enforce_failure"]
+
+
+@pytest.mark.parametrize("changes,problem", [
+    ({"simulated": True}, "live_result_is_simulated"),
+    ({"ok": False}, "tool_reported_failure"),
+    ({"error": "failed"}, "tool_reported_failure"),
+    ({"distance_m": "inf"}, "route_receipt_incomplete"),
+    ({"duration_s": True}, "route_receipt_incomplete"),
+    ({"travel_mode": "driving"}, "selected_route_mismatch"),
+    ({"destination": "121,30"}, "selected_route_mismatch"),
+])
+def test_nested_live_route_must_match_verified_selection(changes, problem):
+    from car_agent.execution_verification import verify_execution
+
+    route = {**receipt(), "navigation_url": "https://uri.amap.com/navigation", **changes}
+    state = {"domain": "navigation", "action": "navigation_search", "mode": "live",
+             "slots": {"route_requested": True, "travel_mode": "walking", "selection": 2},
+             "tool_result": {"items": [{"location": "121,30"}, {"location": receipt()["destination"]}],
+                             "route_result": route}}
+    result = verify_execution(state)
+    assert result["enforce_failure"] and problem in result["problems"]
+
+
+@pytest.mark.asyncio
+async def test_failed_route_verification_does_not_expose_an_actionable_map(client):
+    from car_agent.api.app import app
+
+    await seed(client)
+    await app.state.db.execute("UPDATE tasks SET status='failed' WHERE id='route-task'")
+    assert (await client.get("/api/tasks/route-task/route")).status_code == 404

@@ -113,9 +113,11 @@ async def test_navigation_followup_binds_real_selected_coordinate(client):
     pending = await wait(client, first["task_id"], "waiting_user")
     candidate = pending["interrupt"]["candidates"][1]
     await send(client, "第二个", session)
-    await wait(client, first["task_id"], "completed")
+    done = await wait(client, first["task_id"], "completed")
+    assert "离线演示数据" in done["answer"] and "高德" not in done["answer"]
     route, _ = await send(client, "骑行过去", session)
-    await wait(client, route["task_id"], "completed")
+    followup = await wait(client, route["task_id"], "completed")
+    assert "离线演示数据" in followup["answer"] and "高德" not in followup["answer"]
     trace = (await client.get(f"/api/tasks/{route['task_id']}/trace")).json()
     calls = [event for event in trace if event["type"] == "tool.started"]
     assert len(calls) == 1 and calls[0]["tool_name"] == "maps_route"

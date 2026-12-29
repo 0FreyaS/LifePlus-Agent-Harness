@@ -13,7 +13,7 @@ import httpx
 from fastapi import HTTPException
 
 from .freshness import expired
-from .route_geometry import coordinate_text, point, sample_points
+from .route_geometry import coordinate_text, point, sample_points, valid_route_metrics
 from .travel_modes import mode_choices
 
 
@@ -52,9 +52,9 @@ def route_record(row: dict, route_seconds: float = 120, option: int | None = Non
         if option not in (None, 0):
             return None
         origin, destination = coordinate_text(result["origin"]), coordinate_text(result["destination"])
-        distance, duration = float(result["distance_m"]), float(result["duration_s"])
-        if not all(math.isfinite(number) and number > 0 for number in (distance, duration)):
+        if not valid_route_metrics(result):
             return None
+        distance, duration = float(result["distance_m"]), float(result["duration_s"])
         mode = result.get("travel_mode", "driving")
         if mode not in {"driving", "walking", "bicycling"}:
             return None
@@ -105,7 +105,7 @@ async def route_rows(db, *, owner: str, session_id: str | None = None, task_id: 
     field, identifier = ("t.session_id", session_id) if session_id else ("t.id", task_id)
     return await db.fetchall(
         "SELECT j.*,t.session_id,t.parent_task_id,t.query,t.plan_json AS task_plan_json FROM tool_jobs j JOIN tasks t ON t.id=j.task_id "
-        f"WHERE t.user_id=? AND {field}=? AND t.status!='cancelled' AND j.tool_name='maps_route' AND j.status='completed' "
+        f"WHERE t.user_id=? AND {field}=? AND t.status='completed' AND j.tool_name='maps_route' AND j.status='completed' "
         "ORDER BY j.created_at DESC,j.rowid DESC", (owner, identifier))
 
 
