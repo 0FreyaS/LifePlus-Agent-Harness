@@ -1,0 +1,83 @@
+{
+  "scope": "targeted_retrospective_first_draft_replay",
+  "blind": false,
+  "teacher": "synthetic_verified_receipts",
+  "training_sessions_per_paired_arm": 20,
+  "archive": "2026-10-30-planner-binding-fix-01",
+  "sha256": {
+    "cases": "a94fa83f6b52787079ec9b37b30ac4d44437e854a085ed5e072813cf8bc212cd",
+    "results": "b2b81eb6e6b48a6b7c03d7b5ce1fcc12e42842aede15bd3e6e11d704fd87e08e"
+  },
+  "new_model_calls": 0,
+  "new_tool_calls": 0,
+  "arms": {
+    "baseline": {
+      "submitted": 37,
+      "valid_first": 4,
+      "valid_first_passed": 3,
+      "invalid_first": 33,
+      "historical_final_passed": 3,
+      "methods": {
+        "original_curriculum": {
+          "correct": [],
+          "incorrect": [],
+          "abstained": 33
+        },
+        "literal": {
+          "correct": [],
+          "incorrect": [],
+          "abstained": 33
+        },
+        "transfer": {
+          "correct": [
+            "binding-weather_save-04",
+            "binding-weather_save-06",
+            "dependency01",
+            "dependency02"
+          ],
+          "incorrect": [],
+          "abstained": 29
+        },
+        "grammar_and_scope": {
+          "correct": [
+            "binding-weather_save-04",
+            "binding-weather_save-06",
+            "dependency01",
+            "dependency02"
+          ],
+          "incorrect": [],
+          "abstained": 29
+        }
+      }
+    },
+    "candidate": {
+      "submitted": 37,
+      "valid_first": 35,
+      "valid_first_passed": 35,
+      "invalid_first": 2,
+      "historical_final_passed": 37,
+      "methods": {
+        "original_curriculum": {
+          "correct": [],
+          "incorrect": [],
+          "abstained": 2
+        },
+        "literal": {
+          "correct": [],
+          "incorrect": [],
+          "abstained": 2
+        },
+        "transfer": {
+          "correct": [],
+          "incorrect": [],
+          "abstained": 2
+        },
+        "grammar_and_scope": {
+          "correct": [],
+          "incorrect": [],
+          "abstained": 2
+        }
+      }
+    }
+  }
+}
