@@ -38,7 +38,7 @@ def encode(rows):
                 final={arm: "".join(cell.get(arm, "-") for cell in final) for arm in ARMS})
 
 
-def replay(card, inspect=None):
+def replay(card, inspect=None, *, visit=None):
     """Read marks in protocol order. Reconstruct message sharing from retrieved keys."""
     if len(card["teach"]) != 3 or len(card["check"]) != 3:
         raise ValueError("Expected three teaching rounds")
@@ -72,6 +72,8 @@ def replay(card, inspect=None):
                 details[arm] = dict(rule=policy.rule, examples=examples, verdict=MARKS.get(mark))
             if not any(v["verdict"] for v in seen.values()):
                 raise ValueError("No observation for item")
+            if visit:
+                visit(case, details)
             if inspect == case.key:
                 explanation = dict(key=case.key, request=case.request, arms=details)
             for score in seen.values():
@@ -103,8 +105,8 @@ def replay(card, inspect=None):
     return rows, trace, explanation
 
 
-def verify(card, reference=None, inspect=None):
-    rows, trace, explanation = replay(card, inspect)
+def verify(card, reference=None, inspect=None, *, visit=None):
+    rows, trace, explanation = replay(card, inspect, visit=visit)
     if reference is not None:
         expected = {r["id"].split("/", 2)[2]: r["score"] for r in reference}
         if len(reference) != len(rows) or {r["id"].split("/", 2)[2]: r["score"] for r in rows} != expected:

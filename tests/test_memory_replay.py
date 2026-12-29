@@ -46,3 +46,17 @@ def test_refuse_fake_improvements_and_nonterminal_gaps():
         replay(card)
     card["final"]["empty"] = "PPP-"
     assert verify(card)["final"]["seen"]["incomplete_pairs"] == 1
+
+
+def test_study_shows_first_gain_and_loss_and_excludes_incomplete_pair():
+    from evaluations.memory_study import study
+
+    marks = scorecard()
+    marks["final"].update(empty="BPP-", validated="PBPP", unchecked="PBPP")
+    result = study(marks)
+    seen = result["groups"]["seen"]
+    assert seen["pairs"] == 1 and seen["excluded"] == 2
+    assert seen["changes"]["empty"] == {"gain": "final/0/scope/0", "loss": "final/0/scope/1"}
+    assert set(result["examples"]) == set(seen["changes"]["empty"].values())
+    assert "teach/0/scope/0" in result["teaching"]
+    assert result["rounds"][0]["accepted"] == "nearest"
