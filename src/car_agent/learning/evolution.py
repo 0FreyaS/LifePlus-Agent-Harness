@@ -122,6 +122,9 @@ class EvolvingRepairs:
         return (edit in EDITS and len(self.trials) < MAX_TRIALS and
                 any(self._fits(Rule.induce(fault, edit, guard)) for guard in GUARDS))
 
+    def support_required(self, shape: str) -> int:
+        return MIN_CASES + int(shape in self.floors)
+
     def _install(self, row: Episode, rule: Rule) -> None:
         if not self._fits(rule):
             raise ValueError("Invalid repair program")
@@ -237,7 +240,7 @@ class EvolvingRepairs:
                 candidates.setdefault(rule, []).append(row)
         safe = {}
         for rule, support in candidates.items():
-            needed = MIN_CASES + int(rule.shape in self.floors)
+            needed = self.support_required(rule.shape)
             if len({row.session for row in support}) < needed or not self._fits(rule):
                 continue
             if any(rule.matches(r.fault) and rule.edit != r.edit for r in self.archive):

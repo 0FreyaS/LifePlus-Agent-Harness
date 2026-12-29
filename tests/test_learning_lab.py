@@ -53,6 +53,21 @@ def test_filter_avoids_an_impossible_new_group_without_blocking_receipt_aliases(
     assert lab.prioritize(engine, dev, set(), capacity=False)[0]["topic"][0] == "route"
 
 
+def test_retirement_increases_the_estimate_and_old_experience_does_not_count_again():
+    engine, _ = fit(curriculum(7))
+    dev = lab.evaluation(8000)
+    def estimate(fresh):
+        ranked = lab.prioritize(engine, dev, set(), fresh=fresh)
+        return {row["topic"]: row["estimated_lessons"] for row in ranked}
+    topic = ("destination", "location")
+    assert estimate(False)[topic] == 2
+    assert estimate(True)[topic] == 5
+    lab.teach(engine, [lab.make(10000 + i, *topic) for i in range(4)])
+    assert estimate(True)[topic] == 1
+    lab.teach(engine, [lab.make(10004, *topic)])
+    assert topic not in estimate(True)
+
+
 def test_test_set_is_constructed_only_after_search_and_no_evaluation_row_appears_in_export(monkeypatch):
     real_search, real_tasks = lab.improve, lab.evaluation
     searches, splits = [], set()

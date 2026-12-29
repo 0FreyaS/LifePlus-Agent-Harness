@@ -80,7 +80,8 @@ def inspect(engine: EvolvingRepairs | None, rows: list[Sample]) -> list[str]:
     return outcomes
 
 
-def prioritize(engine: EvolvingRepairs, dev: list[Sample], tried: set, *, capacity=True) -> list[dict]:
+def prioritize(engine: EvolvingRepairs, dev: list[Sample], tried: set, *,
+               capacity=True, fresh=True) -> list[dict]:
     """Rank missed topics by affected tasks per estimated additional teacher label."""
     outcomes = inspect(engine, dev)
     missed = Counter(s.topic for s, result in zip(dev, outcomes, strict=True)
@@ -93,10 +94,12 @@ def prioritize(engine: EvolvingRepairs, dev: list[Sample], tried: set, *, capaci
         if capacity and not any(engine.can_explore(fault, edit) and space.supported(edit)
                                 and space.grounded(edit, example.request) for edit in space.alternatives):
             continue
-        seen = {r.session for r in engine.archive if r.edit != DEFER and r.fault.shape == fault.shape
-                and r.fault.cue == fault.cue}
+        floor = engine.floors.get(fault.shape, 0) if fresh else 0
+        required = engine.support_required(fault.shape) if fresh else MIN_CASES
+        seen = {r.session for r in engine.archive if r.seq > floor and r.edit != DEFER
+                and r.fault.shape == fault.shape and r.fault.cue == fault.cue}
         trial = engine.trials.get(fault.shape)
-        need = MIN_WINS + max(0, MIN_CASES - len(seen))
+        need = MIN_WINS + max(0, required - len(seen))
         if trial and trial.rule.matches(fault):
             need = max(1, MIN_WINS - trial.wins)
         ranked.append({"topic": topic, "misses": count, "estimated_lessons": need})
@@ -136,13 +139,13 @@ def improve(initial: EvolvingRepairs, dev: list[Sample], gates: list[list[Sample
     engine = deepcopy(initial)
     tried, history, training = set(), [], []
     for turn, gate in enumerate(gates):
-        ranked = prioritize(engine, dev, tried, capacity=method != "unfiltered")
+        ranked = prioritize(engine, dev, tried, capacity=method != "unfiltered", fresh=method == "diagnosed")
         # The controls have the same number of proposals, teacher labels and gate evaluations.
         if method == "random_examples":
             topics = rng.choices(TOPICS, k=BATCH)
         elif method == "random_topic":
             topics = [rng.choice([t for t in TOPICS if t not in tried])] * BATCH
-        elif method in {"unfiltered", "random_miss", "diagnosed"}:
+        elif method in {"unfiltered", "prior_ranking", "random_miss", "diagnosed"}:
             if not ranked:
                 break
             chosen = rng.choice(ranked) if method == "random_miss" else ranked[0]
@@ -178,7 +181,7 @@ def run(seed: int = 0, *, shuffle=False):
     teach(passive, [make(practice + i, *t) for i, t in enumerate(passive_topics)])
     arms["continuous"] = passive
     detail["continuous"] = {"teacher_labels": len(passive_topics)}
-    for method in ("random_examples", "random_topic", "unfiltered", "random_miss", "diagnosed"):
+    for method in ("random_examples", "random_topic", "unfiltered", "random_miss", "prior_ranking", "diagnosed"):
         engine, history, records = improve(initial, dev, gates, practice, Random(seed), method=method)
         arms[method] = engine
         detail[method] = {"teacher_labels": len(records), "history": history}
@@ -198,9 +201,9 @@ def run(seed: int = 0, *, shuffle=False):
             "changes": changes, "search": detail}, training
 
 
-def experiment(seeds: int, *, shuffle=False):
+def experiment(seeds: int, *, shuffle=False, start_seed=0):
     runs, labels = [], []
-    for seed in range(seeds):
+    for seed in range(start_seed, start_seed + seeds):
         row, traces = run(seed, shuffle=shuffle)
         runs.append(row)
         labels.extend(traces)
@@ -211,9 +214,14 @@ def experiment(seeds: int, *, shuffle=False):
         metrics[name] = {"mean_correct": sum(correct) / seeds, "min": min(correct), "max": max(correct),
                          "errors": sum(o.get("incorrect", 0) + o.get("unsafe", 0) for o in outcomes),
                          "labels": sum(r["search"].get(name, {}).get("teacher_labels", 0) for r in runs)}
+    paired = {}
+    for name in ("prior_ranking", "random_miss"):
+        delta = [r["scores"]["diagnosed"].get("correct", 0) - r["scores"][name].get("correct", 0)
+                 for r in runs]
+        paired[name] = {"wins": sum(d > 0 for d in delta), "ties": delta.count(0), "losses": sum(d < 0 for d in delta)}
     encoded = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in labels)
     return {"scope": "synthetic_curriculum_search", "model_calls": 0, "tool_calls": 0, "seeds": seeds,
-            "shuffle_history": shuffle,
+            "shuffle_history": shuffle, "start_seed": start_seed, "diagnosed_vs": paired,
             "metrics": metrics, "first_seed": runs[0], "practice_sha256": sha256(encoded.encode()).hexdigest(),
             "paired_correct": [{name: r["scores"][name].get("correct", 0) for name in metrics} for r in runs]}, encoded
 
@@ -222,9 +230,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", type=int, choices=range(1, 129), default=8, metavar="1..128")
     parser.add_argument("--shuffle-history", action="store_true", help="Vary the order of the 23 warmup episodes")
+    parser.add_argument("--start-seed", type=int, default=0)
     parser.add_argument("--practice", type=Path, help="Export only the diagnosed synthetic lessons to a NEW jsonl")
     args = parser.parse_args(argv)
-    report, encoded = experiment(args.seeds, shuffle=args.shuffle_history)
+    if not 0 <= args.start_seed <= 9999:
+        parser.error("Start seed must be in 0..9999")
+    report, encoded = experiment(args.seeds, shuffle=args.shuffle_history, start_seed=args.start_seed)
     if args.practice:
         with args.practice.open("x", encoding="utf-8") as out:
             out.write(encoded)
