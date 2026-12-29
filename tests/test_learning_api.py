@@ -176,6 +176,34 @@ async def test_bad_case_retracts_the_supporting_choice_and_review_text_is_never_
     assert (await profile(client))["domains"]["music"]["rules"] == ["现场版"]
 
 
+@pytest.mark.parametrize("operation", ["pause", "clear", "review", "rollback"])
+async def test_revoke_hides_stale_hints_without_breaking_the_original_card(client, operation):
+    ids = await promote(client)
+    pending = await offer(client, await session(client))
+    suggestion = pending["interrupt"]["learning"]["suggestion"]
+    if operation == "pause":
+        await enable(client, False)
+        await enable(client)
+    elif operation == "review":
+        await client.put(f"/api/tasks/{ids[0]}/review", json={"is_bad_case": True})
+    elif operation == "rollback":
+        await client.post("/api/learning/demo/music/rollback", json={"version": suggestion["version"]})
+    else:
+        await client.delete("/api/learning/demo")
+        trace = (await client.get(f"/api/tasks/{ids[-1]}/trace")).json()
+        assert not any("learning" in e for e in trace)
+        marker = next(e for e in trace if e["type"] == "learning.observed")
+        assert marker["cleared"] is True and "changes" not in marker and "version" not in marker
+    current = (await client.get(f"/api/tasks/{pending['id']}")).json()
+    listed = (await client.get("/api/tasks", params={"session_id": pending["session_id"]})).json()[0]
+    for item in (current, listed):
+        assert "learning" not in item["interrupt"] and "learning" not in item["interrupt_json"]
+        assert item["interrupt"]["candidates"] == pending["interrupt"]["candidates"]
+    assert (await choose(client, current))["status"] == "completed"
+    if operation == "clear":
+        assert not (await profile(client))["recent"]
+
+
 async def test_rollback_is_a_single_atomic_change_and_persists_after_reopen(client):
     await promote(client)
     model = (await profile(client))["domains"]["music"]

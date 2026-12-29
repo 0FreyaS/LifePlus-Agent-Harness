@@ -630,6 +630,8 @@ async def list_tasks(request: Request, session_id: str | None = None,
             "note": item["note"], "updated_at": item["reviewed_at"],
         }
         result.append(item)
+    await request.app.state.learning.filter_pending(
+        [task for root in result for task in (root, *root.get("children", []))])
     return result
 
 
@@ -693,6 +695,7 @@ async def get_task(task_id: str, request: Request, x_demo_user: str | None = Hea
     children = await request.app.state.db.fetchall("SELECT * FROM tasks WHERE parent_task_id=? ORDER BY created_at,rowid", (task_id,))
     if children:
         result["children"] = [task_view(child) for child in children]
+    await request.app.state.learning.filter_pending([result, *result.get("children", [])])
     result["can_retry"] = await can_retry(request.app.state.db, task, children, request.app.state.context.limits.retries)
     return result
 

@@ -8,7 +8,7 @@ from datetime import timedelta
 from ..freshness import expired, utcnow
 from ..persistence import Database
 from .features import ACTIONS, signals
-from .policy import MAX_HISTORY, Choice, Policy
+from .policy import MAX_HISTORY, MIN_SUPPORT, VALIDATION_WINS, Choice, Policy
 
 RETENTION_DAYS = 90
 TOOLS = {"music": "search_music", "navigation": "maps_search", "local_life": "maps_local_search"}
@@ -19,15 +19,20 @@ def _cutoff() -> str:
 
 
 def _verified_list(result, mode, domain):
+    if not isinstance(result, dict):
+        return False
     metadata = result.get("_freshness") or {}
-    if metadata.get("source") != TOOLS[domain] or expired(metadata):
+    if not isinstance(metadata, dict) or metadata.get("source") != TOOLS[domain] or expired(metadata):
         return False
     for receipt in (result, result.get("detail_result") or {}, result.get("route_result") or {}):
-        if receipt.get("error") or receipt.get("ok") is False or receipt.get("requires_clarification"):
+        if (not isinstance(receipt, dict) or receipt.get("error") or receipt.get("ok", True) is not True
+                or receipt.get("requires_clarification")):
             return False
         if mode == "live" and receipt and (receipt.get("simulated") or receipt.get("ok") is not True):
             return False
     items = result.get("items") or []
+    if not isinstance(items, list) or len(items) < 2:
+        return False
     ids = [item.get("id") for item in items if isinstance(item, dict)]
     return (len(ids) == len(items) and all(isinstance(i, str) and i.strip() for i in ids)
             and len(set(ids)) == len(ids))
@@ -105,6 +110,43 @@ class LearningStore:
         async with self.db.transaction(write=True) as conn:
             await conn.execute("DELETE FROM learning_journal WHERE user_id=? AND mode=?", (owner, mode))
             await conn.execute("DELETE FROM learning_preferences WHERE user_id=? AND mode=?", (owner, mode))
+            # Preserve the business card, task links and continuous SSE cursor, but
+            # remove stored hypotheses and suggestions, including forwarded child events.
+            await conn.execute(
+                "UPDATE tasks SET interrupt_json=json_remove(interrupt_json,'$.learning') "
+                "WHERE user_id=? AND mode=? AND json_type(interrupt_json,'$.learning') IS NOT NULL",
+                (owner, mode))
+            await conn.execute(
+                "UPDATE events SET data_json=CASE WHEN type='learning.observed' "
+                "THEN json_set(json_remove(data_json,'$.changes','$.version','$.choice_seq','$.seq'),"
+                "'$.cleared',json('true')) ELSE json_remove(data_json,'$.learning') END "
+                "WHERE type IN ('interrupt.required','subtask.interrupt.required','learning.observed') "
+                "AND task_id IN (SELECT id FROM tasks WHERE user_id=? AND mode=?)", (owner, mode))
+
+    async def filter_pending(self, tasks: list[dict]) -> None:
+        """Never redisplay hints revoked since the card was issued. Keep the choice actionable."""
+        cache = {}
+        for task in tasks:
+            card = task.get("interrupt") or {}
+            offer = card.get("learning")
+            if not offer:
+                continue
+            scope = task["user_id"], task["mode"], card.get("domain")
+            try:
+                if scope not in cache:
+                    async with self.db.transaction() as conn:
+                        profile = await _preferences(conn, *scope[:2])
+                        policy, _, _ = await _load(conn, scope)
+                        cache[scope] = profile, policy.active.seq
+                profile, version = cache[scope]
+                keep = (profile and profile["enabled"] and task["created_at"] >= profile["enabled_since"]
+                        and offer["version"] == version and not card["expired"])
+            except Exception:
+                keep = False
+            if not keep:
+                card.pop("learning", None)
+                task["interrupt_json"] = json.dumps({k: v for k, v in card.items() if k != "expired"},
+                                                    ensure_ascii=False)
 
     async def summary(self, owner: str, mode: str) -> dict:
         async with self.db.transaction() as conn:
@@ -116,7 +158,8 @@ class LearningStore:
                 recent.extend(rows)
             return {"mode": mode, "enabled": bool(profile and profile["enabled"]), "domains": domains,
                     "recent": sorted(recent, key=lambda row: -row["seq"])[:10],
-                    "max_history": MAX_HISTORY, "retention_days": RETENTION_DAYS}
+                    "max_history": MAX_HISTORY, "retention_days": RETENTION_DAYS,
+                    "min_support": MIN_SUPPORT, "validation_wins": VALIDATION_WINS}
 
     async def rollback(self, owner: str, mode: str, domain: str, version: int) -> bool:
         scope = (owner, mode, domain)
@@ -152,7 +195,7 @@ class LearningStore:
         verified = state.get("execution_verification") or {}
         domain = state.get("domain")
         if (state.get("status") != "completed" or domain not in ACTIONS
-                or not verified.get("contract_valid") or not verified.get("positive_result")
+                or verified.get("contract_valid") is not True or verified.get("positive_result") is not True
                 or "selected_candidate" not in verified.get("evidence", [])):
             return None
         scope = (task["user_id"], task["mode"], domain)
