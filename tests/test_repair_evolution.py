@@ -1,0 +1,160 @@
+import json
+from copy import deepcopy
+from types import SimpleNamespace
+
+import pytest
+from pydantic import ValidationError
+
+from car_agent.learning.evolution import EvolvingRepairs, Episode
+from car_agent.learning.repairs import Fault, parse_draft, repair_space
+from car_agent.task_planning import GoalPlan
+
+
+def draft(consumer="navigation", field="destination", path="selected", source="local_life", cue="按坐标导航"):
+    return {"tasks": [
+        {"id": "source", "domain": source, "query": "搜索站前的咖啡店"},
+        {"id": "target", "domain": consumer, "query": cue, "depends_on": ["source"],
+         "bind_slots": {field: "source." + path}},
+    ]}
+
+
+def feed(learner, cue="location", field="destination", source="local_life", *, session=None, ticket=None,
+         edit=None):
+    seq = learner.archive[-1].seq + 1 if learner.archive else 1
+    fault = Fault("navigation", field, "selected", source, cue)
+    token = learner.trial.ticket if learner.trial else ""
+    learner.observe(Episode(seq, session or f"s{seq}", fault, edit or cue, token if ticket is None else ticket))
+
+
+@pytest.mark.parametrize("source,key,path,consumer,cue,edit", [
+    ("navigation", "route", "route", "planning", "保存路线", "details"),
+    ("weather", "content", "result", "planning", "把天气存入行程", "details"),
+    ("music", "result", "result", "planning", "保存歌曲检索结果", "details"),
+    ("local_life", "poi_id", "selected.poi_id", "local_life", "查看详情", "id"),
+    ("local_life", "destination", "selected.coordinates", "navigation", "按坐标导航", "location"),
+    ("navigation", "anchor", "selected", "local_life", "用地名搜索餐厅", "name"),
+])
+def test_only_one_invalid_binding_is_rewritten_and_whole_goal_plan_is_verified(source, key, path, consumer, cue, edit):
+    value = draft(consumer, key, path, source, cue)
+    original = deepcopy(value)
+    with pytest.raises(ValidationError):
+        GoalPlan.model_validate(value)
+    space = repair_space({"raw": SimpleNamespace(content=json.dumps(value)), "parsed": None,
+                          "parsing_error": ValueError()})
+    result = space.supported(edit)
+    assert result is not None and space.match_retry(result) == edit
+    assert result.tasks[1].query == cue and result.tasks[1].depends_on == ["source"]
+    assert result.tasks[1].bind_slots == ({"details": f"source.{path}"} if edit == "details"
+                                          else {key: "source.selected." + edit})
+    assert value == original
+    assert repair_space(result.model_dump()) is None
+    result.tasks[0].query = "换一个任务"
+    assert space.match_retry(result) is None
+
+
+def test_no_automatic_repair_of_unknown_fields_writes_approval_or_multiple_errors():
+    assert parse_draft('{"tasks":[],"tasks":[]}') is None
+    assert parse_draft("{" * 50000) is None
+    for value in [None, [], {"tasks": [1, 2]}, draft(field="secret"), draft(path="selected.url"),
+                  draft(source="music"), draft("planning", "result", "result", "weather", "别保存"),
+                  draft("planning", "reminder_id", "selected", "planning", "取消提醒"),
+                  draft("planning", "result", "result", "music", "保存并取消提醒")]:
+        assert repair_space(value) is None
+    for update in [{"action": "save_itinerary"}, {"depends_on": []}, {"id": "source"},
+                   {"bind_slots": {"destination": "source.selected", "origin": "source.selected"}}]:
+        value = draft()
+        value["tasks"][1].update(update)
+        assert repair_space(value) is None
+    for cue in ("去这里", "不要按坐标导航", "按地名和坐标导航"):
+        space = repair_space(draft(cue=cue))
+        assert space.supported("name") is space.supported("location") is None
+    assert repair_space(draft()).supported("name") is None
+
+
+def test_rejection_refines_a_rule_and_changes_the_next_search_strategy():
+    learner, fixed = EvolvingRepairs(), EvolvingRepairs(adaptive=False)
+    for agent in (learner, fixed):
+        feed(agent)
+        feed(agent)
+        assert agent.trial.rule.guard == "shape"
+        feed(agent, cue="name")
+        assert agent.changes[-2]["event"] == "rejected"
+        assert agent.trial.rule.guard == "cue"
+        assert agent.trial.wins == 0 and not agent.skills
+        feed(agent, source="navigation")
+        feed(agent)
+        assert agent.version == 5 and agent.skills[0][1].cue == "location"
+        feed(agent, field="origin")
+        feed(agent, field="origin")
+    assert learner.credit["cue"] > learner.credit["shape"]
+    assert learner.trial.rule.guard == "cue"
+    assert fixed.trial.rule.guard == "shape"
+    assert learner.trial.ticket != fixed.trial.ticket
+    for agent in (learner, fixed):
+        feed(agent, "name", field="origin")
+        feed(agent, field="origin", source="navigation")
+        feed(agent, field="origin")
+        assert agent.version == 10
+        assert agent.changes[-1]["parent"] == 5
+        assert len(agent.skills) == 2
+        assert len({s[1].shape for s in agent.skills}) == 2
+    assert sum(c["event"] == "rejected" for c in fixed.changes) == 2
+    assert sum(c["event"] == "rejected" for c in learner.changes) == 1
+
+
+def test_a_new_independent_retry_is_required_for_every_shadow_win_and_replay_withdraws_children():
+    agent = EvolvingRepairs()
+    for s in ("a", "a", "a"):
+        feed(agent, session=s)
+    assert agent.trial is None
+    feed(agent, session="b")
+    feed(agent, session="c", ticket="old")
+    feed(agent, session="a")
+    assert agent.trial.wins == 0
+    feed(agent, session="c")
+    feed(agent, session="c")
+    assert agent.trial.wins == 1
+    feed(agent, session="d")
+    assert agent.version == 9
+    # Withdrawing one of the teaching sessions invalidates all proofs bound to the old lineage.
+    rebuilt = EvolvingRepairs()
+    for observation in agent.archive:
+        if observation.session != "b":
+            rebuilt.observe(observation)
+    assert rebuilt.version == 0
+
+
+def test_negative_feedback_retires_the_responsible_skill_and_descendants_with_higher_threshold():
+    agent = EvolvingRepairs()
+    for field in ["destination"] * 4 + ["origin"] * 4:
+        feed(agent, field=field)
+    assert len(agent.skills) == 2
+    assert not agent.retire(9, 777, "manual")
+    assert agent.retire(9, 4, "bad_case")
+    assert not agent.skills and agent.changes[-2]["reason"] == "dependent_version"
+    assert agent.changes[-1]["reason"] == "bad_case"
+    assert all(credit <= 12 for credit in agent.credit.values())
+    for _ in range(3):
+        feed(agent)
+    assert agent.trial is None
+    feed(agent)
+    assert agent.trial.support == 3
+
+
+def test_conflicting_retry_and_timeouts_never_promote_a_general_rule():
+    agent = EvolvingRepairs()
+    for _ in range(4):
+        feed(agent)
+    feed(agent, "name")
+    assert not agent.skills and agent.changes[-1]["event"] == "retired"
+    other = EvolvingRepairs()
+    feed(other)
+    feed(other)
+    for i in range(12):
+        feed(other, field="origin", source="navigation" if i % 2 else "local_life")
+    assert any(e.get("reason") == "insufficient_transfer" for e in other.changes)
+    assert not other.skills
+    with pytest.raises(ValueError):
+        other.observe(other.archive[0])
+    with pytest.raises(ValueError):
+        feed(other, edit="create_reminder")

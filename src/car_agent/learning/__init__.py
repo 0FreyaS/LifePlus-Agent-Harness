@@ -1,1 +1,1 @@
-"""Opt-in learning for human-confirmed candidate cards. No model or tool authority."""
+"""Opt-in choice recommendations and verifier-grounded recovery of planner bindings."""
