@@ -1,0 +1,100 @@
+{
+  "scope": "synthetic_oracle_rehearsal",
+  "model_calls_with_usage": 0,
+  "tool_calls": 0,
+  "groups": {
+    "oracle": {
+      "fit": {
+        "n": 1248,
+        "contract_valid": 1248,
+        "passed": 1248,
+        "local_predictions": {
+          "fixed": {
+            "abstained": 1248
+          },
+          "adaptive": {
+            "abstained": 1248
+          },
+          "transfer": {
+            "abstained": 1248
+          },
+          "static": {
+            "correct": 1248
+          }
+        }
+      },
+      "test": {
+        "n": 480,
+        "contract_valid": 480,
+        "passed": 480,
+        "local_predictions": {
+          "fixed": {
+            "abstained": 288,
+            "correct": 192
+          },
+          "adaptive": {
+            "abstained": 224,
+            "correct": 256
+          },
+          "transfer": {
+            "correct": 256,
+            "abstained": 224
+          },
+          "static": {
+            "correct": 416,
+            "abstained": 64
+          }
+        },
+        "paired": {
+          "adaptation": {
+            "compared": 480,
+            "gained": {
+              "origin": 32,
+              "anchor": 32
+            },
+            "lost": {},
+            "new_errors": {},
+            "net_correct": 64
+          },
+          "transfer": {
+            "compared": 480,
+            "gained": {
+              "weather": 32,
+              "route": 16
+            },
+            "lost": {
+              "anchor": 16,
+              "poi_id": 16,
+              "route": 16
+            },
+            "new_errors": {},
+            "net_correct": 0
+          }
+        }
+      },
+      "clean": {
+        "n": 480,
+        "contract_valid": 480,
+        "passed": 480,
+        "local_predictions": {},
+        "paired": {
+          "adaptation": {
+            "compared": 0,
+            "gained": {},
+            "lost": {},
+            "new_errors": {},
+            "net_correct": 0
+          },
+          "transfer": {
+            "compared": 0,
+            "gained": {},
+            "lost": {},
+            "new_errors": {},
+            "net_correct": 0
+          }
+        }
+      }
+    }
+  },
+  "stop_reason": "all_rounds_completed"
+}
