@@ -39,3 +39,20 @@ test('the same invalid binding has distinct interpretations across retries', () 
   assert.match(describeStep({ field: 'origin', edit: 'location' }), /起点.*坐标/)
   assert.match(describeStep({ field: 'poi_id' }), /商家详情/)
 })
+
+test('feedback comparisons include every order and keep gross changes distinct from net gains', () => {
+  const { conditions, orders, slots, controls } = require('../src/feedbackStudy.json')
+  for (const { scores, against } of Object.values(conditions)) {
+    assert.equal(scores.adaptive.protected, controls * orders)
+    assert.equal(scores.adaptive.errors, 0)
+    for (const [method, pair] of Object.entries(against)) {
+      assert.equal(pair.wins + pair.ties + pair.losses, orders)
+      assert.equal(pair.gained - pair.lost, scores.adaptive.correct - scores[method].correct)
+      assert.ok(scores[method].labels <= scores[method].requests && scores[method].requests <= orders * slots)
+    }
+  }
+  assert.deepEqual(conditions.complete.scores.beam, conditions.complete.scores.adaptive)
+  assert.equal(conditions.interrupted.against.beam.wins, 53)
+  assert.ok(conditions.interrupted.against.reactive.lost > 0)
+  assert.ok(conditions.random.against.reactive.losses > conditions.random.against.reactive.wins)
+})

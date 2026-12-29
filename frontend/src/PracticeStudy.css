@@ -20,6 +20,19 @@
 .study-cells .loss { background: #fce4d6; color: #88391b; }
 .study-cells [aria-pressed=true] { border-color: #185b48; }
 .study-grid .learn-state p { margin-top: 3px; }
+.feedback-study { margin-top: 24px; }
+.feedback-study .learn-row { flex-wrap: wrap; }
+.feedback-study .learn-state { margin: 0; font-variant-numeric: tabular-nums; }
+.feedback-study .learn-state strong { color: var(--pine); font-size: 16px; }
+.feedback-study .learn-state strong.learn-amber { color: #924524; }
+.feedback-study .planner-score .study-bar { flex: 1; margin: 0; }
+.feedback-study .planner-score .focus i { background: #217c5c; }
+.feedback-study .learn-modes button { padding: 8px 10px; }
+.feedback-study .learn-state p + p { margin-top: 3px; }
+@media (max-width: 440px) {
+  .feedback-study .learn-modes { width: 100%; }
+  .feedback-study .learn-modes button { flex: 1; padding-inline: 3px; }
+}
 @media (max-width: 520px) {
   .study-cells { gap: 4px; }
   .study-cells button { font-size: 11px; }

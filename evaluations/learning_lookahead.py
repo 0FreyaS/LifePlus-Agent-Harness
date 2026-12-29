@@ -221,6 +221,25 @@ def experiment(start_seed: int, seeds: int, *, recovery: bool = False) -> dict:
     return report
 
 
+def snapshot(report: dict) -> dict:
+    """Keep only aggregate synthetic metrics for the offline comparison view."""
+    if report["scope"] != "synthetic_feedback_replanning":
+        raise ValueError("Expected a feedback replanning report")
+    final = evaluation(0, final=True)
+    repairs = sum(item.kind == "repair" for item in final)
+    conditions = {}
+    for condition in ("complete", "interrupted", "random"):
+        row = report[condition]
+        conditions[condition] = {
+            "scores": {name: {key: metrics[key] for key in (
+                "correct", "errors", "protected", "labels", "requests", "rejected_batches", "projected_steps")}
+                       for name, metrics in row["totals"].items()},
+            "against": row["adaptive_against"],
+        }
+    return {"orders": report["seeds"], "repairable": repairs, "controls": len(final) - repairs,
+            "slots": ROUNDS * BATCH, "fixed": report["interrupted_slots"], "conditions": conditions}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start-seed", type=int, default=0)
@@ -228,9 +247,16 @@ def main(argv=None):
     parser.add_argument("--recovery", action="store_true",
                         help="Compare replanning against both baselines with fixed and random gaps")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--snapshot", type=Path, help="Write aggregate recovery metrics to a new JSON file")
     args = parser.parse_args(argv)
-    result = json.dumps(experiment(args.start_seed, args.seeds, recovery=args.recovery),
-                        ensure_ascii=False, indent=2)
+    if args.snapshot and not args.recovery:
+        parser.error("--snapshot requires --recovery")
+    report = experiment(args.start_seed, args.seeds, recovery=args.recovery)
+    if args.snapshot:
+        with args.snapshot.open("x", encoding="utf-8") as out:
+            json.dump(snapshot(report), out, ensure_ascii=False, indent=2)
+            out.write("\n")
+    result = json.dumps(report, ensure_ascii=False, indent=2)
     if args.output:
         with args.output.open("x", encoding="utf-8") as out:
             out.write(result + "\n")

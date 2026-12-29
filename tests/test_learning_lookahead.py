@@ -1,11 +1,27 @@
 from copy import deepcopy
 from dataclasses import replace
+import json
+from pathlib import Path
 from random import Random
 
 import pytest
 
 from evaluations import learning_lookahead as search
 from evaluations import learning_schedule as lab
+
+
+def test_recovery_scorecard_only_exports_frozen_aggregates():
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads((root / "evaluations/learning/17-feedback-replanning.json").read_text())
+    public = json.loads((root / "frontend/src/feedbackStudy.json").read_text())
+    assert search.snapshot(report) == public
+    assert public["orders"] == 64 and public["slots"] == 16
+    assert public["repairable"] == 39 and public["controls"] == 21
+    assert "history" not in str(public) and "first_order" not in str(public)
+    with pytest.raises(ValueError):
+        search.snapshot({"scope": "synthetic_practice_lookahead"})
+    with pytest.raises(SystemExit):
+        search.main(["--snapshot", "without-recovery.json"])
 
 
 def test_search_reads_development_faults_but_not_the_answer_or_simulated_evidence():
