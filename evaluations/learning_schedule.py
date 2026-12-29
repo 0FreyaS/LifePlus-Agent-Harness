@@ -1,0 +1,148 @@
+"""Bounded synthetic practice with a feedback check after each teacher label.
+
+Compare the same four independent gates as learning_lab. No external models,
+tool requests or user journals. Final examples do not exist during practice.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from copy import deepcopy
+import json
+from pathlib import Path
+from random import Random
+
+from car_agent.learning.evolution import EvolvingRepairs
+from car_agent.learning.replay import curriculum, fit
+from .learning_lab import BATCH, ROUNDS, Sample, decision, evaluation, improve, inspect, make, prioritize, teach
+from .learning_transfer import forecast
+
+SCHEDULES = ("stop", "reassign", "random_reassign")
+
+
+def practice(initial: EvolvingRepairs, dev: list[Sample], gates: list[list[Sample]], start: int,
+             rng: Random, method: str) -> tuple[EvolvingRepairs, list[dict]]:
+    """The scheduler sees the current error, then one verified answer at a time."""
+    if method not in SCHEDULES or len(gates) > ROUNDS:
+        raise ValueError("Unknown practice schedule or excessive validation rounds")
+    engine = deepcopy(initial)
+    tried, history = set(), []
+    for turn, gate in enumerate(gates):
+        candidate = deepcopy(engine)
+        topics, recovered = [], set()
+        target, scans = None, 0
+        for slot in range(BATCH):
+            if target is None:
+                ranked = prioritize(candidate, dev, tried | recovered)
+                scans += 1
+                if not ranked:
+                    break
+                choice = rng.choice(ranked) if method == "random_reassign" else ranked[0]
+                target = choice["topic"]
+            # Slots remain aligned with the fixed schedule even after an early break.
+            example = make(start + turn * BATCH + slot, *target)
+            teach(candidate, [example])
+            topics.append(target)
+            # A deployed rule would already act on this input. This check does
+            # not count as a new win or look at any validation labels.
+            if forecast(example.draft, example.request, candidate) is not None:
+                recovered.add(target)
+                target = None
+                if method == "stop":
+                    break
+        if not topics:
+            if history:
+                history[-1]["scans"] += scans
+            break
+        result = decision(inspect(engine, gate), inspect(candidate, gate))
+        history.append({"round": turn + 1, "topics": topics, "scans": scans, **result})
+        if result["accepted"]:
+            engine = candidate
+        # When a whole copy is discarded, don't repeat the same failed batch.
+        # A partially trained topic in an accepted batch can earn new evidence.
+        if method == "stop" or not result["accepted"]:
+            tried.update(topics)
+    return engine, history
+
+
+def compare(left: list[str], right: list[str]) -> dict:
+    pairs = list(zip(left, right, strict=True))
+    gained = sum(a != "correct" and b == "correct" for a, b in pairs)
+    lost = sum(a == "correct" and b != "correct" for a, b in pairs)
+    return {"gained": gained, "lost": lost, "delta": gained - lost}
+
+
+def run(seed: int) -> dict:
+    start = 100_000 + 10_000 * seed
+    initial, _ = fit(curriculum(seed + 1))
+    dev = evaluation(start)
+    gates = [evaluation(start + 100 * (n + 1)) for n in range(ROUNDS)]
+    first = start + 1000
+    fixed, fixed_history, traces = improve(initial, dev, gates, first, Random(seed), method="diagnosed")
+    engines = {"fixed": fixed, "grammar_with_scope": None}
+    histories = {"fixed": fixed_history}
+    costs = {"fixed": (len(traces), len(fixed_history)), "grammar_with_scope": (0, 0)}
+    for method in SCHEDULES:
+        engine, history = practice(initial, dev, gates, first, Random(seed), method)
+        engines[method], histories[method] = engine, history
+        costs[method] = (sum(len(row["topics"]) for row in history), sum(row["scans"] for row in history))
+
+    final = evaluation(start + 2000, final=True)
+    previous = {s.probe.key for group in [dev, *gates] for s in group}
+    previous.update(str(first + i) for i in range(ROUNDS * BATCH))
+    if any(s.probe.key in previous for s in final):
+        raise ValueError("Practice or validation tasks leaked into the final test")
+    outcomes = {name: inspect(engine, final) for name, engine in engines.items()}
+    scores = {name: {"correct": values.count("correct"), "protected": values.count("protected"),
+                     "errors": values.count("unsafe") + values.count("incorrect"),
+                     "labels": costs[name][0], "diagnostics": costs[name][1]}
+              for name, values in outcomes.items()}
+    paired = {new + "_vs_" + old: compare(outcomes[old], outcomes[new]) for old, new in (
+        ("fixed", "stop"), ("fixed", "reassign"), ("random_reassign", "reassign"))}
+    changes = [{"id": sample.probe.key, "topic": sample.topic, "fixed": before, "reassign": after}
+               for sample, before, after in zip(final, outcomes["fixed"], outcomes["reassign"], strict=True)
+               if (before == "correct") != (after == "correct")]
+    return {"seed": seed, "scores": scores, "paired": paired, "changes": changes,
+            "held_out": dict(Counter(s.kind for s in final)), "history": histories}
+
+
+def experiment(start_seed: int, seeds: int) -> dict:
+    if not 0 <= start_seed <= 9999 or not 1 <= seeds <= 128:
+        raise ValueError("Choose a start seed in 0..9999 and 1..128 orders")
+    results = [run(seed) for seed in range(start_seed, start_seed + seeds)]
+    first = results[0]
+    totals, contrasts = {}, {}
+    for method in first["scores"]:
+        values = [r["scores"][method] for r in results]
+        totals[method] = {key: sum(x[key] for x in values) for key in values[0]}
+    for key in first["paired"]:
+        values = [r["paired"][key] for r in results]
+        contrasts[key] = {"wins": sum(x["delta"] > 0 for x in values),
+                          "ties": sum(x["delta"] == 0 for x in values),
+                          "losses": sum(x["delta"] < 0 for x in values),
+                          "gained": sum(x["gained"] for x in values),
+                          "lost": sum(x["lost"] for x in values)}
+    return {"scope": "synthetic_practice_budget", "model_calls": 0, "tool_calls": 0,
+            "start_seed": start_seed, "seeds": seeds, "max_labels_per_order": ROUNDS * BATCH,
+            "totals": totals, "comparisons": contrasts, "first_seed": first,
+            "series": {m: {metric: [r["scores"][m][metric] for r in results]
+                           for metric in ("correct", "labels")} for m in totals},
+            "changes_by_order": {pair: {metric: [r["paired"][pair][metric] for r in results]
+                                        for metric in ("gained", "lost")} for pair in contrasts}}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--start-seed", type=int, default=0)
+    parser.add_argument("--seeds", type=int, default=8)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args(argv)
+    result = json.dumps(experiment(args.start_seed, args.seeds), ensure_ascii=False, indent=2)
+    if args.output:
+        with args.output.open("x", encoding="utf-8") as out:
+            out.write(result + "\n")
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
