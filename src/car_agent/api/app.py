@@ -458,10 +458,12 @@ async def run_task(app: FastAPI, task_id: str, session_id: str, owner: str, quer
             if pending:
                 intr = pending[-1]
                 value = intr.value if isinstance(intr.value, dict) else {"question": str(intr.value)}
-                interrupt_data = context.freshness.interrupt(intr.id, value, effective_values(snapshot))
+                pending_state = effective_values(snapshot)
+                interrupt_data = context.freshness.interrupt(intr.id, value, pending_state)
+                domain = pending_state.get("domain") or task_row["domain"]
                 now = datetime.now(timezone.utc).isoformat()
-                if not await db.execute("UPDATE tasks SET status='waiting_user',interrupt_json=?,updated_at=? WHERE id=? AND status!='cancelled'",
-                                        (json.dumps(interrupt_data, ensure_ascii=False), now, task_id)):
+                if not await db.execute("UPDATE tasks SET status='waiting_user',domain=?,interrupt_json=?,updated_at=? WHERE id=? AND status!='cancelled'",
+                                        (domain, json.dumps(interrupt_data, ensure_ascii=False), now, task_id)):
                     return
                 await db.publish(task_id, "interrupt.required", interrupt_data)
                 return
