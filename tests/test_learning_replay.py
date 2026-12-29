@@ -44,6 +44,18 @@ def test_valid_json_is_insufficient_when_the_request_calls_for_just_the_selected
     assert challenge["methods"]["combined"]["blocked"] == 6
 
 
+def test_the_counterfactual_flips_only_one_example_and_replays_the_same_evaluation():
+    with_evidence = experiment()
+    alternative = experiment(counterexample=False)
+    assert with_evidence["timeline"][:2] == alternative["timeline"][:2]
+    assert [a["case"] for a, b in zip(with_evidence["timeline"], alternative["timeline"])
+            if a["edit"] != b["edit"]] == ["r03"]
+    assert with_evidence["timeline"][6]["guard"] == "cue"
+    assert alternative["timeline"][6]["guard"] == "shape"
+    assert with_evidence["outcomes"]["grammar_only"] == alternative["outcomes"]["grammar_only"]
+    assert with_evidence["fixture_sha256"] != alternative["fixture_sha256"]
+
+
 def test_curriculum_order_sensitivity_is_reproducible_and_outputs_are_append_only(tmp_path):
     report = run(4)
     counts = report["order_sensitivity"]

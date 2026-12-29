@@ -6,7 +6,7 @@ outputs are used only by the scorer after the final learner is frozen.
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from functools import lru_cache
 from hashlib import sha256
 from json import dumps
@@ -153,8 +153,10 @@ def fit(examples: list[Example], adaptive=True) -> tuple[EvolvingRepairs, list[d
         engine.observe(Episode(index, example.case, space.fault, edit, ticket))
         trial = engine.trials.get(space.fault.shape)
         timeline.append({"case": example.case, "edit": edit, "shape": space.fault.shape,
-                         "version": engine.version, "credit": engine.credit.copy(),
+                         "source": example.source, "field": example.field,
+                         "version": engine.version, "credit": engine.credit.copy(), "skills": len(engine.skills),
                          "changes": engine.changes[before:],
+                         "guard": trial.rule.guard if trial else None,
                          "probe_wins": trial.wins if trial else None})
     return engine, timeline
 
@@ -217,10 +219,13 @@ def scope_challenge() -> dict:
             "methods": methods, "skills": agent.summary()["skills"]}
 
 
-@lru_cache(maxsize=1)
-def experiment() -> dict:
+@lru_cache(maxsize=2)
+def experiment(*, counterexample: bool = True) -> dict:
     """Freeze the curriculum and compare matched controls on identical unseen tasks."""
     train = curriculum()
+    if not counterexample:
+        # The only intervention changes the third classroom example, never the held-out cases.
+        train[2] = replace(train[2], label="location")
     adaptive, timeline = fit(train)
     fixed, _ = fit(train, adaptive=False)
     tests = held_out()
@@ -234,7 +239,7 @@ def experiment() -> dict:
         methods[label] = {**counts, "skills": len(engine.skills) if engine else 0,
                           "rejected": sum(c["event"] == "rejected" for c in engine.changes) if engine else 0}
     fixture = dumps([asdict(item) for item in train + tests], sort_keys=True).encode()
-    return {"scope": "synthetic_binding_replay", "model_calls": 0, "tool_calls": 0,
+    return {"scope": "synthetic_binding_replay", "counterexample": counterexample, "model_calls": 0, "tool_calls": 0,
             "fixture_sha256": sha256(fixture).hexdigest(), "train": len(train), "held_out": len(tests),
             "repairable": sum(item.variant == "repair" for item in tests),
             "valid": sum(item.variant == "valid" for item in tests),
