@@ -1,4 +1,5 @@
 import asyncio
+import json
 
 import httpx
 import pytest
@@ -102,6 +103,33 @@ async def test_two_fresh_sessions_are_required_even_with_multiple_retries_in_one
     assert report["trial"]["wins"] == 1 and report["version"] == 0
     await choose(client, await offer(client, await session(client)))
     assert (await profile(client))["domains"]["music"]["rules"] == ["现场版"]
+
+
+async def test_learning_stays_local_and_cannot_replace_the_stream_cursor(client, monkeypatch):
+    exported = []
+
+    class Sink:
+        def publish(self, task, event_type, data):
+            exported.append((event_type, data))
+
+    monkeypatch.setattr(app.state.db, "event_sink", Sink())
+    await enable(client)
+    task = await choose(client, await offer(client, await session(client)))
+    task_id = task["id"]
+    url = "/api/tasks/" + task_id
+    # Exercise a legacy payload with its own sequence as well as a new observation.
+    extra = await app.state.db.publish(task_id, "note", {"seq": -1, "type": "wrong", "task_id": "wrong"})
+    assert extra["seq"] > 0 and extra["task_id"] == task_id and extra["type"] == "note"
+    trace = (await client.get(url + "/trace")).json()
+    stream = (await client.get(url + "/events")).text
+    values = [json.loads(line[6:]) for line in stream.splitlines() if line.startswith("data: ")]
+    assert values == trace
+    assert [e["seq"] for e in trace] == list(range(1, len(trace) + 1))
+    assert all(e["task_id"] == task_id for e in trace)
+    assert next(e["choice_seq"] for e in trace if e["type"] == "learning.observed") == 1
+    assert any(e.get("learning") for e in trace)
+    assert any(name == "interrupt.required" for name, _ in exported)
+    assert not any("learning" in data or "learning" in name for name, data in exported)
 
 
 async def test_modes_users_and_consent_boundaries_are_isolated(client):

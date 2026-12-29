@@ -714,8 +714,7 @@ async def task_events(task_id: str, request: Request, after_seq: int = Query(0, 
                 (task_id, cursor))
             for row in rows:
                 cursor = row["seq"]
-                payload = {"seq": cursor, "event_id": row["event_id"], "task_id": task_id,
-                           "type": row["type"], "created_at": row["created_at"], **json.loads(row["data_json"])}
+                payload = _event_view(row, task_id)
                 yield f"id: {cursor}\nevent: {row['type']}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
             current = await request.app.state.db.fetchone("SELECT status FROM tasks WHERE id=?", (task_id,))
             if current and current["status"] in TERMINAL and not rows:
@@ -788,6 +787,12 @@ async def route_map(task_id: str, request: Request, job_id: str | None = None,
                                                            "Vary": "X-Demo-User, Authorization"})
 
 
+def _event_view(row: dict, task_id: str) -> dict:
+    """The stream cursor and event identity always belong to the persisted envelope."""
+    return {**json.loads(row["data_json"]), "seq": row["seq"], "event_id": row["event_id"],
+            "task_id": task_id, "type": row["type"], "created_at": row["created_at"]}
+
+
 @app.get("/api/tasks/{task_id}/diagnostics")
 async def task_diagnostics(task_id: str, request: Request, x_demo_user: str | None = Header(default=None)):
     db = request.app.state.db
@@ -799,8 +804,7 @@ async def task_diagnostics(task_id: str, request: Request, x_demo_user: str | No
     identifiers = tuple(row["id"] for row in tasks)
     marks = ",".join("?" for _ in identifiers)
     rows = await db.fetchall(f"SELECT * FROM events WHERE task_id IN ({marks}) ORDER BY created_at,seq", identifiers)
-    events = [{"task_id": row["task_id"], "seq": row["seq"], "type": row["type"],
-               "created_at": row["created_at"], **json.loads(row["data_json"])} for row in rows]
+    events = [_event_view(row, row["task_id"]) for row in rows]
     counters = await db.fetchall(f"SELECT * FROM runtime_usage WHERE task_id IN ({marks})", identifiers)
     return summarize(tasks, events, counters)
 
@@ -812,8 +816,7 @@ async def task_trace(task_id: str, request: Request, x_demo_user: str | None = H
     if not task:
         raise HTTPException(404, "任务不存在")
     rows = await request.app.state.db.fetchall("SELECT seq,event_id,type,created_at,data_json FROM events WHERE task_id=? ORDER BY seq", (task_id,))
-    return [{"seq": r["seq"], "event_id": r["event_id"], "type": r["type"],
-             "created_at": r["created_at"], **json.loads(r["data_json"])} for r in rows]
+    return [_event_view(row, task_id) for row in rows]
 
 
 @app.get("/api/tasks/{task_id}/graph")

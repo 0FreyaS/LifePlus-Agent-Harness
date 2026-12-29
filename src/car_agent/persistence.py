@@ -250,9 +250,11 @@ class Database:
             except BaseException:
                 await self.conn.rollback()
                 raise
-        event = {"event_id": event_id, "task_id": task_id, "seq": seq,
-                 "type": event_type, "created_at": now, **data}
-        if self.event_sink:
+        event = {**data, "event_id": event_id, "task_id": task_id, "seq": seq,
+                 "type": event_type, "created_at": now}
+        # The feedback journal and interrupt annotations stay in local storage.
+        if self.event_sink and not event_type.startswith("learning."):
+            shareable = {key: value for key, value in data.items() if key != "learning"}
             self.event_sink.publish({
                 "task_id": task_id,
                 "parent_task_id": row["parent_task_id"],
@@ -262,7 +264,7 @@ class Database:
                 "query": row["query"],
                 "mode": row["mode"],
                 "domain": row["domain"],
-            }, event_type, {"event_id": event_id, "seq": seq, "created_at": now, **data})
+            }, event_type, {**shareable, "event_id": event_id, "seq": seq, "created_at": now})
         if row["parent_task_id"]:
             forwarded_type = "subtask." + event_type if event_type.startswith(("task.", "answer.completed", "interrupt.")) else event_type
             await self.publish(row["parent_task_id"], forwarded_type,

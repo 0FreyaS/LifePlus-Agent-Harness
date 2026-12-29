@@ -190,5 +190,5 @@ class LearningStore:
             if not seq:
                 return None
             policy, _, _ = await _load(conn, scope)
-            return {"domain": domain, "seq": seq, "version": policy.active.seq,
+            return {"domain": domain, "choice_seq": seq, "version": policy.active.seq,
                     "changes": [item for item in policy.history if item["seq"] == seq]}
