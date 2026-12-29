@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import sqlite3
 
-from .learning_openai import source_digest
+from .learning_openai import paired_changes, source_digest
 from .learning_probes import TrialGroup, probes
 from .memory_run import MODELS, ROUNDS, expected_ids
 
@@ -24,6 +24,7 @@ def replay(panel, records=None):
               for method in methods}
     phases = {p: Counter(n=0, passed=0, valid_failures=0, invalid=0) for p in PHASES}
     families = {}
+    decisions = []
     for index, marks in enumerate(panel):
         if set(marks) != set(PHASES) or [len(marks[s]) for s in PHASES] != [39, 15, 15]:
             raise ValueError("Missing paired phase")
@@ -59,9 +60,12 @@ def replay(panel, records=None):
                             stat["gained"] += correct and not passed
                             stat["lost"] += passed and not correct
                             stat["passed"] += correct
+                    decisions.append({"score": {"family": case.family, "methods": outcomes}})
                     if records is not None and outcomes != records[index, case.key]:
                         raise ValueError("Recomputed decisions differ from frozen predictions")
-    return dict(phases=phases, clean_by_family=families, injected_with_retry=counts)
+    comparisons = [("fixed", "adaptive"), ("adaptive", "transfer"), ("transfer", "packed"), ("expanded", "packed")]
+    changes = {a + "_to_" + b: paired_changes(decisions, a, b) for a, b in comparisons}
+    return dict(phases=phases, clean_by_family=families, injected_with_retry=counts, direct_changes=changes)
 
 
 def export(path):

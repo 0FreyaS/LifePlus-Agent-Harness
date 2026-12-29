@@ -27,3 +27,24 @@ def test_held_out_success_cannot_create_training_labels_or_cross_rounds():
         replay([{**a, "clean": "X"*14}])
     with pytest.raises(ValueError):
         replay([{**a, "fit": "?"*39}])
+
+
+def test_paired_archive_reproduces_coverage_and_overlapping_changes():
+    import json
+    from pathlib import Path
+
+    from evaluations.retry_replay import MODELS, ROUNDS
+
+    path = Path(__file__).resolve().parents[1] / "evaluations/learning/19-retry-marks.json"
+    panels = json.loads(path.read_text())
+    assert tuple(panels) == MODELS
+    for model, clean, direct, both in zip(MODELS, [102, 138], [98, 120], [120, 173], strict=True):
+        assert len(panels[model]) == ROUNDS
+        report = replay(panels[model])
+        assert report["phases"]["clean"]["passed"] == clean
+        packed = report["injected_with_retry"]["packed"]
+        assert (packed["direct"], packed["passed"], packed["incorrect"]) == (direct, both, 0)
+        assert report["injected_with_retry"]["static"]["direct"] == 156
+        assert report["direct_changes"]["expanded_to_packed"]["net_correct"] == 0
+    transfer = report["direct_changes"]["adaptive_to_transfer"]
+    assert sum(transfer["gained"].values()) == sum(transfer["lost"].values()) == 18

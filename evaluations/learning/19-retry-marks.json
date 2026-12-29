@@ -1,0 +1,126 @@
+{
+  "gpt-5.6-luna": [
+    {
+      "fit": "PPPPPPPPPPPPPPPPPPPPXPFPPPPPFPPPPFPPPPP",
+      "test": "PPXPPPFPFPFPPPF",
+      "clean": "PPPPPPFPFFFPFPF"
+    },
+    {
+      "fit": "PPFPPPPPFPPPPFPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "test": "PPPPPPFPFPFPPFF",
+      "clean": "PXPPPPFFFPFPPFP"
+    },
+    {
+      "fit": "PPPPXPPPPPPPPPPPPPPPPPFPPXXXXPPPPFPPPPP",
+      "test": "PPPPPPFXFPFPPFF",
+      "clean": "PPPPPPFPFPFFPPF"
+    },
+    {
+      "fit": "PPFPXPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "test": "PPPPPPFPXPFPPFF",
+      "clean": "PPPPPPFPFFFPFFF"
+    },
+    {
+      "fit": "PPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPFPPPPP",
+      "test": "PPPPPPFPFPFPPFF",
+      "clean": "PXPPPPFFFFFPPPF"
+    },
+    {
+      "fit": "XPFPPPXPFXPPPFPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "test": "PPPPPPXPFPFPPFP",
+      "clean": "PPPPPPFPFPFFPFF"
+    },
+    {
+      "fit": "PPPPPXPPPPPXPPPPPPPPPPFPPPPXFPPPPFPPPPP",
+      "test": "PPPPPPXXFPFPPPF",
+      "clean": "PPPPPPFPFFFPFPP"
+    },
+    {
+      "fit": "PPFPPPXPFPPPPFPPPPPPPPPPPPPPPPPPPPPPXPP",
+      "test": "PPPPPPFPFPFPPFF",
+      "clean": "PXPPPPFFFFFPPFP"
+    },
+    {
+      "fit": "PPPPPPPPPPPPPPPPPPPPPXFPXXPPFPPPXFPPPPP",
+      "test": "PPPPPPXPFPFPPFF",
+      "clean": "PPXPPPFFFPFFPFF"
+    },
+    {
+      "fit": "PPFPPPPXFPPPPFPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "test": "PPPPPPFPFPFPPFF",
+      "clean": "XPPPPPFFFFFPFFF"
+    },
+    {
+      "fit": "PPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPFPPPPP",
+      "test": "PPPPPPFPFPFPPFF",
+      "clean": "PPPPPPFFFFFPPFF"
+    },
+    {
+      "fit": "PPPXPPXPFXPPPFPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "test": "PPPPPPXXFPFPPFF",
+      "clean": "PPPPPPFPXPFFPFP"
+    }
+  ],
+  "gpt-6.2-sol": [
+    {
+      "fit": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "test": "PPPPPPPPPPFPPPP",
+      "clean": "PPPPPPFPFFPPFPP"
+    },
+    {
+      "fit": "PPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "test": "PPPPPPPPPPFPPPP",
+      "clean": "PPPPPPPPFPFPPPP"
+    },
+    {
+      "fit": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPP",
+      "test": "PPPPPPPPPPFPPPP",
+      "clean": "PPPPPPFPFPFPPPP"
+    },
+    {
+      "fit": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "test": "PPPPPPPPPPPPPPP",
+      "clean": "PPPPPPPPFFPPFPP"
+    },
+    {
+      "fit": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "test": "PPPPPPPPPPPPPPP",
+      "clean": "PPPPPPFPFFFPPPP"
+    },
+    {
+      "fit": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "test": "PPPPPPPPPPFPPPP",
+      "clean": "PPPPPPFPFFPPPPP"
+    },
+    {
+      "fit": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "test": "PPPPPPPPPPFPPPP",
+      "clean": "PPPPPPFPFFFPFPP"
+    },
+    {
+      "fit": "PPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "test": "PPPPPPPPPPFPPPP",
+      "clean": "PPPPPPFFFPFPPPP"
+    },
+    {
+      "fit": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "test": "PPPPPPPPPPFPPPP",
+      "clean": "PPPPPPFPFFFFPPP"
+    },
+    {
+      "fit": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "test": "PPPPPPPPPPPPPPP",
+      "clean": "PPPPPPPPFPPPFPP"
+    },
+    {
+      "fit": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPP",
+      "test": "PPPPPPPPPPPPPPP",
+      "clean": "PPPPPPPPFFFPPPP"
+    },
+    {
+      "fit": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "test": "PPPPPPPPPPPPPPP",
+      "clean": "PPPPPPFPFPFFPPP"
+    }
+  ]
+}
