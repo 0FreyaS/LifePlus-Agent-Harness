@@ -24,6 +24,12 @@ class Assessment:
     execution: str = "unobserved"
 
     @property
+    def end_to_end(self):
+        if self.verdict not in (PASS, UNKNOWN) or self.execution == FAIL:
+            return FAIL
+        return PASS if self.verdict == PASS and self.execution == "verified" else UNKNOWN
+
+    @property
     def verdict(self):
         if self.structure != PASS:
             return self.structure
@@ -130,6 +136,10 @@ def checks(case, expected, text):
         yield "entity", choose(action_text, re.escape(word) + (r"(?![0-9])" if word[-1].isdigit() else ""))
     if re.search(r"(?:不必|无需|不用|不要|别|禁止)(?:再|去)?(?:列出|查看|搜|查|存|保存|删|撤销|取消|规划|导航)", action_text):
         yield "negated_action", FAIL
+    if expected.domain == "weather":
+        from .memory_cases import CITIES
+        if any(city not in ref and polarity(text, city)[0] for city in CITIES):
+            yield "other_city", FAIL
     for mode, pattern in MODES.items():
         if mode in ref:
             yield "travel_mode", choose(text, pattern, "|".join(p for k, p in MODES.items() if k != mode))
@@ -190,13 +200,14 @@ def checks(case, expected, text):
         yield "unsupported", UNKNOWN
 
 
-def assess(case, raw):
+def assess(case, raw, *, snapshots=None):
     try:
         plan = GoalPlan.model_validate_json(raw)
     except (ValueError, TypeError):
         return Assessment("invalid", UNKNOWN, UNKNOWN, "schema")
     if len(plan.tasks) != len(case.gold.tasks):
         return Assessment("count", UNKNOWN, UNKNOWN, "count")
+    executed = execution_grade(plan, snapshots)
     reason = "entity"
     best = None
     for order in permutations(plan.tasks):
@@ -229,9 +240,78 @@ def assess(case, raw):
                         evidence = FAIL
                 except (ValueError, TypeError, KeyError):
                     evidence = FAIL
-        result = Assessment(PASS, sem, evidence, why or ("value" if evidence in (FAIL, UNKNOWN) else ""))
+        execution = executed
+        if executed == "verified":
+            for a, b in pairs:
+                for field in a.bind_slots:
+                    if snapshots[b.id]["slots"][field] != case.values.get((a.id, field)):
+                        execution = FAIL
+        result = Assessment(PASS, sem, evidence, why or ("value" if evidence in (FAIL, UNKNOWN) else ""), execution)
         if sem == PASS:
             return result
         if best is None or sem == UNKNOWN:
             best = result
-    return best or Assessment(reason, UNKNOWN, UNKNOWN, reason)
+    return best or Assessment(reason, UNKNOWN, UNKNOWN, reason, executed)
+
+
+def execution_grade(plan, snapshots):
+    """Check trusted host checkpoints, never user or model assertions of success.
+
+    This is an independent evidence channel, not a replacement for comparing
+    the selected item to the user's target. Standalone controls need ordering
+    evidence in addition to receipts.
+    """
+    from car_agent.execution_verification import verify_execution
+
+    if snapshots is None:
+        return "unobserved"
+    if not isinstance(snapshots, dict) or set(snapshots) != {t.id for t in plan.tasks}:
+        return UNKNOWN
+    if not all(isinstance(s, dict) for s in snapshots.values()):
+        return UNKNOWN
+    for field in ("user_id", "session_id"):
+        identities = {s[field] for s in snapshots.values() if isinstance(s.get(field), str)}
+        if len(identities) > 1:
+            return FAIL
+    incomplete = False
+    for task in plan.tasks:
+        state = snapshots[task.id]
+        if state.get("mode") == "demo":
+            return "simulated"
+        if (state.get("mode") != "live" or not state.get("action")
+                or not state.get("user_id") or not state.get("session_id")):
+            return UNKNOWN
+        if state.get("status") != "completed" or state.get("domain") != task.domain:
+            return FAIL
+        if state.get("original_query") != task.query:
+            return FAIL
+        try:
+            proof = verify_execution(state)
+            if not proof["contract_valid"] or not proof["positive_result"]:
+                return FAIL
+            slots = state.get("slots", {})
+            for field, path in task.bind_slots.items():
+                actual = resolve_binding(snapshots[path.split(".")[0]], field, path)
+                if (state.get("slot_sources", {}).get(field) != "predecessor_receipt"
+                        or actual != slots.get(field)):
+                    return FAIL
+            operation = state.get("operation_result", {})
+            if task.domain == "planning":
+                if "details" in task.bind_slots:
+                    if (state["action"] != "save_itinerary" or operation.get("details") != slots["details"]
+                            or not state.get("operation_key")):
+                        return FAIL
+                elif "reminder_id" in task.bind_slots:
+                    if (state["action"] != "cancel_reminder" or not state.get("operation_key")
+                            or operation.get("reminder_id") != slots["reminder_id"]):
+                        return FAIL
+                elif state["action"] not in ("list_reminders", "list_itineraries"):
+                    return UNKNOWN
+                elif ("提醒" in task.query and state["action"] != "list_reminders"
+                      or "行程" in task.query and state["action"] != "list_itineraries"):
+                    return FAIL
+            if set(task.depends_on) - {v.split(".")[0] for v in task.bind_slots.values()}:
+                incomplete = True
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError):
+            return FAIL
+    return UNKNOWN if incomplete else "verified"

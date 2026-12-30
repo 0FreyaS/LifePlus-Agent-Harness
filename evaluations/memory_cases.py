@@ -22,9 +22,9 @@ class Case:
     states: dict
     values: dict
 
-    def assess(self, raw: str):
+    def assess(self, raw: str, *, snapshots=None):
         from .memory_semantics import assess
-        return assess(self, raw)
+        return assess(self, raw, snapshots=snapshots)
 
     def grade(self, raw: str, *, version="v2") -> str:
         if version == "v2":

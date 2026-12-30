@@ -507,3 +507,12 @@ async def test_archive_policy_to_real_receipt_and_database(harness, tmp_path, po
         proof = verify_execution(state)
         assert proof["contract_valid"] and proof["positive_result"]
         assert state["slot_sources"]["details"] == "predecessor_receipt"
+        from evaluations.memory_semantics import execution_grade
+        plan = transport.plans[0]
+        evidence = {**snapshots, "copy": state}
+        assert execution_grade(plan, evidence) == "verified"
+        assert execution_grade(plan, snapshots) == "unknown"
+        assert execution_grade(plan, {**evidence, "copy": {**state, "mode": "demo"}}) == "simulated"
+        forged = {**state, "operation_result": {**state["operation_result"], "details": {"intruder": True}}}
+        assert execution_grade(plan, {**evidence, "copy": forged}) == "fail"
+        assert execution_grade(plan, {**evidence, "copy": {**state, "user_id": "another"}}) == "fail"

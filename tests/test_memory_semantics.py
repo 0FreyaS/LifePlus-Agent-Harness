@@ -92,3 +92,19 @@ def test_missing_fixture_does_not_certify_execution_or_count_as_semantic_failure
     result = case.assess(case.gold.model_dump_json())
     assert result.semantics == "pass" and result.binding_value == "unknown"
     assert result.execution == "unobserved" and result.verdict == "unknown"
+
+
+def test_wrong_named_entity_and_missing_or_simulated_execution():
+    from evaluations.memory_cases import CITIES
+
+    case, _ = contrast("final", 4, "receipt")
+    raw = case.gold.model_dump_json()
+    assert case.assess(raw).end_to_end == "unknown"
+    demo = {t.id: {"mode": "demo"} for t in case.gold.tasks}
+    assert case.assess(raw, snapshots=demo).execution == "simulated"
+    assert case.assess(raw, snapshots=demo).end_to_end == "unknown"
+    plan = case.gold.model_copy(deep=True)
+    weather = next(t for t in plan.tasks if t.domain == "weather")
+    other = next(c for c in CITIES if c not in weather.query)
+    weather.query = f"查询{other}天气"
+    assert case.assess(plan.model_dump_json()).semantics == "fail"
