@@ -1,0 +1,103 @@
+{
+  "scope": "synthetic_lists_test_approval_real_temporary_sqlite",
+  "records": {
+    "joint": {
+      "marks": "PPPPPPSPPPSSPPPP",
+      "sensitivity": "PPPPPPPPPPPPPPPP",
+      "execution": {
+        "verified": 13,
+        "blocked": 3
+      }
+    },
+    "base": {
+      "marks": "PPPPPPSSPPPSPPPP",
+      "sensitivity": "PPPPPPPSPPPPPPPP",
+      "execution": {
+        "verified": 13,
+        "blocked": 3
+      }
+    }
+  },
+  "primary": {
+    "parent": {
+      "marks": {
+        "P": 13,
+        "S": 3
+      },
+      "passed": 13,
+      "unknown": 0,
+      "structural": 16,
+      "both_passed": 6
+    },
+    "candidate": {
+      "marks": {
+        "P": 13,
+        "S": 3
+      },
+      "passed": 13,
+      "unknown": 0,
+      "structural": 16,
+      "both_passed": 6
+    },
+    "gained": 1,
+    "lost": 1,
+    "known": 16,
+    "known_gains": 1,
+    "known_losses": 1,
+    "gained_pairs": 0,
+    "lost_pairs": 0
+  },
+  "sensitivity": {
+    "parent": {
+      "marks": {
+        "P": 16
+      },
+      "passed": 16,
+      "unknown": 0,
+      "structural": 16,
+      "both_passed": 8
+    },
+    "candidate": {
+      "marks": {
+        "P": 15,
+        "S": 1
+      },
+      "passed": 15,
+      "unknown": 0,
+      "structural": 16,
+      "both_passed": 7
+    },
+    "gained": 0,
+    "lost": 1,
+    "known": 16,
+    "known_gains": 0,
+    "known_losses": 1,
+    "gained_pairs": 0,
+    "lost_pairs": 1
+  },
+  "usage": {
+    "calls": 32,
+    "unknown_calls": 0,
+    "unknown_max_usd": 0.0,
+    "tokens": {
+      "input": 49813,
+      "output": 4495,
+      "cached": 42470,
+      "reasoning": 0,
+      "total": 54308
+    },
+    "unknown_cache_writes": 0,
+    "elapsed_ms": {
+      "p50": 2761,
+      "p95": 3977
+    },
+    "estimate_usd": [
+      0.0675065,
+      0.0675065
+    ]
+  },
+  "cumulative_usd": [
+    21.00063592,
+    21.05791092
+  ]
+}
