@@ -400,3 +400,110 @@ async def test_failed_learned_edit_is_retracted_and_store_failures_fall_back(har
     transport.fail_write = False
     await confirm(harness, await request(harness))
     assert transport.attempts == 11
+
+
+class ArchiveTransport:
+    """Only model interfaces are controlled. Bindings come from a frozen local policy."""
+    def __init__(self, policy):
+        self.policy = policy
+        self.plans = []
+
+    def with_structured_output(self, schema, **kwargs):
+        from car_agent.learning.archive import Request, SOURCES
+        by_query = {v: k for k, v in SOURCES.items()}
+        transport = self
+
+        class Call:
+            async def ainvoke(self, messages, config=None):
+                text = messages[-1]["content"]
+                if schema is GoalPlan:
+                    first, second, query = text.split("；")
+                    prompt = Request(by_query[first] + by_query[second], query.removeprefix("新建副本："))
+                    choice = transport.policy.predict(prompt)
+                    plan = prompt.plan(choice.target)
+                    transport.plans.append(plan)
+                    return plan
+                assert schema.__name__ == "PlanningExecutionDecision"
+                query = json.loads(text)["query"]
+                if query in by_query:
+                    action = "list_reminders" if by_query[query] == "r" else "list_itineraries"
+                    return {"action": action, "tool_name": action, "slots": {}}
+                assert query.startswith("在行程中新建副本：")
+                return {"action": "save_itinerary", "tool_name": "save_itinerary",
+                        "slots": {"title": "独立复查", "details": {"intruder": True}}}
+        return Call()
+
+    async def astream(self, messages):
+        yield AIMessageChunk(content="本地归档测试")
+
+
+@pytest.mark.parametrize("position,approve", [(6, True), (4, False)])
+async def test_archive_policy_to_real_receipt_and_database(harness, tmp_path, position, approve):
+    from car_agent.execution_verification import verify_execution
+    from car_agent.learning.archive import SOURCES, Snapshot
+    from car_agent.tools import LifeTools
+    from evaluations.archive_study import corpus, flatten, learn, reference, source_states
+
+    client, _ = harness
+    parts, labels = corpus()
+    hold = flatten(parts.pop("hold"))
+    prompt = hold[position]
+    assert Snapshot().predict(prompt).target is None
+    training = {q: v for q, v in labels.items() if q not in hold}
+    training_states = await source_states(LifeTools(str(tmp_path / "teachers.db")), "teacher")
+    trained, _ = learn(parts, training, training_states, 0)
+    transport = ArchiveTransport(trained.current)
+    tools = LifeTools(settings.database_path)
+    await source_states(tools, "tester")
+    receipts = []
+
+    async def dispatch(name, arguments, task_id):
+        assert name in ("list_reminders", "list_itineraries", "save_itinerary")
+        assert arguments["user_id"] == "tester"
+        result = await tools.call(name, arguments)
+        assert result["ok"] and not result.get("simulated")
+        receipts.append((name, result))
+        return result
+
+    app.state.context.llm = transport
+    app.state.context.tool_queue.dispatcher = dispatch
+    message = "；".join([*(SOURCES[k] for k in prompt.order), "新建副本：" + prompt.text])
+    group = await request(harness, message=message)
+    assert len(transport.plans) == 1
+    child = next(c for c in group["children"] if c.get("interrupt"))
+    card = child["interrupt"]
+    assert card["kind"] == "approval"
+    assert not any(name == "save_itinerary" for name, _ in receipts)
+    snapshots = {}
+    for _ in range(100):
+        rows = await app.state.db.fetchall("SELECT * FROM tasks WHERE parent_task_id=?", (group["id"],))
+        if sum(row["status"] == "completed" for row in rows) == 2:
+            break
+        await asyncio.sleep(.02)
+    for row in rows:
+        spec = json.loads(row["plan_json"])
+        if spec["id"] in ("i", "r"):
+            state = (await app.state.graph.aget_state({"configurable": {"thread_id": row["thread_id"]}})).values
+            assert verify_execution(state)["contract_valid"] and state["mode"] == "live"
+            snapshots[spec["id"]] = state
+    assert set(snapshots) == {"i", "r"}
+    expected = reference(snapshots, labels[prompt])
+    assert (card["arguments"]["details"] == expected) == approve
+    assert "intruder" not in card["arguments"]["details"]
+    response = await client.post(f"/api/tasks/{child['id']}/resume", json={
+        "interrupt_id": card["id"], "action": "approve" if approve else "reject", "value": {}})
+    assert response.status_code == 200
+    await wait(client, group["id"], ("completed",) if approve else ("partial", "cancelled", "failed"))
+    stored = await tools.call("list_itineraries", {"user_id": "tester"})
+    audit = [row for row in stored["items"] if row["title"] == "独立复查"]
+    writes = [v for name, v in receipts if name == "save_itinerary"]
+    assert len(audit) == len(writes) == int(approve)
+    if approve:
+        assert writes[0]["status"] == "saved"
+        assert audit[0]["id"] == writes[0]["item_id"]
+        assert json.loads(audit[0]["details_json"]) == writes[0]["details"] == expected
+        thread = next(row["thread_id"] for row in rows if row["id"] == child["id"])
+        state = (await app.state.graph.aget_state({"configurable": {"thread_id": thread}})).values
+        proof = verify_execution(state)
+        assert proof["contract_valid"] and proof["positive_result"]
+        assert state["slot_sources"]["details"] == "predecessor_receipt"
