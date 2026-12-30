@@ -437,21 +437,27 @@ class ArchiveTransport:
         yield AIMessageChunk(content="本地归档测试")
 
 
-@pytest.mark.parametrize("position,approve", [(6, True), (4, False)])
-async def test_archive_policy_to_real_receipt_and_database(harness, tmp_path, position, approve):
+@pytest.mark.parametrize("study,position,approve", [
+    ("archive", 6, True), ("archive", 4, False), ("boundary", 6, True), ("boundary", 12, True),
+])
+async def test_archive_policy_to_real_receipt_and_database(harness, tmp_path, study, position, approve):
     from car_agent.execution_verification import verify_execution
     from car_agent.learning.archive import SOURCES, Snapshot
     from car_agent.tools import LifeTools
     from evaluations.archive_study import corpus, flatten, learn, reference, source_states
 
+    from evaluations.archive_boundary import challenge, CheckedSearch
+    from car_agent.learning.archive_search import Search
+
     client, _ = harness
-    parts, labels = corpus()
+    parts, labels = challenge() if study == "boundary" else corpus()
+    parts.pop("defer", None)
     hold = flatten(parts.pop("hold"))
     prompt = hold[position]
     assert Snapshot().predict(prompt).target is None
-    training = {q: v for q, v in labels.items() if q not in hold}
+    training = {q: labels[q] for pairs in parts.values() for q in flatten(pairs)}
     training_states = await source_states(LifeTools(str(tmp_path / "teachers.db")), "teacher")
-    trained, _ = learn(parts, training, training_states, 0)
+    trained, _ = learn(parts, training, training_states, 0, search=CheckedSearch if study == "boundary" else Search)
     transport = ArchiveTransport(trained.current)
     tools = LifeTools(settings.database_path)
     await source_states(tools, "tester")
