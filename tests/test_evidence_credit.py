@@ -83,3 +83,24 @@ def test_an_entirely_unresolved_audit_cannot_be_mistaken_for_independent_confirm
     agent.update(*round_inputs(0), read)
     assert all(r["rollback"] and r["selected"] == "base" and not r["audit"]["comparable"]
                for r in agent.history[0]["routes"].values())
+
+
+def test_new_examples_differ_from_both_prior_suites_and_challenge_binding_choice():
+    from evaluations.credit_cases import confirm_set, fresh
+    from evaluations.panel_policy import route
+    from evaluations.slice_cases import fresh_slice
+
+    seen = {c.request for i in range(20) for c in tasks(i)}
+    seen.update(fresh_slice(topic, i, side).request for topic in ("control", "scope", "ordinal")
+                for i in range(12) for side in (0, 1))
+    examples = list(confirm_set())
+    assert len({c.request for c in examples}) == 16
+    for case in examples:
+        assert case.request not in seen and route(case.request) == "save"
+        _, topic, index, side = case.key.split("/")
+        opposite = fresh(topic, int(index), 1 - int(side))
+        assert case.grade(case.gold.model_dump_json()) == "pass"
+        assert case.grade(opposite.gold.model_dump_json()) != "pass"
+        p = case.gold.model_copy(deep=True)
+        p.tasks[-1].query = opposite.gold.tasks[-1].query
+        assert confirms_opposite(case, opposite, p)
