@@ -69,7 +69,7 @@ def remaining(ledger):
                         if not stored:
                             raise StopRun("Finish serial validation first")
                         verdict = previous(job)
-                        if verdict == "unobserved":
+                        if verdict in ("unknown", "unobserved"):
                             raise StopRun("Missing validation evidence")
                         for arm in job.arms:
                             feedback[model].setdefault(arm, {})[case.key] = verdict == "pass"

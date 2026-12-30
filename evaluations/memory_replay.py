@@ -8,10 +8,10 @@ from pathlib import Path
 import sqlite3
 
 from .memory_policy import FAMILIES, STRATEGIES, Learner, cases
-from .memory_report import ARMS, memory
-from .memory_run import BLOCKS, MODELS, phase_spec
+from .memory_report import ARMS, check_read_only_protocol, memory
+from .memory_run import BLOCKS, MODELS
 
-MARKS = dict(P="pass", X="invalid", N="count", Q="entity", D="dependency", B="binding", V="value")
+MARKS = dict(P="pass", X="invalid", N="count", Q="entity", D="dependency", B="binding", V="value", S="semantic", U="unknown")
 MARKS["?"] = "unobserved"
 CODES = {v: k for k, v in MARKS.items()}
 WIDTH = len(FAMILIES) * 2
@@ -61,7 +61,7 @@ def replay(card, inspect=None, *, visit=None):
             for arm, policy in policies.items():
                 examples = tuple(e.key for e in policy.retrieve(case.request))
                 mark = table[arm][pos]
-                if mark == "?" and split != "final":
+                if mark in ("?", "U") and split != "final":
                     raise ValueError("Missing training evidence")
                 if mark not in MARKS and not (mark == "-" and split == "final" and pos == size - 1):
                     raise ValueError("Invalid mark or gap")
@@ -122,8 +122,7 @@ def verify(card, reference=None, inspect=None, *, visit=None):
 def export(path):
     with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("BEGIN")
-        if db.execute("SELECT spec FROM memory_protocol").fetchall() != [(phase_spec(),)]:
-            raise ValueError("Unexpected memory protocol")
+        check_read_only_protocol(db)
         if db.execute("SELECT COUNT(*) FROM calls WHERE data IS NULL").fetchone()[0]:
             raise ValueError("Unsettled request")
         rows = [json.loads(v) for v, in db.execute("SELECT data FROM calls WHERE id GLOB 'memory/*' ORDER BY rowid")]

@@ -29,7 +29,7 @@ def reconstruct(db, identifier, fingerprint, bound):
             pattern = f"memory/{model}/{phase}/{n}/*"
             for key, data in db.execute("SELECT id,data FROM calls WHERE id GLOB ?", (pattern,)):
                 row = json.loads(data)
-                if row["id"] != key or row["score"]["verdict"] == "unobserved":
+                if row["id"] != key or row["score"]["verdict"] in ("unknown", "unobserved"):
                     raise StopRun("Missing teaching or validation evidence")
                 for name in row["score"]["arms"]:
                     item = key.split("/", 2)[2].rsplit("/", 1)[0]

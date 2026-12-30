@@ -3,6 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 from contextlib import closing
 import json
+from hashlib import sha256
 from math import ceil
 from pathlib import Path
 import sqlite3
@@ -12,6 +13,15 @@ from .memory_policy import FAMILIES, Learner
 from .memory_run import MODELS, NANO, phase_spec
 
 ARMS = ("empty", "all", "unchecked", "validated")
+
+
+def check_read_only_protocol(db):
+    # V1 is pinned to commit 1064dce. Live continuation still requires exact current sources.
+    stored = db.execute("SELECT spec FROM memory_protocol").fetchall()
+    v1 = "a27d1f3350cfa224c385dcbfbd2ce86e31387f82bcf3d0cdb76850a9a2976437"
+    if len(stored) != 1 or (stored[0][0] != phase_spec() and sha256(stored[0][0].encode()).hexdigest() != v1):
+        raise ValueError("Memory protocol mismatch")
+    return "v1" if sha256(stored[0][0].encode()).hexdigest() == v1 else "v2"
 
 
 def usage(rows):
@@ -46,7 +56,8 @@ def compare(pairs):
             same += ref[0] == candidate[0]
             if ref[1] != "pass":
                 errors[ref[1]] += 1
-        result[arm] = dict(passed=len(items) - sum(errors.values()), errors=errors,
+        unknown = errors.pop("unknown", 0)
+        result[arm] = dict(passed=len(items) - sum(errors.values()) - unknown, errors=errors, unknown=unknown,
                            both_passed=sum(all(p[i][arm][1] == "pass" for i in ("0", "1")) for p in complete))
         if arm != "validated":
             result[arm].update(validated_gains=gained, validated_losses=lost, same_prompt=same,
@@ -120,8 +131,7 @@ def report(path):
         widths = {}
         if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='memory_waves'").fetchone():
             widths = dict(db.execute("SELECT id,width FROM memory_waves"))
-        if phase and db.execute("SELECT spec FROM memory_protocol").fetchall() != [(phase_spec(),)]:
-            raise ValueError("Memory protocol mismatch")
+        protocol = check_read_only_protocol(db) if phase else None
     original = [r for r in rows if not r["id"].startswith("memory/")]
     summary = summarize(original, live=True)
     summary["matched_models"] = matched_models(original, list(MODELS))
@@ -130,7 +140,7 @@ def report(path):
         if "/final/" in row["id"]:
             schedule[widths.get(row["id"], 1)].append(row)
     total = usage(rows)
-    return dict(scope="synthetic_planning_no_execution", settled=total, pending=pending,
+    return dict(scope="synthetic_planning_no_execution", protocol=protocol, settled=total, pending=pending,
                 upper_with_reserves_usd=(sum(r["usage"]["high"] for r in rows) + reserve)/NANO,
                 reserved_usd=reserve/NANO, target_usd=config["target"]/NANO, cap_usd=config["cap"]/NANO,
                 final_by_wave_width={width: usage(items) for width, items in schedule.items()},

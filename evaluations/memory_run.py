@@ -18,7 +18,7 @@ BLOCKS = 512
 
 def phase_spec():
     root = Path(__file__).resolve().parents[1]
-    files = ["evaluations/memory_" + name + ".py" for name in ("cases", "policy", "run")]
+    files = ["evaluations/memory_" + name + ".py" for name in ("cases", "semantics", "policy", "run")]
     files.append("docs/learning-memory.md")
     return json.dumps({f: sha256((root / f).read_bytes()).hexdigest() for f in files}, sort_keys=True)
 
@@ -89,6 +89,8 @@ def observe(ledger, http, target, model, case, policies, offset):
             row = ledger.finish(identifier, usage, result)
         if row["score"]["arms"] != arms:
             raise StopRun("Arm membership changed")
+        if not case.key.startswith("final/") and row["score"]["verdict"] in ("unknown", "unobserved"):
+            raise StopRun("Uncertain training label. No policy update.")
         scores.update(dict.fromkeys(arms, row["score"]["verdict"] == "pass"))
     return scores
 

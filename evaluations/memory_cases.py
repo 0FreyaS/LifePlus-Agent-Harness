@@ -22,7 +22,19 @@ class Case:
     states: dict
     values: dict
 
-    def grade(self, raw: str) -> str:
+    def assess(self, raw: str):
+        from .memory_semantics import assess
+        return assess(self, raw)
+
+    def grade(self, raw: str, *, version="v2") -> str:
+        if version == "v2":
+            return self.assess(raw).verdict
+        if version != "v1":
+            raise ValueError("Unknown grading protocol")
+        return self.grade_v1(raw)
+
+    def grade_v1(self, raw: str) -> str:
+        """Frozen structure-only method retained solely to reproduce the V1 study."""
         try:
             plan = GoalPlan.model_validate_json(raw)
         except ValueError:
