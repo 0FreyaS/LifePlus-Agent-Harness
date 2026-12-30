@@ -1,0 +1,41 @@
+import pytest
+
+from car_agent.learning.archive import Lesson, Request
+from car_agent.learning.archive_evidence import Supported, SupportedSearch
+from car_agent.learning.archive_search import Feedback
+
+
+def test_local_support_transfers_across_sources_and_conflicting_alias_is_suppressed():
+    a = Lesson(Request("ri", "提醒首条"), "r1", frozenset(), 1)
+    b = Lesson(Request("ri", "提醒乙号"), "r2", frozenset({1}), 1)
+    query = Request("ir", "行程乙号")
+    assert Supported("paired", (a, b)).predict(query).target == "i2"
+    assert not Supported("repeated", (a, b)).predict(query).target
+    c = Lesson(Request("ir", "选中乙号存档"), "r1", frozenset(), 2)
+    assert not Supported("union", (a, b, c)).predict(query).target
+    assert not Supported("union", (a, b)).predict(Request("ir", "行程丙号")).target
+
+
+def test_only_new_wrong_suggestions_get_additional_penalty():
+    search = SupportedSearch()
+    assert search.delta({1:"pass", 2:"defer", 3:"wrong"}, {1:"wrong", 2:"wrong", 3:"pass"}) == (1, 1, 1)
+    with pytest.raises(ValueError):
+        search.delta({1:"defer"}, {1:"unknown"})
+
+
+def test_independent_review_rejects_new_risk_even_without_losing_a_pass():
+    search = SupportedSearch()
+    pool = [(Request("ri", f"提醒第{n}条"), Request("ri", f"行程第{n}条")) for n in [1, 2]]
+    selected = search.choose(pool)
+    search.teach(Feedback(q, Supported().predict(q).target, True) for p in selected for q in p)
+    parent = search.current
+
+    def check(policy):
+        return {n: "pass" if n or policy.rule == "paired" else "defer" for n in range(6)}
+
+    def audit(policy):
+        return {n: "wrong" if n == 8 and policy.rule == "paired" else "defer" for n in range(6, 10)}
+
+    search.review(check, audit)
+    assert search.current is parent and search.trace[-1]["rolled_back"]
+    assert search.trace[-1]["audit_new_wrong"] == 1 and search.priority["paired"] == -2

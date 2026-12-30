@@ -35,12 +35,19 @@ def protected_losses(before, after, rows):
 class Search:
     """A round buys two teaching pairs. Validation and audit return only correctness bits."""
 
+    rules = STRATEGIES
+    snapshot = Snapshot
+    include_risk = False
+
+    def delta(self, before, after):
+        return (*changes(before, after), 0)
+
     def __init__(self, *, active=True, meta=True, failures_only=False):
         self.active = active
         self.meta = meta
         self.failures_only = failures_only
-        self.priority = dict.fromkeys(STRATEGIES, 0)
-        self.current = Snapshot()
+        self.priority = dict.fromkeys(self.rules, 0)
+        self.current = self.snapshot()
         self.versions = [self.current]
         self.lessons = ()
         self.trace = []
@@ -65,7 +72,7 @@ class Search:
             raise ValueError("Duplicate query in pool")
         if any(q in self.spent for pair in pool for q in pair):
             raise ValueError("A used question was returned to the pool")
-        candidates = tuple(Snapshot(rule, self.usable, self.current.quarantine) for rule in STRATEGIES)
+        candidates = tuple(self.snapshot(rule, self.usable, self.current.quarantine) for rule in self.rules)
         history = [clean(row.request) for row in self.usable]
         errors = [row for row in self.usable if row.errors]
         scored = {}
@@ -115,9 +122,9 @@ class Search:
         self.current = replace(clean_versions[-1], quarantine=blocked)
         self.errors = Counter("source" if axis == 0 else "extent" for row in new for axis in row.errors)
         i = len(self.trace)
-        order = sorted(STRATEGIES, key=lambda r: (-self.priority[r] if self.meta else 0,
-                                                   (STRATEGIES.index(r) - i) % len(STRATEGIES)))
-        self.proposals = {r: Snapshot(r, self.usable, blocked) for r in order[:2]}
+        order = sorted(self.rules, key=lambda r: (-self.priority[r] if self.meta else 0,
+                                                   (self.rules.index(r) - i) % len(self.rules)))
+        self.proposals = {r: self.snapshot(r, self.usable, blocked) for r in order[:2]}
 
     def review(self, validate, audit):
         if self.frozen or not self.proposals:
@@ -129,35 +136,39 @@ class Search:
         trials = {}
         eligible = []
         for rule, policy in self.proposals.items():
-            gained, lost = changes(start, validate(policy))
+            gained, lost, unsafe = self.delta(start, validate(policy))
             forgotten = protected_losses(before, policy, self.usable)
             self.rehearsal_count += 2 * len(self.usable)
             trials[rule] = dict(gained=gained, lost=lost, forgotten=forgotten)
-            if gained and not lost and not forgotten:
+            if self.include_risk:
+                trials[rule]["new_wrong"] = unsafe
+            if gained and not lost and not forgotten and not unsafe:
                 eligible.append(rule)
         winner = max(eligible, key=lambda r: trials[r]["gained"], default=None)
         challenger = self.proposals[winner] if winner else before
         controls = audit(before)
         if len(controls) != 4 or (self.spent | set(start)).intersection(controls):
             raise ValueError("Audit cannot recycle teaching or validation")
-        gained, lost = changes(controls, audit(challenger))
-        if not winner and (gained or lost):
+        gained, lost, unsafe = self.delta(controls, audit(challenger))
+        if not winner and (gained or lost or unsafe):
             raise ValueError("Inconsistent audit")
         # Commit only after all independent comparisons are complete.
         self.spent.update(start)
         self.spent.update(controls)
         for rule, trial in trials.items():
-            self.priority[rule] += trial["gained"] - 3 * (trial["lost"] + trial["forgotten"])
+            self.priority[rule] += trial["gained"] - 3 * (trial["lost"] + trial["forgotten"] + trial.get("new_wrong", 0))
         if winner:
-            self.priority[winner] += gained - 3 * lost
-            if not lost:
+            self.priority[winner] += gained - 3 * (lost + unsafe)
+            if not lost and not unsafe:
                 self.current = challenger
                 self.versions.append(challenger)
         self.trace.append(dict(selection=self.selection_reasons, errors=dict(self.errors), trials=trials,
                                order=list(trials), priority=self.priority.copy(), proposed=winner,
-                               rolled_back=bool(lost), audit_gained=gained, audit_lost=lost,
+                               rolled_back=bool(lost or unsafe), audit_gained=gained, audit_lost=lost,
                                quarantined=len(before.quarantine), withdrawn=self.withdrawn,
                                current=self.current.rule, examples=len(self.current.bank)))
+        if self.include_risk:
+            self.trace[-1]["audit_new_wrong"] = unsafe
         self.proposals = {}
 
     def freeze(self):
