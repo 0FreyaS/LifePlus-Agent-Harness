@@ -39,3 +39,13 @@ def test_independent_review_rejects_new_risk_even_without_losing_a_pass():
     search.review(check, audit)
     assert search.current is parent and search.trace[-1]["rolled_back"]
     assert search.trace[-1]["audit_new_wrong"] == 1 and search.priority["paired"] == -2
+
+
+def test_new_check_audit_hold_and_controls_do_not_reuse_old_questions():
+    from evaluations.archive_transfer import corpus, flatten, independent
+    old, seen = corpus()
+    parts, labels = independent()
+    assert old["pool"] == parts.pop("pool")
+    fresh = {q.text for split in parts.values() for q in flatten(split)}
+    assert len(fresh) == 100 and not fresh.intersection(q.text for q in seen)
+    assert all(labels[q] == "-" for q in flatten(parts["defer"]))

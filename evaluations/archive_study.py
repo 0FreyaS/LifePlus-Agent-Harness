@@ -85,20 +85,26 @@ def teacher(request, labels, states):
     return Feedback(request, answer, correct(request, answer, answer, states))
 
 
-def judge(policy, questions, labels, states):
-    return {q: correct(q, policy.predict(q).target, labels[q], states) for q in questions}
+def judge(policy, questions, labels, states, *, risk=False):
+    verdicts = {}
+    for q in questions:
+        target = policy.predict(q).target
+        passed = correct(q, target, labels[q], states)
+        mark = "pass" if passed else "defer" if target is None else "wrong"
+        verdicts[q] = mark if risk else passed
+    return verdicts
 
 
 def flatten(pairs):
     return tuple(q for pair in pairs for q in pair)
 
 
-def learn(parts, labels, states, seed, **options):
+def learn(parts, labels, states, seed, *, search=Search, **options):
     rng = Random(seed)
     pool, check, audit = (list(parts[k]) for k in ("pool", "check", "audit"))
     for data in (pool, check, audit):
         rng.shuffle(data)
-    engine = Search(**options)
+    engine = search(**options)
     selected = []
     for n in range(4):
         choice = engine.choose(pool)
@@ -108,8 +114,8 @@ def learn(parts, labels, states, seed, **options):
         engine.teach(teacher(q, labels, states) for q in flatten(choice))
         validation = flatten(check[n*3:n*3+3])
         review = flatten(audit[n*2:n*2+2])
-        engine.review(lambda p: judge(p, validation, labels, states),
-                      lambda p: judge(p, review, labels, states))
+        engine.review(lambda p: judge(p, validation, labels, states, risk=engine.include_risk),
+                      lambda p: judge(p, review, labels, states, risk=engine.include_risk))
     engine.freeze()
     if len(engine.spent) != 56 or len(engine.lessons) != 16:
         raise ValueError("Unequal label budget")
