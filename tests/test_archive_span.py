@@ -21,3 +21,20 @@ def test_intervention_conflict_and_range_override_a_hand_choice():
     assert SpanOnly("paired", bank).predict(q).target == "r2"
     assert CheckedSpan("paired", bank).predict(q).target is None
     assert CheckedSpan("paired", bank).predict(Request("ri", "从第一条到第四条的行程")).target is None
+
+
+async def test_boundary_study_freezes_an_actual_rollback_and_abstention_cost(tmp_path):
+    import json
+    from evaluations.archive_boundary import CHALLENGE, compare_boundaries, source_states
+    from car_agent.tools import LifeTools
+
+    data = compare_boundaries(await source_states(LifeTools(str(tmp_path / "new.db")), "audit"))
+    assert json.loads(json.dumps(data)) == json.loads((CHALLENGE.parent / "26-boundary-study.json").read_text())
+    rolled = [(t["seed"], i) for t in data["trajectories"] for i, r in enumerate(t["rounds"], 1) if r["rolled_back"]]
+    assert rolled == [(1, 3), (4, 3)]
+    scores = data["scores"]
+    assert scores["checked"]["wrong"] == scores["checked"]["unsafe_on_controls"] == 0
+    assert scores["checked"]["passed"] < scores["fragments"]["passed"]
+    assert data["versus"]["no_meta"]["lost"] == 2
+    assert all(t["searches"]["checked"]["pairs"] == t["searches"]["no_meta"]["pairs"]
+               for t in data["trajectories"])
