@@ -692,3 +692,21 @@ async def test_replayed_write_conflict_cannot_change_the_next_unrelated_guard(ha
     assert (transport.attempts, len(results)) == before_replay
     readback = await tools.call("list_itineraries", {"user_id": "tester"})
     assert len(readback["items"]) == 7 and sum(i["title"] == "已有记录" for i in readback["items"]) == 1
+
+
+async def test_outside_scope_trace_is_not_a_training_candidate_and_can_be_cleared(harness):
+    client, transport = harness
+    await enable(client)
+    transport.contradiction = True
+    group = await request(harness, message="查杭州天气，然后只保存温度到行程")
+    await confirm(harness, group)
+    query = "SELECT type,data_json FROM events WHERE task_id=? AND type LIKE 'learning.planner.%'"
+    rows = await app.state.db.fetchall(query, (group["id"],))
+    assert len(rows) == 1 and rows[0]["type"] == "learning.planner.outside_scope"
+    assert json.loads(rows[0]["data_json"]) == {"eligible": False}
+    await client.delete(STATE, headers={"X-Demo-User": "other"})
+    assert (await state(client))["feedback"]["uncertain"] == 1
+    await client.delete(STATE)
+    assert (await state(client))["feedback"] == {}
+    assert json.loads((await app.state.db.fetchone(query, (group["id"],)))["data_json"]) == {"cleared": True}
+    assert (await client.get(f"/api/tasks/{group['id']}")).json()["status"] == "completed"

@@ -25,7 +25,7 @@ WITH journal AS (
 )
 SELECT j.seq,j.task_id,j.data_json,t.session_id,t.status,r.is_bad_case AS bad,
        c.id AS child,c.status AS child_status,cr.is_bad_case AS child_bad,
-       EXISTS (SELECT 1 FROM tool_jobs job WHERE job.task_id=c.id
+       EXISTS (SELECT 1 FROM tool_jobs job WHERE c.status='failed' AND job.task_id=c.id
                AND job.status IN ('dead_letter','failed')) AS failed_job,
        (SELECT e.data_json FROM events e WHERE e.task_id=c.id AND e.type='result.verified'
         ORDER BY e.seq DESC LIMIT 1) AS proof
@@ -199,7 +199,7 @@ class PlannerLearning:
             await conn.execute("DELETE FROM planner_learning WHERE user_id=?", (owner,))
             await conn.execute(
                 "UPDATE events SET data_json='{\"cleared\":true}' WHERE type IN "
-                "('learning.planner.repaired','learning.planner.paired') AND task_id IN "
+                "('learning.planner.repaired','learning.planner.paired','learning.planner.outside_scope') AND task_id IN "
                 "(SELECT id FROM tasks WHERE user_id=? AND mode='live')", (owner,))
 
     async def rollback(self, owner, version):
@@ -309,6 +309,9 @@ class RecoveryAttempt:
                     return
                 if not await self._stage(conn, edit, 0, outside_scope=outside_scope):
                     return
-            await self.db.publish(self.task_id, "learning.planner.paired", {"edit": edit})
+            if outside_scope:
+                await self.db.publish(self.task_id, "learning.planner.outside_scope", {"eligible": False})
+            else:
+                await self.db.publish(self.task_id, "learning.planner.paired", {"edit": edit})
         except Exception as exc:
             LOG.warning("Planner feedback skipped (%s)", type(exc).__name__)
