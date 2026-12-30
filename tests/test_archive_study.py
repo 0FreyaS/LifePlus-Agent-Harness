@@ -26,3 +26,19 @@ async def test_learning_has_no_access_to_holdout_answers_or_validation_memory(tm
     expired["r"]["tool_result"]["ok"] = False
     with pytest.raises(ValueError):
         correct(query, expected, expected, expired)
+
+
+async def test_frozen_experiment_is_reproducible_and_counts_regressions(tmp_path):
+    import json
+    from evaluations.archive_study import DATA, experiment
+
+    states = await source_states(LifeTools(str(tmp_path / "new.db")), "independent")
+    observed = experiment(states)
+    assert json.loads(json.dumps(observed)) == json.loads(
+        (DATA.parent / "22-archive-order-study.json").read_text())
+    for name, stat in observed["scores"].items():
+        assert sum(v for k, v in stat.items() if k != "both_passed") == 32 * 48
+        if name != "full":
+            delta = observed["versus"][name]
+            assert delta["gained"] - delta["lost"] == observed["scores"]["full"]["passed"] - stat["passed"]
+    assert observed["versus"]["no_meta"]["lost"] > observed["versus"]["no_meta"]["gained"]

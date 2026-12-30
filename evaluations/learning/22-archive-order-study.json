@@ -1,0 +1,12640 @@
+{
+ "scope": "offline_ordered_pair_binding_with_real_local_list_receipts",
+ "labels_sha256": "744fdf0bafb79365c3fd7adc020793a6d59cc69959ba2ead935cc5a0cfafe4a2",
+ "model_calls": 0,
+ "seeds": 32,
+ "unique_holdout": 48,
+ "labels_per_search": {
+  "teach": 16,
+  "validate": 24,
+  "audit": 16
+ },
+ "per_search_predictions": {
+  "teach": 16,
+  "validate": 72,
+  "audit": 32,
+  "hold": 48
+ },
+ "scores": {
+  "full": {
+   "passed": 1444,
+   "abstained": 11,
+   "wrong_source": 0,
+   "wrong_extent": 81,
+   "both_wrong": 0,
+   "both_passed": 711
+  },
+  "no_meta": {
+   "passed": 1450,
+   "abstained": 9,
+   "wrong_source": 0,
+   "wrong_extent": 77,
+   "both_wrong": 0,
+   "both_passed": 713
+  },
+  "passive": {
+   "passed": 1415,
+   "abstained": 21,
+   "wrong_source": 0,
+   "wrong_extent": 100,
+   "both_wrong": 0,
+   "both_passed": 685
+  },
+  "failures_only": {
+   "passed": 1467,
+   "abstained": 0,
+   "wrong_source": 0,
+   "wrong_extent": 69,
+   "both_wrong": 0,
+   "both_passed": 730
+  },
+  "hand": {
+   "passed": 1248,
+   "abstained": 288,
+   "wrong_source": 0,
+   "wrong_extent": 0,
+   "both_wrong": 0,
+   "both_passed": 608
+  },
+  "fixed": {
+   "passed": 1377,
+   "abstained": 8,
+   "wrong_source": 0,
+   "wrong_extent": 151,
+   "both_wrong": 0,
+   "both_passed": 655
+  },
+  "all": {
+   "passed": 546,
+   "abstained": 0,
+   "wrong_source": 241,
+   "wrong_extent": 531,
+   "both_wrong": 218,
+   "both_passed": 129
+  },
+  "matched_all": {
+   "passed": 535,
+   "abstained": 0,
+   "wrong_source": 224,
+   "wrong_extent": 553,
+   "both_wrong": 224,
+   "both_passed": 119
+  },
+  "matched_near": {
+   "passed": 1440,
+   "abstained": 0,
+   "wrong_source": 0,
+   "wrong_extent": 96,
+   "both_wrong": 0,
+   "both_passed": 704
+  }
+ },
+ "versus": {
+  "no_meta": {
+   "gained": 4,
+   "lost": 10,
+   "losses": 5,
+   "ties": 27
+  },
+  "passive": {
+   "gained": 52,
+   "lost": 23,
+   "wins": 18,
+   "ties": 9,
+   "losses": 5
+  },
+  "failures_only": {
+   "gained": 3,
+   "lost": 26,
+   "ties": 14,
+   "losses": 15,
+   "wins": 3
+  },
+  "hand": {
+   "gained": 196,
+   "lost": 0,
+   "wins": 31,
+   "ties": 1
+  },
+  "fixed": {
+   "gained": 81,
+   "lost": 14,
+   "wins": 25,
+   "ties": 6,
+   "losses": 1
+  },
+  "all": {
+   "gained": 912,
+   "lost": 14,
+   "wins": 32
+  },
+  "matched_all": {
+   "gained": 919,
+   "lost": 10,
+   "wins": 32
+  },
+  "matched_near": {
+   "gained": 25,
+   "lost": 21,
+   "wins": 15,
+   "ties": 11,
+   "losses": 6
+  }
+ },
+ "trajectories": [
+  {
+   "seed": 0,
+   "selected": [
+    [
+     14,
+     9
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       0,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "near": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": -4,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": -4,
+      "joint": -6
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": -10,
+      "joint": -6
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 8
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPE",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPEP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPEP",
+    "all": "PPBEEBPPPPPPEESPPPBEBEPEEESPEPPEBSPSEEPPEESPBEEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       0
+      ],
+      [
+       17,
+       7
+      ],
+      [
+       6,
+       11
+      ],
+      [
+       22,
+       21
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "selected": [
+    [
+     9,
+     14
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       0,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": -6,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "near": {
+       "gained": 3,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 3,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 5,
+      "contrast": -6,
+      "joint": -3
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 5,
+      "contrast": -6,
+      "joint": -3
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPEEPPPPPPEP",
+    "all": "EPPSBEEPEPPPSPSPEBBEPSBBPEBEEPPESBPSBEEEEESPPSEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       20,
+       11
+      ],
+      [
+       23,
+       17
+      ],
+      [
+       21,
+       13
+      ],
+      [
+       5,
+       10
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "contrast",
+       "joint"
+      ]
+     ],
+     "rule": "contrast"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "selected": [
+    [
+     15,
+     9
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     13
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.075472,
+       -0.075472
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 1
+     },
+     "proposed": "joint",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 1
+     },
+     "trials": {
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 1
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.212766,
+       -0.371429
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 1
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEEPPPPPPPPPPPPPPPPPE",
+    "all": "PPEPEBSPPPPPPSSPPPEBBESSEPSPEEEPBSPPEEPSPPPSBEPS",
+    "matched_all": "BEPSEBSEEPPPEEEBPPBEPSSPEPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       7
+      ],
+      [
+       0,
+       12
+      ],
+      [
+       14,
+       3
+      ],
+      [
+       4,
+       19
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "selected": [
+    [
+     14,
+     9
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     13
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 1
+     },
+     "proposed": "joint",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 1
+     },
+     "trials": {
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 1
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.212766,
+       -0.371429
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 1
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 8
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPEP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPEP",
+    "all": "EPPPBEPEEPPPPSSSPPBEPSPPESBEEPSEBSBSEEPPPSSPBBEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPBEPSSPEPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       6,
+       16
+      ],
+      [
+       21,
+       14
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       19,
+       10
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "selected": [
+    [
+     14,
+     9
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       1,
+       2,
+       0.176471,
+       -0.2
+      ],
+      [
+       1,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       1,
+       2,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {
+      "extent": 1
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 2,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 16
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPP-PPPPPPPPPPPPPPPPPP-",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPEEPPPPPPPP",
+    "all": "EPPPBEEEEPPSSPSSPPEBPSBBPEBEEPSPBSPPBEEEEESPBBEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       23,
+       10
+      ],
+      [
+       20,
+       14
+      ],
+      [
+       11,
+       1
+      ],
+      [
+       16,
+       5
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "contrast"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 120,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "selected": [
+    [
+     9,
+     14
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     11,
+     10
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 2,
+      "joint": 2
+     },
+     "proposed": "contrast",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "contrast",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       1,
+       1,
+       0.058824,
+       -0.096154
+      ],
+      [
+       1,
+       1,
+       0.051563,
+       -0.107143
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "joint": {
+       "gained": 3,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 3,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 5,
+      "joint": 5
+     },
+     "proposed": "joint",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       0,
+       0.212766,
+       -0.371429
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": -1,
+      "joint": 5
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPE-PPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "all": "EPSPEBSBEPPPBEEBPSBEPPPEEEBEEPPESBBSBEPPEEEESPPP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPBEPSSPEPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       11,
+       10
+      ],
+      [
+       12,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       11,
+       10
+      ],
+      [
+       12,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       22,
+       13
+      ],
+      [
+       9,
+       21
+      ],
+      [
+       18,
+       10
+      ],
+      [
+       4,
+       12
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "selected": [
+    [
+     9,
+     14
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       0,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": -6,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": -6,
+      "joint": -6
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": -6,
+      "joint": -6
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    }
+   ],
+   "scores": {
+    "full": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPE",
+    "no_meta": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPE",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPP-PPPPPPPPPPPPPPPP-P",
+    "failures_only": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPE",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "all": "EEPSEBSBEPEPPSSSPPBEBEBBEEBEEPPPBSPPBEPPEEEEBBPP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       20,
+       13
+      ],
+      [
+       9,
+       22
+      ],
+      [
+       14,
+       16
+      ],
+      [
+       10,
+       19
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "near"
+      ],
+      [
+       "contrast",
+       "near"
+      ],
+      [
+       "contrast",
+       "near"
+      ]
+     ],
+     "rule": "contrast"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    }
+   }
+  },
+  {
+   "seed": 7,
+   "selected": [
+    [
+     15,
+     9
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.075472,
+       -0.075472
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       0,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 4
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": -12,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 4,
+      "contrast": -12,
+      "joint": -4
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 4,
+      "contrast": -12,
+      "joint": -4
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEEPPPPPPPPPPPPPPPPPE",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEEPPPPPPPPEEPPPPPPEP",
+    "all": "EPPPEESPEPPPEESPPPBEPPEEPESPEESEBSBSEEEEEESPPSEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       5,
+       18
+      ],
+      [
+       22,
+       15
+      ],
+      [
+       7,
+       14
+      ],
+      [
+       23,
+       21
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    }
+   }
+  },
+  {
+   "seed": 8,
+   "selected": [
+    [
+     9,
+     14
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     13
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 1
+     },
+     "proposed": "joint",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 1
+     },
+     "trials": {
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 1
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.212766,
+       -0.371429
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 1
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPP-PPPPPPPPPPPPPPPPPP-",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "all": "EPPPEEPPEPEPEESSPPBEPPPEEEBESPPPBSBSBEPPEEEEBBPP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPBEPSSPEPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       17,
+       9
+      ],
+      [
+       16,
+       18
+      ],
+      [
+       5,
+       22
+      ],
+      [
+       14,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ]
+     ],
+     "rule": "contrast"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 9,
+   "selected": [
+    [
+     9,
+     14
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       0,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": -6,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "near": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": -6,
+      "joint": -5
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": -6,
+      "joint": -5
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPPPEPPPPPPPPPPPPPPPPPPPPPEEPPPPPPPPEEPPPPPPEP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPP-EPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPEP",
+    "all": "EPSPEPPPPPPPEESSEBBEPSPEEESPEPEESSBSEEPPEESPBBEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       7,
+       2
+      ],
+      [
+       16,
+       22
+      ],
+      [
+       3,
+       21
+      ],
+      [
+       12,
+       6
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    }
+   }
+  },
+  {
+   "seed": 10,
+   "selected": [
+    [
+     9,
+     14
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       1,
+       2,
+       0.176471,
+       -0.2
+      ],
+      [
+       1,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "joint": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 4,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 4,
+      "contrast": 0,
+      "joint": 2
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 4,
+      "contrast": 0,
+      "joint": 2
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPE",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPP-EEPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPE",
+    "all": "EPPPBEEPEPPESESSPSEBSPPEEEBESPPPSBEPBEPPEEEEBBPE",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       16,
+       3
+      ],
+      [
+       9,
+       17
+      ],
+      [
+       11,
+       22
+      ],
+      [
+       12,
+       5
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 120,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 11,
+   "selected": [
+    [
+     9,
+     14
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       0,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": -6,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": -6,
+      "joint": -6
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 3,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 3,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 5,
+      "contrast": -3,
+      "joint": -6
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 16
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPEP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPEP",
+    "all": "PPPPEBEEEPPPPSEBEBEBBEBBEEBEEPEEBSPEPEPPEESPBEEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       13,
+       19
+      ],
+      [
+       20,
+       3
+      ],
+      [
+       22,
+       8
+      ],
+      [
+       0,
+       11
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    }
+   }
+  },
+  {
+   "seed": 12,
+   "selected": [
+    [
+     9,
+     14
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     11,
+     10
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 2,
+      "joint": 2
+     },
+     "proposed": "contrast",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "contrast",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       1,
+       1,
+       0.058824,
+       -0.096154
+      ],
+      [
+       1,
+       1,
+       0.051563,
+       -0.107143
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "joint": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 4,
+      "joint": 4
+     },
+     "proposed": "joint",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       0,
+       0.212766,
+       -0.371429
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": -2,
+      "joint": 4
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPEEPPPPPPEP",
+    "all": "EPPPBEPEEPPPSPSPBBBEPSBBPEBEEPPESSPEEEEEEESPPSEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPBEPSSPEPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       11,
+       10
+      ],
+      [
+       12,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       11,
+       10
+      ],
+      [
+       12,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       2,
+       23
+      ],
+      [
+       6,
+       17
+      ],
+      [
+       1,
+       13
+      ],
+      [
+       5,
+       20
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 13,
+   "selected": [
+    [
+     14,
+     9
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     13
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 1
+     },
+     "proposed": "joint",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 1
+     },
+     "trials": {
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 1
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.212766,
+       -0.371429
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "joint": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 2
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 16
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPP--PPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPP-EPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPEP",
+    "all": "BEPSPPPPEPPPEESSPPBEPSPEEEBEEPEEBSEPPEPPEESPBBEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPBEPSSPEPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       17,
+       12
+      ],
+      [
+       14,
+       22
+      ],
+      [
+       10,
+       16
+      ],
+      [
+       13,
+       2
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ]
+     ],
+     "rule": "contrast"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 14,
+   "selected": [
+    [
+     15,
+     9
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.075472,
+       -0.075472
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       1,
+       2,
+       0.176471,
+       -0.2
+      ],
+      [
+       1,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "joint": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 3,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": 0,
+      "joint": 1
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": 0,
+      "joint": 1
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPP-PPPPPPPPPPPPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEEPPPPPPPPPPPPPPPPPPPPP-EPPPPPPPPEEPPPPPPPE",
+    "all": "PPPPEESPEPPEPSEPPSEBBEEEPEPSSSESEEPPBEEEEEPSPSEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       0,
+       23
+      ],
+      [
+       5,
+       12
+      ],
+      [
+       17,
+       11
+      ],
+      [
+       15,
+       1
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 120,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 15,
+   "selected": [
+    [
+     15,
+     9
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     13
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.075472,
+       -0.075472
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 3,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 2,
+      "joint": 3
+     },
+     "proposed": "joint",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 1
+     },
+     "trials": {
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "joint",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": -4,
+      "joint": 3
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.212766,
+       -0.371429
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": -4,
+      "joint": 3
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 8
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPEEPPPPPPPP",
+    "all": "EEESPPSPEPPPEESPPPEBPSEEPEBEEPEEBSEEBEEEEEEEPSPP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPBEPSSPEPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "contrast"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       10,
+       8
+      ],
+      [
+       17,
+       15
+      ],
+      [
+       23,
+       14
+      ],
+      [
+       2,
+       9
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "contrast"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 16,
+   "selected": [
+    [
+     14,
+     9
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     11,
+     10
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 2,
+      "joint": 2
+     },
+     "proposed": "contrast",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "contrast",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       1,
+       1,
+       0.058824,
+       -0.096154
+      ],
+      [
+       1,
+       1,
+       0.051563,
+       -0.107143
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 2,
+      "joint": 2
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "contrast",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       0,
+       0.212766,
+       -0.371429
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "contrast": {
+       "gained": 3,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 3,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 5,
+      "joint": 5
+     },
+     "proposed": "contrast",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "contrast",
+     "examples": 16
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP--PPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPEPPPPPPEP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPEPPPPPPEP",
+    "all": "EPPPEEPEEPPPSPPSPSEBPPBBPEBEEPEESSBSEEPEEPPSPSEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPBEPSSPEPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       11,
+       10
+      ],
+      [
+       12,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ]
+     ],
+     "rule": "contrast"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       11,
+       10
+      ],
+      [
+       12,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       18,
+       20
+      ],
+      [
+       8,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       12
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "near"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 17,
+   "selected": [
+    [
+     15,
+     9
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.075472,
+       -0.075472
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       1,
+       2,
+       0.176471,
+       -0.2
+      ],
+      [
+       1,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "joint": {
+       "gained": 3,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 3,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": 0,
+      "joint": 3
+     },
+     "proposed": "joint",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {
+      "extent": 1
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": 0,
+      "joint": 3
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPE",
+    "all": "EPPPEBEPPPPEPSSPEBEBPPPEEESPEPEESSBSEEPPEEPSPSPS",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       19,
+       22
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       7,
+       18
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "contrast"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 18,
+   "selected": [
+    [
+     9,
+     14
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       0,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": -6,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 4,
+      "contrast": -6,
+      "joint": -4
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 4,
+      "contrast": -6,
+      "joint": -4
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEPPPPPPPE",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEEPPPPPPPPPPPPPPPPPPPPP-PPPPPPPPPEEPPPPPPPE",
+    "all": "PPPPEBEPBSPPSPSPBBEBBEBBPEPSPPPESSPEPEEEEEEEPSPP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       17
+      ],
+      [
+       0,
+       23
+      ],
+      [
+       11,
+       8
+      ],
+      [
+       20,
+       1
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    }
+   }
+  },
+  {
+   "seed": 19,
+   "selected": [
+    [
+     14,
+     9
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       1,
+       2,
+       0.176471,
+       -0.2
+      ],
+      [
+       1,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "joint": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 2
+     },
+     "proposed": "joint",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {
+      "extent": 1
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 2
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPEP",
+    "all": "PPPSEEEPEPPPSPSPEBEBBEBBPESPEPEESSPEEEPPPPSPBEEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       10,
+       20
+      ],
+      [
+       7,
+       17
+      ],
+      [
+       8,
+       0
+      ],
+      [
+       13,
+       5
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "contrast"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 20,
+   "selected": [
+    [
+     14,
+     9
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       1,
+       2,
+       0.176471,
+       -0.2
+      ],
+      [
+       1,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       1,
+       2,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {
+      "extent": 1
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 2,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 16
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPEP",
+    "all": "EBSPEBEEEPPSPSSSPPEBPPBBEEBEEPESBSBSPEPPEEPSBBBS",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       16,
+       19
+      ],
+      [
+       18,
+       22
+      ],
+      [
+       11,
+       20
+      ],
+      [
+       12,
+       14
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 21,
+   "selected": [
+    [
+     14,
+     9
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       0,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": -6,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 4,
+      "contrast": -6,
+      "joint": -4
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 4,
+      "contrast": -6,
+      "joint": -4
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPP--PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPEPPPPPPEP",
+    "all": "EPPPBEEPPPPPPSSPEBBEPSPPEPSPEPEESSBSEEPSPPSPPSEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       12,
+       2
+      ],
+      [
+       4,
+       10
+      ],
+      [
+       19,
+       21
+      ],
+      [
+       7,
+       1
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    }
+   }
+  },
+  {
+   "seed": 22,
+   "selected": [
+    [
+     15,
+     9
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.075472,
+       -0.075472
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 1,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       0,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 4
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 1,
+      "contrast": -12,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 1,
+      "contrast": -12,
+      "joint": -6
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 1,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 1,
+      "contrast": -12,
+      "joint": -9
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPE",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPE",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPEP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPE",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPEP",
+    "all": "EEPPEEPEEPPPSPSSPSBEPSBBEEBEEPEESBPPEEPPEESPBBEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       20,
+       1
+      ],
+      [
+       10,
+       22
+      ],
+      [
+       13,
+       12
+      ],
+      [
+       16,
+       6
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    }
+   }
+  },
+  {
+   "seed": 23,
+   "selected": [
+    [
+     14,
+     9
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       1,
+       2,
+       0.176471,
+       -0.2
+      ],
+      [
+       1,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       1,
+       2,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {
+      "extent": 1
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 2,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 16
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPEPPPPPPEP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPEPPPPPPEP",
+    "all": "EPPPBEPEEPPPPSPSPPEBPSBBPEBEEPEEBSPEEEPEEEEBSSEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       20
+      ],
+      [
+       1,
+       8
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       19,
+       10
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 24,
+   "selected": [
+    [
+     9,
+     14
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     13
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 3,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 2,
+      "joint": 3
+     },
+     "proposed": "joint",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 1
+     },
+     "trials": {
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "joint",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": -4,
+      "joint": 3
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.212766,
+       -0.371429
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "joint": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": -4,
+      "joint": 4
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 16
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPP---PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP--PPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPP-EPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPEPPPPPPPPP",
+    "all": "EEPPBEPPEPPPEBSSBBEBSPBSPPBEEPPESSEPBESPSPEEBBPP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPBEPSSPEPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "contrast"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       13
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       1,
+       3
+      ],
+      [
+       13,
+       10
+      ],
+      [
+       9,
+       16
+      ],
+      [
+       17,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ]
+     ],
+     "rule": "contrast"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 25,
+   "selected": [
+    [
+     14,
+     9
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       0,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "near": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": -6,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": -6,
+      "joint": -6
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 4,
+      "contrast": -11,
+      "joint": -6
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 16
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPEP",
+    "all": "BPPSBEEPEPSPSSSPEBBEPSPEEESPEPPESSEEEEPPEESPPSEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       22,
+       7
+      ],
+      [
+       17,
+       2
+      ],
+      [
+       4,
+       10
+      ],
+      [
+       13,
+       5
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ]
+     ],
+     "rule": "contrast"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    }
+   }
+  },
+  {
+   "seed": 26,
+   "selected": [
+    [
+     14,
+     9
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       1,
+       2,
+       0.176471,
+       -0.2
+      ],
+      [
+       1,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       1,
+       2,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {
+      "extent": 1
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    }
+   ],
+   "scores": {
+    "full": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "no_meta": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPEPPPPPPEP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEEPPPPPPPPPEPPPPPPE-",
+    "all": "EPPPEEEPEPPSPSSSPPEBPPPSEPSPEEEPBSBSEEPEPPPSBBBS",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "hand"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "hand"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       16,
+       12
+      ],
+      [
+       19,
+       14
+      ],
+      [
+       18,
+       7
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 27,
+   "selected": [
+    [
+     14,
+     9
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       0,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "near": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": -4,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": -4,
+      "joint": -6
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": -10,
+      "joint": -6
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 8
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPE",
+    "passive": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEPPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPEEPPPPPPEP",
+    "all": "PPPPEBEEBSPPEESSPPBEBEEEPEBESEEEBSPPPSEEEESPBBEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       23,
+       16
+      ],
+      [
+       11,
+       0
+      ],
+      [
+       14,
+       12
+      ],
+      [
+       13,
+       1
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       14,
+       9
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    }
+   }
+  },
+  {
+   "seed": 28,
+   "selected": [
+    [
+     9,
+     14
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       1,
+       2,
+       0.176471,
+       -0.2
+      ],
+      [
+       1,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "joint": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 4,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 4,
+      "contrast": 0,
+      "joint": 2
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 4,
+      "contrast": 0,
+      "joint": 2
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "all": "PPPPEBEESSPPSPEBBEEBPPBBPEEBPPPEBSBSPEPSEBEEBEPP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       21
+      ],
+      [
+       20,
+       11
+      ],
+      [
+       1,
+       18
+      ],
+      [
+       0,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 120,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 29,
+   "selected": [
+    [
+     15,
+     9
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.075472,
+       -0.075472
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 1,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       0,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 2,
+       "forgotten": 4
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 1,
+      "contrast": -18,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": -18,
+      "joint": -4
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": -18,
+      "joint": -4
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPP---PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP--PPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPEEPPPPPPEP",
+    "all": "EPPPEESBEPPPPSEBBBEBPPESPEBEEPEEESBSBEEEEESPPSEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       10,
+       13
+      ],
+      [
+       4,
+       18
+      ],
+      [
+       23,
+       8
+      ],
+      [
+       15,
+       5
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "contrast"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    }
+   }
+  },
+  {
+   "seed": 30,
+   "selected": [
+    [
+     15,
+     9
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.075472,
+       -0.075472
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       2,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       1,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "contrast",
+      "joint"
+     ],
+     "priority": {
+      "near": 0,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "hand",
+     "examples": 0
+    },
+    {
+     "selection": [
+      [
+       1,
+       2,
+       0.176471,
+       -0.2
+      ],
+      [
+       1,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "joint": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "near": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "joint",
+      "near"
+     ],
+     "priority": {
+      "near": 1,
+      "contrast": 0,
+      "joint": 1
+     },
+     "proposed": "joint",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 12
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {
+      "extent": 1
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 1,
+      "contrast": 0,
+      "joint": 1
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "joint",
+     "examples": 12
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPEEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPP",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPEP",
+    "all": "EPPPBESEEPSPEEEBPPBESPPEEEBESSSEBSSPBEPPEESPEEEP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       5,
+       4
+      ],
+      [
+       15,
+       13
+      ],
+      [
+       11,
+       14
+      ],
+      [
+       22,
+       3
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       15,
+       9
+      ],
+      [
+       14,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    }
+   }
+  },
+  {
+   "seed": 31,
+   "selected": [
+    [
+     9,
+     14
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "rounds": [
+    {
+     "selection": [
+      [
+       2,
+       0,
+       0.0,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       -0.02,
+       -0.02
+      ]
+     ],
+     "errors": {
+      "extent": 4
+     },
+     "trials": {
+      "near": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 2,
+      "contrast": 0,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 4
+    },
+    {
+     "selection": [
+      [
+       0,
+       2,
+       0.076923,
+       -0.076923
+      ],
+      [
+       0,
+       1,
+       0.203704,
+       -0.212766
+      ]
+     ],
+     "errors": {
+      "extent": 3
+     },
+     "trials": {
+      "near": {
+       "gained": 1,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 2,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": -4,
+      "joint": 0
+     },
+     "proposed": "near",
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.176471,
+       -0.2
+      ],
+      [
+       0,
+       1,
+       0.058824,
+       -0.096154
+      ]
+     ],
+     "errors": {
+      "extent": 2
+     },
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "joint": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "joint"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": -4,
+      "joint": -6
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 8
+    },
+    {
+     "selection": [
+      [
+       0,
+       1,
+       0.051563,
+       -0.107143
+      ],
+      [
+       0,
+       0,
+       0.230769,
+       -0.25
+      ]
+     ],
+     "errors": {},
+     "trials": {
+      "near": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 0
+      },
+      "contrast": {
+       "gained": 0,
+       "lost": 0,
+       "forgotten": 2
+      }
+     },
+     "order": [
+      "near",
+      "contrast"
+     ],
+     "priority": {
+      "near": 3,
+      "contrast": -10,
+      "joint": -6
+     },
+     "proposed": null,
+     "rolled_back": false,
+     "audit_gained": 0,
+     "audit_lost": 0,
+     "quarantined": 0,
+     "withdrawn": 0,
+     "current": "near",
+     "examples": 8
+    }
+   ],
+   "scores": {
+    "full": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "no_meta": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPE",
+    "passive": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPE",
+    "failures_only": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "hand": "PPPP---PPPPPPPPPPPPPPPPPPPPP--PPPPPPPP--PPPPPP--",
+    "fixed": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPE",
+    "all": "EPPPEEPEEPPPSESSEBEBPPPEEEBEEPEESSBSEEPPEEEEBBPP",
+    "matched_all": "BEPSEBSEEPPPEEEBPPEBPSSPPPBEEPPEBSBSPEPSPEEEEEPP",
+    "matched_near": "PPPPEEPPPPPPPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPP"
+   },
+   "comparisons": {
+    "full": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "no_meta": {
+     "pool_probes": 672,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "near",
+       "contrast"
+      ]
+     ],
+     "rule": "near"
+    },
+    "passive": {
+     "pool_probes": 0,
+     "rehearsal": 160,
+     "chosen": [
+      [
+       18,
+       8
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       22,
+       5
+      ],
+      [
+       17,
+       16
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "contrast",
+       "joint"
+      ],
+      [
+       "joint",
+       "near"
+      ],
+      [
+       "joint",
+       "near"
+      ]
+     ],
+     "rule": "joint"
+    },
+    "failures_only": {
+     "pool_probes": 672,
+     "rehearsal": 112,
+     "chosen": [
+      [
+       9,
+       14
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "order": [
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "contrast"
+      ],
+      [
+       "near",
+       "joint"
+      ],
+      [
+       "near",
+       "joint"
+      ]
+     ],
+     "rule": "near"
+    }
+   }
+  }
+ ]
+}
