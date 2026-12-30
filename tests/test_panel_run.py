@@ -23,18 +23,28 @@ def test_all_splits_are_guarded_replayed_and_never_resend(tmp_path, monkeypatch)
     # Use actual fixture content for the controlled transport, not network requests.
     truth = {c.request: c.gold.model_dump_json() for i in range(run.WAVES) for c in run.tasks(i)}
     def fake(_, body):
-        return {"low": 1, "high": 2}, truth[body["input"][-1]["content"]]
+        return dict(low=1, high=2, elapsed_ms=1, input=1, output=1, reasoning=0,
+                    cached=0, written=0, total=2), truth[body["input"][-1]["content"]]
     monkeypatch.setattr(run, "send", fake)
     with closing(run.initialize(file, expected=PRIOR, resume=False)) as db:
-        run.run(db, object(), tmp_path/"answers", PRIOR)
+        run.run(db, object(), tmp_path/"panel-plans", PRIOR)
         assert run.totals(db) == (3680, 0, 3680, 7360)
         assert db.execute("SELECT count(*) FROM panel_calls WHERE mark='P'").fetchone() == (3680,)
         assert run.prior(db) == PRIOR
         assert db.execute("SELECT count(*) FROM panel_freeze").fetchone() == (2,)
-    assert len(list((tmp_path/"answers").glob("*.json"))) == 3680
+    assert len(list((tmp_path/"panel-plans").glob("*.json"))) == 3680
+    from evaluations.panel_report import audit, summarize
+    cards, stats = audit(file)
+    assert stats["calls"] == 3680
+    for model in run.MODELS:
+        assert stats["observations"][model]["replayed"] == 1840
+        summary = summarize(cards[model])
+        assert summary["total"]["pairs"] == 60
+        assert summary["total"]["methods"]["full"]["both_passed"] == 60
+    assert "列出提醒" not in json.dumps(cards, ensure_ascii=False)
     monkeypatch.setattr(run, "send", lambda *_: pytest.fail("resend"))
     with closing(run.initialize(file, expected=PRIOR, resume=True)) as db:
-        run.run(db, object(), tmp_path/"answers", PRIOR)
+        run.run(db, object(), tmp_path/"panel-plans", PRIOR)
     with pytest.raises(StopRun):
         run.initialize(file, expected=PRIOR, resume=False)
     monkeypatch.setattr(run, "protocol", lambda: {"changed": True})
