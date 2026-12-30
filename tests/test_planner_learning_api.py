@@ -637,3 +637,58 @@ async def test_credit_attribution_is_versioned_and_review_overrides_unknown_fail
     legacy = await state(client)
     assert legacy["credit"]["shape"] == before["credit"]["shape"] - 3
     assert legacy["recent"][0]["credit_delta"] == {"shape": -3}
+
+
+async def test_replayed_write_conflict_cannot_change_the_next_unrelated_guard(harness):
+    """Actual tool/database, controlled weather result and a seeded idempotency conflict."""
+    from car_agent.tools import LifeTools
+
+    client, transport = harness
+    tools = LifeTools(settings.database_path)
+    conflict = False
+    results = []
+
+    async def dispatch(name, args, task_id):
+        if name == "maps_weather":
+            return await transport.dispatch(name, args, task_id)
+        assert name == "save_itinerary" and args["user_id"] == "tester"
+        if conflict:
+            original = await tools.call(name, {**args, "title": "已有记录"})
+            assert original["ok"]
+        result = await tools.call(name, args)
+        results.append(result)
+        return result
+
+    app.state.context.tool_queue.dispatcher = dispatch
+    await enable(client)
+    for city in ("成都", "苏州", "沈阳", "杭州"):
+        transport.city = city
+        await confirm(harness, await request(harness))
+    assert (await state(client))["version"] == 4
+    await enable(client, "assist")
+    conflict = True
+    failed = await request(harness)
+    await confirm(harness, failed, target=("failed", "partial"))
+    assert len(results) == 5 and results[-1]["error_code"] == "IDEMPOTENCY_CONFLICT"
+    current = await state(client)
+    assert current["recent"][0]["signal"] == "tool_failure" and not current["skills"]
+    conflict = False
+    transport.invalid_key = "weather_result"
+    for _ in range(2):
+        await confirm(harness, await request(harness))
+    after = await state(client)
+    assert after["trials"][0]["guard"] == "shape" and not after["skills"]
+    before_replay = transport.attempts, len(results)
+
+    # Same ordered inputs and receipts, changing only the credit policy in the disposable journal.
+    row = await app.state.db.fetchone("SELECT data_json FROM planner_lessons WHERE task_id=?", (failed["id"],))
+    data = json.loads(row["data_json"])
+    data.pop("feedback_version")
+    await app.state.db.execute("UPDATE planner_lessons SET data_json=? WHERE task_id=?",
+                               (json.dumps(data), failed["id"]))
+    previous = await state(client)
+    assert not previous["skills"] and previous["trials"][0]["guard"] == "cue"
+    assert previous["credit"]["shape"] == after["credit"]["shape"] - 3
+    assert (transport.attempts, len(results)) == before_replay
+    readback = await tools.call("list_itineraries", {"user_id": "tester"})
+    assert len(readback["items"]) == 7 and sum(i["title"] == "已有记录" for i in readback["items"]) == 1
