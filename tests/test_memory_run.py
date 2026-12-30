@@ -118,3 +118,62 @@ def test_target_and_unsettled_stop_before_another_request(monkeypatch, tmp_path)
     ledger.close()
     with pytest.raises(StopRun, match="unsettled"):
         run.continuation(path, True)
+
+
+def test_explicit_final_loss_is_never_retried_or_counted_as_a_failure(monkeypatch, tmp_path):
+    from evaluations.memory_interruption import reconcile
+    from evaluations.memory_report import usage
+    from evaluations.memory_study import study
+
+    path = tmp_path / "loss"
+    seed(path)
+    monkeypatch.setattr(run, "BLOCKS", 1)
+    ledger, target = run.continuation(path, False)
+    first = next(run.cases("final", 0))
+    sent = set()
+
+    def provider(_, body):
+        message = json.dumps(body)
+        assert message not in sent
+        sent.add(message)
+        if body["input"][-1]["content"] == first.request and not interrupted:
+            interrupted.append(True)
+            raise StopRun("Missing response")
+        return dict(low=1, high=1), "{}"
+
+    interrupted = []
+    monkeypatch.setattr(run, "send", provider)
+    with pytest.raises(StopRun, match="Missing response"):
+        run.campaign(ledger, object(), target)
+    key, digest, bound = ledger.db.execute("SELECT id,fingerprint,high FROM calls WHERE data IS NULL").fetchone()
+    before = ledger.totals()
+    ledger.close()
+    assert not reconcile(path, key)["recorded"]
+    with pytest.raises(StopRun):
+        run.continuation(path, True)
+    with pytest.raises(StopRun):
+        reconcile(path, key + "-other", confirm_exited=True)
+    with sqlite3.connect(path) as db:
+        db.execute("UPDATE calls SET high=high-1 WHERE id=?", (key,))
+    with pytest.raises(StopRun, match="Maximum"):
+        reconcile(path, key, confirm_exited=True)
+    with sqlite3.connect(path) as db:
+        db.execute("UPDATE calls SET high=? WHERE id=?", (bound, key))
+    assert reconcile(path, key, confirm_exited=True)["recorded"]
+    with pytest.raises(StopRun):
+        reconcile(path, key, confirm_exited=True)
+    ledger, target = run.continuation(path, True)
+    assert ledger.totals() == (*before[:2], 0)
+    assert ledger.db.execute("SELECT fingerprint FROM calls WHERE id=?", (key,)).fetchone() == (digest,)
+    run.campaign(ledger, object(), target)
+    rows = [row for row in ledger.entries() if row]
+    missing = [row for row in rows if row["score"]["verdict"] == "unobserved"]
+    assert len(missing) == 1
+    assert usage(missing)["calls"] == 0 and usage(missing)["unknown_max_usd"] == bound/NANO
+    assert ledger.totals() == (len(sent)-1, len(sent)-1 + bound, 0)
+    ledger.close()
+    card = export(path)[key.split("/")[1]]
+    derived = study(card)
+    assert derived["unknown"] == 1
+    assert derived["groups"]["seen"]["pairs"] == 5
+    assert derived["groups"]["seen"]["excluded"] == 2

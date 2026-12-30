@@ -28,7 +28,8 @@ def study(card):
     for key, item in items.items():
         _, _, family, side = key.split("/")
         mate = key[:-1] + ("1" if side == "0" else "0")
-        if mate not in items or any(not v["verdict"] for k in (key, mate) for v in items[k]["arms"].values()):
+        if mate not in items or any(v["verdict"] in (None, "unobserved")
+                                    for k in (key, mate) for v in items[k]["arms"].values()):
             continue
         group = "held_out" if family in ("chain", "two_sources") else "seen"
         validated = item["arms"]["validated"]["verdict"] == "pass"
@@ -47,7 +48,7 @@ def study(card):
                 if (direction in changes) != bool(group["scores"][arm][metric]):
                     raise ValueError("Example coverage differs from measured changes")
     selected = {k for item in examples.values() for info in item["arms"].values() for k in info["examples"]}
-    return dict(observations=report["observations"], rounds=rounds, groups=groups, examples=examples,
+    return dict(observations=report["observations"], unknown=report["unknown"], rounds=rounds, groups=groups, examples=examples,
                 teaching={k: v for k, v in teaching.items() if k in selected})
 
 

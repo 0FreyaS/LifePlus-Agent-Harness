@@ -15,8 +15,11 @@ ARMS = ("empty", "all", "unchecked", "validated")
 
 
 def usage(rows):
+    missing = [r for r in rows if r["usage"].get("status") == "unknown_reserved"]
+    rows = [r for r in rows if r["usage"].get("status") != "unknown_reserved"]
     times = sorted(r["usage"]["elapsed_ms"] for r in rows)
-    return dict(calls=len(times),
+    return dict(calls=len(times), unknown_calls=len(missing),
+                unknown_max_usd=sum(r["usage"]["high"] for r in missing)/NANO,
                 tokens={k: sum(r["usage"][k] for r in rows)
                         for k in ("input", "output", "cached", "reasoning", "total")},
                 unknown_cache_writes=sum(r["usage"]["written"] is None for r in rows),
@@ -25,7 +28,9 @@ def usage(rows):
 
 
 def compare(pairs):
-    complete = [pair for pair in pairs if all(set(pair.get(i, {})) == set(ARMS) for i in ("0", "1"))]
+    complete = [pair for pair in pairs if all(
+        set(pair.get(i, {})) == set(ARMS) and all(v != "unobserved" for _, v in pair[i].values())
+        for i in ("0", "1"))]
     items = [pair[i] for pair in complete for i in ("0", "1")]
     result = {}
     for arm in ARMS:
@@ -91,7 +96,9 @@ def report(path):
     original = [r for r in rows if not r["id"].startswith("memory/")]
     summary = summarize(original, live=True)
     summary["matched_models"] = matched_models(original, list(MODELS))
-    return dict(scope="synthetic_planning_no_execution", settled=usage(rows), pending=pending,
+    total = usage(rows)
+    return dict(scope="synthetic_planning_no_execution", settled=total, pending=pending,
+                upper_with_reserves_usd=(sum(r["usage"]["high"] for r in rows) + reserve)/NANO,
                 reserved_usd=reserve/NANO, target_usd=config["target"]/NANO, cap_usd=config["cap"]/NANO,
                 paired=summary, memory={m: memory([r for r in phase if r["id"].split("/")[1] == m])
                                         for m in MODELS})

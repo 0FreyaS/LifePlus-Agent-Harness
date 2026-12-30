@@ -12,6 +12,7 @@ from .memory_report import ARMS, memory
 from .memory_run import BLOCKS, MODELS, phase_spec
 
 MARKS = dict(P="pass", X="invalid", N="count", Q="entity", D="dependency", B="binding", V="value")
+MARKS["?"] = "unobserved"
 CODES = {v: k for k, v in MARKS.items()}
 WIDTH = len(FAMILIES) * 2
 
@@ -60,6 +61,8 @@ def replay(card, inspect=None, *, visit=None):
             for arm, policy in policies.items():
                 examples = tuple(e.key for e in policy.retrieve(case.request))
                 mark = table[arm][pos]
+                if mark == "?" and split != "final":
+                    raise ValueError("Missing training evidence")
                 if mark not in MARKS and not (mark == "-" and split == "final" and pos == size - 1):
                     raise ValueError("Invalid mark or gap")
                 if examples in seen:
@@ -112,7 +115,8 @@ def verify(card, reference=None, inspect=None, *, visit=None):
         if len(reference) != len(rows) or {r["id"].split("/", 2)[2]: r["score"] for r in rows} != expected:
             raise ValueError("Replay differs from journal")
     stats = memory(rows, with_usage=False)
-    return dict(observations=len(rows), proposal_order=trace, **stats, inspect=explanation)
+    unknown = sum(r["score"]["verdict"] == "unobserved" for r in rows)
+    return dict(observations=len(rows) - unknown, unknown=unknown, proposal_order=trace, **stats, inspect=explanation)
 
 
 def export(path):
