@@ -24,7 +24,12 @@ def changes(before, after):
 
 
 def protected_losses(before, after, rows):
-    return sum(before.predict(row.request).target == row.answer != after.predict(row.request).target for row in rows)
+    lost = 0
+    for row in rows:
+        previous = before.predict(row.request).target
+        candidate = after.predict(row.request).target
+        lost += previous == row.answer and candidate != row.answer
+    return lost
 
 
 class Search:
@@ -44,6 +49,7 @@ class Search:
         self.selected = ()
         self.proposals = {}
         self.probe_count = 0
+        self.rehearsal_count = 0
 
     @property
     def usable(self):
@@ -125,6 +131,7 @@ class Search:
         for rule, policy in self.proposals.items():
             gained, lost = changes(start, validate(policy))
             forgotten = protected_losses(before, policy, self.usable)
+            self.rehearsal_count += 2 * len(self.usable)
             trials[rule] = dict(gained=gained, lost=lost, forgotten=forgotten)
             if gained and not lost and not forgotten:
                 eligible.append(rule)
