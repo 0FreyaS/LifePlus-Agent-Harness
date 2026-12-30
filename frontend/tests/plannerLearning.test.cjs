@@ -56,3 +56,12 @@ test('feedback comparisons include every order and keep gross changes distinct f
   assert.ok(conditions.interrupted.against.reactive.lost > 0)
   assert.ok(conditions.random.against.reactive.losses > conditions.random.against.reactive.wins)
 })
+
+test('execution failure and uncertainty are visibly distinct from negative proposal evidence', () => {
+  const { attributionText } = generated.exports
+  assert.equal(attributionText({ signal: 'tool_failure', credit_delta: {} }), '工具作业失败 · 提案分不变')
+  assert.match(attributionText({ signal: 'uncertain' }), /超出规则适用范围.*不变/)
+  assert.match(attributionText({ signal: 'bad_case', credit_delta: { shape: -3 } }), /人工.*-3/)
+  assert.match(attributionText({ signal: 'verified_pair', credit_delta: { cue: 1 } }), /用户表述.*\+1/)
+  assert.equal(attributionText({}), '')
+})

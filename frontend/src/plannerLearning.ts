@@ -41,6 +41,22 @@ export type Replay = {
 export const states = {
   verified_pair: '已核验', counterexample: '反例', applied: '已应用', pending: '待回执', excluded: '已排除',
 }
+const signals = {
+  bad_case: '已人工标注', unverified: '没有完整的正向回执', uncertain: '请求超出规则适用范围',
+  tool_failure: '工具作业失败', execution_failed: '执行未完成', cancelled: '已取消或拒绝',
+  applied: '辅助结果不作独立教学', pending: '尚无结论', verified_pair: '重试通过核验', counterexample: '独立重试采用了其他绑定',
+}
+type Attribution = { signal?: keyof typeof signals; credit_delta?: Partial<Credit> }
+
+export function attributionText(row: Attribution) {
+  if (!row.signal || !signals[row.signal]) return ''
+  const scores = (Object.keys(guards) as Guard[]).flatMap(name => {
+    const value = row.credit_delta?.[name]
+    return value ? [guards[name] + (value > 0 ? ' +' : ' ') + value] : []
+  })
+  return signals[row.signal] + ' · ' + (scores.length ? scores.join('，') : '提案分不变')
+}
+
 export const comparisons = { shadow: '只观察', audit: '定期复查' }
 type Comparison = { kind: keyof typeof comparisons; version: number; edit: keyof typeof edits; outcome: 'agreed' | 'conflicted' }
 export function comparisonText(row: Comparison) {
@@ -54,7 +70,7 @@ export type PlannerState = {
   changes: Mutation[]; skills: (RepairRule & { version: number })[]
   trials: (RepairRule & { wins: number; required: number; support: number; parents: number[] })[]
   comparisons: Record<keyof typeof comparisons, { agreed: number; conflicted: number }>
-  recent: { seq: number; task_id: string; state: keyof typeof states; edit: keyof typeof edits; comparison: Comparison | null }[]
+  recent: (Attribution & { seq: number; task_id: string; state: keyof typeof states; edit: keyof typeof edits; comparison: Comparison | null })[]
   retention_days: number; max_history: number
 }
 

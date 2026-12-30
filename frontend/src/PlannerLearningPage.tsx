@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, FlaskConical, GitBra
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from './api'
 import {
-  changeText, comparisons, comparisonText, describeStep, edits, guards, plannerModes, states,
+  attributionText, changeText, comparisons, comparisonText, describeStep, edits, guards, plannerModes, states,
   type Credit, type Guard, type PlannerMode, type PlannerState, type Replay,
 } from './plannerLearning'
 import './LearningPage.css'
@@ -211,9 +211,10 @@ function PersonalPanel() {
         </section>
         <section className="learn-box">
           <h2>最近任务</h2>
-          <p>待回执 {info.pending} · 已排除 {info.excluded}。父任务或子任务标为 Bad Case 后，会重新评估依赖它的规则。</p>
+          <p>待回执 {info.pending} · 已排除 {info.excluded}。工具失败会撤回已应用的修复，新记录不因此扣分。人工标注后会重新核对相关规则。</p>
           {info.recent.map(row => <Link key={row.seq} className="learn-choice" to={'/runs/' + row.task_id}>
-            <span>{edits[row.edit]}{row.comparison && <small>{comparisonText(row.comparison)}</small>}</span>
+            <span>{edits[row.edit]}{row.signal && <small>{attributionText(row)}</small>}
+              {row.comparison && <small>{comparisonText(row.comparison)}</small>}</span>
             <span>{states[row.state]}</span><ArrowUpRight size={15} /></Link>)}
         </section>
       </div>
