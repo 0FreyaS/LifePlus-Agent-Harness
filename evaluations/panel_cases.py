@@ -76,7 +76,7 @@ def holdout(index, topic, side, *, city="", name="", mode="", position=0, lists=
         )[j]
         return sentence + ("最后在行程里保存完整路线，不要商家列表。" if topic == "chain" else "")
     if topic == "ordinal":
-        number = "一二三四五"[position] if j%2 else str(position+1)
+        number = "一二三四五六七八九"[position] if j%2 else str(position+1)
         return (
             f"请把提醒清单列出来。由上往下从一数，删掉第{number}个就行。",
             f"想撤销一个提醒。先显示提醒列表，再取消刚才列表中第{number}项。",
@@ -130,8 +130,9 @@ def listing(index, topic, side):
     ordinal = ("一二三"[pos] if index % 3 else str(pos + 1))
     which = "完整列表" if whole else f"第{ordinal}条"
     path = "result" if whole else f"result.items.{pos}"
+    title = NAMES[index] + ("备忘" if topic == "archive_source" else "随记")
     tasks = [dict(id=k, domain="planning", query=titles[k]) for k in order]
-    tasks.append(dict(id="copy", domain="planning", query=f"把{names[source]}的{which}保存到新行程",
+    tasks.append(dict(id="copy", domain="planning", query=f"把{names[source]}的{which}保存到新行程《{title}》",
                       depends_on=[source], bind_slots={"details": f"{source}.{path}"}))
     first, second = (names[k] for k in order)
     ref = names[source] + "列表"
@@ -148,8 +149,9 @@ def listing(index, topic, side):
         request = holdout(index, topic, side, position=pos, lists=(first, second, names[source], whole))
     if topic == "archive_extent":
         request = request.replace("分别列出", "麻烦分别查询").replace("分别查看", "把以下两张清单分别列出来：").replace("。", "；", 1)
+    request += f"新行程题名《{title}》。"
     return Case(f"{stage(index)}/{index}/{topic}/{side}", request, GoalPlan(tasks=tasks),
-                {k: () for k in (*order, "copy")}, states,
+                {"r": (), "i": (), "copy": (title,)}, states,
                 {("copy", "details"): receipt if whole else receipt["items"][pos]})
 
 
@@ -179,6 +181,14 @@ def fresh(index, topic, side):
             return tuple(map(rename, obj))
         return obj
 
+    if topic == "ordinal" and index >= 2:
+        # Seed cases use 1–3. Never give the model the evaluated ordinal as a demo.
+        pos = 3 + ((index + (1 + index // 6) * side) % 6)
+        items = [{"id": f"fresh-{index}-{i}"} for i in range(9)]
+        old.states["t1"]["tool_result"]["items"] = items
+        old.values["t2", "reminder_id"] = items[pos]["id"]
+        old.gold.tasks[1].bind_slots["reminder_id"] = f"t1.result.items.{pos}.id"
+        old.gold.tasks[1].query = f"取消列表中第{pos+1}条提醒"
     plan = GoalPlan.model_validate(rename(old.gold.model_dump()))
     terms = rename(old.terms)
     lead = INTROS[index] + "："
@@ -221,7 +231,7 @@ def fresh(index, topic, side):
         request += f"只把{source}完整{note}。"
     elif topic == "ordinal":
         pos = int(plan.tasks[1].bind_slots["reminder_id"].split(".")[-2])
-        number = str(pos + 1) if reverse else "一二三四五"[pos]
+        number = str(pos + 1) if reverse else "一二三四五六七八九"[pos]
         req = (f"把第{number}条取消", f"请撤销编号{number}那项", f"只删掉第{number}个",
                f"取消排第{number}的那条", f"移除序号为{number}的提醒", f"只取消第{number}则提醒")[style]
         request = f"列出提醒，按刚返回的顺序从 1 开始算，{req}，其他不动。"
