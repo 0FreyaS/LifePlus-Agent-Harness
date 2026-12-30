@@ -49,3 +49,24 @@ def test_overrides_are_local_and_hidden_grades_cannot_change_them():
                     opposite.tasks[-1].query = other.gold.tasks[-1].query
                     assert c.grade(opposite.model_dump_json()) == "semantic"
     assert len(fresh) == 72
+
+
+def test_each_frozen_patch_is_evaluated_on_both_sides_and_loses_prior_success():
+    from evaluations.slice_report import paired
+
+    root = Path(__file__).parents[1]/"evaluations/learning"
+    grades = json.loads((root/"27-panel-v2.json").read_text())
+    confirmation = json.loads((root/"30-slice-confirmation.json").read_text())
+    for topic, data in confirmation["slices"].items():
+        card = {k: v for k, v in decode(grades[data["model"]]).items() if not k.startswith("test/")}
+        proposal = refine(card)[1][topic]
+        assert proposal == data["proposal"]
+        a, b = proposal["parent"], proposal["candidate"]
+        for observed, comparison in (("panel", "comparison"), ("adjusted", "sensitivity")):
+            left, right = data[observed][a], data[observed][b]
+            assert len(left) == len(right) == 24
+            assert paired(left, right) == data[comparison]
+        assert data["comparison"]["lost"] > 0
+        if topic == "ordinal":
+            assert data["actual"][a] == {"verified": 17, "blocked_by_grader": 7}
+            assert data["actual"][b] == {"verified": 19, "blocked_by_grader": 5}

@@ -1,0 +1,296 @@
+{
+  "slices": {
+    "control": {
+      "model": "gpt-5.6-luna",
+      "proposal": {
+        "parent": "base",
+        "candidate": "both",
+        "evidence": {
+          "choose": 6,
+          "choose_pass": 3,
+          "choose_gain": 3,
+          "choose_loss": 0,
+          "audit": 4,
+          "audit_pass": 1,
+          "audit_gain": 1,
+          "audit_loss": 0
+        }
+      },
+      "panel": {
+        "base": "UUUUUUUUUPUUUUUUUPUUUPUU",
+        "both": "UPUPUPUUUUSPUPUUUPUPUPPU"
+      },
+      "adjusted": {
+        "base": "UUUUUUUUUPUUUUUUUPUUUPUU",
+        "both": "UPUPUPUUUUSPUPUUUPUPUPPU"
+      },
+      "actual": null,
+      "comparison": {
+        "parent": {
+          "marks": {
+            "U": 21,
+            "P": 3
+          },
+          "passed": 3,
+          "unknown": 21,
+          "structural": 24,
+          "both_passed": 0
+        },
+        "candidate": {
+          "marks": {
+            "U": 14,
+            "P": 9,
+            "S": 1
+          },
+          "passed": 9,
+          "unknown": 14,
+          "structural": 24,
+          "both_passed": 0
+        },
+        "gained": 7,
+        "lost": 1,
+        "known": 2,
+        "known_gains": 0,
+        "known_losses": 0,
+        "gained_pairs": 0,
+        "lost_pairs": 0
+      },
+      "sensitivity": {
+        "parent": {
+          "marks": {
+            "U": 21,
+            "P": 3
+          },
+          "passed": 3,
+          "unknown": 21,
+          "structural": 24,
+          "both_passed": 0
+        },
+        "candidate": {
+          "marks": {
+            "U": 14,
+            "P": 9,
+            "S": 1
+          },
+          "passed": 9,
+          "unknown": 14,
+          "structural": 24,
+          "both_passed": 0
+        },
+        "gained": 7,
+        "lost": 1,
+        "known": 2,
+        "known_gains": 0,
+        "known_losses": 0,
+        "gained_pairs": 0,
+        "lost_pairs": 0
+      }
+    },
+    "scope": {
+      "model": "gpt-6.2-sol",
+      "proposal": {
+        "parent": "joint",
+        "candidate": "pair",
+        "evidence": {
+          "audit": 4,
+          "audit_pass": 4,
+          "audit_gain": 0,
+          "audit_loss": 0,
+          "choose": 4,
+          "choose_pass": 3,
+          "choose_gain": 1,
+          "choose_loss": 0
+        }
+      },
+      "panel": {
+        "joint": "PPPPPPSSUPPPPPPPSSPPPPPU",
+        "pair": "PPPPPPPSSPPPPPSPSSPSPPPU"
+      },
+      "adjusted": {
+        "joint": "PPPPPPSPUPPPPPPPSPPPPPPU",
+        "pair": "PPPPPPPPSPPPPPSPSPPPPPPU"
+      },
+      "actual": null,
+      "comparison": {
+        "parent": {
+          "marks": {
+            "P": 18,
+            "S": 4,
+            "U": 2
+          },
+          "passed": 18,
+          "unknown": 2,
+          "structural": 24,
+          "both_passed": 8
+        },
+        "candidate": {
+          "marks": {
+            "P": 17,
+            "S": 6,
+            "U": 1
+          },
+          "passed": 17,
+          "unknown": 1,
+          "structural": 24,
+          "both_passed": 6
+        },
+        "gained": 1,
+        "lost": 2,
+        "known": 22,
+        "known_gains": 1,
+        "known_losses": 2,
+        "gained_pairs": 0,
+        "lost_pairs": 2
+      },
+      "sensitivity": {
+        "parent": {
+          "marks": {
+            "P": 20,
+            "S": 2,
+            "U": 2
+          },
+          "passed": 20,
+          "unknown": 2,
+          "structural": 24,
+          "both_passed": 8
+        },
+        "candidate": {
+          "marks": {
+            "P": 20,
+            "S": 3,
+            "U": 1
+          },
+          "passed": 20,
+          "unknown": 1,
+          "structural": 24,
+          "both_passed": 8
+        },
+        "gained": 1,
+        "lost": 1,
+        "known": 22,
+        "known_gains": 1,
+        "known_losses": 1,
+        "gained_pairs": 1,
+        "lost_pairs": 1
+      }
+    },
+    "ordinal": {
+      "model": "gpt-6.2-sol",
+      "proposal": {
+        "parent": "base",
+        "candidate": "joint",
+        "evidence": {
+          "choose": 6,
+          "choose_pass": 6,
+          "choose_gain": 2,
+          "choose_loss": 0,
+          "audit": 2,
+          "audit_pass": 2,
+          "audit_gain": 0,
+          "audit_loss": 0
+        }
+      },
+      "panel": {
+        "base": "PPPPSSPPPPPPPPSPSPPSSSPP",
+        "joint": "PSSPPPPPPSPPPPPPSPPPPPSP"
+      },
+      "adjusted": {
+        "base": "PPPPSSPPPPPPPPSPSPPSSSPP",
+        "joint": "PSSPPPPPPSPPPPPPSPPPPPSP"
+      },
+      "actual": {
+        "base": {
+          "verified": 17,
+          "blocked_by_grader": 7
+        },
+        "joint": {
+          "verified": 19,
+          "blocked_by_grader": 5
+        }
+      },
+      "comparison": {
+        "parent": {
+          "marks": {
+            "P": 17,
+            "S": 7
+          },
+          "passed": 17,
+          "unknown": 0,
+          "structural": 24,
+          "both_passed": 7
+        },
+        "candidate": {
+          "marks": {
+            "P": 19,
+            "S": 5
+          },
+          "passed": 19,
+          "unknown": 0,
+          "structural": 24,
+          "both_passed": 7
+        },
+        "gained": 6,
+        "lost": 4,
+        "known": 24,
+        "known_gains": 6,
+        "known_losses": 4,
+        "gained_pairs": 4,
+        "lost_pairs": 4
+      },
+      "sensitivity": {
+        "parent": {
+          "marks": {
+            "P": 17,
+            "S": 7
+          },
+          "passed": 17,
+          "unknown": 0,
+          "structural": 24,
+          "both_passed": 7
+        },
+        "candidate": {
+          "marks": {
+            "P": 19,
+            "S": 5
+          },
+          "passed": 19,
+          "unknown": 0,
+          "structural": 24,
+          "both_passed": 7
+        },
+        "gained": 6,
+        "lost": 4,
+        "known": 24,
+        "known_gains": 6,
+        "known_losses": 4,
+        "gained_pairs": 4,
+        "lost_pairs": 4
+      }
+    }
+  },
+  "usage": {
+    "calls": 144,
+    "unknown_calls": 0,
+    "unknown_max_usd": 0.0,
+    "tokens": {
+      "input": 227168,
+      "output": 16154,
+      "cached": 202993,
+      "reasoning": 1237,
+      "total": 243322
+    },
+    "unknown_cache_writes": 0,
+    "elapsed_ms": {
+      "p50": 2432,
+      "p95": 3548
+    },
+    "estimate_usd": [
+      0.18324392,
+      0.18324392
+    ]
+  },
+  "cumulative_usd": [
+    20.93312942,
+    20.99040442
+  ]
+}
