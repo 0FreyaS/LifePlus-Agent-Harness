@@ -27,10 +27,13 @@ def usage(rows):
                 estimate_usd=[sum(r["usage"][k] for r in rows)/NANO for k in ("low", "high")])
 
 
+def complete_pair(pair):
+    return all(set(pair.get(i, {})) == set(ARMS)
+               and all(v != "unobserved" for _, v in pair[i].values()) for i in ("0", "1"))
+
+
 def compare(pairs):
-    complete = [pair for pair in pairs if all(
-        set(pair.get(i, {})) == set(ARMS) and all(v != "unobserved" for _, v in pair[i].values())
-        for i in ("0", "1"))]
+    complete = [pair for pair in pairs if complete_pair(pair)]
     items = [pair[i] for pair in complete for i in ("0", "1")]
     result = {}
     for arm in ARMS:
@@ -50,6 +53,28 @@ def compare(pairs):
                                same_prompt_share=same / len(items) if items else None)
     return dict(complete_pairs=len(complete), items=len(items), incomplete_pairs=len(pairs)-len(complete),
                 excluded_items=sum(map(len, pairs))-len(items), arms=result)
+
+
+def complete_blocks(pairs, families):
+    """Secondary sensitivity check. Count each full template rotation once."""
+    by_block = defaultdict(list)
+    for (index, family), pair in pairs.items():
+        if family in families:
+            by_block[index].append(pair)
+    blocks = [compare(block) for block in by_block.values()
+              if len(block) == len(families) and all(complete_pair(p) for p in block)]
+
+    def describe(deltas):
+        return dict(wins=sum(d > 0 for d in deltas), ties=deltas.count(0), losses=sum(d < 0 for d in deltas),
+                    net=sum(deltas), worst=min(deltas, default=None), best=max(deltas, default=None))
+
+    effects = {}
+    for arm in ARMS:
+        if arm != "validated":
+            effects[arm] = {metric: describe([b["arms"]["validated"][metric] - b["arms"][arm][metric]
+                                              for b in blocks]) for metric in ("passed", "both_passed")}
+    return dict(complete=len(blocks), incomplete=len(by_block) - len(blocks),
+                pairs_per_block=len(families), validated_vs=effects)
 
 
 def memory(rows, *, with_usage=True):
@@ -80,6 +105,7 @@ def memory(rows, *, with_usage=True):
         learner.validate(check)
     groups = {"seen": FAMILIES[:6], "held_out": FAMILIES[6:], **{f: [f] for f in FAMILIES}}
     return dict(history=learner.history, usage={k: usage(v) for k, v in by_split.items()} if with_usage else None,
+                blocks={key: complete_blocks(pairs, groups[key]) for key in ("seen", "held_out")},
                 final={k: compare([v for (_, f), v in pairs.items() if f in families])
                        for k, families in groups.items()})
 
