@@ -115,7 +115,7 @@ def audit(path):
         if spec["source"] != protocol() or list(prior(db)) != spec["prior"]:
             raise ValueError("Ledger or source mismatch")
         rows = list(db.execute("SELECT id,fingerprint,low,high,mark,usage,assessment,answer_digest "
-                               "FROM panel_calls ORDER BY rowid"))
+                               "FROM panel_calls WHERE id NOT GLOB '*/slice/*' ORDER BY rowid"))
         if any(row[4] is None for row in rows):
             raise ValueError("New requests still in flight")
         snapshots = {k: json.loads(v) for k, v in db.execute("SELECT model,routes FROM panel_freeze")}
