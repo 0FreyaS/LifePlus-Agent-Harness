@@ -560,3 +560,80 @@ async def test_out_of_scope_feedback_cannot_consume_a_validation_ticket(harness)
     for _ in range(2):
         await confirm(harness, await request(harness))
     assert len((await state(client))["skills"]) == 1
+
+
+async def test_tool_failure_withdraws_assistance_without_teaching_the_wrong_guard(harness):
+    client, transport = harness
+    await learn(harness)
+    await enable(client, "assist")
+    before = await state(client)
+    transport.fail_write = True
+    await confirm(harness, await request(harness), target=("failed", "partial"))
+    report = await state(client)
+    assert report["version"] == 0
+    assert report["credit"] == before["credit"]
+    assert report["changes"][0]["reason"] == "execution_failed"
+    assert report["recent"][0]["signal"] == "tool_failure"
+    assert report["recent"][0]["credit_delta"] == {}
+    assert report["feedback"]["tool_failure"] == 1
+    assert report["counterexamples"] == 0
+    assert await state(client) == report
+
+
+async def test_missing_applied_proof_forces_an_unaided_audit_without_penalty(harness):
+    client, transport = harness
+    await learn(harness)
+    await enable(client, "assist")
+    before = await state(client)
+    group = await request(harness)
+    await confirm(harness, group)
+    task = next(c for c in group["children"] if c["domain"] == "planning")
+    await app.state.db.execute("UPDATE events SET data_json='{}' WHERE type='result.verified' AND task_id=?",
+                               (task["id"],))
+    incomplete = await state(client)
+    assert incomplete["due"] == [4] and incomplete["credit"] == before["credit"]
+    assert incomplete["feedback"]["unverified"] == 1 and not incomplete["verified_applications"]
+    assert incomplete["recent"][0]["state"] == "excluded"
+    await confirm(harness, await request(harness, sid=group["session_id"]))
+    assert (await state(client))["due"] == [4]
+    await confirm(harness, await request(harness))
+    projected = await state(client)
+    assert projected["comparisons"]["audit"]["agreed"] == 1 and not projected["due"]
+    assert transport.attempts == 13
+
+
+async def test_rejected_approval_is_not_a_tool_or_planning_failure(harness):
+    client, transport = harness
+    await learn(harness)
+    await enable(client, "assist")
+    before = await state(client)
+    await confirm(harness, await request(harness), action="reject", target=("partial", "completed", "cancelled"))
+    after = await state(client)
+    assert after["feedback"]["cancelled"] == 1 and after["recent"][0]["credit_delta"] == {}
+    assert after["version"] == 4 and after["credit"] == before["credit"] and not after["due"]
+    assert transport.writes == 4
+
+
+async def test_credit_attribution_is_versioned_and_review_overrides_unknown_failures(harness):
+    client, transport = harness
+    await learn(harness)
+    await enable(client, "assist")
+    before = await state(client)
+    transport.fail_write = True
+    group = await request(harness)
+    await confirm(harness, group, target=("failed", "partial"))
+    await client.put(f"/api/tasks/{group['id']}/review", json={"is_bad_case": True})
+    reviewed = await state(client)
+    assert reviewed["recent"][0]["signal"] == "bad_case"
+    assert reviewed["recent"][0]["credit_delta"] == {"shape": -3}
+    await client.put(f"/api/tasks/{group['id']}/review", json={"is_bad_case": False})
+    assert (await state(client))["credit"] == before["credit"]
+    # Reconstruct a legacy row. Replaying an old study must not rewrite its priorities.
+    row = await app.state.db.fetchone("SELECT data_json FROM planner_lessons WHERE task_id=?", (group["id"],))
+    data = json.loads(row["data_json"])
+    data.pop("feedback_version")
+    await app.state.db.execute("UPDATE planner_lessons SET data_json=? WHERE task_id=?",
+                               (json.dumps(data), group["id"]))
+    legacy = await state(client)
+    assert legacy["credit"]["shape"] == before["credit"]["shape"] - 3
+    assert legacy["recent"][0]["credit_delta"] == {"shape": -3}

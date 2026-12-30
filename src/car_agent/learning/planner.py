@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import logging
+from collections import Counter
 from dataclasses import asdict
 from hashlib import sha256
 
@@ -24,6 +25,8 @@ WITH journal AS (
 )
 SELECT j.seq,j.task_id,j.data_json,t.session_id,t.status,r.is_bad_case AS bad,
        c.id AS child,c.status AS child_status,cr.is_bad_case AS child_bad,
+       EXISTS (SELECT 1 FROM tool_jobs job WHERE job.task_id=c.id
+               AND job.status IN ('dead_letter','failed')) AS failed_job,
        (SELECT e.data_json FROM events e WHERE e.task_id=c.id AND e.type='result.verified'
         ORDER BY e.seq DESC LIMIT 1) AS proof
 FROM journal j
@@ -36,10 +39,45 @@ ORDER BY j.seq
 
 
 def _positive(child) -> bool:
-    proof = json.loads(child["proof"] or "{}")
-    return (child["child_status"] == "completed" and proof.get("scope") == "tool_evidence"
-            and proof.get("contract_valid") is True and proof.get("positive_result") is True
-            and bool(proof.get("evidence")))
+    try:
+        proof = json.loads(child["proof"] or "{}")
+    except (ValueError, TypeError):
+        return False
+    return (isinstance(proof, dict) and child["child_status"] == "completed"
+            and proof.get("scope") == "tool_evidence" and proof.get("contract_valid") is True
+            and proof.get("positive_result") is True and isinstance(proof.get("evidence"), list)
+            and any(isinstance(v, str) and v.strip() for v in proof["evidence"]))
+
+
+def _signal(children, data):
+    root = children[0]
+    if root["bad"] or any(c["child_bad"] for c in children):
+        return "bad_case"
+    if root["status"] in {"running", "waiting_user", "queued", "blocked"}:
+        return "pending"
+    if root["status"] in {"partial", "failed"} and any(c["child_status"] == "failed" for c in children):
+        failed_job = any(c["child_status"] == "failed" and c["failed_job"] for c in children)
+        return "tool_failure" if failed_job else "execution_failed"
+    if root["status"] == "cancelled" or any(c["child_status"] == "cancelled" for c in children):
+        return "cancelled"
+    if root["status"] != "completed" or len(children) != data["goals"] or not all(map(_positive, children)):
+        return "unverified"
+    if data.get("outside_scope"):
+        return "uncertain"
+    if data["applied"]:
+        return "applied"
+    return "counterexample" if data["edit"] == DEFER else "verified_pair"
+
+
+def _withdraw(engine, seq, data, signal):
+    # Preserve the historical replay of pre-attribution records. For new
+    # execution failures, revoke exactly as before without inventing a lesson
+    # about the prompt or the guard. Human reviews retain their explicit veto.
+    prior = engine.credit.copy()
+    review = signal == "bad_case"
+    removed = engine.retire(seq, data["applied"], "bad_case" if review else "execution_failed")
+    if removed and not review and data.get("feedback_version") == 2:
+        engine.credit.update(prior)
 
 
 async def _profile(conn, scope):
@@ -59,6 +97,7 @@ async def _rebuild(conn, scope):
     seen_sessions: set[str] = set()
     comparisons = {kind: {"agreed": 0, "conflicted": 0} for kind in ("shadow", "audit")}
     recent = []
+    feedback = Counter()
     for seq, children in groups.items():
         root = children[0]
         data = json.loads(root["data_json"])
@@ -71,27 +110,25 @@ async def _rebuild(conn, scope):
         fresh = bool(session) and session not in seen_sessions
         if session:
             seen_sessions.add(session)
-        bad = root["bad"] or any(child["child_bad"] for child in children)
+        signal = _signal(children, data)
+        feedback[signal] += 1
         applied = data["applied"]
         comparison = None
-        proven = (not bad and root["status"] == "completed" and len(children) == data["goals"]
-                  and all(_positive(child) for child in children))
+        credit_before = engine.credit.copy()
         state = "excluded"
         if applied:
             counts["applied"] += 1
             consecutive[applied] = consecutive.get(applied, 0) + 1
-            if bad or (root["status"] in {"failed", "partial"} and
-                       any(child["child_status"] == "failed" for child in children)):
-                engine.retire(seq, applied, "bad_case" if bad else "execution_failed")
-        if proven and data.get("outside_scope"):
-            # The retry is genuine, but no permitted candidate could have
-            # been used. It cannot confirm, refute or discharge an audit.
-            counts["excluded"] += 1
-        elif proven and applied:
-            # Never treat our own output as independent confirmation of a repair.
+            if signal in {"bad_case", "execution_failed", "tool_failure"}:
+                _withdraw(engine, seq, data, signal)
+            elif signal == "unverified" and data.get("feedback_version") == 2:
+                # Missing or incomplete evidence is not a failed edit. Still
+                # require the next matching request to use an independent retry.
+                consecutive[applied] = AUDIT_AFTER
+        if signal == "applied":
             counts["verified_applications"] += 1
             state = "applied"
-        elif proven:
+        elif signal in {"verified_pair", "counterexample"}:
             fault = Fault(**data["fault"])
             hit = engine.lookup(fault)
             forecast = data.get("forecast")
@@ -105,16 +142,16 @@ async def _rebuild(conn, scope):
                 consecutive[hit[0]] = 0
             # Empty tickets can supply counterexamples but never earn validation credit.
             engine.observe(Episode(seq, session, fault, data["edit"], data["ticket"] if fresh else ""))
-            state = "counterexample" if data["edit"] == DEFER else "verified_pair"
-        elif not bad and root["status"] in {"running", "waiting_user", "queued", "blocked"}:
+            state = signal
+        elif signal == "pending":
             counts["pending"] += 1
             state = "pending"
         else:
             counts["excluded"] += 1
+        delta = {k: v - credit_before[k] for k, v in engine.credit.items() if v != credit_before[k]}
         recent.append({"seq": seq, "task_id": root["task_id"], "state": state, "edit": data["edit"],
-                       "comparison": comparison,
-                       "signal": "uncertain" if proven and data.get("outside_scope") else state})
-    return engine, {**counts, "recent": recent[-10:][::-1], "audit_after": AUDIT_AFTER,
+                       "comparison": comparison, "signal": signal, "credit_delta": delta})
+    return engine, {**counts, "feedback": dict(feedback), "recent": recent[-10:][::-1], "audit_after": AUDIT_AFTER,
                     "comparisons": comparisons,
                     "due": [v for v, _ in engine.skills if consecutive.get(v, 0) >= AUDIT_AFTER]}
 
@@ -211,6 +248,7 @@ class RecoveryAttempt:
 
     async def _stage(self, conn, edit, applied, *, outside_scope=False):
         return await _append(conn, self.scope, self.task_id, {
+            "feedback_version": 2,
             "fault": asdict(self.space.fault), "edit": edit, "ticket": "" if outside_scope else self.ticket,
             "applied": applied, "goals": len(next(iter(self.space.alternatives.values())).tasks),
             "forecast": None if outside_scope else self.forecast, "outside_scope": outside_scope,
