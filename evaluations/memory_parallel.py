@@ -3,45 +3,17 @@ import argparse
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import closing
-from dataclasses import dataclass
 from hashlib import sha256
 import json
 from pathlib import Path
 from time import monotonic
 
-from .memory_cases import Case
-from .memory_policy import Learner, cases
-from .memory_run import BLOCKS, MODELS, continuation
-from .openai_meter import NANO, StopRun, client, payload, reserve, send
+from .memory_run import BLOCKS, continuation, final_jobs, train
+from .openai_meter import NANO, StopRun, client, send
 
 MAX_WORKERS = 4
 WAVES = ("CREATE TABLE IF NOT EXISTS memory_waves "
          "(id TEXT PRIMARY KEY, wave TEXT NOT NULL, width INTEGER NOT NULL, source TEXT NOT NULL)")
-
-
-@dataclass(frozen=True)
-class Job:
-    key: str
-    body: dict
-    case: Case
-    arms: list[str]
-    fingerprint: str
-    maximum: int
-
-
-def jobs(model, case, policies, offset):
-    groups = {}
-    for arm, policy in policies.items():
-        key = json.dumps(policy.messages(case.request), ensure_ascii=False)
-        groups.setdefault(key, []).append(arm)
-    messages = list(groups)
-    shift = offset % len(messages)
-    for msg in messages[shift:] + messages[:shift]:
-        arms = groups[msg]
-        body = payload(model, json.loads(msg))
-        digest = sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
-        key = f"memory/{model}/{case.key}/{arms[0]}"
-        yield Job(key, body, case, arms, digest, reserve(body))
 
 
 def remaining(ledger):
@@ -58,36 +30,19 @@ def remaining(ledger):
             raise StopRun("Different arm membership")
         return row["score"]["verdict"]
 
-    learners = {m: Learner() for m in MODELS}
-    for index in range(3):
-        for split in ("teach", "check"):
-            feedback = {m: {} for m in MODELS}
-            for i, case in enumerate(cases(split, index)):
-                for model in MODELS[::1 if (i + index) % 2 == 0 else -1]:
-                    learner = learners[model]
-                    for job in jobs(model, case, {"current": learner.current, **learner.proposals}, i + index):
-                        if not stored:
-                            raise StopRun("Finish serial validation first")
-                        verdict = previous(job)
-                        if verdict in ("unknown", "unobserved"):
-                            raise StopRun("Missing validation evidence")
-                        for arm in job.arms:
-                            feedback[model].setdefault(arm, {})[case.key] = verdict == "pass"
-            for model, learner in learners.items():
-                if split == "teach":
-                    learner.teach(feedback[model]["current"])
-                else:
-                    learner.validate(feedback[model])
-    policies = {m: learner.freeze() for m, learner in learners.items()}
+    def prior_training(job):
+        if not stored:
+            raise StopRun("Finish serial validation first")
+        return previous(job)
+
+    policies = train(prior_training)
     for index in range(BLOCKS):
         pending = deque()
-        for i, case in enumerate(cases("final", index)):
-            for model in MODELS[::1 if (i + index) % 2 == 0 else -1]:
-                for job in jobs(model, case, policies[model], i + index):
-                    if stored:
-                        previous(job)
-                    else:
-                        pending.append(job)
+        for job in final_jobs(policies, index):
+            if stored:
+                previous(job)
+            else:
+                pending.append(job)
         if pending:
             yield index, pending
     if stored:

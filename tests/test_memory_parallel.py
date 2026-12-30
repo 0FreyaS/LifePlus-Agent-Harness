@@ -11,7 +11,7 @@ from evaluations.openai_meter import Ledger, NANO, StopRun
 
 
 def queue():
-    return deque(next(parallel.jobs(serial.MODELS[1], case, {"empty": Policy()}, 0))
+    return deque(next(serial.jobs(serial.MODELS[1], case, {"empty": Policy()}, 0))
                  for case in serial.cases("final", 0))
 
 

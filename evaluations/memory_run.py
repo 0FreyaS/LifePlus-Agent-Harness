@@ -1,6 +1,7 @@
 """Explicit opt-in continuation of the paired synthetic planner campaign."""
 import argparse
 from contextlib import closing
+from dataclasses import dataclass
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -8,8 +9,9 @@ import sqlite3
 
 from .learning_openai import source_digest
 from .learning_probes import probes
+from .memory_cases import Case
 from .memory_policy import Learner, cases
-from .openai_meter import Ledger, NANO, RATES, StopRun, client, payload, send
+from .openai_meter import Ledger, NANO, RATES, StopRun, client, payload, reserve, send
 
 MODELS = tuple(RATES)
 ROUNDS = 12
@@ -67,35 +69,33 @@ def continuation(path, resume):
     return ledger, config["target"]
 
 
-def observe(ledger, http, target, model, case, policies, offset):
-    # Coalesce before rotation, so resumption reconstructs identical arm membership.
+@dataclass(frozen=True)
+class Job:
+    key: str
+    body: dict
+    case: Case
+    arms: list[str]
+    fingerprint: str
+    maximum: int
+
+
+def jobs(model, case, policies, offset):
     groups = {}
     for arm, policy in policies.items():
-        messages = policy.messages(case.request)
-        groups.setdefault(json.dumps(messages, ensure_ascii=False), []).append(arm)
-    keys = list(groups)
-    shift = offset % len(keys)
-    scores = {}
-    for key in keys[shift:] + keys[:shift]:
-        arms = groups[key]
-        identifier = f"memory/{model}/{case.key}/{arms[0]}"
-        body = payload(model, json.loads(key))
-        if ledger.totals()[0] >= target:
-            raise StopRun("Target reached")
-        row = ledger.begin(identifier, body)
-        if row is None:
-            usage, raw = send(http, body)
-            result = dict(arms=arms, verdict=case.grade(raw))
-            row = ledger.finish(identifier, usage, result)
-        if row["score"]["arms"] != arms:
-            raise StopRun("Arm membership changed")
-        if not case.key.startswith("final/") and row["score"]["verdict"] in ("unknown", "unobserved"):
-            raise StopRun("Uncertain training label. No policy update.")
-        scores.update(dict.fromkeys(arms, row["score"]["verdict"] == "pass"))
-    return scores
+        key = json.dumps(policy.messages(case.request), ensure_ascii=False)
+        groups.setdefault(key, []).append(arm)
+    messages = list(groups)
+    shift = offset % len(messages)
+    for msg in messages[shift:] + messages[:shift]:
+        arms = groups[msg]
+        body = payload(model, json.loads(msg))
+        digest = sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
+        key = f"memory/{model}/{case.key}/{arms[0]}"
+        yield Job(key, body, case, arms, digest, reserve(body))
 
 
-def campaign(ledger, http, target):
+def train(observe, *, progress=False):
+    """Use the same ordered examples, sharing and gate for live and replay."""
     learners = {m: Learner() for m in MODELS}
     for index in range(3):
         for split in ("teach", "check"):
@@ -104,19 +104,45 @@ def campaign(ledger, http, target):
                 for model in MODELS[::1 if (index + i) % 2 == 0 else -1]:
                     learner = learners[model]
                     policies = {"current": learner.current, **learner.proposals}
-                    for arm, passed in observe(ledger, http, target, model, case, policies, i + index).items():
-                        results[model].setdefault(arm, {})[case.key] = passed
+                    for job in jobs(model, case, policies, i + index):
+                        verdict = observe(job)
+                        if verdict in ("unknown", "unobserved"):
+                            raise StopRun("Uncertain training label. No policy update.")
+                        for arm in job.arms:
+                            results[model].setdefault(arm, {})[case.key] = verdict == "pass"
             for model, learner in learners.items():
                 if split == "teach":
                     learner.teach(results[model]["current"])
                 else:
                     learner.validate(results[model])
-                    print(model, json.dumps(learner.history[-1]), flush=True)
-    frozen = {m: learner.freeze() for m, learner in learners.items()}
+                    if progress:
+                        print(model, json.dumps(learner.history[-1]), flush=True)
+    return {m: learner.freeze() for m, learner in learners.items()}
+
+
+def final_jobs(policies, index):
+    for i, case in enumerate(cases("final", index)):
+        for model in MODELS[::1 if (index + i) % 2 == 0 else -1]:
+            yield from jobs(model, case, policies[model], i + index)
+
+
+def campaign(ledger, http, target):
+    def observe(job):
+        if ledger.totals()[0] >= target:
+            raise StopRun("Target reached")
+        row = ledger.begin(job.key, job.body)
+        if row is None:
+            usage, raw = send(http, job.body)
+            result = dict(arms=job.arms, verdict=job.case.grade(raw))
+            row = ledger.finish(job.key, usage, result)
+        if row["score"]["arms"] != job.arms:
+            raise StopRun("Arm membership changed")
+        return row["score"]["verdict"]
+
+    frozen = train(observe, progress=True)
     for index in range(BLOCKS):
-        for i, case in enumerate(cases("final", index)):
-            for model in MODELS[::1 if (index + i) % 2 == 0 else -1]:
-                observe(ledger, http, target, model, case, frozen[model], i + index)
+        for job in final_jobs(frozen, index):
+            observe(job)
         low, high, _ = ledger.totals()
         print(f"Block {index + 1}: USD {low/NANO:.6f}–{high/NANO:.6f}", flush=True)
 
