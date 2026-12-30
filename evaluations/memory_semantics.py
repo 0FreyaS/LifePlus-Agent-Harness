@@ -148,9 +148,24 @@ def checks(case, expected, text):
     if "details" in paths:
         key, path = paths["details"].split(".", 1)
         domain = source[key].domain
-        yield "save", choose(text, SAVE, r"删除|撤销|取消|仅查看|改为播放")
+        yield "save", choose(text, SAVE + r"|复制|另存|新建", r"删除|撤销|取消|仅查看|改为播放")
         yield "itinerary", choose(text, r"行程|行旅计划|出行计划|行程单")
         full = path in ("result", "route")
+        if domain == "planning":
+            # Distinguish the *source* list from the destination itinerary.
+            reduced = re.sub(r"(?:作为|到|入|进|为|新建|另存)(?:一条|一个)?新?行程(?:中|里|的内容)?|新行程", "", text)
+            order = [s for s in case.gold.tasks if not s.bind_slots]
+            for i, form in enumerate((r"前者|前一份|第一份清单", r"后者|后一份|第二份清单")):
+                reduced = re.sub(form, "提醒" if "提醒" in order[i].query else "行程", reduced)
+            reminder = "提醒" in source[key].query
+            yield "list_source", choose(reduced, "提醒", "行程") if reminder else choose(reduced, "行程", "提醒")
+            if full:
+                yield "list_scope", choose(reduced, ALL + r"|每一条", r"第[0-9一二三四五]|序号|选中")
+            else:
+                yield "list_index", ordinal(reduced, int(path.split(".")[-1]) + 1)
+                if polarity(reduced, ALL)[0]:
+                    yield "list_scope", FAIL
+            return
         yield "scope", choose(text, ALL, ONE) if full else choose(text, ONE, ALL)
         if domain in ("navigation", "weather"):
             yield "receipt", choose(text, ROUTE, WEATHER) if domain == "navigation" else choose(text, WEATHER, ROUTE)
@@ -198,7 +213,10 @@ def checks(case, expected, text):
         yield "lookup", choose(text, SEARCH, r"详情|取消|删除|歌曲|音乐|天气")
     elif expected.domain == "planning":
         yield "list", choose(text, r"列出|列一下|查|看|显示|列举|展示|获取|列下", r"删除|取消|新增|创建")
-        yield "reminders", choose(text, "提醒|闹钟")
+        if "行程" in ref:
+            yield "itineraries", choose(text, "行程", "提醒")
+        else:
+            yield "reminders", choose(text, "提醒|闹钟", "行程")
     else:
         yield "unsupported", UNKNOWN
 
