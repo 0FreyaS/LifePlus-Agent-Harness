@@ -27,3 +27,19 @@ def test_distinct_exclusions_do_not_override_targets(topic, side, opposite, conf
     bad = case.gold.model_copy(deep=True)
     bad.tasks[-1].query = f"不要保存{opposite}"
     assert not reconsider(case, bad)
+
+
+def test_post_hoc_replay_never_retrains_or_overwrites_the_primary_panel():
+    import json
+    from pathlib import Path
+    from evaluations.panel_report import summarize
+    from evaluations.panel_scope import adjusted
+
+    root = Path(__file__).resolve().parents[1] / "evaluations/learning"
+    cards = json.loads((root / "27-panel-v2.json").read_text())
+    changed = json.loads((root / "29-scope-sensitivity.json").read_text())
+    for (model, card), original, revised in zip(cards.items(), (77, 47), (86, 76), strict=True):
+        new = adjusted(card, changed[model])["methods"]
+        assert new["full"]["passed"] == revised
+        assert new["fixed_order"]["passed"] > revised
+        assert summarize(card)["total"]["methods"]["full"]["passed"] == original
