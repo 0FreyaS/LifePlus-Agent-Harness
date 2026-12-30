@@ -49,3 +49,20 @@ def test_new_check_audit_hold_and_controls_do_not_reuse_old_questions():
     fresh = {q.text for split in parts.values() for q in flatten(split)}
     assert len(fresh) == 100 and not fresh.intersection(q.text for q in seen)
     assert all(labels[q] == "-" for q in flatten(parts["defer"]))
+
+
+async def test_disjoint_study_replays_without_hidden_feedback_or_new_calls(tmp_path):
+    import json
+    from evaluations.archive_transfer import NEW, experiment, source_states
+    from car_agent.tools import LifeTools
+
+    results = experiment(await source_states(LifeTools(str(tmp_path / "lists.db")), "tester"))
+    assert json.loads(json.dumps(results)) == json.loads((NEW.parent / "24-scope-transfer.json").read_text())
+    for k, totals in results["scores"].items():
+        assert totals["wrong"] + totals["passed"] + totals["abstained"] == 32 * 48
+        assert totals["utility"] == totals["passed"] - 3 * totals["wrong"]
+        if k != "supported":
+            d = results["versus"][k]
+            assert d["gained"] - d["lost"] == results["scores"]["supported"]["passed"] - totals["passed"]
+    assert results["scores"]["supported"] == results["scores"]["no_meta"]
+    assert results["scores"]["supported"]["unsafe_on_controls"] == 0
