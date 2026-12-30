@@ -188,3 +188,22 @@ def round_inputs(index):
     start = 2 + 3 * index
     left, right = prompts(start), prompts(start + 1)
     return [(left[i:i+2], right[i:i+2]) for i in range(0, len(left), 2)], prompts(start + 2)
+
+
+def develop(portfolio, grades):
+    """Rebuild all routes using development rows only, before unsealing the test."""
+    if any(k.startswith("test/") for k in grades):
+        raise ValueError("Do not expose test labels to development")
+    learned = {}
+    for name, options in (("full", {}), ("fixed_order", {"meta": False}),
+                          ("passive", {"active": False}), ("no_audit", {"review": False})):
+        controller = Controller(portfolio, **options)
+        for i in range(4):
+            controller.update(*round_inputs(i), lambda k, a: grades[k][a])
+        learned[name] = dict(policy=controller.freeze(), history=controller.history)
+    trace = learned["full"]["history"][-1]["routes"]
+    learned["first"] = dict(policy={g: trace[g]["order"][0] for g in GROUPS})
+    learned["tentative"] = dict(policy={g: trace[g]["tentative"] for g in GROUPS})
+    aggregate = {a: sum(r[a] == "P" for k, r in grades.items() if k.startswith("choose/")) for a in ARMS}
+    learned["pooled"] = dict(policy=dict.fromkeys(GROUPS, max(aggregate, key=aggregate.get)))
+    return learned
