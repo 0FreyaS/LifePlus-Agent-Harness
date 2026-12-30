@@ -47,21 +47,26 @@ class Guard:
         return Choice("", "") if ambiguous(query) else self.original.predict(query)
 
 
-def experiment(states):
-    parts, labels = independent()
+def experiment(states, *, build=independent, variants=None, main_method="supported", sources=(DATA, NEW)):
+    parts, labels = build()
+    if variants is None:
+        variants = dict(supported={}, passive={"active": False}, no_meta={"meta": False},
+                        failures_only={"failures_only": True}, original={"search": Search})
     tests, blocked = flatten(parts.pop("hold")), flatten(parts.pop("defer"))
     train = {q: v for q, v in labels.items() if q not in tests + blocked}
     scores, differences, traces = {}, {}, []
     for seed in SEEDS:
         engines = {}
-        for name, opts in dict(supported={}, passive=dict(active=False), no_meta=dict(meta=False),
-                               failures_only=dict(failures_only=True), original=dict(search=Search)).items():
+        for name, config in variants.items():
+            opts = config.copy()
             engine_type = opts.pop("search", SupportedSearch)
             engines[name] = learn(parts, train, states, seed, search=engine_type, **opts)
-        supported = engines["supported"][0]
+        supported = engines[main_method][0]
         policies = {name: obj.current for name, (obj, _) in engines.items()}
-        policies.update(hand=Snapshot(), guard_only=Guard(policies["original"]),
-                        all=Snapshot("all", supported.lessons), matched_near=Snapshot("near", supported.lessons))
+        policies.update(hand=Snapshot(), all=Snapshot("all", supported.lessons),
+                        matched_near=Snapshot("near", supported.lessons))
+        if "original" in policies:
+            policies["guard_only"] = Guard(policies["original"])
         outcomes = {k: score(p, tests, labels, states) for k, p in policies.items()}
         controls = {k: "".join("-" if p.predict(q).target is None else "!" for q in blocked)
                     for k, p in policies.items()}
@@ -71,8 +76,8 @@ def experiment(states):
             scores.setdefault(name, Counter()).update(passed=passed, abstained=deferred, wrong=wrong,
                 both_passed=sum(values[i:i+2] == "PP" for i in range(0, len(values), 2)),
                 utility=passed - 3*wrong, unsafe_on_controls=controls[name].count("!"))
-            if name != "supported":
-                delta = compare(outcomes["supported"], values)
+            if name != main_method:
+                delta = compare(outcomes[main_method], values)
                 delta["wins" if delta["gained"] > delta["lost"] else "losses" if delta["lost"] > delta["gained"]
                       else "ties"] = 1
                 differences.setdefault(name, Counter()).update(delta)
@@ -82,7 +87,7 @@ def experiment(states):
                                              rehearsal=obj.rehearsal_count) for k, (obj, pairs) in engines.items()}))
     return dict(scope="offline_disjoint_archive_transfer_local_receipts", seeds=len(SEEDS),
                 held_out=len(tests), should_defer=len(blocked), model_calls=0,
-                sources={p.name: sha256(p.read_bytes()).hexdigest() for p in (DATA, NEW)},
+                sources={p.name: sha256(p.read_bytes()).hexdigest() for p in sources},
                 labels_per_search=dict(teaching=16, validation=24, audit=16),
                 scores=scores, versus=differences, trajectories=traces)
 
