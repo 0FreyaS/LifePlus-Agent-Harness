@@ -108,3 +108,20 @@ def test_wrong_named_entity_and_missing_or_simulated_execution():
     other = next(c for c in CITIES if c not in weather.query)
     weather.query = f"查询{other}天气"
     assert case.assess(plan.model_dump_json()).semantics == "fail"
+
+
+def test_negating_any_task_cannot_keep_a_positive_label():
+    for i in range(12):
+        for family in FAMILIES:
+            for case in contrast("final", i, family):
+                for pos in range(len(case.gold.tasks)):
+                    draft = case.gold.model_copy(deep=True)
+                    draft.tasks[pos].query = "不要" + draft.tasks[pos].query
+                    assert case.grade(draft.model_dump_json()) != "pass", (case.key, pos)
+
+
+def test_domain_field_cannot_hide_a_different_intent_in_the_query():
+    case, _ = contrast("final", 1, "scope")
+    draft = case.gold.model_copy(deep=True)
+    draft.tasks[0].query = "查找商家" + case.terms["t1"][0]
+    assert case.grade(draft.model_dump_json()) == "semantic"

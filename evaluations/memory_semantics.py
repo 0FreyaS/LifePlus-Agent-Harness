@@ -128,6 +128,8 @@ def checks(case, expected, text):
     conditional = expected.domain == "music" and "天气没查到就不要" in text
     action_text = text.replace("天气没查到就不要", "") if conditional else text
     if expected.domain == "music":
+        if re.match(r"(?:请|麻烦)?(?:不要|别|禁止|不许)(?:同时|并行|独立|不|等|查|天气|只有|无须)", text):
+            yield "negated_control", FAIL
         action_text = re.sub(r"(?:不必|不用|无需|无须|不需要|不)等(?:待)?(?:天气)?(?:结果)?", "", action_text)
     for term in case.terms[expected.id]:
         if term in ("取消", "详情", "提醒"):
@@ -182,7 +184,8 @@ def checks(case, expected, text):
             yield "origin", direction(text, normalize(start + "桥"), True)
             yield "destination", direction(text, normalize(end + "站"), False)
     elif expected.domain == "music":
-        yield "search", choose(action_text, SEARCH, r"播放|下载|删除")
+        yield "search", choose(action_text, SEARCH, r"播放|下载|删除|商家|酒店")
+        yield "song", choose(action_text, SONG)
         if any(t.domain == "weather" for t in source.values()):
             yield "control", control(text, bool(expected.depends_on))
         elif conditional:
@@ -192,7 +195,7 @@ def checks(case, expected, text):
         if re.search(r"明天|后天|昨天|下周", text):
             yield "time", FAIL
     elif expected.domain == "local_life":
-        yield "lookup", choose(text, SEARCH, r"详情|取消|删除")
+        yield "lookup", choose(text, SEARCH, r"详情|取消|删除|歌曲|音乐|天气")
     elif expected.domain == "planning":
         yield "list", choose(text, r"列出|列一下|查|看|显示|列举|展示|获取|列下", r"删除|取消|新增|创建")
         yield "reminders", choose(text, "提醒|闹钟")
