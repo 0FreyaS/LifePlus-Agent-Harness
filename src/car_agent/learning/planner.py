@@ -83,7 +83,11 @@ async def _rebuild(conn, scope):
             if bad or (root["status"] in {"failed", "partial"} and
                        any(child["child_status"] == "failed" for child in children)):
                 engine.retire(seq, applied, "bad_case" if bad else "execution_failed")
-        if proven and applied:
+        if proven and data.get("outside_scope"):
+            # The retry is genuine, but no permitted candidate could have
+            # been used. It cannot confirm, refute or discharge an audit.
+            counts["excluded"] += 1
+        elif proven and applied:
             # Never treat our own output as independent confirmation of a repair.
             counts["verified_applications"] += 1
             state = "applied"
@@ -108,7 +112,8 @@ async def _rebuild(conn, scope):
         else:
             counts["excluded"] += 1
         recent.append({"seq": seq, "task_id": root["task_id"], "state": state, "edit": data["edit"],
-                       "comparison": comparison})
+                       "comparison": comparison,
+                       "signal": "uncertain" if proven and data.get("outside_scope") else state})
     return engine, {**counts, "recent": recent[-10:][::-1], "audit_after": AUDIT_AFTER,
                     "comparisons": comparisons,
                     "due": [v for v, _ in engine.skills if consecutive.get(v, 0) >= AUDIT_AFTER]}
@@ -204,11 +209,11 @@ class RecoveryAttempt:
             return profile
         return None
 
-    async def _stage(self, conn, edit, applied):
+    async def _stage(self, conn, edit, applied, *, outside_scope=False):
         return await _append(conn, self.scope, self.task_id, {
-            "fault": asdict(self.space.fault), "edit": edit, "ticket": self.ticket,
+            "fault": asdict(self.space.fault), "edit": edit, "ticket": "" if outside_scope else self.ticket,
             "applied": applied, "goals": len(next(iter(self.space.alternatives.values())).tasks),
-            "forecast": self.forecast,
+            "forecast": None if outside_scope else self.forecast, "outside_scope": outside_scope,
         })
 
     async def invalid(self, raw):
@@ -255,9 +260,16 @@ class RecoveryAttempt:
             if not edit or (edit != DEFER and (not self.space.supported(edit)
                                                or not self.space.grounded(edit, self.request))):
                 return
+            # A different binding is an actionable veto only inside the
+            # support of a repair the original user request authorized.
+            outside_scope = edit == DEFER and not any(
+                self.space.supported(candidate) and self.space.grounded(candidate, self.request)
+                for candidate in self.space.alternatives)
             async with self.db.transaction(write=True) as conn:
                 profile = await self._eligible(conn)
-                if not profile or self.since != profile["enabled_since"] or not await self._stage(conn, edit, 0):
+                if not profile or self.since != profile["enabled_since"]:
+                    return
+                if not await self._stage(conn, edit, 0, outside_scope=outside_scope):
                     return
             await self.db.publish(self.task_id, "learning.planner.paired", {"edit": edit})
         except Exception as exc:

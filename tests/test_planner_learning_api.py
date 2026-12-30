@@ -522,3 +522,41 @@ async def test_archive_policy_to_real_receipt_and_database(harness, tmp_path, st
         forged = {**state, "operation_result": {**state["operation_result"], "details": {"intruder": True}}}
         assert execution_grade(plan, {**evidence, "copy": forged}) == "fail"
         assert execution_grade(plan, {**evidence, "copy": {**state, "user_id": "another"}}) == "fail"
+
+
+async def test_narrow_retry_is_not_a_counterexample_to_an_ineligible_full_save(harness):
+    client, transport = harness
+    await learn(harness)
+    await enable(client, "assist")
+    before = await state(client)
+    transport.contradiction = True
+    task = await request(harness, message="查询天津天气结果，然后只保存最高气温到行程")
+    assert transport.attempts == 10
+    await confirm(harness, task)
+    report = await state(client)
+    assert report["version"] == before["version"]
+    assert report["credit"] == before["credit"]
+    assert report["counterexamples"] == 0
+    assert report["recent"][0]["signal"] == "uncertain"
+    assert report["recent"][0]["comparison"] is None
+
+
+async def test_out_of_scope_feedback_cannot_consume_a_validation_ticket(harness):
+    client, transport = harness
+    await enable(client)
+    for _ in range(2):
+        await confirm(harness, await request(harness))
+    before = await state(client)
+    transport.contradiction = True
+    await confirm(harness, await request(harness, message="查杭州天气，然后仅保存气温到行程"))
+    after = await state(client)
+    assert after["trials"] == before["trials"] and after["credit"] == before["credit"]
+    assert after["excluded"] == 1 and after["verified_pairs"] == 2
+    row = await app.state.db.fetchone("SELECT data_json FROM planner_lessons ORDER BY seq DESC LIMIT 1")
+    lesson = json.loads(row["data_json"])
+    assert lesson["outside_scope"] and not lesson["ticket"] and not lesson["forecast"]
+    assert "气温" not in row["data_json"]
+    transport.contradiction = False
+    for _ in range(2):
+        await confirm(harness, await request(harness))
+    assert len((await state(client))["skills"]) == 1
