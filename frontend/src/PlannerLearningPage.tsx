@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, FlaskConical, GitBranch, History, RefreshCw, RotateCcw, ShieldCheck, Trash2 } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from './api'
@@ -9,6 +9,8 @@ import {
 import './LearningPage.css'
 import './PlannerLearningPage.css'
 import PracticeStudy from './PracticeStudy'
+
+const MemoryStudy = lazy(() => import('./MemoryStudy'))
 
 function Strategy({ credit }: { credit: Credit }) {
   return <section className="learn-box">
@@ -225,6 +227,7 @@ function PersonalPanel() {
 
 export default function PlannerLearningPage() {
   const [params, setParams] = useSearchParams()
+  const measured = params.get('view') === 'memory'
   const personal = params.get('view') === 'personal'
   const study = params.get('view') === 'practice'
   return <div className="learn-page planner-page">
@@ -233,11 +236,13 @@ export default function PlannerLearningPage() {
         <div className="learn-titles"><h1>规划修复</h1><Link className="learn-entry" to="/learning">候选偏好<ChevronRight size={15} /></Link></div>
       </div>
       <div className="learn-modes" role="group" aria-label="规划学习视图">
-        <button aria-pressed={!personal && !study} onClick={() => setParams({}, { replace: true })}>实验回放</button>
+        <button aria-pressed={!personal && !study && !measured} onClick={() => setParams({}, { replace: true })}>实验回放</button>
         <button aria-pressed={study} onClick={() => setParams({ view: 'practice' }, { replace: true })}>自主选题</button>
+        <button aria-pressed={measured} onClick={() => setParams({ view: 'memory' }, { replace: true })}>模型实测</button>
         <button aria-pressed={personal} onClick={() => setParams({ view: 'personal' }, { replace: true })}>我的策略</button>
       </div>
     </header>
-    {personal ? <PersonalPanel /> : study ? <PracticeStudy /> : <ReplayPanel />}
+    {measured ? <Suspense fallback={<p role="status">正在读取实测归档…</p>}><MemoryStudy /></Suspense>
+      : personal ? <PersonalPanel /> : study ? <PracticeStudy /> : <ReplayPanel />}
   </div>
 }

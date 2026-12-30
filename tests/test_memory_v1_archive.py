@@ -19,3 +19,14 @@ def test_frozen_scores_include_losses_missing_usage_and_shared_prompts():
             assert sum(c["all_only"] for c in review["gaps"].values()) == 79
             assert sum(c["validated_only"] for c in review["gaps"].values()) == 7
             assert review["gaps"]["chain"]["validated_binding"] == 36
+
+
+def test_learning_center_is_rebuilt_from_classifications_only():
+    from evaluations.memory_study import study
+
+    cards = json.loads(ARCHIVE.read_text())
+    screen = ARCHIVE.parents[2] / "frontend/src/memoryStudy.json"
+    archive = json.loads(screen.read_text())
+    assert tuple(archive) == MODELS
+    for model, data in archive.items():
+        assert data == json.loads(json.dumps(study(cards[model])))

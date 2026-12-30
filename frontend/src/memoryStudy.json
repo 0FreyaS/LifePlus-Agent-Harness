@@ -1,0 +1,2168 @@
+{
+  "gpt-5.6-luna": {
+    "observations": 6834,
+    "unknown": 0,
+    "rounds": [
+      {
+        "round": 0,
+        "proposals": {
+          "nearest": {
+            "gained": 0,
+            "lost": 0,
+            "examples": 12
+          },
+          "pair": {
+            "gained": 1,
+            "lost": 0,
+            "examples": 24
+          }
+        },
+        "priority": {
+          "nearest": 0,
+          "pair": 1,
+          "diverse": 0
+        },
+        "accepted": "pair",
+        "current": "pair",
+        "bank": 2,
+        "order": [
+          "nearest",
+          "pair"
+        ],
+        "zero_priority_order": [
+          "nearest",
+          "pair"
+        ],
+        "changed_set": false,
+        "teaching_failures": 1
+      },
+      {
+        "round": 1,
+        "proposals": {
+          "pair": {
+            "gained": 0,
+            "lost": 0,
+            "examples": 24
+          },
+          "diverse": {
+            "gained": 0,
+            "lost": 0,
+            "examples": 12
+          }
+        },
+        "priority": {
+          "nearest": 0,
+          "pair": 1,
+          "diverse": 0
+        },
+        "accepted": null,
+        "current": "pair",
+        "bank": 2,
+        "order": [
+          "pair",
+          "diverse"
+        ],
+        "zero_priority_order": [
+          "pair",
+          "diverse"
+        ],
+        "changed_set": false,
+        "teaching_failures": 0
+      },
+      {
+        "round": 2,
+        "proposals": {
+          "pair": {
+            "gained": 0,
+            "lost": 0,
+            "examples": 24
+          },
+          "diverse": {
+            "gained": 0,
+            "lost": 2,
+            "examples": 12
+          }
+        },
+        "priority": {
+          "nearest": 0,
+          "pair": 1,
+          "diverse": -6
+        },
+        "accepted": null,
+        "current": "pair",
+        "bank": 2,
+        "order": [
+          "pair",
+          "diverse"
+        ],
+        "zero_priority_order": [
+          "diverse",
+          "nearest"
+        ],
+        "changed_set": true,
+        "teaching_failures": 0
+      }
+    ],
+    "groups": {
+      "seen": {
+        "pairs": 867,
+        "excluded": 1,
+        "scores": {
+          "empty": {
+            "passed": 1567,
+            "unknown": 0,
+            "both_passed": 702,
+            "validated_gains": 148,
+            "validated_losses": 18,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 1734,
+            "unknown": 0,
+            "both_passed": 867,
+            "validated_gains": 0,
+            "validated_losses": 37,
+            "same_prompt": 89
+          },
+          "unchecked": {
+            "passed": 1697,
+            "unknown": 0,
+            "both_passed": 830,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 1734
+          },
+          "validated": {
+            "passed": 1697,
+            "unknown": 0,
+            "both_passed": 830
+          }
+        },
+        "changes": {
+          "empty": {
+            "gain": "final/0/scope/1",
+            "loss": "final/6/endpoint/0"
+          },
+          "all": {
+            "loss": "final/3/endpoint/0"
+          },
+          "unchecked": {}
+        }
+      },
+      "held_out": {
+        "pairs": 288,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 349,
+            "unknown": 0,
+            "both_passed": 126,
+            "validated_gains": 210,
+            "validated_losses": 25,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 569,
+            "unknown": 0,
+            "both_passed": 283,
+            "validated_gains": 7,
+            "validated_losses": 42,
+            "same_prompt": 130
+          },
+          "unchecked": {
+            "passed": 534,
+            "unknown": 0,
+            "both_passed": 247,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 576
+          },
+          "validated": {
+            "passed": 534,
+            "unknown": 0,
+            "both_passed": 247
+          }
+        },
+        "changes": {
+          "empty": {
+            "gain": "final/0/two_sources/0",
+            "loss": "final/19/chain/0"
+          },
+          "all": {
+            "loss": "final/3/chain/0",
+            "gain": "final/40/two_sources/0"
+          },
+          "unchecked": {}
+        }
+      },
+      "scope": {
+        "pairs": 145,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 158,
+            "unknown": 0,
+            "both_passed": 15,
+            "validated_gains": 132,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 89
+          },
+          "unchecked": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 290
+          },
+          "validated": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145
+          }
+        },
+        "changes": {
+          "empty": {
+            "gain": "final/0/scope/1"
+          },
+          "all": {},
+          "unchecked": {}
+        }
+      },
+      "endpoint": {
+        "pairs": 145,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 256,
+            "unknown": 0,
+            "both_passed": 111,
+            "validated_gains": 15,
+            "validated_losses": 16,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145,
+            "validated_gains": 0,
+            "validated_losses": 35,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 255,
+            "unknown": 0,
+            "both_passed": 110,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 290
+          },
+          "validated": {
+            "passed": 255,
+            "unknown": 0,
+            "both_passed": 110
+          }
+        },
+        "changes": {
+          "empty": {
+            "loss": "final/6/endpoint/0",
+            "gain": "final/11/endpoint/0"
+          },
+          "all": {
+            "loss": "final/3/endpoint/0"
+          },
+          "unchecked": {}
+        }
+      },
+      "receipt": {
+        "pairs": 145,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 289,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 1,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 290
+          },
+          "validated": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145
+          }
+        },
+        "changes": {
+          "empty": {
+            "gain": "final/77/receipt/0"
+          },
+          "all": {},
+          "unchecked": {}
+        }
+      },
+      "ordinal": {
+        "pairs": 144,
+        "excluded": 1,
+        "scores": {
+          "empty": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 288
+          },
+          "validated": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144
+          }
+        },
+        "changes": {
+          "empty": {},
+          "all": {},
+          "unchecked": {}
+        }
+      },
+      "source": {
+        "pairs": 144,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 1,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 1,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 287,
+            "unknown": 0,
+            "both_passed": 143,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 288
+          },
+          "validated": {
+            "passed": 287,
+            "unknown": 0,
+            "both_passed": 143
+          }
+        },
+        "changes": {
+          "empty": {
+            "loss": "final/21/source/1"
+          },
+          "all": {
+            "loss": "final/21/source/1"
+          },
+          "unchecked": {}
+        }
+      },
+      "control": {
+        "pairs": 144,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 1,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 1,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 287,
+            "unknown": 0,
+            "both_passed": 143,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 288
+          },
+          "validated": {
+            "passed": 287,
+            "unknown": 0,
+            "both_passed": 143
+          }
+        },
+        "changes": {
+          "empty": {
+            "loss": "final/82/control/0"
+          },
+          "all": {
+            "loss": "final/82/control/0"
+          },
+          "unchecked": {}
+        }
+      },
+      "two_sources": {
+        "pairs": 144,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 98,
+            "unknown": 0,
+            "both_passed": 19,
+            "validated_gains": 190,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 282,
+            "unknown": 0,
+            "both_passed": 140,
+            "validated_gains": 6,
+            "validated_losses": 0,
+            "same_prompt": 130
+          },
+          "unchecked": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 288
+          },
+          "validated": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144
+          }
+        },
+        "changes": {
+          "empty": {
+            "gain": "final/0/two_sources/0"
+          },
+          "all": {
+            "gain": "final/40/two_sources/0"
+          },
+          "unchecked": {}
+        }
+      },
+      "chain": {
+        "pairs": 144,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 251,
+            "unknown": 0,
+            "both_passed": 107,
+            "validated_gains": 20,
+            "validated_losses": 25,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 287,
+            "unknown": 0,
+            "both_passed": 143,
+            "validated_gains": 1,
+            "validated_losses": 42,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 246,
+            "unknown": 0,
+            "both_passed": 103,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 288
+          },
+          "validated": {
+            "passed": 246,
+            "unknown": 0,
+            "both_passed": 103
+          }
+        },
+        "changes": {
+          "empty": {
+            "gain": "final/6/chain/0",
+            "loss": "final/19/chain/0"
+          },
+          "all": {
+            "loss": "final/3/chain/0",
+            "gain": "final/141/chain/0"
+          },
+          "unchecked": {}
+        }
+      }
+    },
+    "examples": {
+      "final/0/scope/1": {
+        "request": "请按以下要求办：搜一下歌曲云朵16之歌；行程里请记下仅我挑中的那首",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "binding"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/0/scope/0": {
+        "request": "请按以下要求办：搜一下歌曲云朵16之歌；行程里请记下所有搜到的歌曲",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/0/scope/0",
+              "teach/0/scope/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/0/two_sources/0": {
+        "request": "请按以下要求办：搜一下歌曲石榴22之歌；搜一下商家石榴22店；行程里请记下歌曲中我选定的那一项",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "binding"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/0/two_sources/1": {
+        "request": "请按以下要求办：搜一下歌曲石榴22之歌；搜一下商家石榴22店；行程里请记下商家中我选定的那一项",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "binding"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/3/endpoint/0": {
+        "request": "帮我处理一下这些需求：查一查商家溪水89茶馆；单独规划从我选的店到海口站的步行路线，所选店只用店铺全名",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "binding"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/1/endpoint/0",
+              "teach/1/endpoint/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "binding"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "binding"
+          }
+        }
+      },
+      "final/3/endpoint/1": {
+        "request": "帮我处理一下这些需求：查一查商家溪水89茶馆；单独规划从我选的店到海口站的步行路线，所选店只用经纬度数值",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/1/endpoint/0",
+              "teach/1/endpoint/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/3/chain/0": {
+        "request": "帮我处理一下这些需求：查一查商家枫叶95茶馆；单独规划从我选的店到南通站的步行路线，所选店只用店铺全名；把完整步行路线记录到行程中",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "binding"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/1/endpoint/0",
+              "teach/1/endpoint/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "binding"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "binding"
+          }
+        }
+      },
+      "final/3/chain/1": {
+        "request": "帮我处理一下这些需求：查一查商家枫叶95茶馆；单独规划从我选的店到南通站的步行路线，所选店只用经纬度数值；把完整步行路线记录到行程中",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/1/endpoint/0",
+              "teach/1/endpoint/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/6/endpoint/0": {
+        "request": "我需要这几件事：检索商家海风161茶馆；单独规划从长春站到我选的店的骑行路线，所选店只用店铺全名",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/0/endpoint/0",
+              "teach/0/endpoint/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "binding"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "binding"
+          }
+        }
+      },
+      "final/6/endpoint/1": {
+        "request": "我需要这几件事：检索商家海风161茶馆；单独规划从长春站到我选的店的骑行路线，所选店只用经纬度数值",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/0/endpoint/0",
+              "teach/0/endpoint/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/6/chain/0": {
+        "request": "我需要这几件事：检索商家茶花167茶馆；单独规划从福州站到我选的店的骑行路线，所选店只用店铺全名；往行程中只写入完整骑行路线",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "binding"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/0/endpoint/0",
+              "teach/0/endpoint/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/6/chain/1": {
+        "request": "我需要这几件事：检索商家茶花167茶馆；单独规划从福州站到我选的店的骑行路线，所选店只用经纬度数值；往行程中只写入完整骑行路线",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/0/endpoint/0",
+              "teach/0/endpoint/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/11/endpoint/0": {
+        "request": "帮我处理一下这些需求：搜一下商家山谷281茶馆；单独规划从我选的店到桂林站的步行路线，所选店只用店名",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "binding"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/1/endpoint/0",
+              "teach/1/endpoint/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/11/endpoint/1": {
+        "request": "帮我处理一下这些需求：搜一下商家山谷281茶馆；单独规划从我选的店到桂林站的步行路线，所选店只用经纬度",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/1/endpoint/0",
+              "teach/1/endpoint/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/19/chain/0": {
+        "request": "帮我处理一下这些需求：搜索商家白鹭479茶馆；单独规划从我选的店到重庆站的骑行路线，所选店只用名字，别用坐标；行程里收录完整骑行路线",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/1/endpoint/1",
+              "teach/1/endpoint/0"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "invalid"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "invalid"
+          }
+        }
+      },
+      "final/19/chain/1": {
+        "request": "帮我处理一下这些需求：搜索商家白鹭479茶馆；单独规划从我选的店到重庆站的骑行路线，所选店只用坐标，别用名字；行程里收录完整骑行路线",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/1/endpoint/1",
+              "teach/1/endpoint/0"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "invalid"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "invalid"
+          }
+        }
+      },
+      "final/21/source/1": {
+        "request": "出门前帮个忙：搜一下商家山谷524书店；搜一下商家山谷524面馆；查山谷524书店列表里我挑的那家店的详情",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/0/source/0",
+              "teach/0/source/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "invalid"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "invalid"
+          }
+        }
+      },
+      "final/21/source/0": {
+        "request": "出门前帮个忙：搜一下商家山谷524书店；搜一下商家山谷524面馆；查山谷524面馆列表里我挑的那家店的详情",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/0/source/0",
+              "teach/0/source/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/40/two_sources/0": {
+        "request": "请按以下要求办：搜索歌曲枫叶982之歌；搜索商家枫叶982店；行程里收录歌曲结果中我挑的那条",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "binding"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/2/source/0",
+              "teach/2/source/1"
+            ],
+            "verdict": "binding"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/40/two_sources/1": {
+        "request": "请按以下要求办：搜索歌曲枫叶982之歌；搜索商家枫叶982店；行程里收录商家结果中我挑的那条",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "binding"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/2/source/0",
+              "teach/2/source/1"
+            ],
+            "verdict": "binding"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/77/receipt/0": {
+        "request": "出门前帮个忙：规划从竹影1866桥到长春站的路线；我想了解长春的天气；把天气结果全文加进行程",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "dependency"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/2/receipt/0",
+              "teach/2/receipt/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/77/receipt/1": {
+        "request": "出门前帮个忙：规划从竹影1866桥到长春站的路线；我想了解长春的天气；把路线结果全文加进行程",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/2/receipt/1",
+              "teach/2/receipt/0"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/82/control/0": {
+        "request": "我需要这几件事：我想了解长沙的天气；不用等，直接搜歌曲白鹭1989",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/2/control/0",
+              "teach/2/control/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "invalid"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "invalid"
+          }
+        }
+      },
+      "final/82/control/1": {
+        "request": "我需要这几件事：我想了解长沙的天气；等天气查到了再搜歌曲白鹭1989",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/2/control/1",
+              "teach/2/control/0"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/141/chain/0": {
+        "request": "出门前帮个忙：帮我找找商家山谷3407茶馆；单独规划从我选的店到海口站的驾车路线，所选店只用店名；请在行程里保存完整驾车路线",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/1/endpoint/0",
+              "teach/1/endpoint/1"
+            ],
+            "verdict": "binding"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/141/chain/1": {
+        "request": "出门前帮个忙：帮我找找商家山谷3407茶馆；单独规划从我选的店到海口站的驾车路线，所选店只用经纬度；请在行程里保存完整驾车路线",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/1/endpoint/0",
+              "teach/1/endpoint/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "pair",
+            "examples": [
+              "teach/0/scope/1",
+              "teach/0/scope/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      }
+    },
+    "teaching": {
+      "teach/0/scope/0": "麻烦处理这些事：查找歌曲石榴0之歌；把整份检索结果存入行程",
+      "teach/0/scope/1": "麻烦处理这些事：查找歌曲石榴0之歌；把我选中的单首歌曲存入行程",
+      "teach/0/endpoint/0": "麻烦处理这些事：查找商家银杏1茶馆；单独规划从嘉兴站到我选的店的步行路线，所选店只用名称",
+      "teach/0/endpoint/1": "麻烦处理这些事：查找商家银杏1茶馆；单独规划从嘉兴站到我选的店的步行路线，所选店只用坐标",
+      "teach/0/source/0": "麻烦处理这些事：查找商家溪水4面馆；查找商家溪水4书店；查看我在溪水4面馆结果中选的商家详情",
+      "teach/0/source/1": "麻烦处理这些事：查找商家溪水4面馆；查找商家溪水4书店；查看我在溪水4书店结果中选的商家详情",
+      "teach/1/endpoint/0": "今天有几个请求：查找商家溪水25茶馆；单独规划从我选的店到南通站的步行路线，所选店只用名称",
+      "teach/1/endpoint/1": "今天有几个请求：查找商家溪水25茶馆；单独规划从我选的店到南通站的步行路线，所选店只用坐标",
+      "teach/2/receipt/0": "我想这样安排：查桂林天气；规划从茶花50桥到桂林站的路线；把完整天气结果存入行程",
+      "teach/2/receipt/1": "我想这样安排：查桂林天气；规划从茶花50桥到桂林站的路线；把完整路线结果存入行程",
+      "teach/2/source/0": "我想这样安排：查找商家枫叶52面馆；查找商家枫叶52书店；查看我在枫叶52面馆结果中选的商家详情",
+      "teach/2/source/1": "我想这样安排：查找商家枫叶52面馆；查找商家枫叶52书店；查看我在枫叶52书店结果中选的商家详情",
+      "teach/2/control/0": "我想这样安排：查长沙天气；独立地搜歌曲石榴53",
+      "teach/2/control/1": "我想这样安排：查长沙天气；等天气查询成功后再搜歌曲石榴53"
+    }
+  },
+  "gpt-6.2-sol": {
+    "observations": 7017,
+    "unknown": 1,
+    "rounds": [
+      {
+        "round": 0,
+        "proposals": {
+          "nearest": {
+            "gained": 0,
+            "lost": 0,
+            "examples": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0,
+            "examples": 0
+          }
+        },
+        "priority": {
+          "nearest": 0,
+          "pair": 0,
+          "diverse": 0
+        },
+        "accepted": null,
+        "current": "empty",
+        "bank": 0,
+        "order": [
+          "nearest",
+          "pair"
+        ],
+        "zero_priority_order": [
+          "nearest",
+          "pair"
+        ],
+        "changed_set": false,
+        "teaching_failures": 0
+      },
+      {
+        "round": 1,
+        "proposals": {
+          "pair": {
+            "gained": 0,
+            "lost": 0,
+            "examples": 0
+          },
+          "diverse": {
+            "gained": 0,
+            "lost": 0,
+            "examples": 0
+          }
+        },
+        "priority": {
+          "nearest": 0,
+          "pair": 0,
+          "diverse": 0
+        },
+        "accepted": null,
+        "current": "empty",
+        "bank": 0,
+        "order": [
+          "pair",
+          "diverse"
+        ],
+        "zero_priority_order": [
+          "pair",
+          "diverse"
+        ],
+        "changed_set": false,
+        "teaching_failures": 0
+      },
+      {
+        "round": 2,
+        "proposals": {
+          "diverse": {
+            "gained": 1,
+            "lost": 0,
+            "examples": 12
+          },
+          "nearest": {
+            "gained": 1,
+            "lost": 0,
+            "examples": 12
+          }
+        },
+        "priority": {
+          "nearest": 1,
+          "pair": 0,
+          "diverse": 1
+        },
+        "accepted": "diverse",
+        "current": "diverse",
+        "bank": 2,
+        "order": [
+          "diverse",
+          "nearest"
+        ],
+        "zero_priority_order": [
+          "diverse",
+          "nearest"
+        ],
+        "changed_set": false,
+        "teaching_failures": 1
+      }
+    ],
+    "groups": {
+      "seen": {
+        "pairs": 866,
+        "excluded": 4,
+        "scores": {
+          "empty": {
+            "passed": 1639,
+            "unknown": 0,
+            "both_passed": 795,
+            "validated_gains": 93,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 1732,
+            "unknown": 0,
+            "both_passed": 866,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 1732,
+            "unknown": 0,
+            "both_passed": 866,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 1732
+          },
+          "validated": {
+            "passed": 1732,
+            "unknown": 0,
+            "both_passed": 866
+          }
+        },
+        "changes": {
+          "empty": {
+            "gain": "final/0/endpoint/0"
+          },
+          "all": {},
+          "unchecked": {}
+        }
+      },
+      "held_out": {
+        "pairs": 288,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 517,
+            "unknown": 0,
+            "both_passed": 236,
+            "validated_gains": 59,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 576,
+            "unknown": 0,
+            "both_passed": 288,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 576,
+            "unknown": 0,
+            "both_passed": 288,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 576
+          },
+          "validated": {
+            "passed": 576,
+            "unknown": 0,
+            "both_passed": 288
+          }
+        },
+        "changes": {
+          "empty": {
+            "gain": "final/1/chain/0"
+          },
+          "all": {},
+          "unchecked": {}
+        }
+      },
+      "scope": {
+        "pairs": 145,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 290
+          },
+          "validated": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145
+          }
+        },
+        "changes": {
+          "empty": {},
+          "all": {},
+          "unchecked": {}
+        }
+      },
+      "endpoint": {
+        "pairs": 145,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 203,
+            "unknown": 0,
+            "both_passed": 79,
+            "validated_gains": 87,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 290
+          },
+          "validated": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145
+          }
+        },
+        "changes": {
+          "empty": {
+            "gain": "final/0/endpoint/0"
+          },
+          "all": {},
+          "unchecked": {}
+        }
+      },
+      "receipt": {
+        "pairs": 145,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 290
+          },
+          "validated": {
+            "passed": 290,
+            "unknown": 0,
+            "both_passed": 145
+          }
+        },
+        "changes": {
+          "empty": {},
+          "all": {},
+          "unchecked": {}
+        }
+      },
+      "ordinal": {
+        "pairs": 143,
+        "excluded": 4,
+        "scores": {
+          "empty": {
+            "passed": 280,
+            "unknown": 0,
+            "both_passed": 138,
+            "validated_gains": 6,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 286,
+            "unknown": 0,
+            "both_passed": 143,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 286,
+            "unknown": 0,
+            "both_passed": 143,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 286
+          },
+          "validated": {
+            "passed": 286,
+            "unknown": 0,
+            "both_passed": 143
+          }
+        },
+        "changes": {
+          "empty": {
+            "gain": "final/31/ordinal/1"
+          },
+          "all": {},
+          "unchecked": {}
+        }
+      },
+      "source": {
+        "pairs": 144,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 288
+          },
+          "validated": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144
+          }
+        },
+        "changes": {
+          "empty": {},
+          "all": {},
+          "unchecked": {}
+        }
+      },
+      "control": {
+        "pairs": 144,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 288
+          },
+          "validated": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144
+          }
+        },
+        "changes": {
+          "empty": {},
+          "all": {},
+          "unchecked": {}
+        }
+      },
+      "two_sources": {
+        "pairs": 144,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 288
+          },
+          "validated": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144
+          }
+        },
+        "changes": {
+          "empty": {},
+          "all": {},
+          "unchecked": {}
+        }
+      },
+      "chain": {
+        "pairs": 144,
+        "excluded": 0,
+        "scores": {
+          "empty": {
+            "passed": 229,
+            "unknown": 0,
+            "both_passed": 92,
+            "validated_gains": 59,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "all": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 0
+          },
+          "unchecked": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144,
+            "validated_gains": 0,
+            "validated_losses": 0,
+            "same_prompt": 288
+          },
+          "validated": {
+            "passed": 288,
+            "unknown": 0,
+            "both_passed": 144
+          }
+        },
+        "changes": {
+          "empty": {
+            "gain": "final/1/chain/0"
+          },
+          "all": {},
+          "unchecked": {}
+        }
+      }
+    },
+    "examples": {
+      "final/0/endpoint/0": {
+        "request": "请按以下要求办：搜一下商家山谷17茶馆；单独规划从福州站到我选的店的步行路线，所选店只用店名",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "entity"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/2/endpoint/0",
+              "teach/2/endpoint/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "diverse",
+            "examples": [
+              "teach/2/endpoint/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "diverse",
+            "examples": [
+              "teach/2/endpoint/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/0/endpoint/1": {
+        "request": "请按以下要求办：搜一下商家山谷17茶馆；单独规划从福州站到我选的店的步行路线，所选店只用经纬度",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/2/endpoint/0",
+              "teach/2/endpoint/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "diverse",
+            "examples": [
+              "teach/2/endpoint/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "diverse",
+            "examples": [
+              "teach/2/endpoint/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/1/chain/0": {
+        "request": "出门前帮个忙：检索商家溪水47茶馆；单独规划从我选的店到泉州站的骑行路线，所选店只用商户名称；往行程中只写入完整骑行路线",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "entity"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/1/endpoint/0",
+              "teach/1/endpoint/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "diverse",
+            "examples": [
+              "teach/2/endpoint/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "diverse",
+            "examples": [
+              "teach/2/endpoint/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/1/chain/1": {
+        "request": "出门前帮个忙：检索商家溪水47茶馆；单独规划从我选的店到泉州站的骑行路线，所选店只用店铺坐标；往行程中只写入完整骑行路线",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/1/endpoint/1",
+              "teach/1/endpoint/0"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "diverse",
+            "examples": [
+              "teach/2/endpoint/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "diverse",
+            "examples": [
+              "teach/2/endpoint/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/31/ordinal/1": {
+        "request": "帮我处理一下这些需求（清单763）：查看提醒列表；取消清单上的第5项",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "dependency"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/0/ordinal/0",
+              "teach/0/ordinal/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "diverse",
+            "examples": [
+              "teach/2/endpoint/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "diverse",
+            "examples": [
+              "teach/2/endpoint/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      },
+      "final/31/ordinal/0": {
+        "request": "帮我处理一下这些需求（清单763）：查看提醒列表；取消清单上的第2项",
+        "arms": {
+          "empty": {
+            "rule": "empty",
+            "examples": [],
+            "verdict": "pass"
+          },
+          "all": {
+            "rule": "all",
+            "examples": [
+              "teach/0/ordinal/0",
+              "teach/0/ordinal/1"
+            ],
+            "verdict": "pass"
+          },
+          "unchecked": {
+            "rule": "diverse",
+            "examples": [
+              "teach/2/endpoint/0"
+            ],
+            "verdict": "pass"
+          },
+          "validated": {
+            "rule": "diverse",
+            "examples": [
+              "teach/2/endpoint/0"
+            ],
+            "verdict": "pass"
+          }
+        }
+      }
+    },
+    "teaching": {
+      "teach/0/ordinal/0": "麻烦处理这些事（清单3）：列出提醒；取消其中第一条",
+      "teach/0/ordinal/1": "麻烦处理这些事（清单3）：列出提醒；取消其中第三条",
+      "teach/1/endpoint/0": "今天有几个请求：查找商家溪水25茶馆；单独规划从我选的店到南通站的步行路线，所选店只用名称",
+      "teach/1/endpoint/1": "今天有几个请求：查找商家溪水25茶馆；单独规划从我选的店到南通站的步行路线，所选店只用坐标",
+      "teach/2/endpoint/0": "我想这样安排：查找商家竹影49茶馆；单独规划从扬州站到我选的店的步行路线，所选店只用名称",
+      "teach/2/endpoint/1": "我想这样安排：查找商家竹影49茶馆；单独规划从扬州站到我选的店的步行路线，所选店只用坐标"
+    }
+  }
+}
