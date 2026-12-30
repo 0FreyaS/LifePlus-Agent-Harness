@@ -117,15 +117,23 @@ def report(path):
         rows = [json.loads(x) for x, in db.execute("SELECT data FROM calls WHERE data IS NOT NULL ORDER BY rowid")]
         pending, reserve = db.execute("SELECT count(*),coalesce(sum(high),0) FROM calls WHERE data IS NULL").fetchone()
         phase = [r for r in rows if r["id"].startswith("memory/")]
+        widths = {}
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='memory_waves'").fetchone():
+            widths = dict(db.execute("SELECT id,width FROM memory_waves"))
         if phase and db.execute("SELECT spec FROM memory_protocol").fetchall() != [(phase_spec(),)]:
             raise ValueError("Memory protocol mismatch")
     original = [r for r in rows if not r["id"].startswith("memory/")]
     summary = summarize(original, live=True)
     summary["matched_models"] = matched_models(original, list(MODELS))
+    schedule = defaultdict(list)
+    for row in phase:
+        if "/final/" in row["id"]:
+            schedule[widths.get(row["id"], 1)].append(row)
     total = usage(rows)
     return dict(scope="synthetic_planning_no_execution", settled=total, pending=pending,
                 upper_with_reserves_usd=(sum(r["usage"]["high"] for r in rows) + reserve)/NANO,
                 reserved_usd=reserve/NANO, target_usd=config["target"]/NANO, cap_usd=config["cap"]/NANO,
+                final_by_wave_width={width: usage(items) for width, items in schedule.items()},
                 paired=summary, memory={m: memory([r for r in phase if r["id"].split("/")[1] == m])
                                         for m in MODELS})
 

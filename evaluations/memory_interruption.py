@@ -55,6 +55,34 @@ def reconstruct(db, identifier, fingerprint, bound):
     return arms
 
 
+def trailing_request(db, identifier):
+    pending = db.execute("SELECT id,fingerprint,low,high FROM calls WHERE data IS NULL").fetchall()
+    last = db.execute("SELECT id FROM calls ORDER BY rowid DESC LIMIT 1").fetchone()
+    if not pending or not last or any(r[2] != 0 for r in pending):
+        raise StopRun("Expected an outstanding reservation")
+    keys = {r[0] for r in pending}
+    if identifier not in keys:
+        raise StopRun("Unknown interruption ID")
+    wave = None
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='memory_waves'").fetchone():
+        wave = db.execute("SELECT wave,width,source FROM memory_waves WHERE id=?", last).fetchone()
+    if wave:
+        from . import memory_parallel
+
+        name, width, source = wave
+        if (not 1 <= width <= memory_parallel.MAX_WORKERS
+                or source != sha256(Path(memory_parallel.__file__).read_bytes()).hexdigest()):
+            raise StopRun("Unrecognized parallel wave")
+        tail = db.execute("SELECT id FROM calls ORDER BY rowid DESC LIMIT ?", (width,)).fetchall()
+        members = db.execute("SELECT id FROM memory_waves WHERE wave=? AND width=? AND source=?", wave).fetchall()
+        if (len(members) != width or set(tail) != set(members) or tail[-1][0] != name
+                or not keys.issubset({k for k, in members})):
+            raise StopRun("Interrupted requests span multiple waves")
+    elif keys != {last[0]}:
+        raise StopRun("Expected exactly one matching trailing reservation")
+    return next(row for row in pending if row[0] == identifier)
+
+
 def reconcile(path, identifier, *, confirm_exited=False):
     mode = "rw" if confirm_exited else "ro"
     with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=" + mode, uri=True)) as db, db:
@@ -68,11 +96,7 @@ def reconcile(path, identifier, *, confirm_exited=False):
         first = [k for k, in db.execute("SELECT id FROM calls WHERE id NOT GLOB 'memory/*' ORDER BY rowid")]
         if first != list(expected_ids()):
             raise StopRun("Unexpected initial phase")
-        pending = db.execute("SELECT id,fingerprint,low,high FROM calls WHERE data IS NULL").fetchall()
-        if (len(pending) != 1 or pending[0][0] != identifier or pending[0][2] != 0
-                or db.execute("SELECT id FROM calls ORDER BY rowid DESC LIMIT 1").fetchone() != (identifier,)):
-            raise StopRun("Expected exactly one matching trailing reservation")
-        _, fingerprint, _, high = pending[0]
+        _, fingerprint, _, high = trailing_request(db, identifier)
         arms = reconstruct(db, identifier, fingerprint, high)
         before = db.execute("SELECT sum(low),sum(high) FROM calls").fetchone()
         if before[1] > config["cap"]:
