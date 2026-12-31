@@ -21,10 +21,10 @@ def schedule(seed, scene, target, noise):
     return first[:half] + second[half:], replacement
 
 
-def rollout(cards, method, compliance):
+def rollout(cards, method, compliance, *, review_log=None):
     if method not in METHODS:
         raise ValueError("Unknown method")
-    policy = Policy(venue_check="legacy" if method == "legacy" else "both")
+    policy = Policy(venue_check="legacy" if method == "legacy" else "both", venue_review=review_log is not None)
     timeline = []
     for card in cards:
         sid = "session-" + str(card.seq)
@@ -40,6 +40,8 @@ def rollout(cards, method, compliance):
         timeline.append((decision, displayed, bool(displayed and rule == JOINT)))
         policy.observe(Choice(card.seq, sid, visible, chosen, policy.trial.token if policy.trial else "",
                               policy.active.seq, displayed, audit[0] if audit else 0, policy.change_from(visible)))
+    if review_log is not None:
+        review_log.extend(sorted(policy.partial_checks))
     return timeline, policy.active.rules
 
 

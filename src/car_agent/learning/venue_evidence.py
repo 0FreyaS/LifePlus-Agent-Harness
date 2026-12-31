@@ -4,6 +4,15 @@ from dataclasses import dataclass, field
 from .features import CATEGORIES
 
 
+def competing_metrics(rule, archive):
+    """Limit an independent check to alternatives actually seen with this metric."""
+    category, _, key = rule.partition("/")
+    if category not in CATEGORIES or key == "together":
+        return set()
+    possible = {f"{category}/{name}" for name in ("cost", "distance", "rating") if name != key}
+    return {other for other in possible if any(rule in c.signals and other in c.signals for c in archive)}
+
+
 def with_consensus(values: dict[str, int]) -> dict[str, int]:
     """Enrich only complete, host-computed metric triples. Never guess a missing metric."""
     if len(values) != 3:

@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from hashlib import sha256
 
 from .features import CATEGORIES, label
-from .venue_evidence import VenueEvidence
+from .venue_evidence import VenueEvidence, competing_metrics
 
 MIN_SUPPORT = 2
 VALIDATION_WINS = 2
@@ -108,6 +108,9 @@ class Policy:
     # Single-phase and legacy modes exist solely for paired offline ablations.
     venue_check: str = "both"
     indistinguishable: tuple[str, ...] = ()
+    venue_review: bool = False
+    reviewed_metrics: dict[str, set[str]] = field(default_factory=dict, repr=False)
+    partial_checks: set[int] = field(default_factory=set, repr=False)
 
     def __post_init__(self):
         if self.venue_check not in {"both", "training", "legacy"}:
@@ -155,6 +158,7 @@ class Policy:
         self.misses.pop(rule, None)
         self.uses.pop(rule, None)
         self.due.pop(rule, None)
+        self.reviewed_metrics.pop(rule, None)
         self._finish("reverted" if automatic else "rollback", seq, rule, previous=version)
         return True
 
@@ -175,6 +179,18 @@ class Policy:
                 or not row.session or row.session in self.excluded_sessions
                 or any(c.session == row.session for c in self.archive[:-1])):
             return False
+        if self.venue_review and matched:
+            competitors = competing_metrics(rule, self.archive)
+            if competitors:
+                known = self.reviewed_metrics.setdefault(rule, set())
+                known.update(k for k in competitors if k in row.signals and row.signals[k] != current)
+                if competitors - known:
+                    # A co-winner cannot settle a pending check or erase a miss.
+                    # Rotate the ticket so two cards issued together cannot pool evidence.
+                    self.partial_checks.add(row.seq)
+                    self.due[rule] = row.seq
+                    return False
+        self.reviewed_metrics.pop(rule, None)
         self.checks[row.seq] = matched
         if matched:
             self.uses[rule] = 0
@@ -318,10 +334,18 @@ class Policy:
         }
         if trial and trial.contrasts and trial.contrasts.unresolved:
             pending["needs_contrast"] = sorted(label(r) for r in trial.contrasts.unresolved)
+        audit = {"after": AUDIT_AFTER, "due": [label(rule) for rule in self.due],
+                 "checked": len(self.checks), "matched": sum(self.checks.values())}
+        if self.partial_checks:
+            audit["partial"] = len(self.partial_checks)
+        if self.reviewed_metrics:
+            audit["outstanding"] = [
+                {"rule": label(rule), "alternatives": sorted(label(k) for k in competing_metrics(rule, self.archive)-known)}
+                for rule, known in self.reviewed_metrics.items()
+            ]
         return {"version": self.active.seq, "rules": [label(rule) for rule in self.active.rules],
                 **({"indistinguishable": [label(r) for r in self.indistinguishable]}
                    if self.indistinguishable else {}),
                 "samples": len(self.archive), "shown": self.shown, "matched": self.matched,
-                "audit": {"after": AUDIT_AFTER, "due": [label(rule) for rule in self.due],
-                          "checked": len(self.checks), "matched": sum(self.checks.values())},
+                "audit": audit,
                 "trial": pending, "history": self.history[-12:][::-1]}
