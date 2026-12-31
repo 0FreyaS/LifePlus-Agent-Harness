@@ -11,6 +11,7 @@ from .features import ACTIONS, signals
 from .journal import MAX_HISTORY, RETENTION_DAYS, compact, cutoff
 from .policy import MIN_SUPPORT, VALIDATION_WINS, Choice, Policy
 from .selection import confirmed_choice, same_value
+from .venue_evidence import with_consensus
 
 TOOLS = {"music": "search_music", "navigation": "maps_search", "local_life": "maps_local_search"}
 
@@ -46,6 +47,11 @@ def _audit_ticket(task_id: str, version: int, pending: tuple[int, str, int], sal
     return blake2b(message, key=salt, digest_size=16).hexdigest()
 
 
+def _signals(task, card, slots, profile, *, combine):
+    values = signals(card["domain"], card["candidates"], slots, task["query"], profile["salt"])
+    return with_consensus(values) if combine and card["domain"] == "local_life" else values
+
+
 def _hint_available(policy, profile, task, card):
     """A blind audit can suppress a rule without changing its revision."""
     shown = card["learning"].get("suggestion")
@@ -58,8 +64,8 @@ def _hint_available(policy, profile, task, card):
     contexts = [{}]
     if domain == "local_life":
         contexts = [{"category": rule.partition("/")[0]} for rule in policy.active.rules]
-    return any(policy.hint(signals(domain, card["candidates"], slots, task["query"], profile["salt"])) == shown
-               for slots in contexts)
+    combine = card["learning"].get("venue_version") == 1
+    return any(policy.hint(_signals(task, card, slots, profile, combine=combine)) == shown for slots in contexts)
 
 
 async def _load(conn, scope: tuple[str, str, str]) -> tuple[Policy, list[dict], int]:
@@ -72,7 +78,7 @@ async def _load(conn, scope: tuple[str, str, str]) -> tuple[Policy, list[dict], 
         "LEFT JOIN task_reviews p ON p.task_id=t.parent_task_id AND p.user_id=j.user_id "
         "WHERE j.user_id=? AND j.mode=? AND j.domain=? AND j.recorded_at>? ORDER BY j.seq DESC LIMIT ?",
         (*scope, cutoff(), MAX_HISTORY))
-    policy = Policy()
+    policy = Policy(venue_review=scope[2] == "local_life")
     recent, excluded = [], 0
     for row in reversed(await cursor.fetchall()):
         data = json.loads(row["data_json"])
@@ -90,7 +96,8 @@ async def _load(conn, scope: tuple[str, str, str]) -> tuple[Policy, list[dict], 
                                   data.get("change_from", 0)))
         recent.append({"seq": row["seq"], "task_id": row["task_id"], "domain": row["domain"],
                        "at": row["recorded_at"], "picked": data["picked"], "shown": data["shown"],
-                       "excluded": skipped, "blind_match": policy.checks.get(row["seq"])})
+                       "excluded": skipped, "blind_match": policy.checks.get(row["seq"]),
+                       **({"partial_check": True} if row["seq"] in policy.partial_checks else {})})
     return policy, recent[-10:][::-1], excluded
 
 
@@ -204,12 +211,14 @@ class LearningStore:
             profile = await _preferences(conn, task["user_id"], task["mode"])
             if not _eligible(task, state, profile):
                 return None
-            features = signals(domain, card["candidates"], state.get("slots", {}), task["query"], profile["salt"])
+            features = _signals(task, card, state.get("slots", {}), profile, combine=True)
             if not features:
                 return None
             policy, _, _ = await _load(conn, (task["user_id"], task["mode"], domain))
             offer = {"version": policy.active.seq, "ticket": policy.trial.token if policy.trial else "",
                      "suggestion": policy.hint(features)}
+            if domain == "local_life":
+                offer["venue_version"] = 1
             pending = policy.audit(features, task["session_id"])
             if pending:
                 offer["audit"] = _audit_ticket(task["id"], policy.active.seq, pending, profile["salt"])
@@ -251,7 +260,9 @@ class LearningStore:
             if (not original or not _verified_list(result, task["mode"], domain)
                     or not await confirmed_choice(conn, task["id"], row["seq"], card, state, TOOLS[domain])):
                 return None
-            features = signals(domain, items, slots, task["query"], profile["salt"])
+            # Older cards did not propose a composite condition. Never add
+            # it retrospectively, including when resuming across an upgrade.
+            features = _signals(task, card, slots, profile, combine=offer.get("venue_version") == 1)
             if not features:
                 return None
             data = {"picked": choice, "signals": features, "ticket": offer["ticket"],

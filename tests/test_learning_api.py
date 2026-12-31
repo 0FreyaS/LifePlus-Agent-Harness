@@ -680,7 +680,7 @@ async def test_venue_preference_needs_a_separating_request_and_new_independent_c
             items = result["items"]
             for i, item in enumerate(items):
                 item["cost"] = ((9, 20, 30) if split else (20, 9, 30))[i]
-                item["distance_m"] = ((250, 180, 120) if split else (180, 120, 250))[i]
+                item["distance_m"] = (250, 180, 120)[i]
                 item["rating"] = (4.2, 4.9, 4.1)[i]
             if reverse:
                 items.append(items.pop(1))
@@ -703,14 +703,14 @@ async def test_venue_preference_needs_a_separating_request_and_new_independent_c
     for _ in range(4):
         await answer()
     ambiguous = await local()
-    assert len(ambiguous["indistinguishable"]) == 3 and not ambiguous["rules"] and not ambiguous["trial"]
+    assert len(ambiguous["indistinguishable"]) == 2 and not ambiguous["rules"] and not ambiguous["trial"]
     split = True
     await answer()
     split = False
     for _ in range(2):
         await answer()
     trial = (await local())["trial"]
-    assert trial["wins"] == 2 and len(trial["needs_contrast"]) == 2
+    assert trial["wins"] == 2 and trial["needs_contrast"] == ["咖啡店 · 人均最低"]
     split = True
     last = await answer()
     assert (await local())["rules"] == ["咖啡店 · 评分最高"]
@@ -725,6 +725,98 @@ async def test_venue_preference_needs_a_separating_request_and_new_independent_c
     restored = (await client.get("/api/tasks/" + pending["id"])).json()
     assert "learning" not in restored["interrupt"]
     assert restored["interrupt"]["candidates"] == pending["interrupt"]["candidates"]
+
+
+async def test_joint_recommendation_requires_all_metrics_and_does_not_backfill_older_cards(client):
+    await enable(client)
+    original = app.state.context.tool_queue.dispatcher
+    layout = "same"
+    query = "找附近的咖啡店"
+
+    async def controlled(name, args, task_id):
+        result = await original(name, args, task_id)
+        if name == "maps_local_search":
+            for i, item in enumerate(result["items"]):
+                item.update(cost=(45, 20, 36)[i], distance_m=(700, 100, 500)[i])
+                if layout == "missing":
+                    item.pop("cost")
+            if layout in ("tie", "split"):
+                result["items"][0]["distance_m"] = 100 if layout == "tie" else 50
+        return result
+
+    app.state.context.tool_queue.dispatcher = controlled
+
+    async def card():
+        return await offer(client, await session(client), query)
+
+    first = await card()
+    assert first["interrupt"]["learning"]["venue_version"] == 1
+    await app.state.db.execute("UPDATE events SET data_json=json_remove(data_json,'$.learning.venue_version') "
+                               "WHERE task_id=? AND type='interrupt.required'", (first["id"],))
+    await choose(client, first)
+    for _ in range(4):
+        pending = await card()
+        assert pending["interrupt"]["learning"]["suggestion"] is None
+        await choose(client, pending)
+    current = await card()
+    recommendation = current["interrupt"]["learning"]["suggestion"]
+    assert recommendation["index"] == 2 and "且" in recommendation["reason"]
+    assert (await profile(client))["domains"]["local_life"]["rules"] == [recommendation["reason"]]
+    assert [item["id"] for item in current["interrupt"]["candidates"]] == ["local-1", "local-2", "local-3"]
+    for layout in ("split", "missing", "tie"):
+        next_offer = await card()
+        assert not next_offer["interrupt"]["learning"]["suggestion"]
+    await client.delete("/api/learning/demo")
+    assert "learning" not in (await client.get("/api/tasks/" + current["id"])).json()["interrupt"]
+    assert (await choose(client, current))["status"] == "completed"
+    assert not (await profile(client))["recent"]
+
+
+async def test_partial_blind_review_remains_pending_after_reopen_and_honors_review_retraction(client):
+    await enable(client)
+    original = app.state.context.tool_queue.dispatcher
+    layout = "split"
+    query = "找附近的咖啡店"
+
+    async def controlled(name, args, task_id):
+        result = await original(name, args, task_id)
+        if name == "maps_local_search":
+            if layout == "same_price":
+                result["items"][1]["cost"] = 1
+            if layout == "same_distance":
+                result["items"][1]["distance_m"] = 1
+        return result
+
+    app.state.context.tool_queue.dispatcher = controlled
+
+    async def card():
+        return await offer(client, await session(client), query)
+
+    for _ in range(8):
+        await choose(client, await card())
+    layout = "same_price"
+    first = await card()
+    layout = "same_distance"
+    late = await card()
+    assert "audit" in first["interrupt"]["learning"]
+    await choose(client, first)
+    await choose(client, late)
+    snapshot = await LearningStore(app.state.db).summary("learner", "demo")
+    check = snapshot["domains"]["local_life"]["audit"]
+    assert check["partial"] == 1 and not check["checked"]
+    assert check["outstanding"][0]["alternatives"] == ["咖啡店 · 人均最低"]
+    assert snapshot["recent"][1]["partial_check"] and not snapshot["recent"][0].get("partial_check")
+    fresh = await card()
+    assert not fresh["interrupt"]["learning"]["suggestion"]
+    await choose(client, fresh)
+    audit = (await profile(client))["domains"]["local_life"]["audit"]
+    assert audit["matched"] == 1 and not audit["due"]
+    assert (await card())["interrupt"]["learning"]["suggestion"]
+    result = await client.put("/api/tasks/" + first["id"] + "/review", json={"is_bad_case": True})
+    assert result.status_code == 200
+    check = (await profile(client))["domains"]["local_life"]["audit"]
+    assert check["due"] and not check["checked"]
+    assert not (await card())["interrupt"]["learning"]["suggestion"]
 
 
 def test_demo_search_and_detail_share_the_same_venue_evidence():
