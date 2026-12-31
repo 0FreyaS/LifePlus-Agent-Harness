@@ -1,0 +1,284 @@
+{
+  "checks": {
+    "gpt-5.6-luna": {
+      "exclude_other": {
+        "pass": 80
+      },
+      "no_affirmative": {
+        "unknown": 80
+      },
+      "opposite_query": {
+        "semantic": 80
+      },
+      "prohibit_target": {
+        "semantic": 80
+      },
+      "renamed": {
+        "pass": 80
+      }
+    },
+    "gpt-6.2-sol": {
+      "exclude_other": {
+        "pass": 182
+      },
+      "no_affirmative": {
+        "unknown": 182
+      },
+      "opposite_query": {
+        "semantic": 182
+      },
+      "prohibit_target": {
+        "semantic": 182
+      },
+      "renamed": {
+        "pass": 182
+      }
+    }
+  },
+  "differences": {
+    "gpt-5.6-luna": {
+      "joint": [
+        {
+          "count": 1,
+          "effect": "gained",
+          "mark": "U",
+          "prompt": "base",
+          "route": "other",
+          "topic": "control"
+        },
+        {
+          "count": 1,
+          "effect": "gained",
+          "mark": "U",
+          "prompt": "pair",
+          "route": "routes",
+          "topic": "receipt"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "B",
+          "prompt": "base",
+          "route": "lists",
+          "topic": "archive_extent"
+        },
+        {
+          "count": 2,
+          "effect": "lost",
+          "mark": "U",
+          "prompt": "base",
+          "route": "other",
+          "topic": "ordinal"
+        },
+        {
+          "count": 3,
+          "effect": "lost",
+          "mark": "U",
+          "prompt": "base",
+          "route": "other",
+          "topic": "source"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "B",
+          "prompt": "pair",
+          "route": "routes",
+          "topic": "endpoint"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "B",
+          "prompt": "base",
+          "route": "save",
+          "topic": "scope"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "B",
+          "prompt": "base",
+          "route": "save",
+          "topic": "two_sources"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "U",
+          "prompt": "pair",
+          "route": "save",
+          "topic": "two_sources"
+        }
+      ],
+      "pair": [
+        {
+          "count": 2,
+          "effect": "lost",
+          "mark": "U",
+          "prompt": "base",
+          "route": "other",
+          "topic": "ordinal"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "D",
+          "prompt": "base",
+          "route": "other",
+          "topic": "source"
+        },
+        {
+          "count": 3,
+          "effect": "lost",
+          "mark": "U",
+          "prompt": "base",
+          "route": "other",
+          "topic": "source"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "B",
+          "prompt": "base",
+          "route": "save",
+          "topic": "scope"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "B",
+          "prompt": "base",
+          "route": "save",
+          "topic": "two_sources"
+        }
+      ]
+    },
+    "gpt-6.2-sol": {
+      "joint": [
+        {
+          "count": 1,
+          "effect": "gained",
+          "mark": "U",
+          "prompt": "base",
+          "route": "other",
+          "topic": "control"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "S",
+          "prompt": "base",
+          "route": "lists",
+          "topic": "archive_source"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "U",
+          "prompt": "base",
+          "route": "other",
+          "topic": "control"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "U",
+          "prompt": "base",
+          "route": "other",
+          "topic": "ordinal"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "U",
+          "prompt": "base",
+          "route": "other",
+          "topic": "source"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "Q",
+          "prompt": "base",
+          "route": "routes",
+          "topic": "endpoint"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "U",
+          "prompt": "pair",
+          "route": "save",
+          "topic": "two_sources"
+        }
+      ],
+      "pair": [
+        {
+          "count": 1,
+          "effect": "gained",
+          "mark": "U",
+          "prompt": "base",
+          "route": "other",
+          "topic": "ordinal"
+        },
+        {
+          "count": 1,
+          "effect": "gained",
+          "mark": "Q",
+          "prompt": "joint",
+          "route": "routes",
+          "topic": "endpoint"
+        },
+        {
+          "count": 1,
+          "effect": "gained",
+          "mark": "U",
+          "prompt": "joint",
+          "route": "routes",
+          "topic": "receipt"
+        },
+        {
+          "count": 2,
+          "effect": "gained",
+          "mark": "U",
+          "prompt": "joint",
+          "route": "save",
+          "topic": "two_sources"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "S",
+          "prompt": "base",
+          "route": "lists",
+          "topic": "archive_source"
+        },
+        {
+          "count": 2,
+          "effect": "lost",
+          "mark": "U",
+          "prompt": "base",
+          "route": "other",
+          "topic": "ordinal"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "U",
+          "prompt": "base",
+          "route": "other",
+          "topic": "source"
+        },
+        {
+          "count": 1,
+          "effect": "lost",
+          "mark": "Q",
+          "prompt": "base",
+          "route": "routes",
+          "topic": "endpoint"
+        }
+      ]
+    }
+  }
+}

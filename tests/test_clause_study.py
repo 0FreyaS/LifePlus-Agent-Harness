@@ -5,8 +5,10 @@ import json
 import pytest
 
 from evaluations.clause_policy import fit
+from evaluations.clause_diagnostics import explain, swaps
 from evaluations.clause_replay import IDENTITY, MARKS, PANEL, decode, development
 from evaluations.clause_study import evaluate, experiment, sensitivity
+from evaluations.panel_cases import fresh
 
 
 def _empty(grades):
@@ -93,3 +95,34 @@ def test_public_transitions_reproduce_the_entire_primary_run_with_unseen_grades_
             scores = primary["metrics"][v]
             assert scores["dual"]["different"] == scores["no_meta"]["different"] == 0
             assert scores["dual"]["passed"] < scores["joint"]["passed"]
+
+
+def test_post_hoc_probes_change_one_instruction_without_rewriting_the_archived_plan():
+    for topic in ("scope", "chain", "two_sources", "receipt"):
+        for side in (0, 1):
+            case, opposite = fresh(2, topic, side), fresh(2, topic, 1-side)
+            plan = case.gold.model_copy(deep=True)
+            before = plan.model_dump_json()
+            assert swaps(case, opposite, plan) == {
+                "renamed": "pass", "opposite_query": "semantic", "prohibit_target": "semantic",
+                "exclude_other": "pass", "no_affirmative": "unknown",
+            }
+            assert plan.model_dump_json() == before
+
+
+def test_all_explained_differences_add_up_to_the_frozen_comparison():
+    rows = development()
+    updates = decode(json.loads(MARKS.read_text()), rows)
+    reference = json.loads(MARKS.with_name("40-clause-study.json").read_text())["models"]
+    details = json.loads(MARKS.with_name("41-clause-checks.json").read_text())
+    for model, data in rows.items():
+        expected = sum(m == "P" for m in updates[model].values())
+        checks = details["checks"][model]
+        assert all(sum(v.values()) == expected for v in checks.values())
+        assert checks["opposite_query"] == checks["prohibit_target"] == {"semantic": expected}
+        actual = explain(data, updates[model])
+        assert actual == details["differences"][model]
+        for baseline, items in actual.items():
+            comparison = reference[model]["primary"]["metrics"]["scoped"][baseline]
+            for change in ("gained", "lost"):
+                assert sum(r["count"] for r in items if r["effect"] == change) == comparison[change]
