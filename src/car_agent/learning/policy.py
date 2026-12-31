@@ -8,7 +8,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from hashlib import sha256
 
-from .features import label
+from .features import CATEGORIES, label
+from .venue_evidence import VenueEvidence
 
 MIN_SUPPORT = 2
 VALIDATION_WINS = 2
@@ -60,6 +61,7 @@ class Trial:
     wins: int = 0
     cards: int = 0
     change: ChangePoint | None = None
+    contrasts: VenueEvidence | None = None
 
 
 def predict(rules: tuple[str, ...], signals: dict[str, int]) -> tuple[int, str]:
@@ -103,6 +105,13 @@ class Policy:
     # Derived during replay. A withdrawn choice supplies no label, but a
     # conversation that saw it can no longer count as a new validation session.
     excluded_sessions: set[str] = field(default_factory=set, repr=False)
+    # Single-phase and legacy modes exist solely for paired offline ablations.
+    venue_check: str = "both"
+    indistinguishable: tuple[str, ...] = ()
+
+    def __post_init__(self):
+        if self.venue_check not in {"both", "training", "legacy"}:
+            raise ValueError("Unknown venue evidence policy")
 
     def change_from(self, signals: dict[str, int]) -> int:
         """Stamp new cards at issue time. Older in-flight answers cannot start a shift."""
@@ -126,12 +135,13 @@ class Policy:
         return self.due[rule], rule, index
 
     def _finish(self, event: str, seq: int, rule: str, **details) -> None:
-        if event in {"rejected", "reverted", "rollback"}:
+        if event in {"rejected", "reverted", "rollback"} and details.get("reason") != "indistinguishable":
             # The proposal process itself adapts. The independent acceptance gate never relaxes.
             self.penalties[rule] = min(2, self.penalties.get(rule, 0) + 1)
         self.history.append({"event": event, "seq": seq, "rule": label(rule),
                              "version": self.active.seq, "next_support": self.required(rule), **details})
         self.trial = None
+        self.indistinguishable = ()
         self.training_start = len(self.archive)
 
     def required(self, rule: str) -> int:
@@ -213,8 +223,11 @@ class Policy:
             trial.cards += 1
             fresh_contrast = not trial.change or trial.change.contrast(row, trial.rule)
             if fresh and row.shown is None and candidate != current and fresh_contrast:
-                trial.wins += 1
-                if trial.wins >= VALIDATION_WINS:
+                trial.wins = min(VALIDATION_WINS, trial.wins + 1)
+                if trial.contrasts is not None:
+                    trial.contrasts.observe(trial.rule, row.signals, row.picked)
+                separated = trial.contrasts is None or not trial.contrasts.unresolved
+                if trial.wins >= VALIDATION_WINS and separated:
                     if regresses(active.rules, trial.rules, self.archive, trial.change):
                         self._finish("rejected", row.seq, trial.rule, reason="regression", wins=trial.wins)
                         return
@@ -225,7 +238,9 @@ class Policy:
                                  replaces=label(trial.change.old) if trial.change else None)
                     return
             if trial.cards >= MAX_TRIAL_CARDS:
-                self._finish("rejected", row.seq, trial.rule, reason="insufficient_transfer", wins=trial.wins)
+                ambiguous = trial.contrasts and trial.contrasts.unresolved
+                self._finish("rejected", row.seq, trial.rule,
+                             reason="indistinguishable" if ambiguous else "insufficient_transfer", wins=trial.wins)
             return
 
         if current != row.picked and len(active.rules) < MAX_RULES:
@@ -233,6 +248,7 @@ class Policy:
 
     def _propose(self, row: Choice) -> None:
         active = self.active
+        self.indistinguishable = ()
         training = self.archive[max(self.training_start, len(self.archive) - TRAIN_WINDOW):]
         # Try extending the previous program first. Only prepend if a fallback cannot fix the misses.
         for rule, index in sorted(row.signals.items()):
@@ -259,14 +275,35 @@ class Policy:
                         continue
                 if regresses(active.rules, proposed, self.archive, change):
                     continue
+                contrasts = None
+                if self.venue_check != "legacy" and rule.partition("/")[0] in CATEGORIES:
+                    evidence = VenueEvidence()
+                    blind = [c for c in changed if c.shown is None and c.session and
+                             c.session not in self.excluded_sessions and c.served_version == active.seq
+                             and (not change or change.contrast(c, rule))]
+                    if len(blind) < self.required(rule):
+                        continue
+                    if not change:
+                        support = len(blind)
+                    for c in blind:
+                        evidence.observe(rule, c.signals, c.picked)
+                    if evidence.unresolved:
+                        self.indistinguishable = tuple(sorted({rule, *evidence.unresolved}))
+                        continue
+                    if self.venue_check == "both":
+                        contrasts = evidence.validation()
                 # Bind the ticket to this lineage and its actual training observations.
                 identity = (active.seq, proposed, tuple(c.seq for c in changed))
                 if change:
                     identity += (change,)
+                if contrasts and contrasts.together:
+                    identity += ("separate", tuple(sorted(contrasts.together)))
                 token = sha256(repr(identity).encode()).hexdigest()[:24]
                 # Validation must hold out all retained conversations, including
                 # those before the last policy change or outside the fit window.
-                self.trial = Trial(rule, proposed, token, {c.session for c in self.archive}, support, change=change)
+                self.indistinguishable = ()
+                self.trial = Trial(rule, proposed, token, {c.session for c in self.archive}, support, change=change,
+                                   contrasts=contrasts)
                 self.history.append({"event": "proposed", "seq": row.seq, "rule": label(rule),
                                      "version": active.seq, "support": support,
                                      "replaces": label(change.old) if change else None})
@@ -279,7 +316,11 @@ class Policy:
             "replaces": label(trial.change.old) if trial.change else None,
             "required": VALIDATION_WINS, "cards": trial.cards, "limit": MAX_TRIAL_CARDS,
         }
+        if trial and trial.contrasts and trial.contrasts.unresolved:
+            pending["needs_contrast"] = sorted(label(r) for r in trial.contrasts.unresolved)
         return {"version": self.active.seq, "rules": [label(rule) for rule in self.active.rules],
+                **({"indistinguishable": [label(r) for r in self.indistinguishable]}
+                   if self.indistinguishable else {}),
                 "samples": len(self.archive), "shown": self.shown, "matched": self.matched,
                 "audit": {"after": AUDIT_AFTER, "due": [label(rule) for rule in self.due],
                           "checked": len(self.checks), "matched": sum(self.checks.values())},

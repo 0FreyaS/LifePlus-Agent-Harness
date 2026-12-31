@@ -668,6 +668,65 @@ async def test_recommendation_is_scoped_to_category_or_recurring_place(client, q
     assert control["interrupt"]["learning"]["suggestion"] is None
 
 
+async def test_venue_preference_needs_a_separating_request_and_new_independent_checks(client):
+    await enable(client)
+    original = app.state.context.tool_queue.dispatcher
+    split, reverse = False, False
+    query = "找附近的咖啡店"
+
+    async def controlled(name, args, task_id):
+        result = await original(name, args, task_id)
+        if name == "maps_local_search":
+            items = result["items"]
+            for i, item in enumerate(items):
+                item["cost"] = ((9, 20, 30) if split else (20, 9, 30))[i]
+                item["distance_m"] = ((250, 180, 120) if split else (180, 120, 250))[i]
+                item["rating"] = (4.2, 4.9, 4.1)[i]
+            if reverse:
+                items.append(items.pop(1))
+        elif name == "maps_place_detail":
+            # The detail endpoint supplies new metrics after the decision.
+            # Use only the evidence the person saw when making that decision.
+            result["item"].update(cost=100, rating=3.0)
+        return result
+
+    app.state.context.tool_queue.dispatcher = controlled
+
+    async def answer():
+        card = await offer(client, await session(client), query)
+        assert card["interrupt"]["learning"]["suggestion"] is None
+        return await choose(client, card)
+
+    async def local():
+        return (await profile(client))["domains"]["local_life"]
+
+    for _ in range(4):
+        await answer()
+    ambiguous = await local()
+    assert len(ambiguous["indistinguishable"]) == 3 and not ambiguous["rules"] and not ambiguous["trial"]
+    split = True
+    await answer()
+    split = False
+    for _ in range(2):
+        await answer()
+    trial = (await local())["trial"]
+    assert trial["wins"] == 2 and len(trial["needs_contrast"]) == 2
+    split = True
+    last = await answer()
+    assert (await local())["rules"] == ["咖啡店 · 评分最高"]
+    reverse = True
+    pending = await offer(client, await session(client), query)
+    hint = pending["interrupt"]["learning"]["suggestion"]
+    assert hint["reason"] == "咖啡店 · 评分最高" and hint["index"] == 3
+    assert not (await LearningStore(app.state.db).summary("learner", "live"))["recent"]
+    assert (await LearningStore(app.state.db).summary("learner", "demo"))["domains"]["local_life"] == await local()
+    response = await client.put("/api/tasks/" + last["id"] + "/review", json={"is_bad_case": True})
+    assert response.status_code == 200 and not (await local())["rules"]
+    restored = (await client.get("/api/tasks/" + pending["id"])).json()
+    assert "learning" not in restored["interrupt"]
+    assert restored["interrupt"]["candidates"] == pending["interrupt"]["candidates"]
+
+
 def test_demo_search_and_detail_share_the_same_venue_evidence():
     from car_agent.adapters.demo import DemoServices
 
