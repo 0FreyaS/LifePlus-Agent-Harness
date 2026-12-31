@@ -51,7 +51,7 @@
 
 ### 自主学习是否真的改善了规划
 
-[工具失败与策略退步如何区分](docs/learning-evidence-results.md) · [真实提示策略对照与独立复验](docs/learning-panel-results.md) · [从评分漏洞到三轮自主学习迭代](docs/learning-iterations.md) · [真实模型对照与限制](docs/learning-results-v1.md) · [主动选题、验证与回退](docs/learning-archive-protocol.md)
+[保存核验与主动复查](docs/learning-audit-results.md) · [工具失败与策略退步如何区分](docs/learning-evidence-results.md) · [真实提示策略对照与独立复验](docs/learning-panel-results.md) · [从评分漏洞到三轮自主学习迭代](docs/learning-iterations.md) · [真实模型对照与限制](docs/learning-results-v1.md) · [主动选题、验证与回退](docs/learning-archive-protocol.md)
 
 真实模型对照中，Luna 的失败记忆只覆盖一对教学示例，最终输给直接检索全部教学题。v1 还能漏掉任务文字与绑定冲突，旧分数不能当作语义正确率。修复评分后，另用全新的本地归档指令检验主动选题、成功与反例联合检索、遗忘保护及回退。三轮主动选题都比固定题序答对更多，元反馈排序没有显示独立收益。完整变化片段策略在最后一套有效题上放弃了 44.5% 的决定，不能以零错选代替完成率。
 
