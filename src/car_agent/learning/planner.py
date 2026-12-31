@@ -9,6 +9,7 @@ from hashlib import sha256
 
 from ..freshness import utcnow
 from ..persistence import Database
+from .audits import AuditBook
 from .evolution import Episode, EvolvingRepairs
 from .journal import MAX_HISTORY, RETENTION_DAYS, compact, cutoff
 from .readback import readback
@@ -92,7 +93,9 @@ async def _profile(conn, scope):
     return await cursor.fetchone()
 
 
-async def _rebuild(conn, scope):
+async def _rebuild(conn, scope, *, audits=None):
+    if audits is None:
+        audits = AuditBook()
     cursor = await conn.execute(_EVIDENCE, (*scope, cutoff(), MAX_HISTORY))
     groups = {}
     for row in await cursor.fetchall():
@@ -120,6 +123,7 @@ async def _rebuild(conn, scope):
         feedback[signal] += 1
         applied = data["applied"]
         comparison = None
+        reviewed = 0
         credit_before = engine.credit.copy()
         state = "excluded"
         if applied:
@@ -130,7 +134,10 @@ async def _rebuild(conn, scope):
             elif signal == "unverified" and data.get("feedback_version") == 2:
                 # Missing or incomplete evidence is not a failed edit. Still
                 # require the next matching request to use an independent retry.
-                consecutive[applied] = AUDIT_AFTER
+                if data.get("audit_version") == 1:
+                    audits.require(applied, seq, Fault(**data["fault"]))
+                else:
+                    consecutive[applied] = AUDIT_AFTER
         if signal == "applied":
             counts["verified_applications"] += 1
             state = "applied"
@@ -146,6 +153,8 @@ async def _rebuild(conn, scope):
                 comparisons[forecast["kind"]][outcome] += 1
                 comparison = {**forecast, "outcome": outcome}
                 consecutive[hit[0]] = 0
+                if outcome == "agreed":
+                    reviewed = audits.settle(hit[0], fault, data.get("audit_targets"))
             # Empty tickets can supply counterexamples but never earn validation credit.
             engine.observe(Episode(seq, session, fault, data["edit"], data["ticket"] if fresh else ""))
             state = signal
@@ -156,10 +165,11 @@ async def _rebuild(conn, scope):
             counts["excluded"] += 1
         delta = {k: v - credit_before[k] for k, v in engine.credit.items() if v != credit_before[k]}
         recent.append({"seq": seq, "task_id": root["task_id"], "state": state, "edit": data["edit"],
-                       "comparison": comparison, "signal": signal, "credit_delta": delta})
+                       "comparison": comparison, "signal": signal, "credit_delta": delta, "reviewed": reviewed})
     return engine, {**counts, "feedback": dict(feedback), "recent": recent[-10:][::-1], "audit_after": AUDIT_AFTER,
                     "comparisons": comparisons,
-                    "due": [v for v, _ in engine.skills if consecutive.get(v, 0) >= AUDIT_AFTER]}
+                    "proof_gaps": audits.summary(v for v, _ in engine.skills),
+                    "due": [v for v, _ in engine.skills if v in audits.open or consecutive.get(v, 0) >= AUDIT_AFTER]}
 
 
 async def _append(conn, scope, task_id, data):
@@ -265,6 +275,7 @@ class RecoveryAttempt:
         self.since = ""
         self.request = ""
         self.forecast = None
+        self.audit_targets = ()
 
     async def _eligible(self, conn):
         profile = await _profile(conn, self.scope)
@@ -282,7 +293,8 @@ class RecoveryAttempt:
 
     async def _stage(self, conn, edit, applied, *, outside_scope=False):
         return await _append(conn, self.scope, self.task_id, {
-            "feedback_version": 2,
+            "feedback_version": 2, "audit_version": 1,
+            "audit_targets": self.audit_targets if self.forecast and not outside_scope else (),
             **({"write_proof": "pending"} if self.space.fault.consumer == "planning" and not outside_scope else {}),
             "fault": asdict(self.space.fault), "edit": edit, "ticket": "" if outside_scope else self.ticket,
             "applied": applied, "goals": len(next(iter(self.space.alternatives.values())).tasks),
@@ -300,7 +312,8 @@ class RecoveryAttempt:
                 if not self.space:
                     return None
                 self.since = profile["enabled_since"]
-                engine, stats = await _rebuild(conn, self.scope)
+                audits = AuditBook()
+                engine, stats = await _rebuild(conn, self.scope, audits=audits)
                 self.ticket = engine.ticket(self.space.fault)
                 hit = engine.lookup(self.space.fault)
                 # Periodic unaided retries check for drift. This reuses the normal
@@ -312,6 +325,7 @@ class RecoveryAttempt:
                 if not plan or not self.space.grounded(rule.edit, self.request):
                     return None
                 if profile["state"] == "shadow" or version in stats["due"]:
+                    self.audit_targets = audits.issue(version, self.space.fault)
                     self.forecast = {"version": version, "edit": rule.edit,
                                      "kind": "shadow" if profile["state"] == "shadow" else "audit"}
                     return None

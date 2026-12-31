@@ -816,3 +816,74 @@ async def test_readback_failure_cannot_break_a_write_or_admit_it_as_proof(harnes
     await confirm(harness, await request(harness))
     assert transport.attempts == 11 and transport.writes == 6
     assert not (await state(client))["due"]
+
+
+async def test_audit_issued_before_a_late_evidence_gap_cannot_clear_that_gap(harness, monkeypatch):
+    client, transport = harness
+    await learn(harness)
+    await enable(client, "assist")
+    inflight = [await request(harness) for _ in range(4)]
+    assert (await state(client))["due"] == [4]
+    audit = await request(harness)
+    assert transport.attempts == 14
+    await confirm(harness, audit)
+    assert not (await state(client))["due"]
+    for group in inflight[1:]:
+        await confirm(harness, group)
+
+    async def unavailable(*_):
+        return "missing"
+
+    with monkeypatch.context() as context:
+        context.setattr("car_agent.learning.planner.readback", unavailable)
+        await confirm(harness, inflight[0])
+    late = await state(client)
+    assert late["due"] == [4]
+    assert late["comparisons"]["audit"]["agreed"] == 1
+    assert late["proof_gaps"] == [{"version": 4, "unresolved": 1, "contexts": 1}]
+    await confirm(harness, await request(harness))
+    assert transport.attempts == 16 and transport.writes == 10
+    settled = await state(client)
+    assert not settled["due"] and not settled["proof_gaps"]
+
+
+async def test_one_fresh_review_covers_matching_gaps_only_and_cannot_be_reused(harness, monkeypatch):
+    client, transport = harness
+    await learn(harness)
+    await enable(client, "assist")
+    inflight = [await request(harness) for _ in range(3)]
+
+    async def missing(*_):
+        return "missing"
+
+    with monkeypatch.context() as context:
+        context.setattr("car_agent.learning.planner.readback", missing)
+        for group in inflight:
+            await confirm(harness, group)
+    before = await state(client)
+    assert before["proof_gaps"] == [{"version": 4, "unresolved": 3, "contexts": 1}]
+    assert before["verified_applications"] == 0 and before["verified_pairs"] == 4
+    repeat = await request(harness, sid=inflight[0]["session_id"])
+    await confirm(harness, repeat)
+    assert (await state(client))["proof_gaps"] == before["proof_gaps"]
+    a, b = await request(harness), await request(harness)
+    await confirm(harness, b)
+    after = await state(client)
+    assert after["recent"][0]["reviewed"] == 3 and after["due"] == []
+    await confirm(harness, a)
+    settled = await state(client)
+    assert sum(row["reviewed"] for row in settled["recent"]) == 3
+    assert not settled["proof_gaps"] and not settled["due"]
+    assert "audit_targets" not in json.dumps(settled)
+    assert not any("audit_targets" in m["content"] for m in transport.messages)
+
+    # Withdraw both independent results. The unresolved needs and pause must return.
+    for group in (a, b):
+        await client.put(f"/api/tasks/{group['id']}/review", json={"is_bad_case": True})
+    reopened = await state(client)
+    assert reopened["proof_gaps"] == before["proof_gaps"] and reopened["due"] == [4]
+    # After erasure a pending review must neither resurrect a rule nor clear future evidence.
+    pending = await request(harness)
+    await client.delete(STATE)
+    await confirm(harness, pending)
+    assert not (await state(client))["recent"]
