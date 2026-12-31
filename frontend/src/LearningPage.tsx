@@ -33,7 +33,9 @@ function PolicyView({ profile, domain, onRollback, busy }: {
     </ol>
     <div className="learn-state" aria-live="polite">
       {checking && <><h3>无提示复查 · v{version}</h3>
-        <p>有 {audit.due.length} 条规则等待复查。匹配时暂时隐藏推荐，只用新会话的选择核对预测。连续两次偏离会自动回退。</p></>}
+        <p>有 {audit.due.length} 条规则等待复查。匹配时暂时隐藏推荐，只用新会话的选择核对预测。连续两次偏离会自动回退。</p>
+        {audit.outstanding?.map(row => <p key={row.rule}>「{row.rule}」仍需和{contrastText(row.alternatives)}区分。暂不把相同选择计为复查通过。</p>)}
+      </>}
       {trial ? <>
         <h3>验证中 · {trial.rule}</h3>
         <p>{trial.replaces ? '撤回「' + trial.replaces + '」后，' + trial.support + ' 个新会话在两项同时出现时支持新偏好。'

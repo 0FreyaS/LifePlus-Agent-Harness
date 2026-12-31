@@ -19,16 +19,20 @@ export type Change = {
 export type Policy = {
   indistinguishable?: string[]
   version: number; samples: number; shown: number; matched: number; excluded: number
-  audit: { after: number; due: string[]; checked: number; matched: number }
+  audit: {
+    after: number; due: string[]; checked: number; matched: number; partial?: number
+    outstanding?: { rule: string; alternatives: string[] }[]
+  }
   rules: string[]; trial: Trial | null; history: Change[]
 }
 export type Observation = {
   seq: number; task_id: string; domain: Domain; at: string; picked: number; shown: number | null; excluded: boolean
-  blind_match: boolean | null
+  blind_match: boolean | null; partial_check?: boolean
 }
 export function describeChoice(row: Observation) {
   if (row.excluded) return '已排除'
   if (row.shown) return '推荐第 ' + row.shown + ' 项'
+  if (row.partial_check) return '无提示 · 仍需区分'
   if (row.blind_match === true) return '无提示 · 一致'
   if (row.blind_match === false) return '无提示 · 偏离'
   return '未推荐'

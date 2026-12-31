@@ -22,6 +22,8 @@ test('venue ambiguity preserves its category and does not imply a negative obser
 test('unprompted checks stay distinct from early examples, exposed choices and excluded observations', () => {
   const { describeChoice } = generated.exports
   assert.equal(describeChoice({ blind_match: null }), '未推荐')
+  assert.equal(describeChoice({ blind_match: null, partial_check: true }), '无提示 · 仍需区分')
+  assert.equal(describeChoice({ excluded: true, partial_check: true }), '已排除')
   assert.equal(describeChoice({ shown: 3 }), '推荐第 3 项')
   assert.equal(describeChoice({ blind_match: false }), '无提示 · 偏离')
   assert.equal(describeChoice({ blind_match: true }), '无提示 · 一致')
