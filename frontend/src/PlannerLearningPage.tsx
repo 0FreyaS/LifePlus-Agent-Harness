@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, FlaskConical, GitBra
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from './api'
 import {
-  attributionText, changeText, comparisons, comparisonText, describeStep, edits, guards, plannerModes, states,
+  attributionText, changeText, comparisons, comparisonText, describeStep, edits, guards, plannerModes, reviewText, states,
   type Credit, type Guard, type PlannerMode, type PlannerState, type Replay,
 } from './plannerLearning'
 import './LearningPage.css'
@@ -180,7 +180,7 @@ function PersonalPanel() {
           {info.skills.map(skill => <div className="learn-state planner-veto" key={skill.version}>
             <code>v{skill.version} · {skill.shape}</code>
             <p>{skill.effect} · {guards[skill.guard]} {skill.source} {skill.cue}</p>
-            {info.due.includes(skill.version) && <small>下次将交回模型独立复查。</small>}
+            {info.due.includes(skill.version) && <small>{reviewText(info, skill.version)}</small>}
           </div>)}
           {info.trials.map(item => <div key={item.shape} className="learn-state planner-veto">
             <code>{item.shape}</code>

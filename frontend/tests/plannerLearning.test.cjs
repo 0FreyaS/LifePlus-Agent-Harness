@@ -70,3 +70,12 @@ test('visible write conflicts are distinct from unverifiable claims', () => {
   assert.match(generated.exports.attributionText({ signal: 'write_mismatch', credit_delta: {} }), /审批或回执不一致.*不变/)
   assert.match(changeText({ event: 'retired', reason: 'write_mismatch', previous: 4 }), /保存核验不一致.*v4/)
 })
+
+test('unresolved contexts stay separate from periodic review and cleared gaps', () => {
+  const { reviewText, attributionText } = generated.exports
+  const info = { due: [4, 8], proof_gaps: [{ version: 4, unresolved: 3, contexts: 2 }] }
+  assert.match(reviewText(info, 4), /3 次记录.*2 种来源.*不重复/)
+  assert.match(reviewText(info, 8), /定期复查/)
+  assert.equal(reviewText(info, 15), '')
+  assert.match(attributionText({ signal: 'verified_pair', reviewed: 2 }), /覆盖 2 次/)
+})

@@ -46,7 +46,7 @@ const signals = {
   tool_failure: '工具作业失败', write_mismatch: '保存内容与审批或回执不一致', execution_failed: '执行未完成', cancelled: '已取消或拒绝',
   applied: '辅助结果不作独立教学', pending: '尚无结论', verified_pair: '重试通过核验', counterexample: '独立重试采用了其他绑定',
 }
-type Attribution = { signal?: keyof typeof signals; credit_delta?: Partial<Credit> }
+type Attribution = { signal?: keyof typeof signals; reviewed?: number; credit_delta?: Partial<Credit> }
 
 export function attributionText(row: Attribution) {
   if (!row.signal || !signals[row.signal]) return ''
@@ -54,7 +54,8 @@ export function attributionText(row: Attribution) {
     const value = row.credit_delta?.[name]
     return value ? [guards[name] + (value > 0 ? ' +' : ' ') + value] : []
   })
-  return signals[row.signal] + ' · ' + (scores.length ? scores.join('，') : '提案分不变')
+  const cleared = row.reviewed ? ' · 本轮覆盖 ' + row.reviewed + ' 次待复查记录' : ''
+  return signals[row.signal] + ' · ' + (scores.length ? scores.join('，') : '提案分不变') + cleared
 }
 
 export const comparisons = { shadow: '只观察', audit: '定期复查' }
@@ -69,9 +70,17 @@ export type PlannerState = {
   applied: number; verified_applications: number; pending: number; excluded: number; audit_after: number; due: number[]
   changes: Mutation[]; skills: (RepairRule & { version: number })[]
   trials: (RepairRule & { wins: number; required: number; support: number; parents: number[] })[]
+  proof_gaps?: { version: number; unresolved: number; contexts: number }[]
   comparisons: Record<keyof typeof comparisons, { agreed: number; conflicted: number }>
   recent: (Attribution & { seq: number; task_id: string; state: keyof typeof states; edit: keyof typeof edits; comparison: Comparison | null })[]
   retention_days: number; max_history: number
+}
+
+export function reviewText(info: Pick<PlannerState, 'due' | 'proof_gaps'>, version: number) {
+  const gap = info.proof_gaps?.find(item => item.version === version)
+  if (gap) return gap.unresolved + ' 次记录缺少完整证据，暂停这条辅助修复。需在新会话分别复查 ' +
+    gap.contexts + ' 种来源与绑定条件。同一条件可合并复查，不重复原操作。'
+  return info.due.includes(version) ? '已到定期复查时间，下次将交回模型独立重试。' : ''
 }
 
 export function changeText(row: Mutation): string {
