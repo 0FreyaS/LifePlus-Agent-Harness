@@ -6,14 +6,18 @@ export const domains: Record<Domain, string> = { music: '音乐', local_life: '�
 export const modes: Record<Mode, string> = { demo: '离线演示', live: '真实模型' }
 
 export type Suggestion = { index: number; version: number; reason: string }
-export type Trial = { rule: string; support: number; wins: number; required: number; cards: number; limit: number; replaces?: string | null }
+export type Trial = {
+  rule: string; support: number; wins: number; required: number; cards: number; limit: number
+  replaces?: string | null; needs_contrast?: string[]
+}
 export type Change = {
   seq: number; event: 'proposed' | 'promoted' | 'rejected' | 'rollback' | 'reverted'
   rule: string; version: number; next_support?: number; support?: number; previous?: number
   replaces?: string | null
-  wins?: number; reason?: 'regression' | 'counterexample' | 'insufficient_transfer'
+  wins?: number; reason?: 'regression' | 'counterexample' | 'insufficient_transfer' | 'indistinguishable'
 }
 export type Policy = {
+  indistinguishable?: string[]
   version: number; samples: number; shown: number; matched: number; excluded: number
   audit: { after: number; due: string[]; checked: number; matched: number }
   rules: string[]; trial: Trial | null; history: Change[]
@@ -55,6 +59,15 @@ export function hintFor(interrupt: Interrupt, currentVersion?: number) {
   return suggestion
 }
 
+export function contrastText(labels?: string[]) {
+  if (!labels?.length) return ''
+  const parts = labels.map(s => s.split(' · '))
+  if (parts.every(row => row.length === 2 && row[0] === parts[0][0])) {
+    return parts[0][0] + '的' + parts.map(row => '「' + row[1] + '」').join('、')
+  }
+  return labels.join('、')
+}
+
 export function describeChange(change: Change) {
   if (change.replaces) {
     if (change.event === 'proposed') return ['提出新偏好', '撤回「' + change.replaces + '」后，' +
@@ -68,6 +81,7 @@ export function describeChange(change: Change) {
     case 'rollback': return ['手动回退', '已撤回 v' + change.previous + '，再次提出需 ' + change.next_support + ' 次支持']
     case 'reverted': return ['自动回退', '因连续偏离选择而撤回 v' + change.previous + '，再次提出需 ' + change.next_support + ' 次支持']
     case 'rejected': {
+      if (change.reason === 'indistinguishable') return ['暂缓判断', '现有记录仍不足以区分偏好，未提高下次验证门槛']
       const reason = change.reason === 'regression' ? '会影响原有正确选择' :
         change.reason === 'counterexample' ? '新选择与规则不符' : '验证期内证据不足'
       return ['未通过验证', reason + '，再次提出需 ' + change.next_support + ' 次支持']

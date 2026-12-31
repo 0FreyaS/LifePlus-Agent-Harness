@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check, ChevronRight, Coffee, History, ListChecks, MapPin, Music2, Pause, Play, RefreshCw, RotateCcw, ShieldCheck, Sprout, Trash2 } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from './api'
-import { describeChange, describeChoice, domains, modes, type Domain, type Mode, type Profile } from './learning'
+import { contrastText, describeChange, describeChoice, domains, modes, type Domain, type Mode, type Profile } from './learning'
 import Practice from './Practice'
 import './LearningPage.css'
 
@@ -14,10 +14,12 @@ function PolicyView({ profile, domain, onRollback, busy }: {
   profile: Profile; domain: Domain; onRollback: () => void; busy: boolean
 }) {
   const { version, trial, rules, samples, shown, matched, excluded, audit } = profile.domains[domain]
+  const unresolved = profile.enabled && contrastText(profile.domains[domain].indistinguishable)
+  const needs = contrastText(trial?.needs_contrast)
   const checking = profile.enabled && audit.due.length > 0
   const latest = profile.domains[domain].history[0]
   const retry = latest && ['rollback', 'reverted', 'rejected'].includes(latest.event)
-  const current = !profile.enabled ? -1 : trial ? 2 : version ? 3 : samples && !retry ? 1 : 0
+  const current = !profile.enabled ? -1 : trial ? 2 : unresolved ? 0 : version ? 3 : samples && !retry ? 1 : 0
   return <section className="learn-box learn-policy">
     <div className="learn-row">
       <h2><Sprout size={18} />{domains[domain]}偏好</h2>
@@ -36,8 +38,12 @@ function PolicyView({ profile, domain, onRollback, busy }: {
         <h3>验证中 · {trial.rule}</h3>
         <p>{trial.replaces ? '撤回「' + trial.replaces + '」后，' + trial.support + ' 个新会话在两项同时出现时支持新偏好。'
           : trial.support + ' 次选择支持这条规则。'}已在 {trial.wins} / {trial.required} 个新会话中优于原策略。</p>
-        <progress aria-label="验证通过的新会话" value={trial.wins} max={trial.required} />
+        <progress aria-label="优于原策略的新会话" value={trial.wins} max={trial.required} />
+        {needs && <p>还要排除{needs}的影响。等这些条件指向不同商家后，再根据你的选择判断。</p>}
         <small>静默验证期间隐藏新规则，已观察 {trial.cards} / {trial.limit} 次选择。</small>
+      </> : unresolved ? <>
+        <h3>暂时无法区分偏好</h3>
+        <p>{unresolved}都能解释之前的选择。等这些条件指向不同商家后，再判断哪项更重要。</p>
       </> : rules.length ? !checking && <h3>{profile.enabled ? '推荐依据' : '已保存的规则'} · v{version}</h3> :
         <><h3>{!profile.enabled ? '学习尚未开启' : latest?.event === 'reverted' ? '已自动撤回偏好' :
           samples ? '正在寻找稳定偏好' : '从第一次选择开始'}</h3>

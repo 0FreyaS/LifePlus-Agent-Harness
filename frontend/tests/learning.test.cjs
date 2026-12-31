@@ -10,6 +10,15 @@ const generated = { exports: {} }
 new Function('module', 'exports', compiled.outputText)(generated, generated.exports)
 const { candidateDetail, describeChange, hintFor, isDemoSelection, demoQuery } = generated.exports
 
+test('venue ambiguity preserves its category and does not imply a negative observation', () => {
+  const { contrastText } = generated.exports
+  assert.equal(contrastText(), '')
+  assert.equal(contrastText(['咖啡店 · 距离最近', '咖啡店 · 评分最高']), '咖啡店的「距离最近」、「评分最高」')
+  assert.equal(contrastText(['咖啡店 · 评分最高']), '咖啡店的「评分最高」')
+  assert.deepEqual(describeChange({ event: 'rejected', reason: 'indistinguishable' }),
+    ['暂缓判断', '现有记录仍不足以区分偏好，未提高下次验证门槛'])
+})
+
 test('unprompted checks stay distinct from early examples, exposed choices and excluded observations', () => {
   const { describeChoice } = generated.exports
   assert.equal(describeChoice({ blind_match: null }), '未推荐')
