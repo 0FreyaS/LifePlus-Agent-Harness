@@ -46,6 +46,22 @@ def _audit_ticket(task_id: str, version: int, pending: tuple[int, str, int], sal
     return blake2b(message, key=salt, digest_size=16).hexdigest()
 
 
+def _hint_available(policy, profile, task, card):
+    """A blind audit can suppress a rule without changing its revision."""
+    shown = card["learning"].get("suggestion")
+    if not shown or not policy.due:
+        return True
+    domain = card["domain"]
+    # The public card has no raw rule identifier. Test the original offer
+    # against active categories only. For places recompute the salted keys
+    # instead of hiding every unrelated place with the same display name.
+    contexts = [{}]
+    if domain == "local_life":
+        contexts = [{"category": rule.partition("/")[0]} for rule in policy.active.rules]
+    return any(policy.hint(signals(domain, card["candidates"], slots, task["query"], profile["salt"])) == shown
+               for slots in contexts)
+
+
 async def _load(conn, scope: tuple[str, str, str]) -> tuple[Policy, list[dict], int]:
     """Rebuild on read so a review of a task or its parent also withdraws dependent versions."""
     cursor = await conn.execute(
@@ -140,10 +156,11 @@ class LearningStore:
                     async with self.db.transaction() as conn:
                         profile = await _preferences(conn, *scope[:2])
                         policy, _, _ = await _load(conn, scope)
-                        cache[scope] = profile, policy.active.seq
-                profile, version = cache[scope]
+                        cache[scope] = profile, policy
+                profile, policy = cache[scope]
                 keep = (profile and profile["enabled"] and task["created_at"] >= profile["enabled_since"]
-                        and offer["version"] == version and not card["expired"])
+                        and offer["version"] == policy.active.seq and not card["expired"]
+                        and _hint_available(policy, profile, task, card))
             except Exception:
                 keep = False
             if not keep:

@@ -221,6 +221,53 @@ async def test_an_unprompted_match_restores_display_and_review_cannot_backfill_a
     assert music["shown"] == 4 and music["audit"]["due"] == ["现场版"]
 
 
+async def test_inflight_recommendations_are_hidden_while_blind_review_is_due(client):
+    await promote(client)
+    earlier = await offer(client, await session(client))
+    assert earlier["interrupt"]["learning"]["suggestion"]["index"] == 2
+    for _ in range(4):
+        await choose(client, await offer(client, await session(client)))
+    before = (await profile(client))["domains"]["music"]
+    assert before["audit"]["due"] == ["现场版"]
+    # The active revision did not change. Reopening a card must still
+    # honor the newly due check without turning an exposed card blind.
+    stale = (await client.get("/api/tasks/" + earlier["id"])).json()
+    timeline = (await client.get("/api/tasks", params={"session_id": earlier["session_id"]})).json()
+    for task in (stale, timeline[0]):
+        assert "learning" not in task["interrupt"] and "learning" not in task["interrupt_json"]
+        assert task["interrupt"]["candidates"] == earlier["interrupt"]["candidates"]
+    await choose(client, stale)
+    report = await profile(client)
+    assert report["recent"][0]["shown"] == 2
+    assert report["recent"][0]["blind_match"] is None
+    assert report["domains"]["music"]["audit"] == before["audit"]
+    fresh = await offer(client, await session(client))
+    assert fresh["interrupt"]["learning"]["audit"]
+    await choose(client, fresh)
+    assert not (await profile(client))["domains"]["music"]["audit"]["due"]
+
+
+@pytest.mark.parametrize("domain", ["local_life", "navigation"])
+def test_due_check_hides_only_the_responsible_venue_or_place(domain):
+    from car_agent.learning.features import signals
+    from car_agent.learning.policy import Policy, Version
+    from car_agent.learning.store import _hint_available
+
+    profile, task = {"salt": b"synthetic"}, {"query": "找一下"}
+    cards, rules = [], []
+    for i, category in enumerate(("cafe", "cinema")):
+        candidates = [{"id": str(i*2+j), "name": "地点" + str(j), "rating": 3+j} for j in range(2)]
+        values = signals(domain, candidates, {"category": category}, task["query"], profile["salt"])
+        rule, = (name for name, idx in values.items() if idx == 2)
+        rules.append(rule)
+        policy = Policy(versions=[Version(5, tuple(rules))])
+        cards.append({"domain": domain, "candidates": candidates, "learning": {"suggestion": policy.hint(values)}})
+    assert all(c["learning"]["suggestion"]["index"] == 2 for c in cards)
+    policy.due[rules[0]] = 7
+    assert not _hint_available(policy, profile, task, cards[0])
+    assert _hint_available(policy, profile, task, cards[1])
+
+
 async def test_learning_stays_local_and_cannot_replace_the_stream_cursor(client, monkeypatch):
     exported = []
 
