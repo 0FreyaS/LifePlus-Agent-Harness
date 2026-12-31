@@ -63,3 +63,27 @@ def test_frozen_clean_cohort_cannot_establish_a_ranking_improvement():
     for row in result["aggregate"].values():
         assert row["inspected"] == 96 * 32
         assert row["found"] == row["missed"] == 0
+
+
+def test_recent_method_discounts_old_counts_without_using_missing_labels():
+    agent = Reviewer("recent")
+    uniform = tuple([batch()[0]] * 10)
+    for step in range(2):
+        chosen = agent.choose(uniform, Random(8))
+        agent.observe(dict.fromkeys(chosen, True if step == 0 else None))
+    assert agent.predict(uniform[0]) == (5/8, 5/8, 5/8)
+    assert agent.loss == [2 * .75**2 / 2] * 3
+
+
+def test_stress_keeps_original_features_and_only_shifts_after_the_first_half():
+    from evaluations.review_budget import DEFAULT, load
+    from evaluations.review_stress import challenge
+
+    cohort = load(DEFAULT)
+    steady, shifted, noise = (challenge(cohort, r, 200) for r in ("stable", "shift", "noise"))
+    for wave, rows in steady.items():
+        if wave < 8:
+            assert shifted[wave] == rows
+        for a, b, c in zip(rows, shifted[wave], noise[wave], strict=True):
+            assert a[:2] == b[:2] == c[:2]
+            assert (a[2] == "unknown") == (b[2] == "unknown") == (c[2] == "unknown")

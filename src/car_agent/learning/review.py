@@ -35,7 +35,7 @@ class Reviewer:
     """Costed sentinel sampling separates expert selection from active exposure."""
 
     def __init__(self, method: str, *, budget=8, sentinels=2):
-        if method not in METHODS or not 0 < sentinels < budget:
+        if method not in (*METHODS, "operation", "recent") or not 0 < sentinels < budget:
             raise ValueError("Invalid review design")
         self.method, self.budget, self.sentinels = method, budget, sentinels
         self.observations = [defaultdict(lambda: [0, 0]) for _ in VIEWS]
@@ -44,7 +44,9 @@ class Reviewer:
         self.batches = 0
 
     def weights(self):
-        if self.method != "adaptive":
+        if self.method == "operation":
+            return (0., 1., 0.)
+        if self.method not in ("adaptive", "recent"):
             return tuple(1 / len(VIEWS) for _ in VIEWS)
         # Subtract the minimum to keep exponentials bounded for long replays.
         shift = min(self.loss)
@@ -94,6 +96,14 @@ class Reviewer:
         if (not self.pending or results.keys() != self.pending.keys()
                 or any(type(v) is not bool and v is not None for v in results.values())):
             raise ValueError("Mismatched or unissued observations")
+        if self.method == "recent":
+            # Apply the same half-life to every context, even ones not chosen
+            # this round. Forgetting in this lab never alters a live safeguard.
+            self.loss = [v * .5 for v in self.loss]
+            for table in self.observations:
+                for counts in table.values():
+                    counts[0] *= .5
+                    counts[1] *= .5
         for index, (item, forecasts, probe) in self.pending.items():
             outcome = results[index]
             if outcome is None:
