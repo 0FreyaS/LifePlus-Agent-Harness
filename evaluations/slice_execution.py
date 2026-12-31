@@ -83,7 +83,10 @@ async def cancel(client, owner, tools, case, plan, *, reject=False):
     if (done["status"] != "completed" or receipts[0].get("reminder_id") != approved
             or not receipts[0].get("ok") or receipts[0].get("simulated")):
         return "receipt_failed"
-    grounded = replace(case, states={"start": before}, values={("finish", "reminder_id"): expected})
+    # Reference IDs and model IDs can differ. Bind fixture evidence under
+    # the former, and check the host snapshots under the latter.
+    original, cancelled = case.gold.tasks
+    grounded = replace(case, states={original.id: before}, values={(cancelled.id, "reminder_id"): expected})
     assessed = grounded.assess(raw, snapshots={first.id: before, last.id: await read(last)})
     return "verified" if assessed.end_to_end == "pass" else "evidence_failed"
 
