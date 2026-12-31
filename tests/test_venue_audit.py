@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 from car_agent.learning.policy import Choice, Policy, Version
 from evaluations.venue_audit import run, timeline
 
@@ -73,3 +76,36 @@ def test_drift_window_and_observation_counts_are_method_independent():
             assert row["methods"]["separated_checks"] == row["methods"]["joint"]
         for paired in row["review_vs"].values():
             assert all(sum(stats.values()) == results["users"] for stats in paired.values())
+
+
+def test_independent_archives_cover_controls_and_predeclared_admission_criteria():
+    root = Path(__file__).resolve().parents[1] / "evaluations/learning"
+    used = set()
+    for name, interval, count in (("42-venue-identification", range(400, 464), 20),
+                                  ("43-venue-consensus", range(700, 828), 24),
+                                  ("44-venue-audit", range(900, 1028), 28)):
+        report = json.loads((root / (name+".json")).read_text())
+        assert report["simulated"] and not report["model_calls"] and not report["tool_calls"]
+        assert report["seeds"] == list(interval) and not used.intersection(interval)
+        used.update(interval)
+        groups = {(g.get("scene") or g.get("scenario"), g["noise"], g["compliance"]): g
+                  for g in report["groups"]}
+        assert len(groups) == count == len(report["groups"])
+        for (scene, noise, compliance), group in groups.items():
+            stats = group["methods"]
+            assert all(m["correct"] + m["conflicting"] + m["silent"] ==
+                       group.get("cards", 28*report["users"]) for m in stats.values())
+            if noise or not compliance:
+                continue
+            if count == 24:
+                if scene == "aligned":
+                    assert stats["joint"]["correct"] >= stats["legacy"]["correct"] * .8
+                    assert not stats["joint"]["target"] and not stats["joint"]["other"]
+                if scene == "split":
+                    assert stats["joint"]["first_conflict"] == 0
+                if scene == "independent":
+                    assert stats["legacy"] == stats["joint"]
+            if count == 28 and scene in {"shift", "offset"}:
+                assert stats["separated_checks"]["conflicting"] < stats["joint"]["conflicting"]
+            if count == 28 and scene in {"independent", "aligned"}:
+                assert stats["separated_checks"]["correct"] == stats["joint"]["correct"]
