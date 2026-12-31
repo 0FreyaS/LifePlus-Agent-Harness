@@ -198,7 +198,7 @@ class Policy:
                     self.rollback(row.seq, self.active.seq, automatic=True)
                 # Only the rule responsible for the misses opens a comparison.
                 # Place identities are not comparable preference dimensions.
-                if not rule.startswith("poi/"):
+                if not rule.startswith("poi/") and not rule.endswith("/together"):
                     self.changes[rule.rpartition("/")[0]] = ChangePoint(rule, row.seq)
                 return
 

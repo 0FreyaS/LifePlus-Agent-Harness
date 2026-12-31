@@ -4,6 +4,19 @@ from dataclasses import dataclass, field
 from .features import CATEGORIES
 
 
+def with_consensus(values: dict[str, int]) -> dict[str, int]:
+    """Enrich only complete, host-computed metric triples. Never guess a missing metric."""
+    if len(values) != 3:
+        return values
+    category = next(iter(values)).partition("/")[0]
+    if category not in CATEGORIES:
+        return values
+    indices = [values.get(category + "/" + m) for m in ("distance", "rating", "cost")]
+    if not all(type(i) is int and i > 0 for i in indices) or len(set(indices)) != 1:
+        return values
+    return {**values, category + "/together": indices[0]}
+
+
 @dataclass
 class VenueEvidence:
     """One phase's observed co-winners and explicit separating choices.
@@ -20,7 +33,7 @@ class VenueEvidence:
 
     def observe(self, rule, signals, picked):
         category, _, metric = rule.partition("/")
-        if category not in CATEGORIES or signals.get(rule) != picked:
+        if category not in CATEGORIES or metric == "together" or signals.get(rule) != picked:
             return
         for other in ("distance", "rating", "cost"):
             key = f"{category}/{other}"

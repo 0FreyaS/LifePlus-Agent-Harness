@@ -10,6 +10,7 @@ CATEGORIES = {"cafe": "咖啡店", "cinema": "电影院", "restaurant": "餐厅"
 LABELS = {
     "live": "现场版", "instrumental": "纯音乐或伴奏版", "remix": "混音版",
     "standard": "无特殊版本标记", "distance": "距离最近", "rating": "评分最高", "cost": "人均最低",
+    "together": "距离最近、评分最高且人均最低",
 }
 VERSIONS = {
     "live": re.compile(r"(?<![a-z])live(?![a-z])|现场版|演唱会版", re.I),
