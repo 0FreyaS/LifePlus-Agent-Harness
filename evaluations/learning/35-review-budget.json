@@ -1,0 +1,92 @@
+{
+  "source": "f2dea5237b011e01d69105905d179ed61ef95fa28b2b83005ee3a477367ab1d7",
+  "unique": 487,
+  "waves": 12,
+  "trials": 32,
+  "per_wave": 8,
+  "population": {
+    "verified": 487
+  },
+  "verified_local_operations": {
+    "cancel": 206,
+    "save": 281
+  },
+  "needs_review": {},
+  "aggregate": {
+    "random": {
+      "inspected": 3072,
+      "found": 0,
+      "missed": 0,
+      "early": 0,
+      "late": 0,
+      "beyond_preflight": 0
+    },
+    "ordered": {
+      "inspected": 3072,
+      "found": 0,
+      "missed": 0,
+      "early": 0,
+      "late": 0,
+      "beyond_preflight": 0
+    },
+    "rule": {
+      "inspected": 3072,
+      "found": 0,
+      "missed": 0,
+      "early": 0,
+      "late": 0,
+      "beyond_preflight": 0
+    },
+    "preflight": {
+      "inspected": 3072,
+      "found": 0,
+      "missed": 0,
+      "early": 0,
+      "late": 0,
+      "beyond_preflight": 0
+    },
+    "equal": {
+      "inspected": 3072,
+      "found": 0,
+      "missed": 0,
+      "early": 0,
+      "late": 0,
+      "beyond_preflight": 0
+    },
+    "adaptive": {
+      "inspected": 3072,
+      "found": 0,
+      "missed": 0,
+      "early": 0,
+      "late": 0,
+      "beyond_preflight": 0
+    }
+  },
+  "adaptive_versus": {
+    "random": {
+      "gained": 0,
+      "lost": 0,
+      "ties": 32
+    },
+    "ordered": {
+      "gained": 0,
+      "lost": 0,
+      "ties": 32
+    },
+    "rule": {
+      "gained": 0,
+      "lost": 0,
+      "ties": 32
+    },
+    "preflight": {
+      "gained": 0,
+      "lost": 0,
+      "ties": 32
+    },
+    "equal": {
+      "gained": 0,
+      "lost": 0,
+      "ties": 32
+    }
+  }
+}

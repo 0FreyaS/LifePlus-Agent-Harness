@@ -48,3 +48,18 @@ def test_only_independent_probes_update_weights_and_unknowns_do_not_train():
     cold.observe(dict.fromkeys(chosen))
     assert cold.predict(batch()[0]) == before
     assert all(not table for table in cold.observations)
+
+
+def test_frozen_clean_cohort_cannot_establish_a_ranking_improvement():
+    import json
+    from evaluations.review_budget import DEFAULT, experiment
+
+    result = experiment()
+    runs = result.pop("runs")
+    assert result == json.loads((DEFAULT.parent / "35-review-budget.json").read_text())
+    assert result["population"] == {"verified": 487}
+    assert result["verified_local_operations"] == {"save": 281, "cancel": 206}
+    assert len(runs) == 32
+    for row in result["aggregate"].values():
+        assert row["inspected"] == 96 * 32
+        assert row["found"] == row["missed"] == 0
