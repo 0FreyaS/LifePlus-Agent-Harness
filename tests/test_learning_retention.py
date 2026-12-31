@@ -85,3 +85,45 @@ async def test_a_full_journal_can_still_validate_new_predictions(journal, kind):
         assert not (await planner._rebuild(conn, scope))[0].skills
     await append(conn, scope, None, {"rollback": versions[-1]})
     assert (await (await conn.execute(f"SELECT COUNT(*) FROM {table}")).fetchone())[0] == 2
+
+
+async def test_same_broad_rule_must_recheck_weather_and_music_separately(journal):
+    from dataclasses import replace
+    from car_agent.learning.audits import AuditBook
+
+    scope = ("owner", "review-v3")
+    weather = Fault("planning", "content", "result", "weather", "unspecified")
+    music = replace(weather, source="music")
+
+    async def add(n, fault, applied=0, forecast=None, targets=(), proof="matched"):
+        name = f"record-{n}"
+        await task(journal, name)
+        for child in ("a", "b"):
+            await task(journal, name+child, name)
+        engine, _ = await planner._rebuild(journal, scope)
+        data = dict(fault=asdict(fault), edit="details", ticket=engine.ticket(fault), goals=2,
+                    feedback_version=2, audit_version=1, write_proof=proof, audit_targets=targets,
+                    applied=applied, forecast=forecast)
+        assert await planner._append(journal, scope, name, data)
+
+    for i in range(1, 5):
+        await add(i, weather)
+    engine, _ = await planner._rebuild(journal, scope)
+    assert engine.lookup(weather) == engine.lookup(music) and engine.version == 4
+    await add(5, weather, 4, proof="missing")
+    await add(6, music, 4, proof="missing")
+    book = AuditBook()
+    _, needs = await planner._rebuild(journal, scope, audits=book)
+    assert needs["proof_gaps"] == [dict(version=4, unresolved=2, contexts=2)]
+    assert book.issue(4, weather) == (5,) and book.issue(4, music) == (6,)
+    forecast = dict(version=4, kind="audit", edit="details")
+    # Even a malformed target list cannot let one source clear the other.
+    await add(7, weather, forecast=forecast, targets=(5, 6))
+    _, one_left = await planner._rebuild(journal, scope)
+    assert one_left["due"] == [4]
+    assert one_left["proof_gaps"] == [dict(version=4, unresolved=1, contexts=1)]
+    assert one_left["recent"][0]["reviewed"] == 1
+    await add(8, music, forecast=forecast, targets=(6,))
+    _, done = await planner._rebuild(journal, scope)
+    assert done["due"] == done["proof_gaps"] == [] and done["applied"] == 2
+    assert done["verified_applications"] == 0 and done["comparisons"]["audit"]["agreed"] == 2

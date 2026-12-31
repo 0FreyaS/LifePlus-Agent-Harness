@@ -887,3 +887,40 @@ async def test_one_fresh_review_covers_matching_gaps_only_and_cannot_be_reused(h
     await client.delete(STATE)
     await confirm(harness, pending)
     assert not (await state(client))["recent"]
+
+
+async def test_local_stdio_receipts_survive_transport_and_teach_only_once(harness):
+    """Exercise the actual subprocess used for writes without any remote credentials."""
+    from car_agent.adapters.mcp_client import LocalMCPClient
+
+    client, transport = harness
+    backend = LocalMCPClient({"LIFEPLUS_DATA_PATH": settings.database_path})
+    await backend.open()
+    try:
+        async def dispatch(name, arguments, task_id):
+            if name == "maps_weather":
+                return await transport.dispatch(name, arguments, task_id)
+            assert name == "save_itinerary" and arguments["user_id"] == "tester"
+            transport.writes += 1
+            receipt = await backend.call(name, arguments)
+            assert receipt["ok"] and not receipt.get("simulated")
+            return receipt
+
+        app.state.context.tool_queue.dispatcher = dispatch
+        await learn(harness)
+        await enable(client, "assist")
+        transport.city = "南京"
+        group = await request(harness)
+        assert transport.writes == 4
+        await confirm(harness, group)
+        assert transport.attempts == 9 and transport.writes == 5
+        report = await state(client)
+        assert report["verified_applications"] == 1 and report["verified_pairs"] == 4
+        assert not report["proof_gaps"]
+        rows = await backend.call("list_itineraries", {"user_id": "tester"})
+        assert len(rows["items"]) == 5
+        assert json.loads(rows["items"][0]["details_json"])["city"] == "南京"
+        assert (await backend.call("list_itineraries", {"user_id": "another"}))["items"] == []
+        assert await state(client) == report and transport.writes == 5
+    finally:
+        await backend.close()
