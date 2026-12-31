@@ -1,0 +1,1820 @@
+{
+ "scope": "simulated_issues_over_anonymous_features",
+ "model_calls": 0,
+ "tool_calls": 0,
+ "per_seed": 96,
+ "common_sentinels": 24,
+ "seeds": 32,
+ "conditions": {
+  "stable": {
+   "scores": {
+    "random": {
+     "found": 374,
+     "missed": 1466,
+     "early": 186,
+     "late": 188,
+     "unknown": 50
+    },
+    "ordered": {
+     "found": 428,
+     "missed": 1412,
+     "early": 210,
+     "late": 218,
+     "unknown": 57
+    },
+    "rule": {
+     "found": 428,
+     "missed": 1412,
+     "early": 206,
+     "late": 222,
+     "unknown": 62
+    },
+    "preflight": {
+     "found": 374,
+     "missed": 1466,
+     "early": 186,
+     "late": 188,
+     "unknown": 50
+    },
+    "equal": {
+     "found": 602,
+     "missed": 1238,
+     "early": 269,
+     "late": 333,
+     "unknown": 68
+    },
+    "adaptive": {
+     "found": 612,
+     "missed": 1228,
+     "early": 269,
+     "late": 343,
+     "unknown": 68
+    },
+    "operation": {
+     "found": 645,
+     "missed": 1195,
+     "early": 288,
+     "late": 357,
+     "unknown": 57
+    },
+    "recent": {
+     "found": 557,
+     "missed": 1283,
+     "early": 264,
+     "late": 293,
+     "unknown": 59
+    }
+   },
+   "effects": {
+    "adaptive": {
+     "random": {
+      "gained": 405,
+      "lost": 167,
+      "wins": 30,
+      "late_net": 155,
+      "losses": 2
+     },
+     "equal": {
+      "gained": 39,
+      "lost": 29,
+      "wins": 14,
+      "late_net": 10,
+      "losses": 6,
+      "ties": 12
+     },
+     "operation": {
+      "gained": 277,
+      "lost": 310,
+      "wins": 12,
+      "late_net": -14,
+      "losses": 19,
+      "ties": 1
+     }
+    },
+    "recent": {
+     "random": {
+      "gained": 355,
+      "lost": 172,
+      "wins": 28,
+      "late_net": 105,
+      "losses": 3,
+      "ties": 1
+     },
+     "equal": {
+      "gained": 175,
+      "lost": 220,
+      "losses": 17,
+      "late_net": -40,
+      "ties": 7,
+      "wins": 8
+     },
+     "adaptive": {
+      "gained": 169,
+      "lost": 224,
+      "losses": 18,
+      "late_net": -50,
+      "wins": 8,
+      "ties": 6
+     },
+     "operation": {
+      "gained": 256,
+      "lost": 344,
+      "ties": 4,
+      "late_net": -64,
+      "losses": 21,
+      "wins": 7
+     }
+    }
+   },
+   "trials": [
+    {
+     "seed": 200,
+     "total": 42,
+     "unknown": 10,
+     "found": {
+      "random": 6,
+      "ordered": 3,
+      "rule": 1,
+      "preflight": 6,
+      "equal": 14,
+      "adaptive": 15,
+      "operation": 12,
+      "recent": 12
+     }
+    },
+    {
+     "seed": 201,
+     "total": 59,
+     "unknown": 12,
+     "found": {
+      "random": 13,
+      "ordered": 22,
+      "rule": 23,
+      "preflight": 13,
+      "equal": 20,
+      "adaptive": 22,
+      "operation": 24,
+      "recent": 20
+     }
+    },
+    {
+     "seed": 202,
+     "total": 49,
+     "unknown": 8,
+     "found": {
+      "random": 11,
+      "ordered": 2,
+      "rule": 8,
+      "preflight": 11,
+      "equal": 23,
+      "adaptive": 25,
+      "operation": 28,
+      "recent": 20
+     }
+    },
+    {
+     "seed": 203,
+     "total": 71,
+     "unknown": 13,
+     "found": {
+      "random": 12,
+      "ordered": 23,
+      "rule": 19,
+      "preflight": 12,
+      "equal": 17,
+      "adaptive": 15,
+      "operation": 19,
+      "recent": 17
+     }
+    },
+    {
+     "seed": 204,
+     "total": 71,
+     "unknown": 9,
+     "found": {
+      "random": 17,
+      "ordered": 24,
+      "rule": 26,
+      "preflight": 17,
+      "equal": 26,
+      "adaptive": 27,
+      "operation": 29,
+      "recent": 22
+     }
+    },
+    {
+     "seed": 205,
+     "total": 56,
+     "unknown": 10,
+     "found": {
+      "random": 12,
+      "ordered": 6,
+      "rule": 7,
+      "preflight": 12,
+      "equal": 17,
+      "adaptive": 18,
+      "operation": 21,
+      "recent": 18
+     }
+    },
+    {
+     "seed": 206,
+     "total": 66,
+     "unknown": 8,
+     "found": {
+      "random": 20,
+      "ordered": 24,
+      "rule": 23,
+      "preflight": 20,
+      "equal": 18,
+      "adaptive": 18,
+      "operation": 22,
+      "recent": 22
+     }
+    },
+    {
+     "seed": 207,
+     "total": 51,
+     "unknown": 12,
+     "found": {
+      "random": 8,
+      "ordered": 5,
+      "rule": 5,
+      "preflight": 8,
+      "equal": 17,
+      "adaptive": 17,
+      "operation": 16,
+      "recent": 15
+     }
+    },
+    {
+     "seed": 208,
+     "total": 57,
+     "unknown": 6,
+     "found": {
+      "random": 6,
+      "ordered": 6,
+      "rule": 5,
+      "preflight": 6,
+      "equal": 16,
+      "adaptive": 13,
+      "operation": 17,
+      "recent": 11
+     }
+    },
+    {
+     "seed": 209,
+     "total": 61,
+     "unknown": 11,
+     "found": {
+      "random": 13,
+      "ordered": 4,
+      "rule": 4,
+      "preflight": 13,
+      "equal": 16,
+      "adaptive": 16,
+      "operation": 26,
+      "recent": 15
+     }
+    },
+    {
+     "seed": 210,
+     "total": 44,
+     "unknown": 13,
+     "found": {
+      "random": 6,
+      "ordered": 4,
+      "rule": 4,
+      "preflight": 6,
+      "equal": 9,
+      "adaptive": 9,
+      "operation": 14,
+      "recent": 9
+     }
+    },
+    {
+     "seed": 211,
+     "total": 92,
+     "unknown": 12,
+     "found": {
+      "random": 17,
+      "ordered": 31,
+      "rule": 31,
+      "preflight": 17,
+      "equal": 27,
+      "adaptive": 27,
+      "operation": 24,
+      "recent": 27
+     }
+    },
+    {
+     "seed": 212,
+     "total": 57,
+     "unknown": 9,
+     "found": {
+      "random": 10,
+      "ordered": 22,
+      "rule": 17,
+      "preflight": 10,
+      "equal": 21,
+      "adaptive": 22,
+      "operation": 18,
+      "recent": 18
+     }
+    },
+    {
+     "seed": 213,
+     "total": 86,
+     "unknown": 6,
+     "found": {
+      "random": 21,
+      "ordered": 35,
+      "rule": 32,
+      "preflight": 21,
+      "equal": 32,
+      "adaptive": 32,
+      "operation": 32,
+      "recent": 32
+     }
+    },
+    {
+     "seed": 214,
+     "total": 64,
+     "unknown": 4,
+     "found": {
+      "random": 12,
+      "ordered": 3,
+      "rule": 4,
+      "preflight": 12,
+      "equal": 6,
+      "adaptive": 7,
+      "operation": 16,
+      "recent": 9
+     }
+    },
+    {
+     "seed": 215,
+     "total": 65,
+     "unknown": 10,
+     "found": {
+      "random": 14,
+      "ordered": 24,
+      "rule": 24,
+      "preflight": 14,
+      "equal": 18,
+      "adaptive": 19,
+      "operation": 23,
+      "recent": 11
+     }
+    },
+    {
+     "seed": 216,
+     "total": 57,
+     "unknown": 10,
+     "found": {
+      "random": 10,
+      "ordered": 4,
+      "rule": 5,
+      "preflight": 10,
+      "equal": 27,
+      "adaptive": 28,
+      "operation": 20,
+      "recent": 24
+     }
+    },
+    {
+     "seed": 217,
+     "total": 57,
+     "unknown": 6,
+     "found": {
+      "random": 14,
+      "ordered": 25,
+      "rule": 25,
+      "preflight": 14,
+      "equal": 20,
+      "adaptive": 19,
+      "operation": 24,
+      "recent": 22
+     }
+    },
+    {
+     "seed": 218,
+     "total": 41,
+     "unknown": 13,
+     "found": {
+      "random": 9,
+      "ordered": 3,
+      "rule": 4,
+      "preflight": 9,
+      "equal": 17,
+      "adaptive": 16,
+      "operation": 15,
+      "recent": 17
+     }
+    },
+    {
+     "seed": 219,
+     "total": 42,
+     "unknown": 9,
+     "found": {
+      "random": 6,
+      "ordered": 5,
+      "rule": 7,
+      "preflight": 6,
+      "equal": 12,
+      "adaptive": 14,
+      "operation": 12,
+      "recent": 11
+     }
+    },
+    {
+     "seed": 220,
+     "total": 67,
+     "unknown": 9,
+     "found": {
+      "random": 18,
+      "ordered": 26,
+      "rule": 25,
+      "preflight": 18,
+      "equal": 25,
+      "adaptive": 26,
+      "operation": 28,
+      "recent": 20
+     }
+    },
+    {
+     "seed": 221,
+     "total": 56,
+     "unknown": 9,
+     "found": {
+      "random": 12,
+      "ordered": 18,
+      "rule": 18,
+      "preflight": 12,
+      "equal": 18,
+      "adaptive": 18,
+      "operation": 19,
+      "recent": 10
+     }
+    },
+    {
+     "seed": 222,
+     "total": 40,
+     "unknown": 5,
+     "found": {
+      "random": 9,
+      "ordered": 3,
+      "rule": 4,
+      "preflight": 9,
+      "equal": 13,
+      "adaptive": 13,
+      "operation": 15,
+      "recent": 13
+     }
+    },
+    {
+     "seed": 223,
+     "total": 41,
+     "unknown": 12,
+     "found": {
+      "random": 11,
+      "ordered": 6,
+      "rule": 7,
+      "preflight": 11,
+      "equal": 18,
+      "adaptive": 18,
+      "operation": 15,
+      "recent": 17
+     }
+    },
+    {
+     "seed": 224,
+     "total": 51,
+     "unknown": 4,
+     "found": {
+      "random": 7,
+      "ordered": 3,
+      "rule": 4,
+      "preflight": 7,
+      "equal": 20,
+      "adaptive": 19,
+      "operation": 13,
+      "recent": 10
+     }
+    },
+    {
+     "seed": 225,
+     "total": 57,
+     "unknown": 13,
+     "found": {
+      "random": 11,
+      "ordered": 6,
+      "rule": 11,
+      "preflight": 11,
+      "equal": 20,
+      "adaptive": 19,
+      "operation": 17,
+      "recent": 18
+     }
+    },
+    {
+     "seed": 226,
+     "total": 47,
+     "unknown": 7,
+     "found": {
+      "random": 12,
+      "ordered": 5,
+      "rule": 8,
+      "preflight": 12,
+      "equal": 17,
+      "adaptive": 17,
+      "operation": 22,
+      "recent": 18
+     }
+    },
+    {
+     "seed": 227,
+     "total": 46,
+     "unknown": 9,
+     "found": {
+      "random": 6,
+      "ordered": 3,
+      "rule": 3,
+      "preflight": 6,
+      "equal": 17,
+      "adaptive": 17,
+      "operation": 18,
+      "recent": 16
+     }
+    },
+    {
+     "seed": 228,
+     "total": 75,
+     "unknown": 14,
+     "found": {
+      "random": 16,
+      "ordered": 32,
+      "rule": 24,
+      "preflight": 16,
+      "equal": 25,
+      "adaptive": 26,
+      "operation": 25,
+      "recent": 26
+     }
+    },
+    {
+     "seed": 229,
+     "total": 61,
+     "unknown": 15,
+     "found": {
+      "random": 14,
+      "ordered": 19,
+      "rule": 22,
+      "preflight": 14,
+      "equal": 18,
+      "adaptive": 21,
+      "operation": 22,
+      "recent": 14
+     }
+    },
+    {
+     "seed": 230,
+     "total": 47,
+     "unknown": 14,
+     "found": {
+      "random": 14,
+      "ordered": 8,
+      "rule": 9,
+      "preflight": 14,
+      "equal": 23,
+      "adaptive": 24,
+      "operation": 18,
+      "recent": 26
+     }
+    },
+    {
+     "seed": 231,
+     "total": 64,
+     "unknown": 13,
+     "found": {
+      "random": 7,
+      "ordered": 24,
+      "rule": 19,
+      "preflight": 7,
+      "equal": 15,
+      "adaptive": 15,
+      "operation": 21,
+      "recent": 17
+     }
+    }
+   ]
+  },
+  "shift": {
+   "scores": {
+    "random": {
+     "found": 356,
+     "missed": 1421,
+     "early": 186,
+     "late": 170,
+     "unknown": 50
+    },
+    "ordered": {
+     "found": 364,
+     "missed": 1413,
+     "early": 210,
+     "late": 154,
+     "unknown": 57
+    },
+    "rule": {
+     "found": 363,
+     "missed": 1414,
+     "early": 206,
+     "late": 157,
+     "unknown": 62
+    },
+    "preflight": {
+     "found": 356,
+     "missed": 1421,
+     "early": 186,
+     "late": 170,
+     "unknown": 50
+    },
+    "equal": {
+     "found": 385,
+     "missed": 1392,
+     "early": 269,
+     "late": 116,
+     "unknown": 71
+    },
+    "adaptive": {
+     "found": 390,
+     "missed": 1387,
+     "early": 269,
+     "late": 121,
+     "unknown": 65
+    },
+    "operation": {
+     "found": 424,
+     "missed": 1353,
+     "early": 288,
+     "late": 136,
+     "unknown": 55
+    },
+    "recent": {
+     "found": 459,
+     "missed": 1318,
+     "early": 264,
+     "late": 195,
+     "unknown": 62
+    }
+   },
+   "effects": {
+    "adaptive": {
+     "random": {
+      "gained": 222,
+      "lost": 188,
+      "wins": 18,
+      "late_net": -49,
+      "losses": 10,
+      "ties": 4
+     },
+     "equal": {
+      "gained": 29,
+      "lost": 24,
+      "ties": 15,
+      "late_net": 5,
+      "wins": 9,
+      "losses": 8
+     },
+     "operation": {
+      "gained": 162,
+      "lost": 196,
+      "wins": 13,
+      "late_net": -15,
+      "losses": 17,
+      "ties": 2
+     }
+    },
+    "recent": {
+     "random": {
+      "gained": 280,
+      "lost": 177,
+      "wins": 26,
+      "late_net": 25,
+      "losses": 6
+     },
+     "equal": {
+      "gained": 174,
+      "lost": 100,
+      "ties": 5,
+      "late_net": 79,
+      "wins": 20,
+      "losses": 7
+     },
+     "adaptive": {
+      "gained": 174,
+      "lost": 105,
+      "ties": 5,
+      "late_net": 74,
+      "wins": 20,
+      "losses": 7
+     },
+     "operation": {
+      "gained": 231,
+      "lost": 196,
+      "wins": 20,
+      "late_net": 59,
+      "ties": 2,
+      "losses": 10
+     }
+    }
+   },
+   "trials": [
+    {
+     "seed": 200,
+     "total": 50,
+     "unknown": 10,
+     "found": {
+      "random": 7,
+      "ordered": 14,
+      "rule": 9,
+      "preflight": 7,
+      "equal": 10,
+      "adaptive": 10,
+      "operation": 8,
+      "recent": 10
+     }
+    },
+    {
+     "seed": 201,
+     "total": 53,
+     "unknown": 12,
+     "found": {
+      "random": 12,
+      "ordered": 14,
+      "rule": 15,
+      "preflight": 12,
+      "equal": 14,
+      "adaptive": 17,
+      "operation": 18,
+      "recent": 19
+     }
+    },
+    {
+     "seed": 202,
+     "total": 49,
+     "unknown": 8,
+     "found": {
+      "random": 9,
+      "ordered": 1,
+      "rule": 6,
+      "preflight": 9,
+      "equal": 11,
+      "adaptive": 11,
+      "operation": 14,
+      "recent": 14
+     }
+    },
+    {
+     "seed": 203,
+     "total": 59,
+     "unknown": 13,
+     "found": {
+      "random": 10,
+      "ordered": 14,
+      "rule": 13,
+      "preflight": 10,
+      "equal": 9,
+      "adaptive": 9,
+      "operation": 13,
+      "recent": 15
+     }
+    },
+    {
+     "seed": 204,
+     "total": 60,
+     "unknown": 9,
+     "found": {
+      "random": 9,
+      "ordered": 11,
+      "rule": 11,
+      "preflight": 9,
+      "equal": 14,
+      "adaptive": 14,
+      "operation": 13,
+      "recent": 15
+     }
+    },
+    {
+     "seed": 205,
+     "total": 42,
+     "unknown": 10,
+     "found": {
+      "random": 7,
+      "ordered": 4,
+      "rule": 6,
+      "preflight": 7,
+      "equal": 10,
+      "adaptive": 10,
+      "operation": 10,
+      "recent": 12
+     }
+    },
+    {
+     "seed": 206,
+     "total": 56,
+     "unknown": 8,
+     "found": {
+      "random": 15,
+      "ordered": 12,
+      "rule": 15,
+      "preflight": 15,
+      "equal": 12,
+      "adaptive": 14,
+      "operation": 18,
+      "recent": 11
+     }
+    },
+    {
+     "seed": 207,
+     "total": 59,
+     "unknown": 12,
+     "found": {
+      "random": 9,
+      "ordered": 17,
+      "rule": 13,
+      "preflight": 9,
+      "equal": 13,
+      "adaptive": 12,
+      "operation": 10,
+      "recent": 14
+     }
+    },
+    {
+     "seed": 208,
+     "total": 67,
+     "unknown": 6,
+     "found": {
+      "random": 17,
+      "ordered": 20,
+      "rule": 23,
+      "preflight": 17,
+      "equal": 23,
+      "adaptive": 23,
+      "operation": 21,
+      "recent": 20
+     }
+    },
+    {
+     "seed": 209,
+     "total": 47,
+     "unknown": 11,
+     "found": {
+      "random": 12,
+      "ordered": 11,
+      "rule": 13,
+      "preflight": 12,
+      "equal": 10,
+      "adaptive": 12,
+      "operation": 16,
+      "recent": 10
+     }
+    },
+    {
+     "seed": 210,
+     "total": 54,
+     "unknown": 13,
+     "found": {
+      "random": 7,
+      "ordered": 4,
+      "rule": 3,
+      "preflight": 7,
+      "equal": 6,
+      "adaptive": 6,
+      "operation": 9,
+      "recent": 13
+     }
+    },
+    {
+     "seed": 211,
+     "total": 63,
+     "unknown": 12,
+     "found": {
+      "random": 12,
+      "ordered": 17,
+      "rule": 16,
+      "preflight": 12,
+      "equal": 10,
+      "adaptive": 10,
+      "operation": 10,
+      "recent": 15
+     }
+    },
+    {
+     "seed": 212,
+     "total": 55,
+     "unknown": 9,
+     "found": {
+      "random": 16,
+      "ordered": 17,
+      "rule": 10,
+      "preflight": 16,
+      "equal": 14,
+      "adaptive": 15,
+      "operation": 10,
+      "recent": 14
+     }
+    },
+    {
+     "seed": 213,
+     "total": 68,
+     "unknown": 6,
+     "found": {
+      "random": 16,
+      "ordered": 18,
+      "rule": 17,
+      "preflight": 16,
+      "equal": 18,
+      "adaptive": 18,
+      "operation": 17,
+      "recent": 18
+     }
+    },
+    {
+     "seed": 214,
+     "total": 52,
+     "unknown": 4,
+     "found": {
+      "random": 10,
+      "ordered": 4,
+      "rule": 5,
+      "preflight": 10,
+      "equal": 7,
+      "adaptive": 9,
+      "operation": 8,
+      "recent": 6
+     }
+    },
+    {
+     "seed": 215,
+     "total": 69,
+     "unknown": 10,
+     "found": {
+      "random": 13,
+      "ordered": 17,
+      "rule": 15,
+      "preflight": 13,
+      "equal": 15,
+      "adaptive": 15,
+      "operation": 17,
+      "recent": 20
+     }
+    },
+    {
+     "seed": 216,
+     "total": 46,
+     "unknown": 10,
+     "found": {
+      "random": 12,
+      "ordered": 5,
+      "rule": 6,
+      "preflight": 12,
+      "equal": 14,
+      "adaptive": 16,
+      "operation": 13,
+      "recent": 17
+     }
+    },
+    {
+     "seed": 217,
+     "total": 49,
+     "unknown": 6,
+     "found": {
+      "random": 12,
+      "ordered": 14,
+      "rule": 18,
+      "preflight": 12,
+      "equal": 14,
+      "adaptive": 13,
+      "operation": 19,
+      "recent": 13
+     }
+    },
+    {
+     "seed": 218,
+     "total": 46,
+     "unknown": 13,
+     "found": {
+      "random": 8,
+      "ordered": 3,
+      "rule": 4,
+      "preflight": 8,
+      "equal": 12,
+      "adaptive": 8,
+      "operation": 10,
+      "recent": 13
+     }
+    },
+    {
+     "seed": 219,
+     "total": 52,
+     "unknown": 9,
+     "found": {
+      "random": 7,
+      "ordered": 6,
+      "rule": 6,
+      "preflight": 7,
+      "equal": 6,
+      "adaptive": 8,
+      "operation": 6,
+      "recent": 12
+     }
+    },
+    {
+     "seed": 220,
+     "total": 56,
+     "unknown": 9,
+     "found": {
+      "random": 14,
+      "ordered": 16,
+      "rule": 13,
+      "preflight": 14,
+      "equal": 18,
+      "adaptive": 18,
+      "operation": 16,
+      "recent": 17
+     }
+    },
+    {
+     "seed": 221,
+     "total": 58,
+     "unknown": 9,
+     "found": {
+      "random": 12,
+      "ordered": 10,
+      "rule": 8,
+      "preflight": 12,
+      "equal": 12,
+      "adaptive": 12,
+      "operation": 14,
+      "recent": 9
+     }
+    },
+    {
+     "seed": 222,
+     "total": 60,
+     "unknown": 5,
+     "found": {
+      "random": 12,
+      "ordered": 19,
+      "rule": 18,
+      "preflight": 12,
+      "equal": 8,
+      "adaptive": 7,
+      "operation": 17,
+      "recent": 16
+     }
+    },
+    {
+     "seed": 223,
+     "total": 43,
+     "unknown": 12,
+     "found": {
+      "random": 10,
+      "ordered": 4,
+      "rule": 5,
+      "preflight": 10,
+      "equal": 12,
+      "adaptive": 11,
+      "operation": 6,
+      "recent": 16
+     }
+    },
+    {
+     "seed": 224,
+     "total": 55,
+     "unknown": 4,
+     "found": {
+      "random": 10,
+      "ordered": 10,
+      "rule": 12,
+      "preflight": 10,
+      "equal": 12,
+      "adaptive": 11,
+      "operation": 10,
+      "recent": 16
+     }
+    },
+    {
+     "seed": 225,
+     "total": 64,
+     "unknown": 13,
+     "found": {
+      "random": 12,
+      "ordered": 14,
+      "rule": 19,
+      "preflight": 12,
+      "equal": 12,
+      "adaptive": 13,
+      "operation": 21,
+      "recent": 15
+     }
+    },
+    {
+     "seed": 226,
+     "total": 63,
+     "unknown": 7,
+     "found": {
+      "random": 10,
+      "ordered": 3,
+      "rule": 6,
+      "preflight": 10,
+      "equal": 9,
+      "adaptive": 9,
+      "operation": 12,
+      "recent": 17
+     }
+    },
+    {
+     "seed": 227,
+     "total": 53,
+     "unknown": 9,
+     "found": {
+      "random": 8,
+      "ordered": 3,
+      "rule": 3,
+      "preflight": 8,
+      "equal": 11,
+      "adaptive": 11,
+      "operation": 12,
+      "recent": 11
+     }
+    },
+    {
+     "seed": 228,
+     "total": 62,
+     "unknown": 14,
+     "found": {
+      "random": 15,
+      "ordered": 18,
+      "rule": 15,
+      "preflight": 15,
+      "equal": 16,
+      "adaptive": 17,
+      "operation": 15,
+      "recent": 20
+     }
+    },
+    {
+     "seed": 229,
+     "total": 62,
+     "unknown": 15,
+     "found": {
+      "random": 13,
+      "ordered": 14,
+      "rule": 15,
+      "preflight": 13,
+      "equal": 12,
+      "adaptive": 12,
+      "operation": 15,
+      "recent": 15
+     }
+    },
+    {
+     "seed": 230,
+     "total": 53,
+     "unknown": 14,
+     "found": {
+      "random": 13,
+      "ordered": 18,
+      "rule": 16,
+      "preflight": 13,
+      "equal": 14,
+      "adaptive": 13,
+      "operation": 14,
+      "recent": 20
+     }
+    },
+    {
+     "seed": 231,
+     "total": 52,
+     "unknown": 13,
+     "found": {
+      "random": 7,
+      "ordered": 12,
+      "rule": 9,
+      "preflight": 7,
+      "equal": 7,
+      "adaptive": 6,
+      "operation": 12,
+      "recent": 6
+     }
+    }
+   ]
+  },
+  "noise": {
+   "scores": {
+    "random": {
+     "found": 345,
+     "missed": 1290,
+     "early": 171,
+     "late": 174,
+     "unknown": 50
+    },
+    "ordered": {
+     "found": 331,
+     "missed": 1304,
+     "early": 165,
+     "late": 166,
+     "unknown": 57
+    },
+    "rule": {
+     "found": 327,
+     "missed": 1308,
+     "early": 161,
+     "late": 166,
+     "unknown": 62
+    },
+    "preflight": {
+     "found": 345,
+     "missed": 1290,
+     "early": 171,
+     "late": 174,
+     "unknown": 50
+    },
+    "equal": {
+     "found": 340,
+     "missed": 1295,
+     "early": 172,
+     "late": 168,
+     "unknown": 60
+    },
+    "adaptive": {
+     "found": 327,
+     "missed": 1308,
+     "early": 169,
+     "late": 158,
+     "unknown": 62
+    },
+    "operation": {
+     "found": 333,
+     "missed": 1302,
+     "early": 167,
+     "late": 166,
+     "unknown": 51
+    },
+    "recent": {
+     "found": 332,
+     "missed": 1303,
+     "early": 165,
+     "late": 167,
+     "unknown": 65
+    }
+   },
+   "effects": {
+    "adaptive": {
+     "random": {
+      "gained": 175,
+      "lost": 193,
+      "losses": 17,
+      "late_net": -16,
+      "wins": 11,
+      "ties": 4
+     },
+     "equal": {
+      "gained": 24,
+      "lost": 37,
+      "ties": 15,
+      "late_net": -10,
+      "wins": 5,
+      "losses": 12
+     },
+     "operation": {
+      "gained": 154,
+      "lost": 160,
+      "wins": 12,
+      "late_net": -8,
+      "losses": 13,
+      "ties": 7
+     }
+    },
+    "recent": {
+     "random": {
+      "gained": 182,
+      "lost": 195,
+      "losses": 16,
+      "late_net": -7,
+      "wins": 11,
+      "ties": 5
+     },
+     "equal": {
+      "gained": 119,
+      "lost": 127,
+      "wins": 12,
+      "late_net": -1,
+      "losses": 14,
+      "ties": 6
+     },
+     "adaptive": {
+      "gained": 127,
+      "lost": 122,
+      "wins": 15,
+      "late_net": 9,
+      "losses": 11,
+      "ties": 6
+     },
+     "operation": {
+      "gained": 164,
+      "lost": 165,
+      "wins": 15,
+      "late_net": 1,
+      "losses": 14,
+      "ties": 3
+     }
+    }
+   },
+   "trials": [
+    {
+     "seed": 200,
+     "total": 43,
+     "unknown": 10,
+     "found": {
+      "random": 8,
+      "ordered": 8,
+      "rule": 6,
+      "preflight": 8,
+      "equal": 5,
+      "adaptive": 5,
+      "operation": 4,
+      "recent": 6
+     }
+    },
+    {
+     "seed": 201,
+     "total": 44,
+     "unknown": 12,
+     "found": {
+      "random": 6,
+      "ordered": 8,
+      "rule": 10,
+      "preflight": 6,
+      "equal": 9,
+      "adaptive": 9,
+      "operation": 10,
+      "recent": 11
+     }
+    },
+    {
+     "seed": 202,
+     "total": 43,
+     "unknown": 8,
+     "found": {
+      "random": 12,
+      "ordered": 7,
+      "rule": 10,
+      "preflight": 12,
+      "equal": 10,
+      "adaptive": 11,
+      "operation": 14,
+      "recent": 13
+     }
+    },
+    {
+     "seed": 203,
+     "total": 48,
+     "unknown": 13,
+     "found": {
+      "random": 9,
+      "ordered": 9,
+      "rule": 8,
+      "preflight": 9,
+      "equal": 9,
+      "adaptive": 9,
+      "operation": 9,
+      "recent": 12
+     }
+    },
+    {
+     "seed": 204,
+     "total": 58,
+     "unknown": 9,
+     "found": {
+      "random": 10,
+      "ordered": 10,
+      "rule": 10,
+      "preflight": 10,
+      "equal": 9,
+      "adaptive": 9,
+      "operation": 11,
+      "recent": 10
+     }
+    },
+    {
+     "seed": 205,
+     "total": 38,
+     "unknown": 10,
+     "found": {
+      "random": 6,
+      "ordered": 7,
+      "rule": 5,
+      "preflight": 6,
+      "equal": 9,
+      "adaptive": 8,
+      "operation": 9,
+      "recent": 7
+     }
+    },
+    {
+     "seed": 206,
+     "total": 52,
+     "unknown": 8,
+     "found": {
+      "random": 12,
+      "ordered": 5,
+      "rule": 6,
+      "preflight": 12,
+      "equal": 7,
+      "adaptive": 7,
+      "operation": 9,
+      "recent": 8
+     }
+    },
+    {
+     "seed": 207,
+     "total": 65,
+     "unknown": 12,
+     "found": {
+      "random": 11,
+      "ordered": 13,
+      "rule": 14,
+      "preflight": 11,
+      "equal": 14,
+      "adaptive": 14,
+      "operation": 11,
+      "recent": 11
+     }
+    },
+    {
+     "seed": 208,
+     "total": 60,
+     "unknown": 6,
+     "found": {
+      "random": 9,
+      "ordered": 12,
+      "rule": 15,
+      "preflight": 9,
+      "equal": 13,
+      "adaptive": 11,
+      "operation": 13,
+      "recent": 14
+     }
+    },
+    {
+     "seed": 209,
+     "total": 48,
+     "unknown": 11,
+     "found": {
+      "random": 11,
+      "ordered": 10,
+      "rule": 8,
+      "preflight": 11,
+      "equal": 10,
+      "adaptive": 10,
+      "operation": 10,
+      "recent": 10
+     }
+    },
+    {
+     "seed": 210,
+     "total": 48,
+     "unknown": 13,
+     "found": {
+      "random": 7,
+      "ordered": 7,
+      "rule": 5,
+      "preflight": 7,
+      "equal": 11,
+      "adaptive": 8,
+      "operation": 8,
+      "recent": 11
+     }
+    },
+    {
+     "seed": 211,
+     "total": 68,
+     "unknown": 12,
+     "found": {
+      "random": 12,
+      "ordered": 11,
+      "rule": 16,
+      "preflight": 12,
+      "equal": 12,
+      "adaptive": 12,
+      "operation": 17,
+      "recent": 11
+     }
+    },
+    {
+     "seed": 212,
+     "total": 46,
+     "unknown": 9,
+     "found": {
+      "random": 9,
+      "ordered": 9,
+      "rule": 8,
+      "preflight": 9,
+      "equal": 9,
+      "adaptive": 8,
+      "operation": 8,
+      "recent": 9
+     }
+    },
+    {
+     "seed": 213,
+     "total": 57,
+     "unknown": 6,
+     "found": {
+      "random": 16,
+      "ordered": 14,
+      "rule": 13,
+      "preflight": 16,
+      "equal": 15,
+      "adaptive": 15,
+      "operation": 14,
+      "recent": 11
+     }
+    },
+    {
+     "seed": 214,
+     "total": 48,
+     "unknown": 4,
+     "found": {
+      "random": 12,
+      "ordered": 10,
+      "rule": 9,
+      "preflight": 12,
+      "equal": 10,
+      "adaptive": 10,
+      "operation": 7,
+      "recent": 10
+     }
+    },
+    {
+     "seed": 215,
+     "total": 50,
+     "unknown": 10,
+     "found": {
+      "random": 10,
+      "ordered": 6,
+      "rule": 6,
+      "preflight": 10,
+      "equal": 7,
+      "adaptive": 6,
+      "operation": 10,
+      "recent": 5
+     }
+    },
+    {
+     "seed": 216,
+     "total": 59,
+     "unknown": 10,
+     "found": {
+      "random": 20,
+      "ordered": 15,
+      "rule": 20,
+      "preflight": 20,
+      "equal": 19,
+      "adaptive": 19,
+      "operation": 16,
+      "recent": 18
+     }
+    },
+    {
+     "seed": 217,
+     "total": 41,
+     "unknown": 6,
+     "found": {
+      "random": 13,
+      "ordered": 12,
+      "rule": 15,
+      "preflight": 13,
+      "equal": 11,
+      "adaptive": 8,
+      "operation": 10,
+      "recent": 9
+     }
+    },
+    {
+     "seed": 218,
+     "total": 47,
+     "unknown": 13,
+     "found": {
+      "random": 8,
+      "ordered": 6,
+      "rule": 6,
+      "preflight": 8,
+      "equal": 10,
+      "adaptive": 9,
+      "operation": 8,
+      "recent": 9
+     }
+    },
+    {
+     "seed": 219,
+     "total": 67,
+     "unknown": 9,
+     "found": {
+      "random": 13,
+      "ordered": 13,
+      "rule": 17,
+      "preflight": 13,
+      "equal": 16,
+      "adaptive": 16,
+      "operation": 15,
+      "recent": 15
+     }
+    },
+    {
+     "seed": 220,
+     "total": 45,
+     "unknown": 9,
+     "found": {
+      "random": 10,
+      "ordered": 9,
+      "rule": 8,
+      "preflight": 10,
+      "equal": 8,
+      "adaptive": 7,
+      "operation": 8,
+      "recent": 7
+     }
+    },
+    {
+     "seed": 221,
+     "total": 53,
+     "unknown": 9,
+     "found": {
+      "random": 13,
+      "ordered": 11,
+      "rule": 9,
+      "preflight": 13,
+      "equal": 16,
+      "adaptive": 15,
+      "operation": 14,
+      "recent": 13
+     }
+    },
+    {
+     "seed": 222,
+     "total": 60,
+     "unknown": 5,
+     "found": {
+      "random": 13,
+      "ordered": 13,
+      "rule": 16,
+      "preflight": 13,
+      "equal": 7,
+      "adaptive": 8,
+      "operation": 12,
+      "recent": 10
+     }
+    },
+    {
+     "seed": 223,
+     "total": 46,
+     "unknown": 12,
+     "found": {
+      "random": 9,
+      "ordered": 11,
+      "rule": 9,
+      "preflight": 9,
+      "equal": 5,
+      "adaptive": 4,
+      "operation": 4,
+      "recent": 7
+     }
+    },
+    {
+     "seed": 224,
+     "total": 44,
+     "unknown": 4,
+     "found": {
+      "random": 8,
+      "ordered": 10,
+      "rule": 8,
+      "preflight": 8,
+      "equal": 11,
+      "adaptive": 11,
+      "operation": 5,
+      "recent": 9
+     }
+    },
+    {
+     "seed": 225,
+     "total": 59,
+     "unknown": 13,
+     "found": {
+      "random": 12,
+      "ordered": 12,
+      "rule": 14,
+      "preflight": 12,
+      "equal": 16,
+      "adaptive": 17,
+      "operation": 13,
+      "recent": 17
+     }
+    },
+    {
+     "seed": 226,
+     "total": 63,
+     "unknown": 7,
+     "found": {
+      "random": 16,
+      "ordered": 15,
+      "rule": 16,
+      "preflight": 16,
+      "equal": 15,
+      "adaptive": 16,
+      "operation": 16,
+      "recent": 17
+     }
+    },
+    {
+     "seed": 227,
+     "total": 53,
+     "unknown": 9,
+     "found": {
+      "random": 8,
+      "ordered": 12,
+      "rule": 5,
+      "preflight": 8,
+      "equal": 6,
+      "adaptive": 9,
+      "operation": 9,
+      "recent": 6
+     }
+    },
+    {
+     "seed": 228,
+     "total": 49,
+     "unknown": 14,
+     "found": {
+      "random": 10,
+      "ordered": 16,
+      "rule": 10,
+      "preflight": 10,
+      "equal": 8,
+      "adaptive": 8,
+      "operation": 11,
+      "recent": 9
+     }
+    },
+    {
+     "seed": 229,
+     "total": 42,
+     "unknown": 15,
+     "found": {
+      "random": 12,
+      "ordered": 11,
+      "rule": 12,
+      "preflight": 12,
+      "equal": 12,
+      "adaptive": 10,
+      "operation": 13,
+      "recent": 8
+     }
+    },
+    {
+     "seed": 230,
+     "total": 48,
+     "unknown": 14,
+     "found": {
+      "random": 11,
+      "ordered": 14,
+      "rule": 9,
+      "preflight": 11,
+      "equal": 11,
+      "adaptive": 11,
+      "operation": 10,
+      "recent": 11
+     }
+    },
+    {
+     "seed": 231,
+     "total": 43,
+     "unknown": 13,
+     "found": {
+      "random": 9,
+      "ordered": 5,
+      "rule": 4,
+      "preflight": 9,
+      "equal": 10,
+      "adaptive": 7,
+      "operation": 5,
+      "recent": 8
+     }
+    }
+   ]
+  }
+ }
+}
