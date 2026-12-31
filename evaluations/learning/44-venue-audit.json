@@ -1,0 +1,2798 @@
+{
+  "groups": [
+    {
+      "cards": 10752,
+      "compliance": 0,
+      "methods": {
+        "joint": {
+          "conflicting": 0,
+          "correct": 6835,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 369,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 9128,
+          "silent": 3917,
+          "target": 384
+        },
+        "legacy": {
+          "conflicting": 316,
+          "correct": 6759,
+          "first_conflict": 194,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 8980,
+          "silent": 3677,
+          "target": 384
+        },
+        "separate": {
+          "conflicting": 0,
+          "correct": 7379,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 9600,
+          "silent": 3373,
+          "target": 384
+        },
+        "separated_checks": {
+          "conflicting": 0,
+          "correct": 6835,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 369,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 9128,
+          "silent": 3917,
+          "target": 384
+        }
+      },
+      "noise": 0,
+      "partial": 0,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 194,
+            "more": 0,
+            "same": 190
+          },
+          "correct": {
+            "fewer": 138,
+            "more": 243,
+            "same": 3
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 300,
+            "more": 0,
+            "same": 84
+          }
+        }
+      },
+      "scene": "split"
+    },
+    {
+      "cards": 10752,
+      "compliance": 1,
+      "methods": {
+        "joint": {
+          "conflicting": 0,
+          "correct": 6835,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 369,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 9128,
+          "silent": 3917,
+          "target": 384
+        },
+        "legacy": {
+          "conflicting": 406,
+          "correct": 6449,
+          "first_conflict": 194,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 8574,
+          "silent": 3897,
+          "target": 384
+        },
+        "separate": {
+          "conflicting": 0,
+          "correct": 7379,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 9600,
+          "silent": 3373,
+          "target": 384
+        },
+        "separated_checks": {
+          "conflicting": 0,
+          "correct": 6835,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 369,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 9128,
+          "silent": 3917,
+          "target": 384
+        }
+      },
+      "noise": 0,
+      "partial": 0,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 194,
+            "more": 0,
+            "same": 190
+          },
+          "correct": {
+            "fewer": 138,
+            "more": 245,
+            "same": 1
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 300,
+            "more": 0,
+            "same": 84
+          }
+        }
+      },
+      "scene": "split"
+    },
+    {
+      "cards": 10752,
+      "compliance": 0,
+      "methods": {
+        "joint": {
+          "conflicting": 356,
+          "correct": 2937,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 258,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 5862,
+          "silent": 7459,
+          "target": 181
+        },
+        "legacy": {
+          "conflicting": 610,
+          "correct": 3052,
+          "first_conflict": 140,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 5868,
+          "silent": 7090,
+          "target": 181
+        },
+        "separate": {
+          "conflicting": 354,
+          "correct": 2795,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 5736,
+          "silent": 7603,
+          "target": 166
+        },
+        "separated_checks": {
+          "conflicting": 356,
+          "correct": 2937,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 258,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 5862,
+          "silent": 7459,
+          "target": 181
+        }
+      },
+      "noise": 0.1,
+      "partial": 0,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 170,
+            "more": 50,
+            "same": 164
+          },
+          "correct": {
+            "fewer": 110,
+            "more": 128,
+            "same": 146
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 65,
+            "more": 68,
+            "same": 251
+          },
+          "correct": {
+            "fewer": 146,
+            "more": 54,
+            "same": 184
+          }
+        }
+      },
+      "scene": "split"
+    },
+    {
+      "cards": 10752,
+      "compliance": 1,
+      "methods": {
+        "joint": {
+          "conflicting": 388,
+          "correct": 3249,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 264,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 6112,
+          "silent": 7115,
+          "target": 214
+        },
+        "legacy": {
+          "conflicting": 812,
+          "correct": 3422,
+          "first_conflict": 142,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 6033,
+          "silent": 6518,
+          "target": 230
+        },
+        "separate": {
+          "conflicting": 393,
+          "correct": 3077,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 5971,
+          "silent": 7282,
+          "target": 200
+        },
+        "separated_checks": {
+          "conflicting": 388,
+          "correct": 3249,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 264,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 6112,
+          "silent": 7115,
+          "target": 214
+        }
+      },
+      "noise": 0.1,
+      "partial": 0,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 173,
+            "more": 53,
+            "same": 158
+          },
+          "correct": {
+            "fewer": 129,
+            "more": 132,
+            "same": 123
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 68,
+            "more": 72,
+            "same": 244
+          },
+          "correct": {
+            "fewer": 145,
+            "more": 63,
+            "same": 176
+          }
+        }
+      },
+      "scene": "split"
+    },
+    {
+      "cards": 10752,
+      "compliance": 0,
+      "methods": {
+        "joint": {
+          "conflicting": 0,
+          "correct": 6725,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 384,
+          "joint_shown": 2103,
+          "other": 0,
+          "predicted": 9134,
+          "silent": 4027,
+          "target": 384
+        },
+        "legacy": {
+          "conflicting": 343,
+          "correct": 5540,
+          "first_conflict": 124,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 7957,
+          "silent": 4869,
+          "target": 373
+        },
+        "separate": {
+          "conflicting": 0,
+          "correct": 6475,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 8887,
+          "silent": 4277,
+          "target": 384
+        },
+        "separated_checks": {
+          "conflicting": 0,
+          "correct": 6391,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 384,
+          "joint_shown": 2103,
+          "other": 0,
+          "predicted": 9134,
+          "silent": 4361,
+          "target": 384
+        }
+      },
+      "noise": 0,
+      "partial": 522,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 240,
+            "more": 0,
+            "same": 144
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 193,
+            "more": 0,
+            "same": 191
+          },
+          "correct": {
+            "fewer": 128,
+            "more": 251,
+            "same": 5
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 153,
+            "more": 136,
+            "same": 95
+          }
+        }
+      },
+      "scene": "intermittent"
+    },
+    {
+      "cards": 10752,
+      "compliance": 1,
+      "methods": {
+        "joint": {
+          "conflicting": 0,
+          "correct": 6725,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 384,
+          "joint_shown": 2103,
+          "other": 0,
+          "predicted": 9134,
+          "silent": 4027,
+          "target": 384
+        },
+        "legacy": {
+          "conflicting": 855,
+          "correct": 5010,
+          "first_conflict": 124,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 5,
+          "predicted": 7287,
+          "silent": 4887,
+          "target": 332
+        },
+        "separate": {
+          "conflicting": 0,
+          "correct": 6475,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 8887,
+          "silent": 4277,
+          "target": 384
+        },
+        "separated_checks": {
+          "conflicting": 0,
+          "correct": 6391,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 384,
+          "joint_shown": 2103,
+          "other": 0,
+          "predicted": 9134,
+          "silent": 4361,
+          "target": 384
+        }
+      },
+      "noise": 0,
+      "partial": 522,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 240,
+            "more": 0,
+            "same": 144
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 193,
+            "more": 0,
+            "same": 191
+          },
+          "correct": {
+            "fewer": 129,
+            "more": 250,
+            "same": 5
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 153,
+            "more": 136,
+            "same": 95
+          }
+        }
+      },
+      "scene": "intermittent"
+    },
+    {
+      "cards": 10752,
+      "compliance": 0,
+      "methods": {
+        "joint": {
+          "conflicting": 366,
+          "correct": 3128,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 249,
+          "joint_shown": 1407,
+          "other": 0,
+          "predicted": 6050,
+          "silent": 7258,
+          "target": 169
+        },
+        "legacy": {
+          "conflicting": 572,
+          "correct": 2524,
+          "first_conflict": 90,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 5447,
+          "silent": 7656,
+          "target": 153
+        },
+        "separate": {
+          "conflicting": 247,
+          "correct": 2015,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 5180,
+          "silent": 8490,
+          "target": 145
+        },
+        "separated_checks": {
+          "conflicting": 355,
+          "correct": 2959,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 249,
+          "joint_shown": 1407,
+          "other": 0,
+          "predicted": 6044,
+          "silent": 7438,
+          "target": 166
+        }
+      },
+      "noise": 0.1,
+      "partial": 242,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 21,
+            "more": 12,
+            "same": 351
+          },
+          "correct": {
+            "fewer": 104,
+            "more": 0,
+            "same": 280
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 157,
+            "more": 45,
+            "same": 182
+          },
+          "correct": {
+            "fewer": 105,
+            "more": 182,
+            "same": 97
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 48,
+            "more": 117,
+            "same": 219
+          },
+          "correct": {
+            "fewer": 68,
+            "more": 202,
+            "same": 114
+          }
+        }
+      },
+      "scene": "intermittent"
+    },
+    {
+      "cards": 10752,
+      "compliance": 1,
+      "methods": {
+        "joint": {
+          "conflicting": 389,
+          "correct": 3346,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 279,
+          "joint_shown": 1470,
+          "other": 0,
+          "predicted": 6232,
+          "silent": 7017,
+          "target": 198
+        },
+        "legacy": {
+          "conflicting": 999,
+          "correct": 2859,
+          "first_conflict": 91,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 10,
+          "predicted": 5537,
+          "silent": 6894,
+          "target": 156
+        },
+        "separate": {
+          "conflicting": 257,
+          "correct": 2147,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 5294,
+          "silent": 8348,
+          "target": 162
+        },
+        "separated_checks": {
+          "conflicting": 379,
+          "correct": 3165,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 279,
+          "joint_shown": 1470,
+          "other": 0,
+          "predicted": 6225,
+          "silent": 7208,
+          "target": 196
+        }
+      },
+      "noise": 0.1,
+      "partial": 258,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 21,
+            "more": 14,
+            "same": 349
+          },
+          "correct": {
+            "fewer": 112,
+            "more": 0,
+            "same": 272
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 186,
+            "more": 42,
+            "same": 156
+          },
+          "correct": {
+            "fewer": 121,
+            "more": 168,
+            "same": 95
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 50,
+            "more": 117,
+            "same": 217
+          },
+          "correct": {
+            "fewer": 62,
+            "more": 210,
+            "same": 112
+          }
+        }
+      },
+      "scene": "intermittent"
+    },
+    {
+      "cards": 10752,
+      "compliance": 0,
+      "methods": {
+        "joint": {
+          "conflicting": 0,
+          "correct": 5375,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 369,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 9143,
+          "silent": 5377,
+          "target": 384
+        },
+        "legacy": {
+          "conflicting": 320,
+          "correct": 4908,
+          "first_conflict": 104,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 8564,
+          "silent": 5524,
+          "target": 383
+        },
+        "separate": {
+          "conflicting": 0,
+          "correct": 5624,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 9337,
+          "silent": 5128,
+          "target": 384
+        },
+        "separated_checks": {
+          "conflicting": 0,
+          "correct": 4994,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 369,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 9143,
+          "silent": 5758,
+          "target": 384
+        }
+      },
+      "noise": 0,
+      "partial": 468,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 272,
+            "more": 0,
+            "same": 112
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 190,
+            "more": 0,
+            "same": 194
+          },
+          "correct": {
+            "fewer": 139,
+            "more": 224,
+            "same": 21
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 312,
+            "more": 9,
+            "same": 63
+          }
+        }
+      },
+      "scene": "missing"
+    },
+    {
+      "cards": 10752,
+      "compliance": 1,
+      "methods": {
+        "joint": {
+          "conflicting": 0,
+          "correct": 5375,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 369,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 9143,
+          "silent": 5377,
+          "target": 384
+        },
+        "legacy": {
+          "conflicting": 506,
+          "correct": 4506,
+          "first_conflict": 104,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 7991,
+          "silent": 5740,
+          "target": 380
+        },
+        "separate": {
+          "conflicting": 0,
+          "correct": 5624,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 9337,
+          "silent": 5128,
+          "target": 384
+        },
+        "separated_checks": {
+          "conflicting": 0,
+          "correct": 4994,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 369,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 9143,
+          "silent": 5758,
+          "target": 384
+        }
+      },
+      "noise": 0,
+      "partial": 468,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 272,
+            "more": 0,
+            "same": 112
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 190,
+            "more": 0,
+            "same": 194
+          },
+          "correct": {
+            "fewer": 139,
+            "more": 238,
+            "same": 7
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 312,
+            "more": 9,
+            "same": 63
+          }
+        }
+      },
+      "scene": "missing"
+    },
+    {
+      "cards": 10752,
+      "compliance": 0,
+      "methods": {
+        "joint": {
+          "conflicting": 278,
+          "correct": 2318,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 258,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 6373,
+          "silent": 8156,
+          "target": 183
+        },
+        "legacy": {
+          "conflicting": 510,
+          "correct": 2312,
+          "first_conflict": 76,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 6229,
+          "silent": 7930,
+          "target": 176
+        },
+        "separate": {
+          "conflicting": 257,
+          "correct": 2058,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 6136,
+          "silent": 8437,
+          "target": 168
+        },
+        "separated_checks": {
+          "conflicting": 255,
+          "correct": 2132,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 258,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 6361,
+          "silent": 8365,
+          "target": 181
+        }
+      },
+      "noise": 0.1,
+      "partial": 213,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 28,
+            "more": 12,
+            "same": 344
+          },
+          "correct": {
+            "fewer": 126,
+            "more": 0,
+            "same": 258
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 173,
+            "more": 43,
+            "same": 168
+          },
+          "correct": {
+            "fewer": 122,
+            "more": 112,
+            "same": 150
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 53,
+            "more": 53,
+            "same": 278
+          },
+          "correct": {
+            "fewer": 127,
+            "more": 58,
+            "same": 199
+          }
+        }
+      },
+      "scene": "missing"
+    },
+    {
+      "cards": 10752,
+      "compliance": 1,
+      "methods": {
+        "joint": {
+          "conflicting": 294,
+          "correct": 2501,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 264,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 6532,
+          "silent": 7957,
+          "target": 213
+        },
+        "legacy": {
+          "conflicting": 702,
+          "correct": 2396,
+          "first_conflict": 78,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 6121,
+          "silent": 7654,
+          "target": 202
+        },
+        "separate": {
+          "conflicting": 278,
+          "correct": 2198,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 6265,
+          "silent": 8276,
+          "target": 193
+        },
+        "separated_checks": {
+          "conflicting": 270,
+          "correct": 2287,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 264,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 6505,
+          "silent": 8195,
+          "target": 209
+        }
+      },
+      "noise": 0.1,
+      "partial": 232,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 29,
+            "more": 13,
+            "same": 342
+          },
+          "correct": {
+            "fewer": 137,
+            "more": 1,
+            "same": 246
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 178,
+            "more": 42,
+            "same": 164
+          },
+          "correct": {
+            "fewer": 135,
+            "more": 123,
+            "same": 126
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 55,
+            "more": 53,
+            "same": 276
+          },
+          "correct": {
+            "fewer": 132,
+            "more": 61,
+            "same": 191
+          }
+        }
+      },
+      "scene": "missing"
+    },
+    {
+      "cards": 10752,
+      "compliance": 0,
+      "methods": {
+        "joint": {
+          "conflicting": 0,
+          "correct": 8544,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 384,
+          "joint_shown": 8544,
+          "other": 0,
+          "predicted": 10737,
+          "silent": 2208,
+          "target": 0
+        },
+        "legacy": {
+          "conflicting": 0,
+          "correct": 8544,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 256,
+          "predicted": 10737,
+          "silent": 2208,
+          "target": 128
+        },
+        "separate": {
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 3717,
+          "silent": 10752,
+          "target": 0
+        },
+        "separated_checks": {
+          "conflicting": 0,
+          "correct": 8544,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 384,
+          "joint_shown": 8544,
+          "other": 0,
+          "predicted": 10737,
+          "silent": 2208,
+          "target": 0
+        }
+      },
+      "noise": 0,
+      "partial": 0,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 384,
+            "same": 0
+          }
+        }
+      },
+      "scene": "aligned"
+    },
+    {
+      "cards": 10752,
+      "compliance": 1,
+      "methods": {
+        "joint": {
+          "conflicting": 0,
+          "correct": 8544,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 384,
+          "joint_shown": 8544,
+          "other": 0,
+          "predicted": 10737,
+          "silent": 2208,
+          "target": 0
+        },
+        "legacy": {
+          "conflicting": 0,
+          "correct": 8544,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 256,
+          "predicted": 10737,
+          "silent": 2208,
+          "target": 128
+        },
+        "separate": {
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 3717,
+          "silent": 10752,
+          "target": 0
+        },
+        "separated_checks": {
+          "conflicting": 0,
+          "correct": 8544,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 384,
+          "joint_shown": 8544,
+          "other": 0,
+          "predicted": 10737,
+          "silent": 2208,
+          "target": 0
+        }
+      },
+      "noise": 0,
+      "partial": 0,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 384,
+            "same": 0
+          }
+        }
+      },
+      "scene": "aligned"
+    },
+    {
+      "cards": 10752,
+      "compliance": 0,
+      "methods": {
+        "joint": {
+          "conflicting": 609,
+          "correct": 4836,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 228,
+          "joint_shown": 5445,
+          "other": 0,
+          "predicted": 7524,
+          "silent": 5307,
+          "target": 0
+        },
+        "legacy": {
+          "conflicting": 609,
+          "correct": 4869,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 152,
+          "predicted": 7557,
+          "silent": 5274,
+          "target": 76
+        },
+        "separate": {
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 3717,
+          "silent": 10752,
+          "target": 0
+        },
+        "separated_checks": {
+          "conflicting": 609,
+          "correct": 4836,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 228,
+          "joint_shown": 5445,
+          "other": 0,
+          "predicted": 7524,
+          "silent": 5307,
+          "target": 0
+        }
+      },
+      "noise": 0.1,
+      "partial": 0,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 9,
+            "more": 9,
+            "same": 366
+          },
+          "correct": {
+            "fewer": 27,
+            "more": 0,
+            "same": 357
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 264,
+            "same": 120
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 294,
+            "same": 90
+          }
+        }
+      },
+      "scene": "aligned"
+    },
+    {
+      "cards": 10752,
+      "compliance": 1,
+      "methods": {
+        "joint": {
+          "conflicting": 711,
+          "correct": 5622,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 294,
+          "joint_shown": 6333,
+          "other": 0,
+          "predicted": 8112,
+          "silent": 4419,
+          "target": 0
+        },
+        "legacy": {
+          "conflicting": 714,
+          "correct": 5655,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 196,
+          "predicted": 8142,
+          "silent": 4383,
+          "target": 98
+        },
+        "separate": {
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 3717,
+          "silent": 10752,
+          "target": 0
+        },
+        "separated_checks": {
+          "conflicting": 711,
+          "correct": 5622,
+          "first_conflict": 0,
+          "first_split": 0,
+          "joint_held": 294,
+          "joint_shown": 6333,
+          "other": 0,
+          "predicted": 8112,
+          "silent": 4419,
+          "target": 0
+        }
+      },
+      "noise": 0.1,
+      "partial": 0,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 9,
+            "more": 9,
+            "same": 366
+          },
+          "correct": {
+            "fewer": 24,
+            "more": 0,
+            "same": 360
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 264,
+            "same": 120
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 303,
+            "same": 81
+          }
+        }
+      },
+      "scene": "aligned"
+    },
+    {
+      "cards": 10752,
+      "compliance": 0,
+      "methods": {
+        "joint": {
+          "conflicting": 0,
+          "correct": 8526,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 10718,
+          "silent": 2226,
+          "target": 384
+        },
+        "legacy": {
+          "conflicting": 0,
+          "correct": 8526,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 10718,
+          "silent": 2226,
+          "target": 384
+        },
+        "separate": {
+          "conflicting": 0,
+          "correct": 8526,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 10718,
+          "silent": 2226,
+          "target": 384
+        },
+        "separated_checks": {
+          "conflicting": 0,
+          "correct": 8526,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 10718,
+          "silent": 2226,
+          "target": 384
+        }
+      },
+      "noise": 0,
+      "partial": 0,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        }
+      },
+      "scene": "independent"
+    },
+    {
+      "cards": 10752,
+      "compliance": 1,
+      "methods": {
+        "joint": {
+          "conflicting": 0,
+          "correct": 8526,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 10718,
+          "silent": 2226,
+          "target": 384
+        },
+        "legacy": {
+          "conflicting": 0,
+          "correct": 8526,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 10718,
+          "silent": 2226,
+          "target": 384
+        },
+        "separate": {
+          "conflicting": 0,
+          "correct": 8526,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 10718,
+          "silent": 2226,
+          "target": 384
+        },
+        "separated_checks": {
+          "conflicting": 0,
+          "correct": 8526,
+          "first_conflict": 0,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 10718,
+          "silent": 2226,
+          "target": 384
+        }
+      },
+      "noise": 0,
+      "partial": 0,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        }
+      },
+      "scene": "independent"
+    },
+    {
+      "cards": 10752,
+      "compliance": 0,
+      "methods": {
+        "joint": {
+          "conflicting": 578,
+          "correct": 4671,
+          "first_conflict": 13,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 7277,
+          "silent": 5503,
+          "target": 221
+        },
+        "legacy": {
+          "conflicting": 578,
+          "correct": 4671,
+          "first_conflict": 13,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 7277,
+          "silent": 5503,
+          "target": 221
+        },
+        "separate": {
+          "conflicting": 578,
+          "correct": 4671,
+          "first_conflict": 13,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 7277,
+          "silent": 5503,
+          "target": 221
+        },
+        "separated_checks": {
+          "conflicting": 578,
+          "correct": 4671,
+          "first_conflict": 13,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 7277,
+          "silent": 5503,
+          "target": 221
+        }
+      },
+      "noise": 0.1,
+      "partial": 0,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        }
+      },
+      "scene": "independent"
+    },
+    {
+      "cards": 10752,
+      "compliance": 1,
+      "methods": {
+        "joint": {
+          "conflicting": 656,
+          "correct": 5324,
+          "first_conflict": 13,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 7805,
+          "silent": 4772,
+          "target": 278
+        },
+        "legacy": {
+          "conflicting": 656,
+          "correct": 5324,
+          "first_conflict": 13,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 7805,
+          "silent": 4772,
+          "target": 278
+        },
+        "separate": {
+          "conflicting": 656,
+          "correct": 5324,
+          "first_conflict": 13,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 7805,
+          "silent": 4772,
+          "target": 278
+        },
+        "separated_checks": {
+          "conflicting": 656,
+          "correct": 5324,
+          "first_conflict": 13,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 7805,
+          "silent": 4772,
+          "target": 278
+        }
+      },
+      "noise": 0.1,
+      "partial": 0,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          },
+          "correct": {
+            "fewer": 0,
+            "more": 0,
+            "same": 384
+          }
+        }
+      },
+      "scene": "independent"
+    },
+    {
+      "cards": 6912,
+      "compliance": 0,
+      "methods": {
+        "joint": {
+          "conflicting": 591,
+          "correct": 1932,
+          "first_conflict": 297,
+          "first_split": 384,
+          "joint_held": 384,
+          "joint_shown": 1239,
+          "other": 0,
+          "predicted": 3617,
+          "silent": 4389,
+          "target": 225
+        },
+        "legacy": {
+          "conflicting": 227,
+          "correct": 508,
+          "first_conflict": 100,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 2619,
+          "silent": 6177,
+          "target": 119
+        },
+        "separate": {
+          "conflicting": 515,
+          "correct": 1000,
+          "first_conflict": 257,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 2814,
+          "silent": 5397,
+          "target": 256
+        },
+        "separated_checks": {
+          "conflicting": 529,
+          "correct": 1919,
+          "first_conflict": 297,
+          "first_split": 384,
+          "joint_held": 384,
+          "joint_shown": 1239,
+          "other": 0,
+          "predicted": 3628,
+          "silent": 4464,
+          "target": 230
+        }
+      },
+      "noise": 0,
+      "partial": 61,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 30,
+            "more": 0,
+            "same": 354
+          },
+          "correct": {
+            "fewer": 13,
+            "more": 4,
+            "same": 367
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 52,
+            "more": 228,
+            "same": 104
+          },
+          "correct": {
+            "fewer": 22,
+            "more": 353,
+            "same": 9
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 112,
+            "more": 142,
+            "same": 130
+          },
+          "correct": {
+            "fewer": 19,
+            "more": 351,
+            "same": 14
+          }
+        }
+      },
+      "scene": "shift"
+    },
+    {
+      "cards": 6912,
+      "compliance": 1,
+      "methods": {
+        "joint": {
+          "conflicting": 1169,
+          "correct": 1700,
+          "first_conflict": 297,
+          "first_split": 384,
+          "joint_held": 384,
+          "joint_shown": 1239,
+          "other": 46,
+          "predicted": 3179,
+          "silent": 4043,
+          "target": 103
+        },
+        "legacy": {
+          "conflicting": 594,
+          "correct": 1501,
+          "first_conflict": 123,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 13,
+          "predicted": 3265,
+          "silent": 4817,
+          "target": 141
+        },
+        "separate": {
+          "conflicting": 1179,
+          "correct": 1014,
+          "first_conflict": 257,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 25,
+          "predicted": 2601,
+          "silent": 4719,
+          "target": 115
+        },
+        "separated_checks": {
+          "conflicting": 613,
+          "correct": 1639,
+          "first_conflict": 297,
+          "first_split": 384,
+          "joint_held": 384,
+          "joint_shown": 1239,
+          "other": 0,
+          "predicted": 3319,
+          "silent": 4660,
+          "target": 152
+        }
+      },
+      "noise": 0,
+      "partial": 176,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 125,
+            "more": 0,
+            "same": 259
+          },
+          "correct": {
+            "fewer": 73,
+            "more": 25,
+            "same": 286
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 112,
+            "more": 205,
+            "same": 67
+          },
+          "correct": {
+            "fewer": 109,
+            "more": 244,
+            "same": 31
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 219,
+            "more": 82,
+            "same": 83
+          },
+          "correct": {
+            "fewer": 53,
+            "more": 292,
+            "same": 39
+          }
+        }
+      },
+      "scene": "shift"
+    },
+    {
+      "cards": 6912,
+      "compliance": 0,
+      "methods": {
+        "joint": {
+          "conflicting": 382,
+          "correct": 908,
+          "first_conflict": 135,
+          "first_split": 384,
+          "joint_held": 249,
+          "joint_shown": 828,
+          "other": 0,
+          "predicted": 2928,
+          "silent": 5622,
+          "target": 45
+        },
+        "legacy": {
+          "conflicting": 164,
+          "correct": 184,
+          "first_conflict": 71,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 2399,
+          "silent": 6564,
+          "target": 24
+        },
+        "separate": {
+          "conflicting": 189,
+          "correct": 147,
+          "first_conflict": 81,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 2352,
+          "silent": 6576,
+          "target": 25
+        },
+        "separated_checks": {
+          "conflicting": 362,
+          "correct": 894,
+          "first_conflict": 133,
+          "first_split": 384,
+          "joint_held": 249,
+          "joint_shown": 828,
+          "other": 0,
+          "predicted": 2930,
+          "silent": 5656,
+          "target": 46
+        }
+      },
+      "noise": 0.1,
+      "partial": 21,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 10,
+            "more": 0,
+            "same": 374
+          },
+          "correct": {
+            "fewer": 8,
+            "more": 0,
+            "same": 376
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 51,
+            "more": 152,
+            "same": 181
+          },
+          "correct": {
+            "fewer": 19,
+            "more": 237,
+            "same": 128
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 33,
+            "more": 137,
+            "same": 214
+          },
+          "correct": {
+            "fewer": 7,
+            "more": 249,
+            "same": 128
+          }
+        }
+      },
+      "scene": "shift"
+    },
+    {
+      "cards": 6912,
+      "compliance": 1,
+      "methods": {
+        "joint": {
+          "conflicting": 668,
+          "correct": 992,
+          "first_conflict": 139,
+          "first_split": 384,
+          "joint_held": 279,
+          "joint_shown": 879,
+          "other": 20,
+          "predicted": 2832,
+          "silent": 5252,
+          "target": 29
+        },
+        "legacy": {
+          "conflicting": 564,
+          "correct": 880,
+          "first_conflict": 92,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 17,
+          "predicted": 2782,
+          "silent": 5468,
+          "target": 57
+        },
+        "separate": {
+          "conflicting": 412,
+          "correct": 291,
+          "first_conflict": 83,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 12,
+          "predicted": 2356,
+          "silent": 6209,
+          "target": 16
+        },
+        "separated_checks": {
+          "conflicting": 436,
+          "correct": 935,
+          "first_conflict": 137,
+          "first_split": 384,
+          "joint_held": 279,
+          "joint_shown": 879,
+          "other": 1,
+          "predicted": 2881,
+          "silent": 5541,
+          "target": 40
+        }
+      },
+      "noise": 0.1,
+      "partial": 83,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 58,
+            "more": 0,
+            "same": 326
+          },
+          "correct": {
+            "fewer": 35,
+            "more": 3,
+            "same": 346
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 102,
+            "more": 126,
+            "same": 156
+          },
+          "correct": {
+            "fewer": 85,
+            "more": 182,
+            "same": 117
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 66,
+            "more": 118,
+            "same": 200
+          },
+          "correct": {
+            "fewer": 27,
+            "more": 240,
+            "same": 117
+          }
+        }
+      },
+      "scene": "shift"
+    },
+    {
+      "cards": 7152,
+      "compliance": 0,
+      "methods": {
+        "joint": {
+          "conflicting": 422,
+          "correct": 1963,
+          "first_conflict": 144,
+          "first_split": 384,
+          "joint_held": 384,
+          "joint_shown": 1290,
+          "other": 0,
+          "predicted": 3832,
+          "silent": 4767,
+          "target": 171
+        },
+        "legacy": {
+          "conflicting": 299,
+          "correct": 864,
+          "first_conflict": 103,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 2939,
+          "silent": 5989,
+          "target": 139
+        },
+        "separate": {
+          "conflicting": 511,
+          "correct": 1024,
+          "first_conflict": 172,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 2949,
+          "silent": 5617,
+          "target": 196
+        },
+        "separated_checks": {
+          "conflicting": 315,
+          "correct": 1928,
+          "first_conflict": 132,
+          "first_split": 384,
+          "joint_held": 384,
+          "joint_shown": 1290,
+          "other": 0,
+          "predicted": 3844,
+          "silent": 4909,
+          "target": 176
+        }
+      },
+      "noise": 0,
+      "partial": 89,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 50,
+            "more": 0,
+            "same": 334
+          },
+          "correct": {
+            "fewer": 37,
+            "more": 5,
+            "same": 342
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 106,
+            "more": 120,
+            "same": 158
+          },
+          "correct": {
+            "fewer": 42,
+            "more": 328,
+            "same": 14
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 153,
+            "more": 50,
+            "same": 181
+          },
+          "correct": {
+            "fewer": 28,
+            "more": 336,
+            "same": 20
+          }
+        }
+      },
+      "scene": "offset"
+    },
+    {
+      "cards": 7152,
+      "compliance": 1,
+      "methods": {
+        "joint": {
+          "conflicting": 878,
+          "correct": 1844,
+          "first_conflict": 144,
+          "first_split": 384,
+          "joint_held": 384,
+          "joint_shown": 1290,
+          "other": 44,
+          "predicted": 3518,
+          "silent": 4430,
+          "target": 88
+        },
+        "legacy": {
+          "conflicting": 779,
+          "correct": 1798,
+          "first_conflict": 116,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 23,
+          "predicted": 3537,
+          "silent": 4575,
+          "target": 140
+        },
+        "separate": {
+          "conflicting": 1098,
+          "correct": 1108,
+          "first_conflict": 172,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 32,
+          "predicted": 2804,
+          "silent": 4946,
+          "target": 93
+        },
+        "separated_checks": {
+          "conflicting": 407,
+          "correct": 1780,
+          "first_conflict": 132,
+          "first_split": 384,
+          "joint_held": 384,
+          "joint_shown": 1290,
+          "other": 0,
+          "predicted": 3644,
+          "silent": 4965,
+          "target": 122
+        }
+      },
+      "noise": 0,
+      "partial": 148,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 106,
+            "more": 4,
+            "same": 274
+          },
+          "correct": {
+            "fewer": 76,
+            "more": 16,
+            "same": 292
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 144,
+            "more": 112,
+            "same": 128
+          },
+          "correct": {
+            "fewer": 129,
+            "more": 221,
+            "same": 34
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 208,
+            "more": 47,
+            "same": 129
+          },
+          "correct": {
+            "fewer": 69,
+            "more": 271,
+            "same": 44
+          }
+        }
+      },
+      "scene": "offset"
+    },
+    {
+      "cards": 7152,
+      "compliance": 0,
+      "methods": {
+        "joint": {
+          "conflicting": 322,
+          "correct": 977,
+          "first_conflict": 64,
+          "first_split": 384,
+          "joint_held": 249,
+          "joint_shown": 855,
+          "other": 0,
+          "predicted": 3100,
+          "silent": 5853,
+          "target": 42
+        },
+        "legacy": {
+          "conflicting": 212,
+          "correct": 289,
+          "first_conflict": 65,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 2536,
+          "silent": 6651,
+          "target": 27
+        },
+        "separate": {
+          "conflicting": 207,
+          "correct": 234,
+          "first_conflict": 63,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 0,
+          "predicted": 2467,
+          "silent": 6711,
+          "target": 27
+        },
+        "separated_checks": {
+          "conflicting": 274,
+          "correct": 957,
+          "first_conflict": 58,
+          "first_split": 384,
+          "joint_held": 249,
+          "joint_shown": 855,
+          "other": 0,
+          "predicted": 3106,
+          "silent": 5921,
+          "target": 44
+        }
+      },
+      "noise": 0.1,
+      "partial": 39,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 25,
+            "more": 0,
+            "same": 359
+          },
+          "correct": {
+            "fewer": 15,
+            "more": 2,
+            "same": 367
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 75,
+            "more": 116,
+            "same": 193
+          },
+          "correct": {
+            "fewer": 24,
+            "more": 231,
+            "same": 129
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 54,
+            "more": 111,
+            "same": 219
+          },
+          "correct": {
+            "fewer": 16,
+            "more": 238,
+            "same": 130
+          }
+        }
+      },
+      "scene": "offset"
+    },
+    {
+      "cards": 7152,
+      "compliance": 1,
+      "methods": {
+        "joint": {
+          "conflicting": 540,
+          "correct": 1066,
+          "first_conflict": 64,
+          "first_split": 384,
+          "joint_held": 279,
+          "joint_shown": 912,
+          "other": 22,
+          "predicted": 3049,
+          "silent": 5546,
+          "target": 32
+        },
+        "legacy": {
+          "conflicting": 626,
+          "correct": 1024,
+          "first_conflict": 79,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 16,
+          "predicted": 2931,
+          "silent": 5502,
+          "target": 60
+        },
+        "separate": {
+          "conflicting": 396,
+          "correct": 357,
+          "first_conflict": 63,
+          "first_split": 384,
+          "joint_held": 0,
+          "joint_shown": 0,
+          "other": 15,
+          "predicted": 2484,
+          "silent": 6399,
+          "target": 19
+        },
+        "separated_checks": {
+          "conflicting": 328,
+          "correct": 1012,
+          "first_conflict": 58,
+          "first_split": 384,
+          "joint_held": 279,
+          "joint_shown": 912,
+          "other": 1,
+          "predicted": 3088,
+          "silent": 5812,
+          "target": 39
+        }
+      },
+      "noise": 0.1,
+      "partial": 67,
+      "review_vs": {
+        "joint": {
+          "conflicting": {
+            "fewer": 50,
+            "more": 0,
+            "same": 334
+          },
+          "correct": {
+            "fewer": 37,
+            "more": 2,
+            "same": 345
+          }
+        },
+        "legacy": {
+          "conflicting": {
+            "fewer": 121,
+            "more": 89,
+            "same": 174
+          },
+          "correct": {
+            "fewer": 94,
+            "more": 170,
+            "same": 120
+          }
+        },
+        "separate": {
+          "conflicting": {
+            "fewer": 74,
+            "more": 104,
+            "same": 206
+          },
+          "correct": {
+            "fewer": 36,
+            "more": 226,
+            "same": 122
+          }
+        }
+      },
+      "scene": "offset"
+    }
+  ],
+  "model_calls": 0,
+  "seeds": [
+    900,
+    901,
+    902,
+    903,
+    904,
+    905,
+    906,
+    907,
+    908,
+    909,
+    910,
+    911,
+    912,
+    913,
+    914,
+    915,
+    916,
+    917,
+    918,
+    919,
+    920,
+    921,
+    922,
+    923,
+    924,
+    925,
+    926,
+    927,
+    928,
+    929,
+    930,
+    931,
+    932,
+    933,
+    934,
+    935,
+    936,
+    937,
+    938,
+    939,
+    940,
+    941,
+    942,
+    943,
+    944,
+    945,
+    946,
+    947,
+    948,
+    949,
+    950,
+    951,
+    952,
+    953,
+    954,
+    955,
+    956,
+    957,
+    958,
+    959,
+    960,
+    961,
+    962,
+    963,
+    964,
+    965,
+    966,
+    967,
+    968,
+    969,
+    970,
+    971,
+    972,
+    973,
+    974,
+    975,
+    976,
+    977,
+    978,
+    979,
+    980,
+    981,
+    982,
+    983,
+    984,
+    985,
+    986,
+    987,
+    988,
+    989,
+    990,
+    991,
+    992,
+    993,
+    994,
+    995,
+    996,
+    997,
+    998,
+    999,
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027
+  ],
+  "simulated": true,
+  "tool_calls": 0,
+  "users": 384
+}
