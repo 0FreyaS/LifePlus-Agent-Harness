@@ -1,0 +1,620 @@
+{
+  "models": {
+    "gpt-5.6-luna": {
+      "changes": {
+        "audit/10/chain/0": {
+          "base": "P",
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/10/chain/1": {
+          "base": "P",
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/10/ordinal/1": {
+          "both": "U"
+        },
+        "audit/13/chain/0": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/13/chain/1": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/4/chain/0": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/4/chain/1": {
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/7/chain/0": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/7/chain/1": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/11/chain/0": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/11/chain/1": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/11/ordinal/0": {
+          "check": "U"
+        },
+        "choose/12/chain/0": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/12/chain/1": {
+          "both": "P",
+          "check": "U",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/2/chain/0": {
+          "both": "P",
+          "check": "U",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/2/chain/1": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/2/ordinal/0": {
+          "base": "U"
+        },
+        "choose/2/scope/1": {
+          "base": "U",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "U"
+        },
+        "choose/3/chain/0": {
+          "both": "P"
+        },
+        "choose/3/chain/1": {
+          "base": "U",
+          "both": "P",
+          "check": "U",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/3/ordinal/1": {
+          "both": "U"
+        },
+        "choose/5/chain/0": {
+          "both": "P",
+          "pair": "P"
+        },
+        "choose/5/chain/1": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/6/chain/0": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/6/chain/1": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/8/chain/0": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/8/chain/1": {
+          "base": "P",
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/8/ordinal/0": {
+          "base": "U"
+        },
+        "choose/8/ordinal/1": {
+          "both": "U"
+        },
+        "choose/8/scope/1": {
+          "both": "P",
+          "check": "U",
+          "joint": "P",
+          "pair": "U"
+        },
+        "choose/9/chain/0": {
+          "both": "P"
+        },
+        "choose/9/chain/1": {
+          "base": "U",
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/9/ordinal/0": {
+          "base": "U"
+        },
+        "choose/9/ordinal/1": {
+          "base": "U",
+          "check": "U"
+        }
+      },
+      "observations": 1200,
+      "validated": 1168
+    },
+    "gpt-6.2-sol": {
+      "changes": {
+        "audit/10/chain/0": {
+          "check": "P"
+        },
+        "audit/10/chain/1": {
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/10/ordinal/0": {
+          "base": "U",
+          "check": "U"
+        },
+        "audit/10/ordinal/1": {
+          "both": "U",
+          "pair": "U"
+        },
+        "audit/10/receipt/0": {
+          "base": "P",
+          "both": "U",
+          "check": "P",
+          "joint": "P",
+          "pair": "U"
+        },
+        "audit/10/receipt/1": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/10/two_sources/0": {
+          "base": "P",
+          "check": "P"
+        },
+        "audit/10/two_sources/1": {
+          "base": "U",
+          "check": "U"
+        },
+        "audit/13/chain/0": {
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/13/chain/1": {
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/13/ordinal/1": {
+          "both": "U"
+        },
+        "audit/13/receipt/0": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/13/receipt/1": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/13/two_sources/0": {
+          "base": "U",
+          "both": "U",
+          "check": "U"
+        },
+        "audit/13/two_sources/1": {
+          "base": "P",
+          "both": "P",
+          "check": "U",
+          "pair": "P"
+        },
+        "audit/4/chain/0": {
+          "pair": "P"
+        },
+        "audit/4/chain/1": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/4/ordinal/0": {
+          "base": "U",
+          "pair": "U"
+        },
+        "audit/4/ordinal/1": {
+          "both": "U"
+        },
+        "audit/4/receipt/0": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "U"
+        },
+        "audit/4/receipt/1": {
+          "base": "P",
+          "both": "P",
+          "check": "P"
+        },
+        "audit/4/two_sources/0": {
+          "base": "U",
+          "both": "P",
+          "check": "U",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/4/two_sources/1": {
+          "base": "U",
+          "check": "U"
+        },
+        "audit/7/chain/1": {
+          "base": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/7/ordinal/0": {
+          "base": "U",
+          "both": "U"
+        },
+        "audit/7/receipt/0": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/7/receipt/1": {
+          "base": "P",
+          "both": "P",
+          "check": "U",
+          "joint": "P",
+          "pair": "P"
+        },
+        "audit/7/two_sources/0": {
+          "base": "U",
+          "check": "U"
+        },
+        "audit/7/two_sources/1": {
+          "base": "P",
+          "both": "U",
+          "check": "U",
+          "pair": "P"
+        },
+        "choose/11/chain/0": {
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/11/chain/1": {
+          "pair": "P"
+        },
+        "choose/11/ordinal/1": {
+          "base": "U",
+          "both": "U",
+          "check": "U"
+        },
+        "choose/11/receipt/0": {
+          "both": "P",
+          "check": "P",
+          "joint": "P"
+        },
+        "choose/11/receipt/1": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P"
+        },
+        "choose/11/two_sources/0": {
+          "base": "U"
+        },
+        "choose/11/two_sources/1": {
+          "joint": "P"
+        },
+        "choose/12/chain/0": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/12/chain/1": {
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/12/ordinal/0": {
+          "check": "U"
+        },
+        "choose/12/receipt/0": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "U"
+        },
+        "choose/12/receipt/1": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/12/two_sources/0": {
+          "base": "U",
+          "both": "U",
+          "check": "U",
+          "pair": "P"
+        },
+        "choose/12/two_sources/1": {
+          "check": "U",
+          "pair": "P"
+        },
+        "choose/2/chain/0": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/2/chain/1": {
+          "base": "P",
+          "both": "P"
+        },
+        "choose/2/ordinal/0": {
+          "joint": "U"
+        },
+        "choose/2/ordinal/1": {
+          "check": "U"
+        },
+        "choose/2/receipt/0": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/2/receipt/1": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "pair": "P"
+        },
+        "choose/2/scope/1": {
+          "base": "U",
+          "both": "U",
+          "check": "U",
+          "joint": "P",
+          "pair": "U"
+        },
+        "choose/2/two_sources/0": {
+          "base": "U",
+          "both": "P"
+        },
+        "choose/2/two_sources/1": {
+          "base": "U",
+          "both": "P",
+          "check": "P",
+          "pair": "P"
+        },
+        "choose/3/chain/0": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/3/chain/1": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/3/ordinal/0": {
+          "base": "U"
+        },
+        "choose/3/two_sources/0": {
+          "base": "U",
+          "both": "U",
+          "check": "U",
+          "pair": "P"
+        },
+        "choose/3/two_sources/1": {
+          "base": "U",
+          "both": "U",
+          "check": "P",
+          "pair": "U"
+        },
+        "choose/5/chain/0": {
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/5/chain/1": {
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/5/receipt/0": {
+          "base": "P",
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/5/receipt/1": {
+          "both": "P",
+          "check": "P"
+        },
+        "choose/5/two_sources/0": {
+          "base": "U",
+          "pair": "U"
+        },
+        "choose/5/two_sources/1": {
+          "base": "U",
+          "both": "P"
+        },
+        "choose/6/chain/0": {
+          "pair": "P"
+        },
+        "choose/6/chain/1": {
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/6/ordinal/0": {
+          "pair": "U"
+        },
+        "choose/6/ordinal/1": {
+          "check": "U",
+          "joint": "U"
+        },
+        "choose/6/receipt/0": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "U"
+        },
+        "choose/6/receipt/1": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "pair": "P"
+        },
+        "choose/6/two_sources/0": {
+          "base": "P",
+          "check": "U",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/6/two_sources/1": {
+          "check": "U",
+          "joint": "U",
+          "pair": "P"
+        },
+        "choose/8/chain/0": {
+          "both": "P",
+          "joint": "P"
+        },
+        "choose/8/chain/1": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/8/ordinal/0": {
+          "base": "U",
+          "pair": "U"
+        },
+        "choose/8/ordinal/1": {
+          "pair": "U"
+        },
+        "choose/8/receipt/0": {
+          "base": "P",
+          "both": "U",
+          "check": "P",
+          "joint": "P",
+          "pair": "U"
+        },
+        "choose/8/receipt/1": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/8/scope/1": {
+          "base": "U",
+          "both": "P",
+          "check": "U",
+          "joint": "U",
+          "pair": "P"
+        },
+        "choose/8/two_sources/0": {
+          "base": "U",
+          "check": "U",
+          "joint": "P"
+        },
+        "choose/8/two_sources/1": {
+          "base": "U",
+          "both": "P",
+          "check": "U",
+          "pair": "P"
+        },
+        "choose/9/chain/0": {
+          "both": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/9/chain/1": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/9/ordinal/1": {
+          "base": "U",
+          "both": "U"
+        },
+        "choose/9/receipt/0": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/9/receipt/1": {
+          "base": "P",
+          "both": "P",
+          "check": "P",
+          "joint": "P",
+          "pair": "P"
+        },
+        "choose/9/two_sources/0": {
+          "both": "U",
+          "check": "U"
+        },
+        "choose/9/two_sources/1": {
+          "base": "U",
+          "both": "P",
+          "pair": "P"
+        }
+      },
+      "observations": 1200,
+      "validated": 1200
+    }
+  },
+  "protocol": "clause/1",
+  "source": "1a46bb1cfaa06fd634ecd311e018fe1c2eac6b334f4c5dfd2d358e6b2b1ae34b"
+}

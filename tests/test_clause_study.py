@@ -1,10 +1,11 @@
 from copy import deepcopy
 from hashlib import sha256
+import json
 
 import pytest
 
 from evaluations.clause_policy import fit
-from evaluations.clause_replay import IDENTITY, PANEL, decode, development
+from evaluations.clause_replay import IDENTITY, MARKS, PANEL, decode, development
 from evaluations.clause_study import evaluate, experiment, sensitivity
 
 
@@ -74,3 +75,21 @@ def test_gains_losses_and_denominators_stay_matched_over_routes():
             assert values["pair_gain"]-values["pair_loss"] == methods["dual"]["pairs"]-values["pairs"]
             for group in ("questions", "pairs"):
                 assert sum(counts[m][group][x] for x in ("wins", "ties", "losses")) == 1
+
+
+def test_public_transitions_reproduce_the_entire_primary_run_with_unseen_grades_hidden():
+    rows = development()
+    updates = decode(json.loads(MARKS.read_text()), rows)
+    frozen = json.loads(MARKS.with_name("40-clause-study.json").read_text())["models"]
+    for model, d in rows.items():
+        primary, _ = experiment(d, updates[model], (0, 1, 2, 3))
+        assert primary == frozen[model]["primary"]
+        policy, history, seen = fit(d, updates[model])
+        masked = {k: {a: v if k.startswith("seed/") or (k, a) in seen else "?"
+                      for a, v in row.items()} for k, row in d.items()}
+        visible = {k: v for k, v in updates[model].items() if k in seen}
+        assert (policy, history, seen) == fit(masked, visible)
+        for v in ("v2", "scoped"):
+            scores = primary["metrics"][v]
+            assert scores["dual"]["different"] == scores["no_meta"]["different"] == 0
+            assert scores["dual"]["passed"] < scores["joint"]["passed"]
