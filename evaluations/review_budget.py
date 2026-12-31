@@ -40,8 +40,9 @@ def load(path):
     return batches
 
 
-def trial(batches, method, seed):
-    learner = Reviewer(method)
+def trial(batches, method, seed, *, learner=None):
+    if learner is None:
+        learner = Reviewer(method)
     chosen = []
     hits = set()
     weights = []

@@ -31,34 +31,24 @@ METHODS = ("random", "ordered", "rule", "preflight", "equal", "adaptive")
 VIEWS = ("prompt", "operation", "language")
 
 
-class Reviewer:
-    """Costed sentinel sampling separates expert selection from active exposure."""
+class ReviewBatch:
+    """Issue a fixed batch once, then accept exactly that batch's outcomes."""
 
-    def __init__(self, method: str, *, budget=8, sentinels=2):
-        if method not in (*METHODS, "operation", "recent") or not 0 < sentinels < budget:
-            raise ValueError("Invalid review design")
+    def __init__(self, method, *, budget=8, sentinels=2):
+        if not 0 < sentinels < budget:
+            raise ValueError("Invalid review budget")
         self.method, self.budget, self.sentinels = method, budget, sentinels
-        self.observations = [defaultdict(lambda: [0, 0]) for _ in VIEWS]
-        self.loss = [0.] * len(VIEWS)
         self.pending = {}
         self.batches = 0
 
     def weights(self):
-        if self.method == "operation":
-            return (0., 1., 0.)
-        if self.method not in ("adaptive", "recent"):
-            return tuple(1 / len(VIEWS) for _ in VIEWS)
-        # Subtract the minimum to keep exponentials bounded for long replays.
-        shift = min(self.loss)
-        raw = [exp(-2 * (x - shift)) for x in self.loss]
-        return tuple(x / sum(raw) for x in raw)
+        raise NotImplementedError
 
-    def predict(self, item: Features):
-        values = []
-        for table, key in zip(self.observations, item.contexts(), strict=True):
-            problems, known = table.get(key, (0, 0))
-            values.append((problems + 1) / (known + 4))  # Beta(1, 3)
-        return tuple(values)
+    def predict(self, item):
+        raise NotImplementedError
+
+    def _learn(self, results):
+        raise NotImplementedError
 
     def choose(self, items: tuple[Features, ...], rng: Random, *, blocked=None):
         if self.pending or len(items) < self.budget or any(not isinstance(q, Features) for q in items):
@@ -96,6 +86,39 @@ class Reviewer:
         if (not self.pending or results.keys() != self.pending.keys()
                 or any(type(v) is not bool and v is not None for v in results.values())):
             raise ValueError("Mismatched or unissued observations")
+        self._learn(results)
+        self.pending.clear()
+        self.batches += 1
+
+
+class Reviewer(ReviewBatch):
+    """Costed sentinel sampling separates expert selection from active exposure."""
+
+    def __init__(self, method: str, *, budget=8, sentinels=2):
+        if method not in (*METHODS, "operation", "recent"):
+            raise ValueError("Invalid review design")
+        super().__init__(method, budget=budget, sentinels=sentinels)
+        self.observations = [defaultdict(lambda: [0, 0]) for _ in VIEWS]
+        self.loss = [0.] * len(VIEWS)
+
+    def weights(self):
+        if self.method == "operation":
+            return (0., 1., 0.)
+        if self.method not in ("adaptive", "recent"):
+            return tuple(1 / len(VIEWS) for _ in VIEWS)
+        # Subtract the minimum to keep exponentials bounded for long replays.
+        shift = min(self.loss)
+        raw = [exp(-2 * (x - shift)) for x in self.loss]
+        return tuple(x / sum(raw) for x in raw)
+
+    def predict(self, item: Features):
+        values = []
+        for table, key in zip(self.observations, item.contexts(), strict=True):
+            problems, known = table.get(key, (0, 0))
+            values.append((problems + 1) / (known + 4))  # Beta(1, 3)
+        return tuple(values)
+
+    def _learn(self, results):
         if self.method == "recent":
             # Apply the same half-life to every context, even ones not chosen
             # this round. Forgetting in this lab never alters a live safeguard.
@@ -114,5 +137,3 @@ class Reviewer:
                 counts = self.observations[view][key]
                 counts[0] += int(outcome)
                 counts[1] += 1
-        self.pending.clear()
-        self.batches += 1
