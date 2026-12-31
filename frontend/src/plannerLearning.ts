@@ -43,7 +43,7 @@ export const states = {
 }
 const signals = {
   bad_case: '已人工标注', unverified: '没有完整的正向回执', uncertain: '请求超出规则适用范围',
-  tool_failure: '工具作业失败', execution_failed: '执行未完成', cancelled: '已取消或拒绝',
+  tool_failure: '工具作业失败', write_mismatch: '保存内容与审批或回执不一致', execution_failed: '执行未完成', cancelled: '已取消或拒绝',
   applied: '辅助结果不作独立教学', pending: '尚无结论', verified_pair: '重试通过核验', counterexample: '独立重试采用了其他绑定',
 }
 type Attribution = { signal?: keyof typeof signals; credit_delta?: Partial<Credit> }
@@ -76,7 +76,7 @@ export type PlannerState = {
 
 export function changeText(row: Mutation): string {
   const reasons: Record<string, string> = {
-    counterexample: '新反例', bad_case: '人工标注', execution_failed: '执行失败', manual: '手动撤回',
+    counterexample: '新反例', bad_case: '人工标注', execution_failed: '执行失败', write_mismatch: '保存核验不一致', manual: '手动撤回',
     dependent_version: '上游规则已撤回', insufficient_transfer: '验证期内证据不足', regression: '与历史证据冲突',
   }
   const reason = reasons[row.reason || ''] || '证据变化'

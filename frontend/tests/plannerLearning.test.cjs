@@ -65,3 +65,8 @@ test('execution failure and uncertainty are visibly distinct from negative propo
   assert.match(attributionText({ signal: 'verified_pair', credit_delta: { cue: 1 } }), /用户表述.*\+1/)
   assert.equal(attributionText({}), '')
 })
+
+test('visible write conflicts are distinct from unverifiable claims', () => {
+  assert.match(generated.exports.attributionText({ signal: 'write_mismatch', credit_delta: {} }), /审批或回执不一致.*不变/)
+  assert.match(changeText({ event: 'retired', reason: 'write_mismatch', previous: 4 }), /保存核验不一致.*v4/)
+})

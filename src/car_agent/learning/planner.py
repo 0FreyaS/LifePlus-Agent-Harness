@@ -11,6 +11,7 @@ from ..freshness import utcnow
 from ..persistence import Database
 from .evolution import Episode, EvolvingRepairs
 from .journal import MAX_HISTORY, RETENTION_DAYS, compact, cutoff
+from .readback import readback
 from .repairs import DEFER, Fault, RepairSpace, repair_space
 
 LOG = logging.getLogger(__name__)
@@ -64,6 +65,10 @@ def _signal(children, data):
         return "unverified"
     if data.get("outside_scope"):
         return "uncertain"
+    if data.get("write_proof") == "mismatch":
+        return "write_mismatch"
+    if "write_proof" in data and data["write_proof"] != "matched":
+        return "unverified"
     if data["applied"]:
         return "applied"
     return "counterexample" if data["edit"] == DEFER else "verified_pair"
@@ -75,7 +80,8 @@ def _withdraw(engine, seq, data, signal):
     # about the prompt or the guard. Human reviews retain their explicit veto.
     prior = engine.credit.copy()
     review = signal == "bad_case"
-    removed = engine.retire(seq, data["applied"], "bad_case" if review else "execution_failed")
+    reason = signal if signal in {"bad_case", "write_mismatch"} else "execution_failed"
+    removed = engine.retire(seq, data["applied"], reason)
     if removed and not review and data.get("feedback_version") == 2:
         engine.credit.update(prior)
 
@@ -119,7 +125,7 @@ async def _rebuild(conn, scope):
         if applied:
             counts["applied"] += 1
             consecutive[applied] = consecutive.get(applied, 0) + 1
-            if signal in {"bad_case", "execution_failed", "tool_failure"}:
+            if signal in {"bad_case", "execution_failed", "tool_failure", "write_mismatch"}:
                 _withdraw(engine, seq, data, signal)
             elif signal == "unverified" and data.get("feedback_version") == 2:
                 # Missing or incomplete evidence is not a failed edit. Still
@@ -218,6 +224,34 @@ class PlannerLearning:
             return {"state": profile["state"] if profile else "off", "max_history": MAX_HISTORY,
                     "retention_days": RETENTION_DAYS, **engine.summary(), **stats}
 
+    async def attest_write(self, task, state):
+        """Capture proof at completion, before the parent can claim success.
+
+        Missing proof is already the default, so a database or decoding
+        failure cannot confer credit or invalidate an existing business write.
+        """
+        if (task.get("mode") != "live" or not task.get("parent_task_id")
+                or state.get("action") != "save_itinerary"):
+            return
+        try:
+            scope = (task["user_id"], self.namespace, task["parent_task_id"])
+            async with self.db.transaction(write=True) as conn:
+                cursor = await conn.execute(
+                    "SELECT seq,data_json FROM planner_lessons WHERE user_id=? AND namespace=? AND task_id=?",
+                    scope)
+                row = await cursor.fetchone()
+                if not row:
+                    return
+                data = json.loads(row["data_json"])
+                if data.get("write_proof") != "pending":
+                    return
+                data["write_proof"] = await readback(conn, task, state)
+                await conn.execute("UPDATE planner_lessons SET data_json=? WHERE seq=? AND user_id=? "
+                                   "AND namespace=? AND task_id=?",
+                                   (json.dumps(data, separators=(",", ":")), row["seq"], *scope))
+        except Exception as exc:
+            LOG.warning("Planner write proof unavailable (%s)", type(exc).__name__)
+
     def attempt(self, owner, task_id):
         return RecoveryAttempt(self.db, (owner, self.namespace), task_id)
 
@@ -249,6 +283,7 @@ class RecoveryAttempt:
     async def _stage(self, conn, edit, applied, *, outside_scope=False):
         return await _append(conn, self.scope, self.task_id, {
             "feedback_version": 2,
+            **({"write_proof": "pending"} if self.space.fault.consumer == "planning" and not outside_scope else {}),
             "fault": asdict(self.space.fault), "edit": edit, "ticket": "" if outside_scope else self.ticket,
             "applied": applied, "goals": len(next(iter(self.space.alternatives.values())).tasks),
             "forecast": None if outside_scope else self.forecast, "outside_scope": outside_scope,

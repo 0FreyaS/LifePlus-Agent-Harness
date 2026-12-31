@@ -65,7 +65,8 @@ class Transport:
         self.writes += 1
         if self.fail_write:
             return {"ok": False, "error": "服务不可用", "retryable": False}
-        return {"ok": True, "status": "saved", "item_id": task_id}
+        from car_agent.tools import LifeTools
+        return await LifeTools(settings.database_path).call(name, arguments)
 
 
 @pytest.fixture
@@ -710,3 +711,108 @@ async def test_outside_scope_trace_is_not_a_training_candidate_and_can_be_cleare
     assert (await state(client))["feedback"] == {}
     assert json.loads((await app.state.db.fetchone(query, (group["id"],)))["data_json"]) == {"cleared": True}
     assert (await client.get(f"/api/tasks/{group['id']}")).json()["status"] == "completed"
+
+
+async def test_a_success_flag_without_a_persisted_target_cannot_teach(harness):
+    client, transport = harness
+    await enable(client)
+    original = transport.dispatch
+
+    async def fake_success(name, arguments, task_id):
+        if name == "save_itinerary":
+            return {"ok": True, "status": "saved", "item_id": "unbacked-claim",
+                    "title": arguments["title"], "details": arguments["details"]}
+        return await original(name, arguments, task_id)
+
+    app.state.context.tool_queue.dispatcher = fake_success
+    group = await request(harness)
+    done = await confirm(harness, group)
+    summary = await state(client)
+    assert done["status"] == "completed"
+    assert summary["verified_pairs"] == 0
+    assert summary["recent"][0]["signal"] == "unverified"
+    assert "unbacked-claim" not in json.dumps(summary)
+
+
+@pytest.mark.parametrize("change,signal", [
+    ("receipt", "write_mismatch"), ("id", "write_mismatch"), ("row", "write_mismatch"),
+    ("other_owner", "unverified"), ("missing_receipt", "unverified"), ("bare_reply", "verified_pair"),
+])
+async def test_learning_checks_the_approved_local_write_without_copying_payloads(harness, change, signal):
+    client, transport = harness
+    await enable(client)
+    original = transport.dispatch
+
+    async def dispatch(name, arguments, task_id):
+        result = await original(name, arguments, task_id)
+        if name == "save_itinerary":
+            assert result["ok"]
+            if change == "receipt":
+                return {**result, "details": {"city": "错误回执"}}
+            if change == "id":
+                return {**result, "item_id": "incorrect-id"}
+            if change == "row":
+                await app.state.db.execute("UPDATE itinerary_items SET details_json='{}' WHERE id=?",
+                                           (result["item_id"],))
+            if change == "other_owner":
+                await app.state.db.execute("UPDATE itinerary_items SET user_id='another' WHERE id=?",
+                                           (result["item_id"],))
+            if change == "missing_receipt":
+                await app.state.db.execute("DELETE FROM tool_receipts WHERE user_id=? AND idempotency_key=?",
+                                           ("tester", arguments["idempotency_key"]))
+            if change == "bare_reply":
+                return {"ok": True, "status": "saved", "item_id": result["item_id"]}
+        return result
+
+    app.state.context.tool_queue.dispatcher = dispatch
+    task = await request(harness)
+    await confirm(harness, task)
+    outcome = await state(client)
+    assert outcome["recent"][0]["signal"] == signal and outcome["verified_pairs"] == int(signal == "verified_pair")
+    assert not outcome["trials"] and not outcome["skills"] and not outcome["counterexamples"]
+    lesson = await app.state.db.fetchone("SELECT data_json FROM planner_lessons WHERE task_id=?", (task["id"],))
+    assert json.loads(lesson["data_json"])["write_proof"] in {"matched", "mismatch", "missing"}
+    assert all(x not in lesson["data_json"] for x in ["错误回执", "杭州", "item_id", "details_json", "incorrect-id"])
+    assert transport.writes == 1 and await state(client) == outcome
+
+
+async def test_an_applied_write_mismatch_retires_without_reward_or_repeating_the_write(harness):
+    client, transport = harness
+    await learn(harness)
+    await enable(client, "assist")
+    old = await state(client)
+    original = transport.dispatch
+
+    async def corrupted(name, args, task_id):
+        result = await original(name, args, task_id)
+        return {**result, "details": {"other": True}} if name == "save_itinerary" else result
+
+    app.state.context.tool_queue.dispatcher = corrupted
+    group = await request(harness)
+    await confirm(harness, group)
+    result = await state(client)
+    assert not result["skills"] and result["verified_applications"] == 0
+    assert result["recent"][0]["signal"] == result["changes"][0]["reason"] == "write_mismatch"
+    assert result["credit"] == old["credit"] and result["verified_pairs"] == 4
+    assert transport.writes == 5 and transport.attempts == 9
+
+
+async def test_readback_failure_cannot_break_a_write_or_admit_it_as_proof(harness, monkeypatch):
+    client, transport = harness
+    await learn(harness)
+    await enable(client, "assist")
+
+    async def missing(*args):
+        raise RuntimeError("storage unavailable")
+
+    group = await request(harness)
+    with monkeypatch.context() as context:
+        context.setattr("car_agent.learning.planner.readback", missing)
+        done = await confirm(harness, group)
+    assert done["status"] == "completed" and transport.writes == 5
+    report = await state(client)
+    assert report["due"] == [4] and not report["verified_applications"]
+    assert report["recent"][0]["signal"] == "unverified"
+    await confirm(harness, await request(harness))
+    assert transport.attempts == 11 and transport.writes == 6
+    assert not (await state(client))["due"]

@@ -488,6 +488,8 @@ async def run_task(app: FastAPI, task_id: str, session_id: str, owner: str, quer
             answer = values.get("answer", "任务结束。")
             now = datetime.now(timezone.utc).isoformat()
             await save_reference(db, values, context.freshness)
+            if status == "completed" and mode == "live" and task_row.get("parent_task_id"):
+                await app.state.planner_learning.attest_write(task_row, values)
             if not await db.execute("UPDATE tasks SET status=?,answer=?,domain=?,interrupt_json=NULL,updated_at=? WHERE id=? AND status!='cancelled'",
                                     (status, answer, values.get("domain", "chat"), now, task_id)):
                 return
