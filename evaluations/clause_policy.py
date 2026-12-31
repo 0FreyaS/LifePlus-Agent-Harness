@@ -14,8 +14,11 @@ def _similarity(first, second):
 
 
 class DualController(Controller):
-    def __init__(self, portfolio, *, meta=True, revisit=True):
+    def __init__(self, portfolio, *, meta=True, revisit=True, initial="base"):
         super().__init__(portfolio, meta=meta)
+        if initial not in ARMS:
+            raise ValueError("Unknown starting prompt")
+        self.version = dict.fromkeys(GROUPS, initial)
         self.revisit = revisit
         self.disputes = {group: set() for group in GROUPS}
 
@@ -81,7 +84,7 @@ class DualController(Controller):
         self.history.append(dict(used=sorted(texts), routes=log))
 
 
-def fit(rows, changed, *, judge="dual", order=(0, 1, 2, 3), **flags):
+def fit(rows, changed, *, judge="dual", order=(0, 1, 2, 3), controller=DualController, **flags):
     """The subscriber sees just 400 unique answers, each read once through this gate."""
     if judge not in ("dual", "v2", "scoped") or sorted(order) != list(range(4)):
         raise ValueError("Invalid judge or wave order")
@@ -89,7 +92,7 @@ def fit(rows, changed, *, judge="dual", order=(0, 1, 2, 3), **flags):
         raise ValueError("Only teaching and development inputs are admissible")
     if any(k not in rows or k.startswith("seed/") or arm not in ARMS for k, arm in changed):
         raise ValueError("Only development marks may change")
-    agent = DualController(bank_for(rows), **flags)
+    agent = controller(bank_for(rows), **flags)
     accessed = set()
 
     def read(key, arm):
