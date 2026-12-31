@@ -45,3 +45,20 @@ def test_no_unissued_updates_and_bounded_branch_count():
         assert len(agent.branches) <= 4*(1+2*(i+2))
     with pytest.raises(ValueError):
         agent.choose((A, B)*10, Random(42))
+
+
+def test_hidden_variants_share_initial_observations_and_do_not_disclose_the_switch():
+    from evaluations.review_transfer import DEFAULT, ENVIRONMENTS, hidden, load
+
+    cohort = load(DEFAULT)
+    variants = {k: hidden(cohort, k, 317) for k in ENVIRONMENTS}
+    reference, change, first, second = variants["steady"]
+    assert 3 <= change <= 9 and first != second
+    for mode, (stream, at, a, b) in variants.items():
+        assert (at, a, b) == (change, first, second)
+        for time, wave in enumerate(stream):
+            if time < change and mode in ("switch", "abrupt"):
+                assert stream[wave] == reference[wave]
+            for item, original in zip(stream[wave], reference[wave], strict=True):
+                assert item[0] == original[0]
+                assert (item[2] == "unknown") == (original[2] == "unknown")
