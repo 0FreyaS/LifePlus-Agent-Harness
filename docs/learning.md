@@ -2,9 +2,14 @@
 
 [60 秒学习中心演示](assets/videos/lifeplus-learning.mp4) · [分段复核](showcase.md#学习中心) · [自主选题](practice-lab.md) · [反馈中断与证据暂存](practice-lookahead.md) · [独立重试实测](learning-retry-results.md) · [失败示例选择](learning-memory.md)
 
-**当两种评分意见不同。** [分句核验与提案反馈](learning-clause-results.md)把“保留第七条”和“取消第六条”各自对应到正确对象，并比较两种判断对选题、晋级与回退的影响。它只在开发数据上离线复算，不会改变在线学习或授权。
+| 要核对的问题 | 证据与使用范围 |
+| --- | --- |
+| 最近、最便宜、评分最高恰好是同一家时，能推荐什么 | [商家条件与独立复查](learning-venue-results.md)已接入可选偏好学习。可查看未区分的条件、联合规则和回退 |
+| 收到工具成功消息就可以学习吗 | [实际写入与复查范围](learning-audit-results.md)和[反馈归因](learning-evidence-results.md)说明可选规划修复如何判断证据不足、执行故障和明确退步 |
+| 增益来自检索起点还是后续学习 | [检索起点和局部替换](learning-retrieval-results.md)与[分句判定和提案反馈](learning-clause-results.md)只在开发数据上重放，不会改变线上提示 |
+| 真实规划实测和合成任务各能支持什么结论 | [真实提示对照与复验](learning-panel-results.md)、[三次离线迭代](learning-iterations.md)、[v1 归档与限制](learning-results-v1.md)分别列出分母、增失和限制 |
 
-**先看最新证据。** [写入读回与主动复查](learning-audit-results.md)解释了迟到的缺口为什么不能借用旧复查。[反馈归因与缺失回执复查](learning-evidence-results.md)解释为什么失效时仍要撤回修复，但一次工具错误不能直接给提案扣分。 [新一轮真实提示对照](learning-panel-results.md)单列可辨识的策略差异、24 种顺序和三个未能通过独立复验的候选。 [三次离线迭代](learning-iterations.md)记录了评分器反例、主动学习、策略淘汰、复查回退和固定提案对照。[真实模型归档](learning-results-v1.md)单独记录 v1 的限制。下文视频中的 7 / 15 与 9 / 15 只对应原始合成干预。
+下文视频中的 7 / 15 与 9 / 15 只对应原始合成干预。
 
 当模型把整个地点对象传给导航终点时，读取名称和读取坐标都可能通过类型校验。假设前两次成功重试都选择了坐标，第三次用户明确要求按店名导航。下一次遇到相似的**起点**错误，系统应该先试哪种修复条件？
 
