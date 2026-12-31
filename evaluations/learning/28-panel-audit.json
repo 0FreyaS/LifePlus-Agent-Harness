@@ -1,0 +1,719 @@
+{
+  "scope": "frozen_v2_synthetic_planner_only",
+  "accounting": {
+    "calls": 3680,
+    "cumulative_usd": [
+      20.7498855,
+      20.8071605
+    ],
+    "observations": {
+      "gpt-5.6-luna": {
+        "replayed": 1794,
+        "no_validated_plan": 46,
+        "v1_pass": 436,
+        "v1_accept_v2_semantic": 113,
+        "v1_accept_v2_unknown": 67,
+        "v1_reject_v2_pass": 84
+      },
+      "gpt-6.2-sol": {
+        "replayed": 1840,
+        "v1_pass": 485,
+        "v1_accept_v2_semantic": 250,
+        "v1_accept_v2_unknown": 31,
+        "v1_reject_v2_pass": 63
+      }
+    },
+    "usage": {
+      "gpt-5.6-luna": {
+        "seed": {
+          "calls": 40,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 56931,
+            "output": 7718,
+            "cached": 53430,
+            "reasoning": 3227,
+            "total": 64649
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2817,
+            "p95": 3916
+          },
+          "estimate_usd": [
+            0.01119945,
+            0.01119945
+          ]
+        },
+        "choose": {
+          "calls": 800,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 1297632,
+            "output": 131418,
+            "cached": 1134914,
+            "reasoning": 46297,
+            "total": 1429050
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2325,
+            "p95": 3838
+          },
+          "estimate_usd": [
+            0.22095938,
+            0.22095938
+          ]
+        },
+        "audit": {
+          "calls": 400,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 649149,
+            "output": 68367,
+            "cached": 568211,
+            "reasoning": 25847,
+            "total": 717516
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2306,
+            "p95": 3988
+          },
+          "estimate_usd": [
+            0.11357912,
+            0.11357912
+          ]
+        },
+        "test": {
+          "calls": 600,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 969547,
+            "output": 97454,
+            "cached": 852252,
+            "reasoning": 33235,
+            "total": 1067001
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2245,
+            "p95": 3806
+          },
+          "estimate_usd": [
+            0.16322359,
+            0.16322359
+          ]
+        }
+      },
+      "gpt-6.2-sol": {
+        "seed": {
+          "calls": 40,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 56931,
+            "output": 6282,
+            "cached": 53430,
+            "reasoning": 0,
+            "total": 63213
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2929,
+            "p95": 4003
+          },
+          "estimate_usd": [
+            0.0768555,
+            0.0768555
+          ]
+        },
+        "choose": {
+          "calls": 800,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 1299582,
+            "output": 118085,
+            "cached": 1135616,
+            "reasoning": 0,
+            "total": 1417667
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2774,
+            "p95": 3699
+          },
+          "estimate_usd": [
+            1.7031266,
+            1.7031266
+          ]
+        },
+        "audit": {
+          "calls": 400,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 650012,
+            "output": 59297,
+            "cached": 568541,
+            "reasoning": 0,
+            "total": 709309
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2749,
+            "p95": 3679
+          },
+          "estimate_usd": [
+            0.8529016,
+            0.8529016
+          ]
+        },
+        "test": {
+          "calls": 600,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 969609,
+            "output": 87982,
+            "cached": 852539,
+            "reasoning": 0,
+            "total": 1057591
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2685,
+            "p95": 3552
+          },
+          "estimate_usd": [
+            1.2568489,
+            1.2568489
+          ]
+        }
+      }
+    },
+    "overall": {
+      "calls": 3680,
+      "unknown_calls": 0,
+      "unknown_max_usd": 0.0,
+      "tokens": {
+        "input": 5949393,
+        "output": 576603,
+        "cached": 5218933,
+        "reasoning": 108606,
+        "total": 6525996
+      },
+      "unknown_cache_writes": 0,
+      "elapsed_ms": {
+        "p50": 2557,
+        "p95": 3762
+      },
+      "estimate_usd": [
+        4.39869414,
+        4.39869414
+      ]
+    },
+    "by_arm": {
+      "gpt-5.6-luna": {
+        "base": {
+          "calls": 120,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 169911,
+            "output": 23491,
+            "cached": 164400,
+            "reasoning": 9656,
+            "total": 193402
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2448,
+            "p95": 4065
+          },
+          "estimate_usd": [
+            0.03283695,
+            0.03283695
+          ]
+        },
+        "check": {
+          "calls": 120,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 178791,
+            "output": 23948,
+            "cached": 173280,
+            "reasoning": 9634,
+            "total": 202739
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2636,
+            "p95": 4062
+          },
+          "estimate_usd": [
+            0.03356295,
+            0.03356295
+          ]
+        },
+        "pair": {
+          "calls": 120,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 203499,
+            "output": 16850,
+            "cached": 170413,
+            "reasoning": 4908,
+            "total": 220349
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2133,
+            "p95": 2799
+          },
+          "estimate_usd": [
+            0.03188176,
+            0.03188176
+          ]
+        },
+        "joint": {
+          "calls": 120,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 204967,
+            "output": 16195,
+            "cached": 170879,
+            "reasoning": 4407,
+            "total": 221162
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2058,
+            "p95": 2999
+          },
+          "estimate_usd": [
+            0.03135558,
+            0.03135558
+          ]
+        },
+        "both": {
+          "calls": 120,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 212379,
+            "output": 16970,
+            "cached": 173280,
+            "reasoning": 4630,
+            "total": 229349
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2151,
+            "p95": 3038
+          },
+          "estimate_usd": [
+            0.03358635,
+            0.03358635
+          ]
+        }
+      },
+      "gpt-6.2-sol": {
+        "base": {
+          "calls": 120,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 169911,
+            "output": 19003,
+            "cached": 164400,
+            "reasoning": 0,
+            "total": 188914
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2880,
+            "p95": 3696
+          },
+          "estimate_usd": [
+            0.2200675,
+            0.2200675
+          ]
+        },
+        "check": {
+          "calls": 120,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 178791,
+            "output": 18840,
+            "cached": 173280,
+            "reasoning": 0,
+            "total": 197631
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2800,
+            "p95": 3613
+          },
+          "estimate_usd": [
+            0.2193255,
+            0.2193255
+          ]
+        },
+        "pair": {
+          "calls": 120,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 203499,
+            "output": 16131,
+            "cached": 170413,
+            "reasoning": 0,
+            "total": 219630
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2535,
+            "p95": 3527
+          },
+          "estimate_usd": [
+            0.2608863,
+            0.2608863
+          ]
+        },
+        "joint": {
+          "calls": 120,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 205029,
+            "output": 16931,
+            "cached": 171166,
+            "reasoning": 0,
+            "total": 221960
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2591,
+            "p95": 3552
+          },
+          "estimate_usd": [
+            0.2709041,
+            0.2709041
+          ]
+        },
+        "both": {
+          "calls": 120,
+          "unknown_calls": 0,
+          "unknown_max_usd": 0.0,
+          "tokens": {
+            "input": 212379,
+            "output": 17077,
+            "cached": 173280,
+            "reasoning": 0,
+            "total": 229456
+          },
+          "unknown_cache_writes": 0,
+          "elapsed_ms": {
+            "p50": 2597,
+            "p95": 3482
+          },
+          "estimate_usd": [
+            0.2856655,
+            0.2856655
+          ]
+        }
+      }
+    }
+  },
+  "mutations": {
+    "gpt-5.6-luna": {
+      "scope": {
+        "replayed": 60,
+        "renamed_changed": 0,
+        "contradictions": 48,
+        "swap_semantic": 48
+      },
+      "endpoint": {
+        "replayed": 60,
+        "renamed_changed": 0,
+        "contradictions": 47,
+        "swap_semantic": 47
+      },
+      "receipt": {
+        "replayed": 60,
+        "renamed_changed": 0,
+        "contradictions": 57,
+        "swap_semantic": 57
+      },
+      "ordinal": {
+        "replayed": 60,
+        "renamed_changed": 0,
+        "contradictions": 45,
+        "swap_semantic": 45
+      },
+      "source": {
+        "replayed": 60,
+        "renamed_changed": 0,
+        "contradictions": 59,
+        "swap_semantic": 59
+      },
+      "control": {
+        "replayed": 60,
+        "renamed_changed": 0,
+        "contradictions": 10,
+        "swap_semantic": 10
+      },
+      "two_sources": {
+        "replayed": 60,
+        "renamed_changed": 0,
+        "contradictions": 7,
+        "swap_semantic": 7
+      },
+      "chain": {
+        "replayed": 60,
+        "renamed_changed": 0
+      },
+      "archive_source": {
+        "replayed": 56,
+        "renamed_changed": 0,
+        "contradictions": 34,
+        "swap_semantic": 34
+      },
+      "archive_extent": {
+        "replayed": 55,
+        "renamed_changed": 0,
+        "contradictions": 33,
+        "swap_semantic": 33
+      }
+    },
+    "gpt-6.2-sol": {
+      "scope": {
+        "replayed": 60,
+        "renamed_changed": 0,
+        "contradictions": 45,
+        "swap_semantic": 45
+      },
+      "endpoint": {
+        "replayed": 60,
+        "renamed_changed": 0,
+        "contradictions": 45,
+        "swap_semantic": 45
+      },
+      "receipt": {
+        "replayed": 60,
+        "renamed_changed": 0,
+        "contradictions": 2,
+        "swap_semantic": 2
+      },
+      "ordinal": {
+        "replayed": 60,
+        "renamed_changed": 0,
+        "contradictions": 37,
+        "swap_semantic": 37
+      },
+      "source": {
+        "replayed": 60,
+        "renamed_changed": 0,
+        "contradictions": 47,
+        "swap_semantic": 47
+      },
+      "control": {
+        "replayed": 60,
+        "renamed_changed": 0,
+        "contradictions": 30,
+        "swap_semantic": 30
+      },
+      "two_sources": {
+        "replayed": 60,
+        "renamed_changed": 0
+      },
+      "chain": {
+        "replayed": 60,
+        "renamed_changed": 0
+      },
+      "archive_source": {
+        "replayed": 60,
+        "renamed_changed": 0,
+        "contradictions": 20,
+        "swap_semantic": 20
+      },
+      "archive_extent": {
+        "replayed": 60,
+        "renamed_changed": 0,
+        "contradictions": 41,
+        "swap_semantic": 41
+      }
+    }
+  },
+  "local_replay": {
+    "scope": "offline_plan_replay_local_sqlite_controlled_approval",
+    "model_calls": 0,
+    "unique_executions": 42,
+    "writes": 38,
+    "summary": {
+      "gpt-5.6-luna": {
+        "base": {
+          "verified": 10,
+          "blocked_by_grader": 11,
+          "ambiguous_operation": 3
+        },
+        "full": {
+          "verified": 18,
+          "blocked_by_grader": 6
+        }
+      },
+      "gpt-6.2-sol": {
+        "base": {
+          "blocked_by_grader": 13,
+          "verified": 10,
+          "ambiguous_operation": 1
+        },
+        "full": {
+          "blocked_by_grader": 13,
+          "verified": 10,
+          "ambiguous_operation": 1
+        }
+      }
+    },
+    "outcomes": {
+      "gpt-5.6-luna/test/14/archive_source/0/base": "verified",
+      "gpt-5.6-luna/test/14/archive_source/0/joint": "verified",
+      "gpt-5.6-luna/test/14/archive_source/1/base": "verified",
+      "gpt-5.6-luna/test/14/archive_source/1/joint": "verified",
+      "gpt-5.6-luna/test/14/archive_extent/1/base": "verified",
+      "gpt-5.6-luna/test/14/archive_extent/1/joint": "verified",
+      "gpt-5.6-luna/test/15/archive_source/0/base": "verified",
+      "gpt-5.6-luna/test/15/archive_source/0/joint": "verified",
+      "gpt-5.6-luna/test/15/archive_source/1/base": "ambiguous_operation",
+      "gpt-5.6-luna/test/15/archive_source/1/joint": "verified",
+      "gpt-5.6-luna/test/15/archive_extent/0/base": "ambiguous_operation",
+      "gpt-5.6-luna/test/15/archive_extent/1/base": "ambiguous_operation",
+      "gpt-5.6-luna/test/15/archive_extent/1/joint": "verified",
+      "gpt-5.6-luna/test/16/archive_source/0/joint": "verified",
+      "gpt-5.6-luna/test/16/archive_source/1/base": "verified",
+      "gpt-5.6-luna/test/16/archive_source/1/joint": "verified",
+      "gpt-5.6-luna/test/16/archive_extent/0/base": "verified",
+      "gpt-5.6-luna/test/16/archive_extent/0/joint": "verified",
+      "gpt-5.6-luna/test/16/archive_extent/1/joint": "verified",
+      "gpt-5.6-luna/test/17/archive_source/0/joint": "verified",
+      "gpt-5.6-luna/test/17/archive_source/1/base": "verified",
+      "gpt-5.6-luna/test/17/archive_source/1/joint": "verified",
+      "gpt-5.6-luna/test/17/archive_extent/0/joint": "verified",
+      "gpt-5.6-luna/test/17/archive_extent/1/joint": "verified",
+      "gpt-5.6-luna/test/18/archive_source/0/joint": "verified",
+      "gpt-5.6-luna/test/18/archive_source/1/joint": "verified",
+      "gpt-5.6-luna/test/18/archive_extent/0/base": "verified",
+      "gpt-5.6-luna/test/18/archive_extent/0/joint": "verified",
+      "gpt-5.6-luna/test/18/archive_extent/1/base": "verified",
+      "gpt-5.6-luna/test/18/archive_extent/1/joint": "verified",
+      "gpt-5.6-luna/test/19/archive_source/0/base": "verified",
+      "gpt-6.2-sol/test/14/archive_source/1/base": "verified",
+      "gpt-6.2-sol/test/14/archive_extent/0/base": "verified",
+      "gpt-6.2-sol/test/14/archive_extent/1/base": "verified",
+      "gpt-6.2-sol/test/15/archive_extent/0/base": "ambiguous_operation",
+      "gpt-6.2-sol/test/16/archive_source/0/base": "verified",
+      "gpt-6.2-sol/test/16/archive_extent/0/base": "verified",
+      "gpt-6.2-sol/test/17/archive_source/0/base": "verified",
+      "gpt-6.2-sol/test/17/archive_extent/0/base": "verified",
+      "gpt-6.2-sol/test/17/archive_extent/1/base": "verified",
+      "gpt-6.2-sol/test/18/archive_extent/0/base": "verified",
+      "gpt-6.2-sol/test/18/archive_extent/1/base": "verified"
+    }
+  },
+  "orders": {
+    "gpt-5.6-luna": {
+      "full": {
+        "min": 73,
+        "max": 82,
+        "choices_differ": 0,
+        "wins": 0,
+        "ties": 24,
+        "losses": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      "fixed_order": {
+        "min": 73,
+        "max": 82,
+        "choices_differ": 4,
+        "wins": 2,
+        "ties": 20,
+        "losses": 2,
+        "gained": 16,
+        "lost": 16
+      },
+      "passive": {
+        "min": 71,
+        "max": 82,
+        "choices_differ": 12,
+        "wins": 7,
+        "ties": 12,
+        "losses": 5,
+        "gained": 47,
+        "lost": 42
+      },
+      "no_audit": {
+        "min": 75,
+        "max": 81,
+        "choices_differ": 18,
+        "wins": 12,
+        "ties": 6,
+        "losses": 6,
+        "gained": 78,
+        "lost": 62
+      }
+    },
+    "gpt-6.2-sol": {
+      "full": {
+        "min": 45,
+        "max": 61,
+        "choices_differ": 0,
+        "wins": 0,
+        "ties": 24,
+        "losses": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      "fixed_order": {
+        "min": 45,
+        "max": 61,
+        "choices_differ": 9,
+        "wins": 3,
+        "ties": 18,
+        "losses": 3,
+        "gained": 26,
+        "lost": 24
+      },
+      "passive": {
+        "min": 47,
+        "max": 61,
+        "choices_differ": 21,
+        "wins": 4,
+        "ties": 3,
+        "losses": 17,
+        "gained": 68,
+        "lost": 248
+      },
+      "no_audit": {
+        "min": 45,
+        "max": 61,
+        "choices_differ": 20,
+        "wins": 1,
+        "ties": 5,
+        "losses": 18,
+        "gained": 22,
+        "lost": 244
+      }
+    }
+  }
+}

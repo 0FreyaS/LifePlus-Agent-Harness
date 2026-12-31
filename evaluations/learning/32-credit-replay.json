@@ -1,0 +1,300 @@
+{
+  "gpt-5.6-luna": {
+    "matched": {
+      "binary": {
+        "gained": 40,
+        "lost": 21,
+        "unresolved_success": 0,
+        "newly_confirmed": 0,
+        "comparable": 240,
+        "uncertain": 0,
+        "execution": 0,
+        "comparisons": 48,
+        "changed": 0,
+        "credit": -23,
+        "items": 240
+      },
+      "neutral": {
+        "gained": 25,
+        "lost": 18,
+        "unresolved_success": 3,
+        "newly_confirmed": 15,
+        "comparable": 195,
+        "uncertain": 45,
+        "execution": 0,
+        "comparisons": 48,
+        "changed": 13,
+        "credit": -29,
+        "items": 240
+      },
+      "corroborated": {
+        "gained": 23,
+        "lost": 13,
+        "unresolved_success": 8,
+        "newly_confirmed": 17,
+        "comparable": 155,
+        "uncertain": 85,
+        "execution": 0,
+        "comparisons": 48,
+        "changed": 18,
+        "credit": -16,
+        "items": 240
+      }
+    },
+    "order_changes": {
+      "binary": {
+        "lists": 2,
+        "routes": 0,
+        "save": 0,
+        "other": 22
+      },
+      "neutral": {
+        "lists": 2,
+        "routes": 0,
+        "save": 0,
+        "other": 0
+      },
+      "corroborated": {
+        "lists": 0,
+        "routes": 0,
+        "save": 0,
+        "other": 0
+      },
+      "fixed": {
+        "lists": 1,
+        "routes": 0,
+        "save": 0,
+        "other": 0
+      },
+      "passive": {
+        "lists": 8,
+        "routes": 6,
+        "save": 2,
+        "other": 0
+      },
+      "no_review": {
+        "lists": 4,
+        "routes": 12,
+        "save": 8,
+        "other": 0
+      }
+    },
+    "methods": {
+      "binary": {
+        "routes": {
+          "lists": "joint",
+          "routes": "both",
+          "save": "pair",
+          "other": "base"
+        },
+        "observations": 400,
+        "adoptions": 4,
+        "rollbacks": 2
+      },
+      "neutral": {
+        "routes": {
+          "lists": "joint",
+          "routes": "both",
+          "save": "pair",
+          "other": "base"
+        },
+        "observations": 400,
+        "adoptions": 4,
+        "rollbacks": 2
+      },
+      "corroborated": {
+        "routes": {
+          "lists": "joint",
+          "routes": "both",
+          "save": "pair",
+          "other": "base"
+        },
+        "observations": 400,
+        "adoptions": 4,
+        "rollbacks": 1
+      },
+      "fixed": {
+        "routes": {
+          "lists": "joint",
+          "routes": "both",
+          "save": "pair",
+          "other": "base"
+        },
+        "observations": 400,
+        "adoptions": 4,
+        "rollbacks": 1
+      },
+      "passive": {
+        "routes": {
+          "lists": "joint",
+          "routes": "both",
+          "save": "pair",
+          "other": "base"
+        },
+        "observations": 400,
+        "adoptions": 4,
+        "rollbacks": 0
+      },
+      "no_review": {
+        "routes": {
+          "lists": "joint",
+          "routes": "both",
+          "save": "pair",
+          "other": "base"
+        },
+        "observations": 400,
+        "adoptions": 5,
+        "rollbacks": 0
+      }
+    }
+  },
+  "gpt-6.2-sol": {
+    "matched": {
+      "binary": {
+        "gained": 25,
+        "lost": 19,
+        "unresolved_success": 0,
+        "newly_confirmed": 0,
+        "comparable": 240,
+        "uncertain": 0,
+        "execution": 0,
+        "comparisons": 48,
+        "changed": 0,
+        "credit": -32,
+        "items": 240
+      },
+      "neutral": {
+        "gained": 20,
+        "lost": 17,
+        "unresolved_success": 2,
+        "newly_confirmed": 5,
+        "comparable": 225,
+        "uncertain": 15,
+        "execution": 0,
+        "comparisons": 48,
+        "changed": 7,
+        "credit": -31,
+        "items": 240
+      },
+      "corroborated": {
+        "gained": 4,
+        "lost": 7,
+        "unresolved_success": 12,
+        "newly_confirmed": 21,
+        "comparable": 115,
+        "uncertain": 125,
+        "execution": 0,
+        "comparisons": 48,
+        "changed": 21,
+        "credit": -17,
+        "items": 240
+      }
+    },
+    "order_changes": {
+      "binary": {
+        "lists": 0,
+        "routes": 12,
+        "save": 24,
+        "other": 4
+      },
+      "neutral": {
+        "lists": 0,
+        "routes": 12,
+        "save": 24,
+        "other": 12
+      },
+      "corroborated": {
+        "lists": 0,
+        "routes": 0,
+        "save": 0,
+        "other": 0
+      },
+      "fixed": {
+        "lists": 0,
+        "routes": 0,
+        "save": 0,
+        "other": 0
+      },
+      "passive": {
+        "lists": 0,
+        "routes": 0,
+        "save": 0,
+        "other": 0
+      },
+      "no_review": {
+        "lists": 0,
+        "routes": 6,
+        "save": 0,
+        "other": 0
+      }
+    },
+    "methods": {
+      "binary": {
+        "routes": {
+          "lists": "base",
+          "routes": "pair",
+          "save": "joint",
+          "other": "base"
+        },
+        "observations": 400,
+        "adoptions": 3,
+        "rollbacks": 2
+      },
+      "neutral": {
+        "routes": {
+          "lists": "base",
+          "routes": "pair",
+          "save": "joint",
+          "other": "base"
+        },
+        "observations": 400,
+        "adoptions": 3,
+        "rollbacks": 2
+      },
+      "corroborated": {
+        "routes": {
+          "lists": "base",
+          "routes": "pair",
+          "save": "base",
+          "other": "base"
+        },
+        "observations": 400,
+        "adoptions": 1,
+        "rollbacks": 0
+      },
+      "fixed": {
+        "routes": {
+          "lists": "base",
+          "routes": "pair",
+          "save": "base",
+          "other": "base"
+        },
+        "observations": 400,
+        "adoptions": 1,
+        "rollbacks": 0
+      },
+      "passive": {
+        "routes": {
+          "lists": "base",
+          "routes": "pair",
+          "save": "base",
+          "other": "base"
+        },
+        "observations": 400,
+        "adoptions": 1,
+        "rollbacks": 0
+      },
+      "no_review": {
+        "routes": {
+          "lists": "base",
+          "routes": "pair",
+          "save": "base",
+          "other": "base"
+        },
+        "observations": 400,
+        "adoptions": 1,
+        "rollbacks": 0
+      }
+    }
+  }
+}

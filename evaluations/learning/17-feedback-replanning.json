@@ -1,0 +1,2454 @@
+{
+  "scope": "synthetic_feedback_replanning",
+  "model_calls": 0,
+  "tool_calls": 0,
+  "start_seed": 192,
+  "seeds": 64,
+  "interrupted_slots": [
+    5,
+    13
+  ],
+  "random_slots_by_seed": [
+    [
+      7,
+      11
+    ],
+    [
+      3,
+      15
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      7,
+      16
+    ],
+    [
+      7,
+      16
+    ],
+    [
+      3,
+      11
+    ],
+    [
+      2,
+      14
+    ],
+    [
+      7,
+      15
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      4,
+      13
+    ],
+    [
+      13,
+      16
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      5,
+      14
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      11,
+      16
+    ],
+    [
+      2,
+      15
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      10,
+      15
+    ],
+    [
+      1,
+      11
+    ],
+    [
+      11,
+      16
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      12
+    ],
+    [
+      3,
+      11
+    ],
+    [
+      2,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      12,
+      16
+    ],
+    [
+      5,
+      13
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      14
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      1,
+      12
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      14,
+      16
+    ],
+    [
+      3,
+      13
+    ],
+    [
+      10,
+      15
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      13,
+      16
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      16
+    ]
+  ],
+  "complete": {
+    "totals": {
+      "grammar_with_scope": {
+        "correct": 2496,
+        "errors": 0,
+        "protected": 1344,
+        "requests": 0,
+        "labels": 0,
+        "projected_steps": 0,
+        "rejected_batches": 0,
+        "diagnostics": 0
+      },
+      "reactive": {
+        "correct": 1728,
+        "errors": 0,
+        "protected": 1344,
+        "requests": 1024,
+        "labels": 1024,
+        "projected_steps": 0,
+        "rejected_batches": 0,
+        "diagnostics": 512
+      },
+      "beam": {
+        "correct": 1845,
+        "errors": 0,
+        "protected": 1344,
+        "requests": 991,
+        "labels": 991,
+        "projected_steps": 74348,
+        "rejected_batches": 0,
+        "diagnostics": 11
+      },
+      "adaptive": {
+        "correct": 1845,
+        "errors": 0,
+        "protected": 1344,
+        "requests": 991,
+        "labels": 991,
+        "projected_steps": 74348,
+        "rejected_batches": 0,
+        "diagnostics": 11
+      }
+    },
+    "adaptive_against": {
+      "reactive": {
+        "wins": 39,
+        "ties": 25,
+        "losses": 0,
+        "gained": 585,
+        "lost": 468
+      },
+      "beam": {
+        "wins": 0,
+        "ties": 64,
+        "losses": 0,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "correct_by_seed": {
+      "grammar_with_scope": [
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39
+      ],
+      "reactive": [
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27
+      ],
+      "beam": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        27,
+        30,
+        27,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        27,
+        30,
+        30,
+        27,
+        30,
+        30,
+        27,
+        27,
+        30,
+        27,
+        27,
+        27,
+        30,
+        30,
+        30,
+        27,
+        30,
+        30,
+        30,
+        27,
+        30,
+        30,
+        27,
+        30,
+        27,
+        30,
+        27,
+        27,
+        27,
+        30,
+        27,
+        30,
+        30,
+        30,
+        27,
+        27,
+        30,
+        27,
+        30,
+        27,
+        30,
+        27,
+        30,
+        30,
+        30,
+        30,
+        27,
+        27,
+        27
+      ],
+      "adaptive": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        27,
+        30,
+        27,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        27,
+        30,
+        30,
+        27,
+        30,
+        30,
+        27,
+        27,
+        30,
+        27,
+        27,
+        27,
+        30,
+        30,
+        30,
+        27,
+        30,
+        30,
+        30,
+        27,
+        30,
+        30,
+        27,
+        30,
+        27,
+        30,
+        27,
+        27,
+        27,
+        30,
+        27,
+        30,
+        30,
+        30,
+        27,
+        27,
+        30,
+        27,
+        30,
+        27,
+        30,
+        27,
+        30,
+        30,
+        30,
+        30,
+        27,
+        27,
+        27
+      ]
+    },
+    "first_order": {
+      "seed": 192,
+      "scores": {
+        "grammar_with_scope": {
+          "correct": 39,
+          "errors": 0,
+          "protected": 21,
+          "requests": 0,
+          "labels": 0,
+          "projected_steps": 0,
+          "rejected_batches": 0,
+          "diagnostics": 0
+        },
+        "reactive": {
+          "correct": 27,
+          "errors": 0,
+          "protected": 21,
+          "requests": 16,
+          "labels": 16,
+          "projected_steps": 0,
+          "rejected_batches": 0,
+          "diagnostics": 8
+        },
+        "beam": {
+          "correct": 30,
+          "errors": 0,
+          "protected": 21,
+          "requests": 16,
+          "labels": 16,
+          "projected_steps": 1079,
+          "rejected_batches": 0,
+          "diagnostics": 0
+        },
+        "adaptive": {
+          "correct": 30,
+          "errors": 0,
+          "protected": 21,
+          "requests": 16,
+          "labels": 16,
+          "projected_steps": 1079,
+          "rejected_batches": 0,
+          "diagnostics": 0
+        }
+      },
+      "adaptive_against": {
+        "reactive": {
+          "gained": 12,
+          "lost": 9,
+          "delta": 3
+        },
+        "beam": {
+          "gained": 0,
+          "lost": 0,
+          "delta": 0
+        }
+      },
+      "history": {
+        "grammar_with_scope": [],
+        "reactive": [
+          {
+            "round": 1,
+            "topics": [
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "destination",
+                "name"
+              ]
+            ],
+            "scans": 2,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true
+          },
+          {
+            "round": 2,
+            "topics": [
+              [
+                "destination",
+                "name"
+              ],
+              [
+                "destination",
+                "name"
+              ],
+              [
+                "origin",
+                "name"
+              ],
+              [
+                "origin",
+                "name"
+              ]
+            ],
+            "scans": 2,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true
+          },
+          {
+            "round": 3,
+            "topics": [
+              [
+                "origin",
+                "name"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ]
+            ],
+            "scans": 2,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true
+          },
+          {
+            "round": 4,
+            "topics": [
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "weather_result"
+              ],
+              [
+                "weather",
+                "weather_result"
+              ],
+              [
+                "weather",
+                "weather_result"
+              ]
+            ],
+            "scans": 2,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true
+          }
+        ],
+        "beam": [
+          {
+            "round": 1,
+            "topics": [
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ]
+            ],
+            "scans": 0,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 546,
+            "withheld": 0
+          },
+          {
+            "round": 2,
+            "topics": [
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ]
+            ],
+            "scans": 0,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 342,
+            "withheld": 0
+          },
+          {
+            "round": 3,
+            "topics": [
+              [
+                "route",
+                "route"
+              ],
+              [
+                "route",
+                "route"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ]
+            ],
+            "scans": 0,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 162,
+            "withheld": 0
+          },
+          {
+            "round": 4,
+            "topics": [
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "weather_result"
+              ],
+              [
+                "weather",
+                "weather_result"
+              ]
+            ],
+            "scans": 0,
+            "gained": 4,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 29,
+            "withheld": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "round": 1,
+            "topics": [
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ]
+            ],
+            "scans": 0,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 546,
+            "withheld": 0
+          },
+          {
+            "round": 2,
+            "topics": [
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ]
+            ],
+            "scans": 0,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 342,
+            "withheld": 0
+          },
+          {
+            "round": 3,
+            "topics": [
+              [
+                "route",
+                "route"
+              ],
+              [
+                "route",
+                "route"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ]
+            ],
+            "scans": 0,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 162,
+            "withheld": 0
+          },
+          {
+            "round": 4,
+            "topics": [
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "weather_result"
+              ],
+              [
+                "weather",
+                "weather_result"
+              ]
+            ],
+            "scans": 0,
+            "gained": 4,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 29,
+            "withheld": 0
+          }
+        ]
+      },
+      "missing": []
+    }
+  },
+  "interrupted": {
+    "totals": {
+      "grammar_with_scope": {
+        "correct": 2496,
+        "errors": 0,
+        "protected": 1344,
+        "requests": 0,
+        "labels": 0,
+        "projected_steps": 0,
+        "rejected_batches": 0,
+        "diagnostics": 0
+      },
+      "reactive": {
+        "correct": 1686,
+        "errors": 0,
+        "protected": 1344,
+        "requests": 1024,
+        "labels": 896,
+        "projected_steps": 0,
+        "rejected_batches": 0,
+        "diagnostics": 476
+      },
+      "beam": {
+        "correct": 1527,
+        "errors": 0,
+        "protected": 1344,
+        "requests": 1013,
+        "labels": 885,
+        "projected_steps": 74141,
+        "rejected_batches": 53,
+        "diagnostics": 64
+      },
+      "adaptive": {
+        "correct": 1686,
+        "errors": 0,
+        "protected": 1344,
+        "requests": 1013,
+        "labels": 885,
+        "projected_steps": 72979,
+        "rejected_batches": 0,
+        "diagnostics": 192
+      }
+    },
+    "adaptive_against": {
+      "reactive": {
+        "wins": 0,
+        "ties": 64,
+        "losses": 0,
+        "gained": 426,
+        "lost": 426
+      },
+      "beam": {
+        "wins": 53,
+        "ties": 11,
+        "losses": 0,
+        "gained": 477,
+        "lost": 318
+      }
+    },
+    "correct_by_seed": {
+      "grammar_with_scope": [
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39
+      ],
+      "reactive": [
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        24,
+        24,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        27,
+        24,
+        24,
+        24,
+        27,
+        24,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27
+      ],
+      "beam": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        21,
+        24,
+        27,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        21,
+        24,
+        24,
+        27,
+        24,
+        24,
+        27,
+        27,
+        24,
+        21,
+        21,
+        21,
+        24,
+        24,
+        24,
+        21,
+        24,
+        24,
+        24,
+        27,
+        24,
+        24,
+        27,
+        24,
+        21,
+        24,
+        21,
+        21,
+        21,
+        24,
+        21,
+        24,
+        24,
+        24,
+        21,
+        27,
+        24,
+        27,
+        24,
+        27,
+        24,
+        21,
+        24,
+        24,
+        24,
+        24,
+        21,
+        27,
+        27
+      ],
+      "adaptive": [
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        24,
+        24,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        27,
+        24,
+        24,
+        24,
+        27,
+        24,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27
+      ]
+    },
+    "first_order": {
+      "seed": 192,
+      "scores": {
+        "grammar_with_scope": {
+          "correct": 39,
+          "errors": 0,
+          "protected": 21,
+          "requests": 0,
+          "labels": 0,
+          "projected_steps": 0,
+          "rejected_batches": 0,
+          "diagnostics": 0
+        },
+        "reactive": {
+          "correct": 27,
+          "errors": 0,
+          "protected": 21,
+          "requests": 16,
+          "labels": 14,
+          "projected_steps": 0,
+          "rejected_batches": 0,
+          "diagnostics": 8
+        },
+        "beam": {
+          "correct": 24,
+          "errors": 0,
+          "protected": 21,
+          "requests": 16,
+          "labels": 14,
+          "projected_steps": 1083,
+          "rejected_batches": 1,
+          "diagnostics": 1
+        },
+        "adaptive": {
+          "correct": 27,
+          "errors": 0,
+          "protected": 21,
+          "requests": 16,
+          "labels": 14,
+          "projected_steps": 1055,
+          "rejected_batches": 0,
+          "diagnostics": 3
+        }
+      },
+      "adaptive_against": {
+        "reactive": {
+          "gained": 9,
+          "lost": 9,
+          "delta": 0
+        },
+        "beam": {
+          "gained": 9,
+          "lost": 6,
+          "delta": 3
+        }
+      },
+      "history": {
+        "grammar_with_scope": [],
+        "reactive": [
+          {
+            "round": 1,
+            "topics": [
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "destination",
+                "name"
+              ]
+            ],
+            "scans": 2,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 0,
+            "withheld": 0
+          },
+          {
+            "round": 2,
+            "topics": [
+              [
+                "destination",
+                "name"
+              ],
+              [
+                "destination",
+                "name"
+              ],
+              [
+                "destination",
+                "name"
+              ],
+              [
+                "origin",
+                "name"
+              ]
+            ],
+            "scans": 2,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 0,
+            "withheld": 1
+          },
+          {
+            "round": 3,
+            "topics": [
+              [
+                "origin",
+                "name"
+              ],
+              [
+                "origin",
+                "name"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ]
+            ],
+            "scans": 2,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 0,
+            "withheld": 0
+          },
+          {
+            "round": 4,
+            "topics": [
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "weather_result"
+              ]
+            ],
+            "scans": 2,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 0,
+            "withheld": 1
+          }
+        ],
+        "beam": [
+          {
+            "round": 1,
+            "topics": [
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ]
+            ],
+            "scans": 0,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 546,
+            "withheld": 0
+          },
+          {
+            "round": 2,
+            "topics": [
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ]
+            ],
+            "scans": 0,
+            "gained": 0,
+            "lost": 0,
+            "errors": 0,
+            "accepted": false,
+            "simulated": 342,
+            "withheld": 1
+          },
+          {
+            "round": 3,
+            "topics": [
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ]
+            ],
+            "scans": 0,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 160,
+            "withheld": 0
+          },
+          {
+            "round": 4,
+            "topics": [
+              [
+                "weather",
+                "weather_result"
+              ],
+              [
+                "weather",
+                "weather_result"
+              ],
+              [
+                "weather",
+                "weather_result"
+              ],
+              [
+                "anchor",
+                "name"
+              ]
+            ],
+            "scans": 1,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 35,
+            "withheld": 1
+          }
+        ],
+        "adaptive": [
+          {
+            "round": 1,
+            "topics": [
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ]
+            ],
+            "scans": 0,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 546,
+            "withheld": 0
+          },
+          {
+            "round": 2,
+            "topics": [
+              [
+                "route",
+                "result"
+              ],
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "anchor",
+                "name"
+              ]
+            ],
+            "scans": 1,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 342,
+            "withheld": 1
+          },
+          {
+            "round": 3,
+            "topics": [
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ]
+            ],
+            "scans": 0,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 141,
+            "withheld": 0
+          },
+          {
+            "round": 4,
+            "topics": [
+              [
+                "route",
+                "route"
+              ],
+              [
+                "route",
+                "route"
+              ],
+              [
+                "route",
+                "route"
+              ],
+              [
+                "weather",
+                "result"
+              ]
+            ],
+            "scans": 2,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 26,
+            "withheld": 1
+          }
+        ]
+      },
+      "missing": [
+        5,
+        13
+      ]
+    }
+  },
+  "random": {
+    "totals": {
+      "grammar_with_scope": {
+        "correct": 2496,
+        "errors": 0,
+        "protected": 1344,
+        "requests": 0,
+        "labels": 0,
+        "projected_steps": 0,
+        "rejected_batches": 0,
+        "diagnostics": 0
+      },
+      "reactive": {
+        "correct": 1671,
+        "errors": 0,
+        "protected": 1344,
+        "requests": 1024,
+        "labels": 896,
+        "projected_steps": 0,
+        "rejected_batches": 5,
+        "diagnostics": 466
+      },
+      "beam": {
+        "correct": 1557,
+        "errors": 0,
+        "protected": 1344,
+        "requests": 1011,
+        "labels": 888,
+        "projected_steps": 75587,
+        "rejected_batches": 48,
+        "diagnostics": 40
+      },
+      "adaptive": {
+        "correct": 1584,
+        "errors": 0,
+        "protected": 1344,
+        "requests": 1005,
+        "labels": 882,
+        "projected_steps": 73864,
+        "rejected_batches": 39,
+        "diagnostics": 151
+      }
+    },
+    "adaptive_against": {
+      "reactive": {
+        "wins": 5,
+        "ties": 28,
+        "losses": 31,
+        "gained": 276,
+        "lost": 363
+      },
+      "beam": {
+        "wins": 9,
+        "ties": 55,
+        "losses": 0,
+        "gained": 84,
+        "lost": 57
+      }
+    },
+    "correct_by_seed": {
+      "grammar_with_scope": [
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39
+      ],
+      "reactive": [
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        24,
+        27,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        24,
+        24,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        27,
+        24,
+        24,
+        24,
+        24,
+        24,
+        27,
+        27,
+        27,
+        24,
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        24,
+        27,
+        27,
+        24,
+        27,
+        24,
+        27,
+        27
+      ],
+      "beam": [
+        21,
+        24,
+        24,
+        24,
+        27,
+        27,
+        21,
+        24,
+        24,
+        24,
+        24,
+        27,
+        24,
+        24,
+        24,
+        24,
+        21,
+        24,
+        27,
+        24,
+        21,
+        27,
+        27,
+        27,
+        24,
+        18,
+        21,
+        24,
+        24,
+        24,
+        24,
+        24,
+        27,
+        24,
+        27,
+        24,
+        24,
+        24,
+        24,
+        24,
+        21,
+        24,
+        21,
+        24,
+        27,
+        21,
+        24,
+        21,
+        24,
+        21,
+        24,
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        27,
+        24,
+        27,
+        27,
+        21,
+        27,
+        27
+      ],
+      "adaptive": [
+        21,
+        24,
+        24,
+        24,
+        27,
+        27,
+        21,
+        24,
+        24,
+        24,
+        24,
+        27,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        27,
+        27,
+        21,
+        27,
+        27,
+        27,
+        24,
+        21,
+        21,
+        24,
+        24,
+        24,
+        24,
+        24,
+        27,
+        27,
+        27,
+        27,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        27,
+        21,
+        27,
+        21,
+        24,
+        24,
+        24,
+        27,
+        27,
+        27,
+        27,
+        27,
+        24,
+        27,
+        24,
+        27,
+        27,
+        21,
+        27,
+        27
+      ]
+    },
+    "first_order": {
+      "seed": 192,
+      "scores": {
+        "grammar_with_scope": {
+          "correct": 39,
+          "errors": 0,
+          "protected": 21,
+          "requests": 0,
+          "labels": 0,
+          "projected_steps": 0,
+          "rejected_batches": 0,
+          "diagnostics": 0
+        },
+        "reactive": {
+          "correct": 27,
+          "errors": 0,
+          "protected": 21,
+          "requests": 16,
+          "labels": 14,
+          "projected_steps": 0,
+          "rejected_batches": 0,
+          "diagnostics": 8
+        },
+        "beam": {
+          "correct": 21,
+          "errors": 0,
+          "protected": 21,
+          "requests": 16,
+          "labels": 14,
+          "projected_steps": 1077,
+          "rejected_batches": 2,
+          "diagnostics": 1
+        },
+        "adaptive": {
+          "correct": 21,
+          "errors": 0,
+          "protected": 21,
+          "requests": 16,
+          "labels": 14,
+          "projected_steps": 1077,
+          "rejected_batches": 2,
+          "diagnostics": 3
+        }
+      },
+      "adaptive_against": {
+        "reactive": {
+          "gained": 3,
+          "lost": 9,
+          "delta": -6
+        },
+        "beam": {
+          "gained": 0,
+          "lost": 0,
+          "delta": 0
+        }
+      },
+      "history": {
+        "grammar_with_scope": [],
+        "reactive": [
+          {
+            "round": 1,
+            "topics": [
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "destination",
+                "name"
+              ]
+            ],
+            "scans": 2,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 0,
+            "withheld": 0
+          },
+          {
+            "round": 2,
+            "topics": [
+              [
+                "destination",
+                "name"
+              ],
+              [
+                "destination",
+                "name"
+              ],
+              [
+                "origin",
+                "name"
+              ],
+              [
+                "origin",
+                "name"
+              ]
+            ],
+            "scans": 2,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 0,
+            "withheld": 1
+          },
+          {
+            "round": 3,
+            "topics": [
+              [
+                "origin",
+                "name"
+              ],
+              [
+                "origin",
+                "name"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ]
+            ],
+            "scans": 2,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 0,
+            "withheld": 1
+          },
+          {
+            "round": 4,
+            "topics": [
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "weather_result"
+              ]
+            ],
+            "scans": 2,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 0,
+            "withheld": 0
+          }
+        ],
+        "beam": [
+          {
+            "round": 1,
+            "topics": [
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ]
+            ],
+            "scans": 0,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 546,
+            "withheld": 0
+          },
+          {
+            "round": 2,
+            "topics": [
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ]
+            ],
+            "scans": 0,
+            "gained": 0,
+            "lost": 0,
+            "errors": 0,
+            "accepted": false,
+            "simulated": 342,
+            "withheld": 1
+          },
+          {
+            "round": 3,
+            "topics": [
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ]
+            ],
+            "scans": 0,
+            "gained": 0,
+            "lost": 0,
+            "errors": 0,
+            "accepted": false,
+            "simulated": 160,
+            "withheld": 1
+          },
+          {
+            "round": 4,
+            "topics": [
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "destination",
+                "name"
+              ]
+            ],
+            "scans": 1,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 29,
+            "withheld": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "round": 1,
+            "topics": [
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ],
+              [
+                "route",
+                "content"
+              ]
+            ],
+            "scans": 0,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 546,
+            "withheld": 0
+          },
+          {
+            "round": 2,
+            "topics": [
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ],
+              [
+                "route",
+                "result"
+              ]
+            ],
+            "scans": 1,
+            "gained": 0,
+            "lost": 0,
+            "errors": 0,
+            "accepted": false,
+            "simulated": 342,
+            "withheld": 1
+          },
+          {
+            "round": 3,
+            "topics": [
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ],
+              [
+                "weather",
+                "result"
+              ]
+            ],
+            "scans": 1,
+            "gained": 0,
+            "lost": 0,
+            "errors": 0,
+            "accepted": false,
+            "simulated": 160,
+            "withheld": 1
+          },
+          {
+            "round": 4,
+            "topics": [
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "anchor",
+                "name"
+              ],
+              [
+                "destination",
+                "name"
+              ]
+            ],
+            "scans": 1,
+            "gained": 2,
+            "lost": 0,
+            "errors": 0,
+            "accepted": true,
+            "simulated": 29,
+            "withheld": 0
+          }
+        ]
+      },
+      "missing": [
+        7,
+        11
+      ]
+    }
+  }
+}

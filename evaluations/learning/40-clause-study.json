@@ -1,0 +1,1459 @@
+{
+  "challenge": {
+    "pass": {
+      "scoped": {
+        "pass": 21
+      },
+      "v2": {
+        "pass": 4,
+        "semantic": 17
+      }
+    },
+    "semantic": {
+      "scoped": {
+        "semantic": 21
+      },
+      "v2": {
+        "pass": 10,
+        "semantic": 11
+      }
+    },
+    "unknown": {
+      "scoped": {
+        "unknown": 13
+      },
+      "v2": {
+        "pass": 1,
+        "semantic": 11,
+        "unknown": 1
+      }
+    }
+  },
+  "models": {
+    "gpt-5.6-luna": {
+      "orders": {
+        "scoped": {
+          "base": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 0,
+              "max": 13,
+              "min": 6,
+              "ties": 0,
+              "wins": 24
+            },
+            "questions": {
+              "losses": 0,
+              "max": 18,
+              "min": 8,
+              "ties": 0,
+              "wins": 24
+            }
+          },
+          "both": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 21,
+              "max": 0,
+              "min": -7,
+              "ties": 3,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 24,
+              "max": -5,
+              "min": -13,
+              "ties": 0,
+              "wins": 0
+            }
+          },
+          "check": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 0,
+              "max": 14,
+              "min": 4,
+              "ties": 0,
+              "wins": 24
+            },
+            "questions": {
+              "losses": 0,
+              "max": 18,
+              "min": 8,
+              "ties": 0,
+              "wins": 24
+            }
+          },
+          "dual": {
+            "changed_orders": 0,
+            "pairs": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            }
+          },
+          "joint": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 24,
+              "max": -1,
+              "min": -7,
+              "ties": 0,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 24,
+              "max": -5,
+              "min": -11,
+              "ties": 0,
+              "wins": 0
+            }
+          },
+          "neither": {
+            "changed_orders": 2,
+            "pairs": {
+              "losses": 1,
+              "max": 0,
+              "min": -2,
+              "ties": 23,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 2,
+              "max": 0,
+              "min": -2,
+              "ties": 22,
+              "wins": 0
+            }
+          },
+          "no_meta": {
+            "changed_orders": 2,
+            "pairs": {
+              "losses": 1,
+              "max": 0,
+              "min": -2,
+              "ties": 23,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 2,
+              "max": 0,
+              "min": -2,
+              "ties": 22,
+              "wins": 0
+            }
+          },
+          "no_revisit": {
+            "changed_orders": 0,
+            "pairs": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            }
+          },
+          "pair": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 24,
+              "max": -1,
+              "min": -8,
+              "ties": 0,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 24,
+              "max": -4,
+              "min": -11,
+              "ties": 0,
+              "wins": 0
+            }
+          },
+          "scoped_only": {
+            "changed_orders": 20,
+            "pairs": {
+              "losses": 16,
+              "max": 0,
+              "min": -2,
+              "ties": 8,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 16,
+              "max": 0,
+              "min": -4,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "v2_only": {
+            "changed_orders": 0,
+            "pairs": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            }
+          }
+        },
+        "v2": {
+          "base": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 0,
+              "max": 11,
+              "min": 4,
+              "ties": 0,
+              "wins": 24
+            },
+            "questions": {
+              "losses": 0,
+              "max": 13,
+              "min": 5,
+              "ties": 0,
+              "wins": 24
+            }
+          },
+          "both": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 24,
+              "max": -1,
+              "min": -8,
+              "ties": 0,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 24,
+              "max": -6,
+              "min": -14,
+              "ties": 0,
+              "wins": 0
+            }
+          },
+          "check": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 0,
+              "max": 12,
+              "min": 1,
+              "ties": 0,
+              "wins": 24
+            },
+            "questions": {
+              "losses": 0,
+              "max": 14,
+              "min": 3,
+              "ties": 0,
+              "wins": 24
+            }
+          },
+          "dual": {
+            "changed_orders": 0,
+            "pairs": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            }
+          },
+          "joint": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 24,
+              "max": -1,
+              "min": -7,
+              "ties": 0,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 24,
+              "max": -5,
+              "min": -11,
+              "ties": 0,
+              "wins": 0
+            }
+          },
+          "neither": {
+            "changed_orders": 2,
+            "pairs": {
+              "losses": 1,
+              "max": 0,
+              "min": -2,
+              "ties": 23,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 2,
+              "max": 0,
+              "min": -2,
+              "ties": 22,
+              "wins": 0
+            }
+          },
+          "no_meta": {
+            "changed_orders": 2,
+            "pairs": {
+              "losses": 1,
+              "max": 0,
+              "min": -2,
+              "ties": 23,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 2,
+              "max": 0,
+              "min": -2,
+              "ties": 22,
+              "wins": 0
+            }
+          },
+          "no_revisit": {
+            "changed_orders": 0,
+            "pairs": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            }
+          },
+          "pair": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 24,
+              "max": -1,
+              "min": -8,
+              "ties": 0,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 24,
+              "max": -4,
+              "min": -11,
+              "ties": 0,
+              "wins": 0
+            }
+          },
+          "scoped_only": {
+            "changed_orders": 20,
+            "pairs": {
+              "losses": 14,
+              "max": 0,
+              "min": -1,
+              "ties": 10,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 14,
+              "max": 0,
+              "min": -2,
+              "ties": 10,
+              "wins": 0
+            }
+          },
+          "v2_only": {
+            "changed_orders": 0,
+            "pairs": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            }
+          }
+        }
+      },
+      "primary": {
+        "behavior": {
+          "dual": {
+            "changed_labels": 36,
+            "different_pairs": 0,
+            "disputes": 18,
+            "observed": 400,
+            "promoted": 3,
+            "rollback": 2,
+            "selected": {
+              "lists": "joint",
+              "other": "base",
+              "routes": "pair",
+              "save": "pair"
+            }
+          },
+          "neither": {
+            "changed_labels": 35,
+            "different_pairs": 3,
+            "disputes": 18,
+            "observed": 400,
+            "promoted": 4,
+            "rollback": 2,
+            "selected": {
+              "lists": "joint",
+              "other": "base",
+              "routes": "both",
+              "save": "pair"
+            }
+          },
+          "no_meta": {
+            "changed_labels": 35,
+            "different_pairs": 0,
+            "disputes": 18,
+            "observed": 400,
+            "promoted": 3,
+            "rollback": 2,
+            "selected": {
+              "lists": "joint",
+              "other": "base",
+              "routes": "pair",
+              "save": "pair"
+            }
+          },
+          "no_revisit": {
+            "changed_labels": 36,
+            "different_pairs": 3,
+            "disputes": 18,
+            "observed": 400,
+            "promoted": 4,
+            "rollback": 2,
+            "selected": {
+              "lists": "joint",
+              "other": "base",
+              "routes": "both",
+              "save": "pair"
+            }
+          },
+          "scoped_only": {
+            "changed_labels": 36,
+            "different_pairs": 3,
+            "disputes": 0,
+            "observed": 400,
+            "promoted": 4,
+            "rollback": 2,
+            "selected": {
+              "lists": "joint",
+              "other": "base",
+              "routes": "both",
+              "save": "pair"
+            }
+          },
+          "v2_only": {
+            "changed_labels": 36,
+            "different_pairs": 3,
+            "disputes": 0,
+            "observed": 400,
+            "promoted": 4,
+            "rollback": 2,
+            "selected": {
+              "lists": "joint",
+              "other": "base",
+              "routes": "both",
+              "save": "pair"
+            }
+          }
+        },
+        "metrics": {
+          "scoped": {
+            "base": {
+              "different": 34,
+              "gained": 13,
+              "lost": 1,
+              "pair_gain": 9,
+              "pair_loss": 0,
+              "pairs": 7,
+              "passed": 26,
+              "unknown": 12
+            },
+            "both": {
+              "different": 60,
+              "gained": 2,
+              "lost": 12,
+              "pair_gain": 2,
+              "pair_loss": 6,
+              "pairs": 20,
+              "passed": 48,
+              "unknown": 7
+            },
+            "check": {
+              "different": 60,
+              "gained": 19,
+              "lost": 7,
+              "pair_gain": 10,
+              "pair_loss": 3,
+              "pairs": 9,
+              "passed": 26,
+              "unknown": 9
+            },
+            "dual": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 16,
+              "passed": 38,
+              "unknown": 12
+            },
+            "joint": {
+              "different": 52,
+              "gained": 2,
+              "lost": 10,
+              "pair_gain": 1,
+              "pair_loss": 5,
+              "pairs": 20,
+              "passed": 46,
+              "unknown": 8
+            },
+            "neither": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 16,
+              "passed": 38,
+              "unknown": 12
+            },
+            "no_meta": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 16,
+              "passed": 38,
+              "unknown": 12
+            },
+            "no_revisit": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 16,
+              "passed": 38,
+              "unknown": 12
+            },
+            "pair": {
+              "different": 34,
+              "gained": 0,
+              "lost": 8,
+              "pair_gain": 0,
+              "pair_loss": 5,
+              "pairs": 21,
+              "passed": 46,
+              "unknown": 9
+            },
+            "scoped_only": {
+              "different": 6,
+              "gained": 0,
+              "lost": 1,
+              "pair_gain": 0,
+              "pair_loss": 1,
+              "pairs": 17,
+              "passed": 39,
+              "unknown": 12
+            },
+            "v2_only": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 16,
+              "passed": 38,
+              "unknown": 12
+            }
+          },
+          "v2": {
+            "base": {
+              "different": 34,
+              "gained": 9,
+              "lost": 1,
+              "pair_gain": 7,
+              "pair_loss": 0,
+              "pairs": 6,
+              "passed": 24,
+              "unknown": 12
+            },
+            "both": {
+              "different": 60,
+              "gained": 1,
+              "lost": 12,
+              "pair_gain": 1,
+              "pair_loss": 6,
+              "pairs": 18,
+              "passed": 43,
+              "unknown": 6
+            },
+            "check": {
+              "different": 60,
+              "gained": 13,
+              "lost": 7,
+              "pair_gain": 7,
+              "pair_loss": 3,
+              "pairs": 9,
+              "passed": 26,
+              "unknown": 9
+            },
+            "dual": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 13,
+              "passed": 32,
+              "unknown": 12
+            },
+            "joint": {
+              "different": 52,
+              "gained": 2,
+              "lost": 10,
+              "pair_gain": 1,
+              "pair_loss": 5,
+              "pairs": 17,
+              "passed": 40,
+              "unknown": 8
+            },
+            "neither": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 13,
+              "passed": 32,
+              "unknown": 12
+            },
+            "no_meta": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 13,
+              "passed": 32,
+              "unknown": 12
+            },
+            "no_revisit": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 13,
+              "passed": 32,
+              "unknown": 12
+            },
+            "pair": {
+              "different": 34,
+              "gained": 0,
+              "lost": 8,
+              "pair_gain": 0,
+              "pair_loss": 5,
+              "pairs": 18,
+              "passed": 40,
+              "unknown": 9
+            },
+            "scoped_only": {
+              "different": 6,
+              "gained": 0,
+              "lost": 1,
+              "pair_gain": 0,
+              "pair_loss": 1,
+              "pairs": 14,
+              "passed": 33,
+              "unknown": 12
+            },
+            "v2_only": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 13,
+              "passed": 32,
+              "unknown": 12
+            }
+          }
+        }
+      },
+      "transitions": {
+        "chain": {
+          "SP": 75,
+          "SU": 5
+        },
+        "ordinal": {
+          "PU": 9
+        },
+        "scope": {
+          "SP": 5,
+          "SU": 4
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "orders": {
+        "scoped": {
+          "base": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 0,
+              "max": 6,
+              "min": 1,
+              "ties": 0,
+              "wins": 24
+            },
+            "questions": {
+              "losses": 0,
+              "max": 9,
+              "min": 4,
+              "ties": 0,
+              "wins": 24
+            }
+          },
+          "both": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 18,
+              "max": 2,
+              "min": -5,
+              "ties": 2,
+              "wins": 4
+            },
+            "questions": {
+              "losses": 13,
+              "max": 7,
+              "min": -4,
+              "ties": 3,
+              "wins": 8
+            }
+          },
+          "check": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 12,
+              "max": 3,
+              "min": -3,
+              "ties": 4,
+              "wins": 8
+            },
+            "questions": {
+              "losses": 4,
+              "max": 8,
+              "min": -1,
+              "ties": 2,
+              "wins": 18
+            }
+          },
+          "dual": {
+            "changed_orders": 0,
+            "pairs": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            }
+          },
+          "joint": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 24,
+              "max": -5,
+              "min": -11,
+              "ties": 0,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 24,
+              "max": -5,
+              "min": -14,
+              "ties": 0,
+              "wins": 0
+            }
+          },
+          "neither": {
+            "changed_orders": 2,
+            "pairs": {
+              "losses": 2,
+              "max": 0,
+              "min": -2,
+              "ties": 22,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 2,
+              "max": 0,
+              "min": -2,
+              "ties": 22,
+              "wins": 0
+            }
+          },
+          "no_meta": {
+            "changed_orders": 2,
+            "pairs": {
+              "losses": 2,
+              "max": 0,
+              "min": -2,
+              "ties": 22,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 2,
+              "max": 0,
+              "min": -2,
+              "ties": 22,
+              "wins": 0
+            }
+          },
+          "no_revisit": {
+            "changed_orders": 0,
+            "pairs": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            }
+          },
+          "pair": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 22,
+              "max": 0,
+              "min": -8,
+              "ties": 2,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 22,
+              "max": 0,
+              "min": -11,
+              "ties": 2,
+              "wins": 0
+            }
+          },
+          "scoped_only": {
+            "changed_orders": 9,
+            "pairs": {
+              "losses": 7,
+              "max": 2,
+              "min": -4,
+              "ties": 16,
+              "wins": 1
+            },
+            "questions": {
+              "losses": 7,
+              "max": 2,
+              "min": -5,
+              "ties": 16,
+              "wins": 1
+            }
+          },
+          "v2_only": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 18,
+              "max": 2,
+              "min": -6,
+              "ties": 2,
+              "wins": 4
+            },
+            "questions": {
+              "losses": 19,
+              "max": 1,
+              "min": -8,
+              "ties": 1,
+              "wins": 4
+            }
+          }
+        },
+        "v2": {
+          "base": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 0,
+              "max": 5,
+              "min": 1,
+              "ties": 0,
+              "wins": 24
+            },
+            "questions": {
+              "losses": 0,
+              "max": 7,
+              "min": 3,
+              "ties": 0,
+              "wins": 24
+            }
+          },
+          "both": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 20,
+              "max": 0,
+              "min": -5,
+              "ties": 4,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 13,
+              "max": 3,
+              "min": -6,
+              "ties": 7,
+              "wins": 4
+            }
+          },
+          "check": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 14,
+              "max": 1,
+              "min": -3,
+              "ties": 6,
+              "wins": 4
+            },
+            "questions": {
+              "losses": 6,
+              "max": 5,
+              "min": -3,
+              "ties": 3,
+              "wins": 15
+            }
+          },
+          "dual": {
+            "changed_orders": 0,
+            "pairs": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            }
+          },
+          "joint": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 24,
+              "max": -5,
+              "min": -10,
+              "ties": 0,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 24,
+              "max": -6,
+              "min": -15,
+              "ties": 0,
+              "wins": 0
+            }
+          },
+          "neither": {
+            "changed_orders": 2,
+            "pairs": {
+              "losses": 2,
+              "max": 0,
+              "min": -2,
+              "ties": 22,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 2,
+              "max": 0,
+              "min": -3,
+              "ties": 22,
+              "wins": 0
+            }
+          },
+          "no_meta": {
+            "changed_orders": 2,
+            "pairs": {
+              "losses": 2,
+              "max": 0,
+              "min": -2,
+              "ties": 22,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 2,
+              "max": 0,
+              "min": -3,
+              "ties": 22,
+              "wins": 0
+            }
+          },
+          "no_revisit": {
+            "changed_orders": 0,
+            "pairs": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 0,
+              "max": 0,
+              "min": 0,
+              "ties": 24,
+              "wins": 0
+            }
+          },
+          "pair": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 24,
+              "max": -1,
+              "min": -6,
+              "ties": 0,
+              "wins": 0
+            },
+            "questions": {
+              "losses": 22,
+              "max": 0,
+              "min": -9,
+              "ties": 2,
+              "wins": 0
+            }
+          },
+          "scoped_only": {
+            "changed_orders": 9,
+            "pairs": {
+              "losses": 7,
+              "max": 1,
+              "min": -3,
+              "ties": 16,
+              "wins": 1
+            },
+            "questions": {
+              "losses": 7,
+              "max": 1,
+              "min": -5,
+              "ties": 16,
+              "wins": 1
+            }
+          },
+          "v2_only": {
+            "changed_orders": 24,
+            "pairs": {
+              "losses": 18,
+              "max": 1,
+              "min": -5,
+              "ties": 4,
+              "wins": 2
+            },
+            "questions": {
+              "losses": 18,
+              "max": 1,
+              "min": -8,
+              "ties": 4,
+              "wins": 2
+            }
+          }
+        }
+      },
+      "primary": {
+        "behavior": {
+          "dual": {
+            "changed_labels": 98,
+            "different_pairs": 0,
+            "disputes": 50,
+            "observed": 400,
+            "promoted": 3,
+            "rollback": 1,
+            "selected": {
+              "lists": "base",
+              "other": "base",
+              "routes": "joint",
+              "save": "joint"
+            }
+          },
+          "neither": {
+            "changed_labels": 93,
+            "different_pairs": 7,
+            "disputes": 51,
+            "observed": 400,
+            "promoted": 3,
+            "rollback": 1,
+            "selected": {
+              "lists": "base",
+              "other": "base",
+              "routes": "joint",
+              "save": "joint"
+            }
+          },
+          "no_meta": {
+            "changed_labels": 94,
+            "different_pairs": 0,
+            "disputes": 52,
+            "observed": 400,
+            "promoted": 3,
+            "rollback": 1,
+            "selected": {
+              "lists": "base",
+              "other": "base",
+              "routes": "joint",
+              "save": "joint"
+            }
+          },
+          "no_revisit": {
+            "changed_labels": 96,
+            "different_pairs": 7,
+            "disputes": 49,
+            "observed": 400,
+            "promoted": 3,
+            "rollback": 1,
+            "selected": {
+              "lists": "base",
+              "other": "base",
+              "routes": "joint",
+              "save": "joint"
+            }
+          },
+          "scoped_only": {
+            "changed_labels": 95,
+            "different_pairs": 7,
+            "disputes": 0,
+            "observed": 400,
+            "promoted": 3,
+            "rollback": 1,
+            "selected": {
+              "lists": "base",
+              "other": "base",
+              "routes": "joint",
+              "save": "joint"
+            }
+          },
+          "v2_only": {
+            "changed_labels": 96,
+            "different_pairs": 7,
+            "disputes": 0,
+            "observed": 400,
+            "promoted": 3,
+            "rollback": 2,
+            "selected": {
+              "lists": "base",
+              "other": "base",
+              "routes": "pair",
+              "save": "joint"
+            }
+          }
+        },
+        "metrics": {
+          "scoped": {
+            "base": {
+              "different": 24,
+              "gained": 8,
+              "lost": 0,
+              "pair_gain": 6,
+              "pair_loss": 0,
+              "pairs": 10,
+              "passed": 34,
+              "unknown": 13
+            },
+            "both": {
+              "different": 60,
+              "gained": 10,
+              "lost": 3,
+              "pair_gain": 5,
+              "pair_loss": 3,
+              "pairs": 14,
+              "passed": 35,
+              "unknown": 13
+            },
+            "check": {
+              "different": 60,
+              "gained": 12,
+              "lost": 4,
+              "pair_gain": 6,
+              "pair_loss": 4,
+              "pairs": 14,
+              "passed": 34,
+              "unknown": 14
+            },
+            "dual": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 16,
+              "passed": 42,
+              "unknown": 9
+            },
+            "joint": {
+              "different": 40,
+              "gained": 1,
+              "lost": 6,
+              "pair_gain": 0,
+              "pair_loss": 5,
+              "pairs": 21,
+              "passed": 47,
+              "unknown": 5
+            },
+            "neither": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 16,
+              "passed": 42,
+              "unknown": 9
+            },
+            "no_meta": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 16,
+              "passed": 42,
+              "unknown": 9
+            },
+            "no_revisit": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 16,
+              "passed": 42,
+              "unknown": 9
+            },
+            "pair": {
+              "different": 56,
+              "gained": 5,
+              "lost": 5,
+              "pair_gain": 4,
+              "pair_loss": 4,
+              "pairs": 16,
+              "passed": 42,
+              "unknown": 10
+            },
+            "scoped_only": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 16,
+              "passed": 42,
+              "unknown": 9
+            },
+            "v2_only": {
+              "different": 18,
+              "gained": 2,
+              "lost": 1,
+              "pair_gain": 2,
+              "pair_loss": 1,
+              "pairs": 15,
+              "passed": 41,
+              "unknown": 10
+            }
+          },
+          "v2": {
+            "base": {
+              "different": 24,
+              "gained": 7,
+              "lost": 0,
+              "pair_gain": 5,
+              "pair_loss": 0,
+              "pairs": 7,
+              "passed": 24,
+              "unknown": 8
+            },
+            "both": {
+              "different": 60,
+              "gained": 6,
+              "lost": 3,
+              "pair_gain": 3,
+              "pair_loss": 3,
+              "pairs": 12,
+              "passed": 28,
+              "unknown": 7
+            },
+            "check": {
+              "different": 60,
+              "gained": 8,
+              "lost": 3,
+              "pair_gain": 4,
+              "pair_loss": 3,
+              "pairs": 11,
+              "passed": 26,
+              "unknown": 7
+            },
+            "dual": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 12,
+              "passed": 31,
+              "unknown": 7
+            },
+            "joint": {
+              "different": 40,
+              "gained": 1,
+              "lost": 7,
+              "pair_gain": 0,
+              "pair_loss": 5,
+              "pairs": 17,
+              "passed": 37,
+              "unknown": 5
+            },
+            "neither": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 12,
+              "passed": 31,
+              "unknown": 7
+            },
+            "no_meta": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 12,
+              "passed": 31,
+              "unknown": 7
+            },
+            "no_revisit": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 12,
+              "passed": 31,
+              "unknown": 7
+            },
+            "pair": {
+              "different": 56,
+              "gained": 5,
+              "lost": 5,
+              "pair_gain": 3,
+              "pair_loss": 4,
+              "pairs": 13,
+              "passed": 31,
+              "unknown": 8
+            },
+            "scoped_only": {
+              "different": 0,
+              "gained": 0,
+              "lost": 0,
+              "pair_gain": 0,
+              "pair_loss": 0,
+              "pairs": 12,
+              "passed": 31,
+              "unknown": 7
+            },
+            "v2_only": {
+              "different": 18,
+              "gained": 1,
+              "lost": 1,
+              "pair_gain": 1,
+              "pair_loss": 1,
+              "pairs": 12,
+              "passed": 31,
+              "unknown": 7
+            }
+          }
+        }
+      },
+      "transitions": {
+        "chain": {
+          "SP": 59
+        },
+        "ordinal": {
+          "SU": 25
+        },
+        "receipt": {
+          "SP": 91,
+          "SU": 8
+        },
+        "scope": {
+          "SP": 3,
+          "SU": 7
+        },
+        "two_sources": {
+          "SP": 29,
+          "SU": 40
+        }
+      }
+    }
+  }
+}

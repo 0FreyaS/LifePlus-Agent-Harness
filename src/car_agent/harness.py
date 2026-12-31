@@ -867,22 +867,25 @@ def build_graph(checkpointer):
             if domain == "local_life" and poi:
                 answer += f"评分：{poi.get('rating') if poi.get('rating') is not None else '暂无'}；参考人均：{poi.get('cost') if poi.get('cost') is not None else '暂无'}。"
                 answer += "营业状态、余位与排期需向商家确认，当前未进行预订。"
-            if domain == "local_life" and result.get("simulated"):
-                answer += "（离线演示数据）"
             route_result = result.get("route_result", {})
             if route_result:
                 distance_m = route_result.get("distance_m")
                 duration_s = route_result.get("duration_s")
                 if distance_m is not None and duration_s is not None:
                     mode_name = {"driving": "驾车", "walking": "步行", "bicycling": "骑行"}.get(route_result.get("travel_mode", "driving"), "出行")
-                    answer += f"高德{mode_name}路线约 {float(distance_m) / 1000:.1f} 公里，预计 {max(1, round(float(duration_s) / 60))} 分钟。"
+                    source = "" if route_result.get("simulated") else "高德"
+                    answer += f"{source}{mode_name}路线约 {float(distance_m) / 1000:.1f} 公里，预计 {max(1, round(float(duration_s) / 60))} 分钟。"
                 answer += "路线规划结果仅用于出行参考。"
+            if result.get("simulated") or route_result.get("simulated"):
+                answer += "（离线演示数据）"
             final_status = "completed"
         elif domain == "music":
             items = result.get("items", [])
             chosen = state.get("slots", {}).get("selection", 1)
             song = items[min(max(int(chosen) - 1, 0), len(items) - 1)] if items else None
             answer = f"找到歌曲：{song.get('name')} - {song.get('singer', '')}。" if song else "没有找到歌曲候选。"
+            if result.get("simulated"):
+                answer += "（离线演示数据）"
             final_status = "completed"
         elif domain == "wellbeing":
             answer = result.get("text", "暂时没有找到可靠的相关资料。")

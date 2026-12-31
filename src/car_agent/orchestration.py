@@ -8,17 +8,17 @@ from datetime import datetime, timezone
 from typing import Any, Awaitable, Callable
 
 from .task_planning import plan_tasks
-from .freshness import recent, expired, stale_receipt
-from .intent_schema import SlotValues
+from .bindings import resolve_binding
+from .freshness import recent, expired
 from .runtime_limits import execution_scope
 
 TERMINAL = {"completed", "partial", "failed", "cancelled", "interrupted"}
 
 
 async def session_messages(db, session_id: str, completed_only: bool = False,
-                           max_age_seconds: float | None = None) -> list[dict]:
+                           max_age_seconds: float | None = None, *, include_mode: bool = False) -> list[dict]:
     rows = await db.fetchall(
-        "SELECT id,query,answer,status,created_at,updated_at FROM tasks WHERE session_id=? AND parent_task_id IS NULL "
+        "SELECT id,query,answer,status,mode,created_at,updated_at FROM tasks WHERE session_id=? AND parent_task_id IS NULL "
         "ORDER BY created_at,id", (session_id,))
     result = []
     for row in rows:
@@ -28,7 +28,8 @@ async def session_messages(db, session_id: str, completed_only: bool = False,
             continue
         result.append({"id": row["id"] + ":user", "role": "user", "content": row["query"], "_time": row["created_at"]})
         if row.get("answer") and row["status"] in TERMINAL:
-            result.append({"id": row["id"] + ":assistant", "role": "assistant", "content": row["answer"], "_time": row["updated_at"]})
+            result.append({"id": row["id"] + ":assistant", "role": "assistant", "content": row["answer"],
+                           "_time": row["updated_at"], **({"mode": row["mode"]} if include_mode else {})})
     turns = await db.fetchall("SELECT request_id,message,created_at FROM conversation_inputs WHERE session_id=? ORDER BY created_at", (session_id,))
     result.extend({"id": "input:" + turn["request_id"] + ":user", "role": "user", "content": turn["message"], "_time": turn["created_at"]}
                   for turn in turns if max_age_seconds is None or recent(turn["created_at"], max_age_seconds))
@@ -44,6 +45,12 @@ def task_view(row: dict) -> dict:
         item["interrupt"] = json.loads(item["interrupt_json"])
         item["interrupt"]["expired"] = expired(item["interrupt"])
     return item
+
+
+def _child_progress(row: dict) -> dict:
+    """Group events describe progress. The current interrupt is obtained from the task API."""
+    return {key: row.get(key) for key in ("id", "parent_task_id", "session_id", "query", "mode",
+            "status", "domain", "answer", "created_at", "updated_at", "last_seq", "plan_json")}
 
 
 class TaskCoordinator:
@@ -100,6 +107,10 @@ class TaskCoordinator:
                     for parameter in planner_signature.parameters.values())
                 if gate_options and not accepts_gate:
                     gate_options = {}
+                if mode == "live" and "recovery" in planner_signature.parameters:
+                    learner = getattr(self.app.state, "planner_learning", None)
+                    if learner:
+                        gate_options["recovery"] = learner.attempt(owner, task_id)
                 if context.planner_variant == "compact":
                     plan = await plan_tasks(query, mode, context.model_for("planner"), brief,
                                             variant="compact", **gate_options)
@@ -142,36 +153,10 @@ class TaskCoordinator:
         if spec.get("action"):
             decision.update(action=spec["action"], slots=dict(spec.get("slots", {})))
         for slot, path in spec.get("bind_slots", {}).items():
-            source, *keys = path.split(".")
+            source = path.partition(".")[0]
             child = children[source]
             snapshot = await self.app.state.graph.aget_state({"configurable": {"thread_id": child["thread_id"]}})
-            state = snapshot.values
-            receipt = state.get("tool_result", {})
-            if not isinstance(receipt, dict):
-                raise ValueError("前置工具回执格式不合法，未执行依赖任务")
-            route_receipt = receipt.get("route_result") or {}
-            if not isinstance(route_receipt, dict):
-                raise ValueError("前置路线回执格式不合法，未执行依赖任务")
-            if stale_receipt(receipt) or stale_receipt(route_receipt):
-                raise ValueError("前置证据已过期，未执行依赖任务；请重新查询或规划后再确认。")
-            items = receipt.get("items") or []
-            index = int(state.get("slots", {}).get("selection", 1)) - 1
-            value = {"selected": items[index] if 0 <= index < len(items) else {},
-                     "route": state.get("tool_result", {}).get("route_result", {}),
-                     "result": state.get("tool_result", {}), "slots": state.get("slots", {})}
-            for key in keys:
-                if isinstance(value, list) and key.isdecimal() and 0 <= int(key) < len(value):
-                    value = value[int(key)]
-                    continue
-                if not isinstance(value, dict) or key not in value:
-                    raise ValueError(f"前置任务未提供绑定字段：{path}")
-                value = value[key]
-            if value is None or value == "" or value == {}:
-                raise ValueError(f"前置任务未提供有效绑定证据：{path}")
-            try:
-                value = SlotValues.model_validate({slot: value}, strict=True).model_dump(exclude_none=True)[slot]
-            except (ValueError, KeyError) as exc:
-                raise ValueError(f"绑定接收字段{slot}与来源{path}的类型不兼容") from exc
+            value = resolve_binding(snapshot.values, slot, path)
             decision["bound_slots"][slot] = value
             if "slots" in decision:
                 decision["slots"][slot] = value
@@ -229,7 +214,7 @@ class TaskCoordinator:
             await self.db.execute("UPDATE tasks SET status=?,answer=?,updated_at=? WHERE id=?",
                                   (status, answer, datetime.now(timezone.utc).isoformat(), parent_id))
             await self.db.publish(parent_id, "group.updated", {
-                "status": status, "children": [task_view(row) for row in rows],
+                "status": status, "children": [_child_progress(row) for row in rows],
                 "completed": statuses.count("completed"), "total": len(rows),
             })
             if status in TERMINAL:

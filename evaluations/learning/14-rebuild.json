@@ -1,0 +1,30 @@
+{
+  "scope": "in_memory_policy_rebuild_only",
+  "python": "3.12.16",
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "rows": 128,
+  "repeats_per_arm": 200,
+  "milliseconds": {
+    "repeated": {
+      "rescan": {
+        "p50": 5.459,
+        "p95": 5.614
+      },
+      "skip_covered": {
+        "p50": 0.144,
+        "p95": 0.1594
+      }
+    },
+    "mixed": {
+      "rescan": {
+        "p50": 2.271,
+        "p95": 2.3376
+      },
+      "skip_covered": {
+        "p50": 1.3028,
+        "p95": 1.3498
+      }
+    }
+  }
+}

@@ -221,6 +221,19 @@ async def test_memory_context_is_trimmed_and_restored_from_durable_store(databas
     assert "当前约束" in restored["memory_brief"]
 
 
+def test_stdio_tools_inherit_their_own_configuration_only(monkeypatch):
+    required = {"AMAP_MAPS_API_KEY": "fixture-maps", "LIFEPLUS_DATA_PATH": "/tmp/example.sqlite3",
+                "https_proxy": "http://localhost:9000"}
+    forbidden = {"MODEL_API_KEY": "fixture", "OPENAI_API_KEY": "fixture",
+                 "LANGFUSE_SECRET_KEY": "fixture", "MYSQL_DSN": "fixture", "arbitrary_token": "fixture"}
+    for key, value in (required | forbidden).items():
+        monkeypatch.setenv(key, value)
+    for client in (LocalMCPClient(), LocalMCPClient(required | forbidden)):
+        assert required.items() <= client.env.items()
+        assert forbidden.keys().isdisjoint(client.env)
+    assert LocalMCPClient({}).env == {}
+
+
 @pytest.mark.asyncio
 async def test_mcp_stdio_connection_opens_and_closes_in_owner_task():
     client = LocalMCPClient({})

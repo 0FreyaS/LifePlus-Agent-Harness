@@ -1,0 +1,42 @@
+.study-heading .learn-chip { flex: none; padding: 5px 10px; background: white; }
+.study-grid select {
+  width: 100%; padding: 10px 12px; margin-top: 16px; border-radius: 8px; border: 1px solid #cddbd4;
+  font: inherit; color: #164e3d; background: #fbfdfc; cursor: pointer;
+}
+.study-grid select:focus-visible { outline: 3px solid #57aa92; outline-offset: 2px; }
+.study-pair { margin: 23px 0; display: grid; gap: 19px; }
+.study-pair strong { font-size: 22px; font-variant-numeric: tabular-nums; flex: none; }
+.study-pair > :first-child { color: var(--pine); font-weight: 650; }
+.study-bar { background: #ebf0ed; height: 10px; border-radius: 4px; margin-top: 5px; overflow: hidden; }
+.study-bar i { display: block; height: 100%; background: #9cafa7; }
+.study-pair > :first-child i { background: #217c5c; }
+.study-cells { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 16px 0; gap: 6px; }
+.study-cells button {
+  font: 550 13px/1.2 'DM Mono', monospace; min-height: 34px; padding: 0; min-width: 0;
+  border: 2px solid transparent; border-radius: 6px; color: #61736c; background: #f0f4f1;
+}
+.study-cells button:hover { border-color: #8ca69b; }
+.study-cells .win { background: #c1efda; color: #155636; }
+.study-cells .loss { background: #fce4d6; color: #88391b; }
+.study-cells [aria-pressed=true] { border-color: #185b48; }
+.study-grid .learn-state p { margin-top: 3px; }
+.feedback-study { margin-top: 24px; }
+.feedback-study .learn-row { flex-wrap: wrap; }
+.feedback-study .learn-state { margin: 0; font-variant-numeric: tabular-nums; }
+.feedback-study .learn-state strong { color: var(--pine); font-size: 16px; }
+.feedback-study .learn-state strong.learn-amber { color: #924524; }
+.feedback-study .planner-score .study-bar { flex: 1; margin: 0; }
+.feedback-study .planner-score .focus i { background: #217c5c; }
+.feedback-study .learn-modes button { padding: 8px 10px; }
+.feedback-study .learn-state p + p { margin-top: 3px; }
+@media (max-width: 440px) {
+  .feedback-study .learn-modes { width: 100%; }
+  .feedback-study .learn-modes button { flex: 1; padding-inline: 3px; }
+}
+@media (max-width: 520px) {
+  .study-cells { gap: 4px; }
+  .study-cells button { font-size: 11px; }
+}
+@media (max-width: 370px) {
+  .study-cells { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

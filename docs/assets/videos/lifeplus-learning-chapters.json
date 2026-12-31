@@ -1,0 +1,109 @@
+{
+  "title": "LifePlus · 一次纠错，改变下一次规划",
+  "file": "lifeplus-learning.mp4",
+  "poster": "lifeplus-learning-poster.jpg",
+  "subtitles": "lifeplus-learning.srt",
+  "duration_ms": 60000,
+  "output_fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "frames": 1440,
+  "language": "zh-CN",
+  "capture": "真实本地学习中心截图、交互步骤和原创示意动画。使用独立演示数据库，画面按讲解重新编排。",
+  "continuous_native_recording": false,
+  "live_model_calls": 0,
+  "live_tool_calls": 0,
+  "performance_timing": false,
+  "audio": {
+    "music": "Sound 原创器乐配乐",
+    "narration": "普通话合成旁白",
+    "narrated_until_ms": 40000,
+    "ending": "偏好变化一节使用字幕和配乐。"
+  },
+  "sha256": {
+    "video": "6bd93d89069f1bdbb475732cb838e824c0ceaafedefeb1317881af3fc5e86384",
+    "poster": "bd0f3271be02b834a2d848ed69130cd280fa4bf31e9033c117bce378b964ab0f",
+    "subtitles": "995e45cc001434b553f7eb5b5eeebaace15c8c59a1bbc8b8bccc6107d6201f9b"
+  },
+  "evidence": [
+    {
+      "start_ms": 0,
+      "source": "../../../evaluations/learning/04-paired-feedback.json",
+      "note": "23 次合成规划反馈。只切换第 3 条反馈，观察第 7 次提案及冻结后 15 个可修复计划的结果。"
+    },
+    {
+      "start_ms": 27833,
+      "source": "../../../evaluations/learning/13-new-orders.json",
+      "note": "32 组固定预算自主选题。表中逐批增加数取自种子 32 的独立验证集，最终逐组对照来自 32–63。"
+    },
+    {
+      "start_ms": 40000,
+      "source": "../../../scripts/container_smoke.py",
+      "note": "音乐演示选项均为模拟数据。先选四次现场版，再改选混音版，至第 12 轮观察到新提示。"
+    }
+  ],
+  "chapters": [
+    {
+      "start_ms": 0,
+      "end_ms": 4250,
+      "title": "名称与坐标"
+    },
+    {
+      "start_ms": 4250,
+      "end_ms": 8050,
+      "title": "两条成功经验"
+    },
+    {
+      "start_ms": 8050,
+      "end_ms": 11875,
+      "title": "按店名导航的反例"
+    },
+    {
+      "start_ms": 11875,
+      "end_ms": 20000,
+      "title": "第七轮如何提出规则"
+    },
+    {
+      "start_ms": 20000,
+      "end_ms": 27833,
+      "title": "在同一批计划上比较"
+    },
+    {
+      "start_ms": 27833,
+      "end_ms": 35792,
+      "title": "自主选题与独立验证"
+    },
+    {
+      "start_ms": 35792,
+      "end_ms": 40000,
+      "title": "保留改动的条件"
+    },
+    {
+      "start_ms": 40000,
+      "end_ms": 43958,
+      "title": "独立会话中的偏好"
+    },
+    {
+      "start_ms": 43958,
+      "end_ms": 48383,
+      "title": "连续两次改选"
+    },
+    {
+      "start_ms": 48383,
+      "end_ms": 52708,
+      "title": "三次支持，两次验证"
+    },
+    {
+      "start_ms": 52708,
+      "end_ms": 56167,
+      "title": "保留顺序，给出提示"
+    },
+    {
+      "start_ms": 56167,
+      "end_ms": 60000,
+      "title": "由用户决定"
+    }
+  ]
+}

@@ -188,7 +188,7 @@ def planning_prompt(memory_brief: str = "", *, variant: str = "baseline", now: d
 
 
 async def plan_tasks(query: str, mode: str, llm: Any, memory_brief: str = "", *,
-                     variant: str = "baseline", now: datetime | None = None, gate=None) -> TaskPlan | None:
+                     variant: str = "baseline", now: datetime | None = None, gate=None, recovery=None) -> TaskPlan | None:
     from .conversation import preference_command, asks_first_input
     if preference_command(query) or asks_first_input(query):
         return None
@@ -217,5 +217,5 @@ async def plan_tasks(query: str, mode: str, llm: Any, memory_brief: str = "", *,
 
     result = await invoke_structured(llm, GoalPlan, [
         {"role": "system", "content": prompt}, {"role": "user", "content": query},
-    ], stage="plan", report=emit)
+    ], stage="plan", report=emit, recovery=recovery)
     return TaskPlan.model_validate(result.model_dump())

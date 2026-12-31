@@ -1,5 +1,6 @@
 import asyncio
 import json
+import logging
 import re
 import uuid
 from contextlib import asynccontextmanager
@@ -25,7 +26,10 @@ from ..conversation import save_reference
 from ..input_events import resolve_input
 from ..harness import build_graph, CITY_NAMES
 from ..memory import MemoryRepository
-from ..models import ChatRequest, LocalLifeRequest, ResumeRequest, RefreshRequest, RouteReplanRequest
+from ..learning.store import LearningStore
+from ..learning.planner import PlannerLearning
+from .learning import learning_router
+from ..models import ChatRequest, LocalLifeRequest, ResumeRequest, RefreshRequest, RouteReplanRequest, TaskReview
 from ..freshness import FreshnessPolicy, expired
 from ..interactions import cancel_running, effective_values, refresh_waiting, resume_waiting, owned_task, pending_interrupt
 from ..runtime_limits import RuntimeLimits, execution_scope
@@ -111,6 +115,8 @@ async def lifespan(app: FastAPI):
     await reminder_scheduler.start()
     app.state.reminder_scheduler = reminder_scheduler
     app.state.db = db
+    app.state.learning = LearningStore(db)
+    app.state.planner_learning = PlannerLearning(db, settings)
     app.state.langfuse = langfuse
     app.state.route_maps = RouteMapRenderer(settings.amap_maps_api_key)
     app.state.mcp = mcp
@@ -166,6 +172,9 @@ def user_id(request: Request, demo_header: str | None = None) -> str:
     if settings.app_mode in {"local", "demo"}:
         return demo_header or settings.demo_user_id
     raise HTTPException(503, "生产身份认证尚未接入，已拒绝使用演示身份或未验证 Bearer 令牌")
+
+
+app.include_router(learning_router(user_id))
 
 
 @app.get("/healthz", include_in_schema=False)
@@ -264,7 +273,7 @@ async def list_sessions(request: Request, x_demo_user: str | None = Header(defau
 async def messages(session_id: str, request: Request, x_demo_user: str | None = Header(default=None)):
     owner = user_id(request, x_demo_user)
     await ensure_session(request, session_id, owner)
-    return await session_messages(request.app.state.db, session_id)
+    return await session_messages(request.app.state.db, session_id, include_mode=True)
 
 
 @app.post("/api/sessions/{session_id}/messages")
@@ -458,10 +467,19 @@ async def run_task(app: FastAPI, task_id: str, session_id: str, owner: str, quer
             if pending:
                 intr = pending[-1]
                 value = intr.value if isinstance(intr.value, dict) else {"question": str(intr.value)}
-                interrupt_data = context.freshness.interrupt(intr.id, value, effective_values(snapshot))
+                pending_state = effective_values(snapshot)
+                interrupt_data = context.freshness.interrupt(intr.id, value, pending_state)
+                domain = pending_state.get("domain") or task_row["domain"]
+                if interrupt_data.get("kind") == "selection":
+                    try:
+                        offer = await app.state.learning.offer(task_row, pending_state, interrupt_data)
+                        if offer:
+                            interrupt_data["learning"] = offer
+                    except Exception as exc:
+                        logging.getLogger(__name__).warning("Learning hint unavailable (%s)", type(exc).__name__)
                 now = datetime.now(timezone.utc).isoformat()
-                if not await db.execute("UPDATE tasks SET status='waiting_user',interrupt_json=?,updated_at=? WHERE id=? AND status!='cancelled'",
-                                        (json.dumps(interrupt_data, ensure_ascii=False), now, task_id)):
+                if not await db.execute("UPDATE tasks SET status='waiting_user',domain=?,interrupt_json=?,updated_at=? WHERE id=? AND status!='cancelled'",
+                                        (domain, json.dumps(interrupt_data, ensure_ascii=False), now, task_id)):
                     return
                 await db.publish(task_id, "interrupt.required", interrupt_data)
                 return
@@ -470,9 +488,19 @@ async def run_task(app: FastAPI, task_id: str, session_id: str, owner: str, quer
             answer = values.get("answer", "任务结束。")
             now = datetime.now(timezone.utc).isoformat()
             await save_reference(db, values, context.freshness)
+            if status == "completed" and mode == "live" and task_row.get("parent_task_id"):
+                await app.state.planner_learning.attest_write(task_row, values)
             if not await db.execute("UPDATE tasks SET status=?,answer=?,domain=?,interrupt_json=NULL,updated_at=? WHERE id=? AND status!='cancelled'",
                                     (status, answer, values.get("domain", "chat"), now, task_id)):
                 return
+            if status == "completed" and values.get("slots", {}).get("selection"):
+                try:
+                    outcome = await app.state.learning.record(task_row, values)
+                    if outcome:
+                        await db.publish(task_id, "learning.observed", outcome)
+                except Exception as exc:
+                    # A learning failure cannot invalidate a successful tool receipt.
+                    logging.getLogger(__name__).warning("Learning observation skipped (%s)", type(exc).__name__)
             await db.publish(task_id, f"task.{status}", {"answer": answer})
             if not task_row.get("parent_task_id"):
                 history = await session_messages(db, session_id, completed_only=True,
@@ -606,6 +634,8 @@ async def list_tasks(request: Request, session_id: str | None = None,
             "note": item["note"], "updated_at": item["reviewed_at"],
         }
         result.append(item)
+    await request.app.state.learning.filter_pending(
+        [task for root in result for task in (root, *root.get("children", []))])
     return result
 
 
@@ -639,19 +669,14 @@ async def get_task_review(task_id: str, request: Request,
 
 
 @app.put("/api/tasks/{task_id}/review")
-async def save_task_review(task_id: str, payload: dict, request: Request,
+async def save_task_review(task_id: str, payload: TaskReview, request: Request,
                            x_demo_user: str | None = Header(default=None)):
     owner = user_id(request, x_demo_user)
     task = await request.app.state.db.fetchone("SELECT id FROM tasks WHERE id=? AND user_id=?", (task_id, owner))
     if not task:
         raise HTTPException(404, "任务不存在")
-    fields = {key: str(payload.get(key, "")).strip() for key in ("category", "root_cause", "expected_answer", "note")}
-    if any(len(value) > 4000 for value in fields.values()):
-        raise HTTPException(422, "归因字段最多 4000 字")
-    is_bad_case = bool(payload.get("is_bad_case", False))
-    allowed = {"intent", "slot", "memory", "skill", "tool", "knowledge", "policy", "response_quality", "latency", "other", ""}
-    if fields["category"] not in allowed:
-        raise HTTPException(422, "无效的问题分类")
+    fields = payload.model_dump(exclude={"is_bad_case"})
+    is_bad_case = payload.is_bad_case
     now = datetime.now(timezone.utc).isoformat()
     await request.app.state.db.execute(
         "INSERT INTO task_reviews(task_id,user_id,is_bad_case,category,root_cause,expected_answer,note,updated_at) "
@@ -674,6 +699,7 @@ async def get_task(task_id: str, request: Request, x_demo_user: str | None = Hea
     children = await request.app.state.db.fetchall("SELECT * FROM tasks WHERE parent_task_id=? ORDER BY created_at,rowid", (task_id,))
     if children:
         result["children"] = [task_view(child) for child in children]
+    await request.app.state.learning.filter_pending([result, *result.get("children", [])])
     result["can_retry"] = await can_retry(request.app.state.db, task, children, request.app.state.context.limits.retries)
     return result
 
@@ -695,8 +721,7 @@ async def task_events(task_id: str, request: Request, after_seq: int = Query(0, 
                 (task_id, cursor))
             for row in rows:
                 cursor = row["seq"]
-                payload = {"seq": cursor, "event_id": row["event_id"], "task_id": task_id,
-                           "type": row["type"], "created_at": row["created_at"], **json.loads(row["data_json"])}
+                payload = _event_view(row, task_id)
                 yield f"id: {cursor}\nevent: {row['type']}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
             current = await request.app.state.db.fetchone("SELECT status FROM tasks WHERE id=?", (task_id,))
             if current and current["status"] in TERMINAL and not rows:
@@ -769,6 +794,12 @@ async def route_map(task_id: str, request: Request, job_id: str | None = None,
                                                            "Vary": "X-Demo-User, Authorization"})
 
 
+def _event_view(row: dict, task_id: str) -> dict:
+    """The stream cursor and event identity always belong to the persisted envelope."""
+    return {**json.loads(row["data_json"]), "seq": row["seq"], "event_id": row["event_id"],
+            "task_id": task_id, "type": row["type"], "created_at": row["created_at"]}
+
+
 @app.get("/api/tasks/{task_id}/diagnostics")
 async def task_diagnostics(task_id: str, request: Request, x_demo_user: str | None = Header(default=None)):
     db = request.app.state.db
@@ -780,8 +811,7 @@ async def task_diagnostics(task_id: str, request: Request, x_demo_user: str | No
     identifiers = tuple(row["id"] for row in tasks)
     marks = ",".join("?" for _ in identifiers)
     rows = await db.fetchall(f"SELECT * FROM events WHERE task_id IN ({marks}) ORDER BY created_at,seq", identifiers)
-    events = [{"task_id": row["task_id"], "seq": row["seq"], "type": row["type"],
-               "created_at": row["created_at"], **json.loads(row["data_json"])} for row in rows]
+    events = [_event_view(row, row["task_id"]) for row in rows]
     counters = await db.fetchall(f"SELECT * FROM runtime_usage WHERE task_id IN ({marks})", identifiers)
     return summarize(tasks, events, counters)
 
@@ -793,8 +823,7 @@ async def task_trace(task_id: str, request: Request, x_demo_user: str | None = H
     if not task:
         raise HTTPException(404, "任务不存在")
     rows = await request.app.state.db.fetchall("SELECT seq,event_id,type,created_at,data_json FROM events WHERE task_id=? ORDER BY seq", (task_id,))
-    return [{"seq": r["seq"], "event_id": r["event_id"], "type": r["type"],
-             "created_at": r["created_at"], **json.loads(r["data_json"])} for r in rows]
+    return [_event_view(row, task_id) for row in rows]
 
 
 @app.get("/api/tasks/{task_id}/graph")

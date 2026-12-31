@@ -4,6 +4,21 @@ from __future__ import annotations
 import math
 
 
+def valid_route_metrics(route: dict) -> bool:
+    """Both route measurements must be positive and finite, including legacy numeric strings."""
+    try:
+        for key in ("distance_m", "duration_s"):
+            value = route.get(key)
+            if isinstance(value, bool):
+                return False
+            number = float(value)
+            if not math.isfinite(number) or number <= 0:
+                return False
+    except (ValueError, TypeError, OverflowError):
+        return False
+    return True
+
+
 def point(value) -> tuple[float, float] | None:
     try:
         values = value.split(",") if isinstance(value, str) else value

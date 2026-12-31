@@ -1,0 +1,180 @@
+{
+  "orders": 64,
+  "repairable": 39,
+  "controls": 21,
+  "slots": 16,
+  "fixed": [
+    5,
+    13
+  ],
+  "conditions": {
+    "complete": {
+      "scores": {
+        "grammar_with_scope": {
+          "correct": 2496,
+          "errors": 0,
+          "protected": 1344,
+          "labels": 0,
+          "requests": 0,
+          "rejected_batches": 0,
+          "projected_steps": 0
+        },
+        "reactive": {
+          "correct": 1728,
+          "errors": 0,
+          "protected": 1344,
+          "labels": 1024,
+          "requests": 1024,
+          "rejected_batches": 0,
+          "projected_steps": 0
+        },
+        "beam": {
+          "correct": 1845,
+          "errors": 0,
+          "protected": 1344,
+          "labels": 991,
+          "requests": 991,
+          "rejected_batches": 0,
+          "projected_steps": 74348
+        },
+        "adaptive": {
+          "correct": 1845,
+          "errors": 0,
+          "protected": 1344,
+          "labels": 991,
+          "requests": 991,
+          "rejected_batches": 0,
+          "projected_steps": 74348
+        }
+      },
+      "against": {
+        "reactive": {
+          "wins": 39,
+          "ties": 25,
+          "losses": 0,
+          "gained": 585,
+          "lost": 468
+        },
+        "beam": {
+          "wins": 0,
+          "ties": 64,
+          "losses": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "interrupted": {
+      "scores": {
+        "grammar_with_scope": {
+          "correct": 2496,
+          "errors": 0,
+          "protected": 1344,
+          "labels": 0,
+          "requests": 0,
+          "rejected_batches": 0,
+          "projected_steps": 0
+        },
+        "reactive": {
+          "correct": 1686,
+          "errors": 0,
+          "protected": 1344,
+          "labels": 896,
+          "requests": 1024,
+          "rejected_batches": 0,
+          "projected_steps": 0
+        },
+        "beam": {
+          "correct": 1527,
+          "errors": 0,
+          "protected": 1344,
+          "labels": 885,
+          "requests": 1013,
+          "rejected_batches": 53,
+          "projected_steps": 74141
+        },
+        "adaptive": {
+          "correct": 1686,
+          "errors": 0,
+          "protected": 1344,
+          "labels": 885,
+          "requests": 1013,
+          "rejected_batches": 0,
+          "projected_steps": 72979
+        }
+      },
+      "against": {
+        "reactive": {
+          "wins": 0,
+          "ties": 64,
+          "losses": 0,
+          "gained": 426,
+          "lost": 426
+        },
+        "beam": {
+          "wins": 53,
+          "ties": 11,
+          "losses": 0,
+          "gained": 477,
+          "lost": 318
+        }
+      }
+    },
+    "random": {
+      "scores": {
+        "grammar_with_scope": {
+          "correct": 2496,
+          "errors": 0,
+          "protected": 1344,
+          "labels": 0,
+          "requests": 0,
+          "rejected_batches": 0,
+          "projected_steps": 0
+        },
+        "reactive": {
+          "correct": 1671,
+          "errors": 0,
+          "protected": 1344,
+          "labels": 896,
+          "requests": 1024,
+          "rejected_batches": 5,
+          "projected_steps": 0
+        },
+        "beam": {
+          "correct": 1557,
+          "errors": 0,
+          "protected": 1344,
+          "labels": 888,
+          "requests": 1011,
+          "rejected_batches": 48,
+          "projected_steps": 75587
+        },
+        "adaptive": {
+          "correct": 1584,
+          "errors": 0,
+          "protected": 1344,
+          "labels": 882,
+          "requests": 1005,
+          "rejected_batches": 39,
+          "projected_steps": 73864
+        }
+      },
+      "against": {
+        "reactive": {
+          "wins": 5,
+          "ties": 28,
+          "losses": 31,
+          "gained": 276,
+          "lost": 363
+        },
+        "beam": {
+          "wins": 9,
+          "ties": 55,
+          "losses": 0,
+          "gained": 84,
+          "lost": 57
+        }
+      }
+    }
+  }
+}

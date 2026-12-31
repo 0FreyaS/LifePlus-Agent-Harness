@@ -1,5 +1,6 @@
 import aiosqlite
 import asyncio
+from contextlib import asynccontextmanager
 
 
 SCHEMA = """
@@ -48,6 +49,24 @@ CREATE TABLE IF NOT EXISTS task_reviews (
   note TEXT NOT NULL DEFAULT '', updated_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS task_reviews_user_idx ON task_reviews(user_id, updated_at DESC);
+CREATE TABLE IF NOT EXISTS learning_preferences (
+  user_id TEXT NOT NULL, mode TEXT NOT NULL, enabled INTEGER NOT NULL,
+  enabled_since TEXT NOT NULL, salt BLOB NOT NULL, PRIMARY KEY(user_id, mode)
+);
+CREATE TABLE IF NOT EXISTS learning_journal (
+  seq INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL, mode TEXT NOT NULL,
+  domain TEXT NOT NULL, task_id TEXT UNIQUE, recorded_at TEXT NOT NULL, data_json TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS learning_journal_scope ON learning_journal(user_id,mode,domain,seq DESC);
+CREATE TABLE IF NOT EXISTS planner_learning (
+  user_id TEXT NOT NULL, namespace TEXT NOT NULL, state TEXT NOT NULL, enabled_since TEXT NOT NULL,
+  PRIMARY KEY(user_id,namespace)
+);
+CREATE TABLE IF NOT EXISTS planner_lessons (
+  seq INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL, namespace TEXT NOT NULL,
+  task_id TEXT UNIQUE, recorded_at TEXT NOT NULL, data_json TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS planner_lessons_scope ON planner_lessons(user_id,namespace,seq DESC);
 CREATE TABLE IF NOT EXISTS operations (
   idempotency_key TEXT PRIMARY KEY, task_id TEXT NOT NULL,
   tool_name TEXT NOT NULL, status TEXT NOT NULL, result_json TEXT,
@@ -146,6 +165,19 @@ class Database:
         if self.conn:
             await self.conn.close()
 
+    @asynccontextmanager
+    async def transaction(self, *, write: bool = False):
+        """Hold a consistent snapshot. Use the yielded connection for all statements."""
+        assert self.conn
+        async with self.lock:
+            try:
+                await self.conn.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+                yield self.conn
+                await self.conn.commit()
+            except BaseException:
+                await self.conn.rollback()
+                raise
+
     async def execute(self, sql: str, params: tuple = ()) -> int:
         assert self.conn
         async with self.lock:
@@ -227,9 +259,11 @@ class Database:
             except BaseException:
                 await self.conn.rollback()
                 raise
-        event = {"event_id": event_id, "task_id": task_id, "seq": seq,
-                 "type": event_type, "created_at": now, **data}
-        if self.event_sink:
+        event = {**data, "event_id": event_id, "task_id": task_id, "seq": seq,
+                 "type": event_type, "created_at": now}
+        # The feedback journal and interrupt annotations stay in local storage.
+        if self.event_sink and not event_type.startswith("learning."):
+            shareable = {key: value for key, value in data.items() if key != "learning"}
             self.event_sink.publish({
                 "task_id": task_id,
                 "parent_task_id": row["parent_task_id"],
@@ -239,7 +273,7 @@ class Database:
                 "query": row["query"],
                 "mode": row["mode"],
                 "domain": row["domain"],
-            }, event_type, {"event_id": event_id, "seq": seq, "created_at": now, **data})
+            }, event_type, {**shareable, "event_id": event_id, "seq": seq, "created_at": now})
         if row["parent_task_id"]:
             forwarded_type = "subtask." + event_type if event_type.startswith(("task.", "answer.completed", "interrupt.")) else event_type
             await self.publish(row["parent_task_id"], forwarded_type,

@@ -1,0 +1,270 @@
+{
+  "gpt-5.6-luna": [
+    {
+      "base": "PBBPPPPPPPUUBPBSXXPX"
+    },
+    {
+      "base": "PBBPPPPPUDUUBPBSXPBX"
+    },
+    {
+      "base": "SSPPPPPPPPUUPBQSPBPP",
+      "check": "SSPUPPPPPPUUBPSXPBPP",
+      "pair": "SSPPPPPPPPUPPPSSBPPP",
+      "joint": "SSPPPPPPPPUUPPSSPPSP",
+      "both": "PSPPPPPPPPUUPPSSPPPP"
+    },
+    {
+      "base": "UBQUSSPPPPSSXBBSSSSX",
+      "check": "UBBUSSPPPPSSPPBSSSPX",
+      "pair": "UUPPSSPXPPSSPPBSXSPS",
+      "joint": "UUPPSSPPPPSSPPBSSSSS",
+      "both": "UUPPSSPPPPSSPPSSSSBP"
+    },
+    {
+      "base": "UPUPPPPPDUUUBPSSPBBX",
+      "check": "PBUQPPPUDUUPBPSSBBBP",
+      "pair": "PPPPPPPPUPUUPPSSPBPP",
+      "joint": "PPPPPPPPDPUUPPSSPPPP",
+      "both": "PUPPPPPPPPUUPPSSBPPP"
+    },
+    {
+      "base": "PBPPPPPPPPUUPPBQBPBP",
+      "check": "PBXPPPPPPPUUPPSSBPBX",
+      "pair": "PPPPPPPPPPUUPPSSBPPP",
+      "joint": "PPPPPPPPPPUUPPBSPBPP",
+      "both": "PPPPPPPXPPUPPPSSPPPP"
+    },
+    {
+      "base": "PBBQPPPPPPUUBBBSPXPP",
+      "check": "PBBUPPPPPPUUPPBSXPPP",
+      "pair": "PPPPPPPPPPUPPPSSPPPP",
+      "joint": "PPPPPPPPPPUUPPSSPPPP",
+      "both": "PPPPPPPPPPUPPPSSPPPP"
+    },
+    {
+      "base": "PBBPPPPUUDUPBPBXBSBX",
+      "check": "PPBUPPPPUDUPPPBQXSSS",
+      "pair": "PPPPPPPPPUUPPPSSSSSS",
+      "joint": "PPPPPPPPPDUUPPSSSSPS",
+      "both": "PPPPPPPPUPUPPPSSSSSP"
+    },
+    {
+      "base": "SBUPPPPPPPUUPPSSSPPX",
+      "check": "SSPPPPPPPPUUBPSSPPBX",
+      "pair": "SSPPPPPPPPUPPPSSPPPP",
+      "joint": "SSPPPPPPPPUUPPSSPPPP",
+      "both": "SSPPPPPPPPUPPPSSSSPD"
+    },
+    {
+      "base": "UBBUPPPPPPUUPPBSPXBX",
+      "check": "UBBUPPPPPPUUPBBXXXBX",
+      "pair": "UUPPPPPPPPUPPPBSPXPP",
+      "joint": "UUPPPPPPPPUUPPBSPPPP",
+      "both": "UUPPPPPPPPUPPPSSPXPP"
+    },
+    {
+      "base": "PBPPPPPPDUUUBPSSPBBP",
+      "check": "PBPPPPPPDPUUBPXSBBBP",
+      "pair": "PPPPPPPPUPUUUUSSPPPP",
+      "joint": "PPPPPPPPUPUUDPSSPPPP",
+      "both": "PPPPPPPPDPUUPUSSPPPP"
+    },
+    {
+      "base": "PBQUSPPPPPUUPPBSBSBS",
+      "check": "PPPUPPPPPPUUBPSSBBSS",
+      "pair": "PPBPPPPPPPPUPPSSBSSS",
+      "joint": "PPPPPPPPPPUUPPSSSBSS",
+      "both": "PPPPPPPPPPUPPPSSSSSS"
+    },
+    {
+      "base": "PPBPPPPPPPUUBBBSPPPX",
+      "check": "PBBUPPPPPPUUBPBSXPPP",
+      "pair": "PPPPPPPPPPUPPPSSXXPP",
+      "joint": "PPPPPPPPPPUUPPSSPPPP",
+      "both": "PPPPPPPPPPUPPPSSPPSP"
+    },
+    {
+      "base": "PBBUPPUPUDUUBPQUPPBX",
+      "check": "PBBUPPPUPDUUPPBSSBBX",
+      "pair": "PPBPPPPPPPUUPPSSPPPP",
+      "joint": "PPPPPUPPPDUUPPSSPPPP",
+      "both": "PPPPPPPPPPUPPPSSBPPP"
+    },
+    {
+      "base": "PBPPPPPPPPUUPBBSPPBP",
+      "check": "PBPPPPPPPPUUBBBSPPBX",
+      "pair": "PPPPPPPBPPUPPPSSBBPP",
+      "joint": "PPPPPPPPPPUUSUSSPPSP",
+      "both": "PPPPPPBBPPUPSSSSSBPP"
+    },
+    {
+      "base": "PBUUPPPPPPUUBSBSPPPP",
+      "check": "PPBUPPPPPPUUSSSSXXPP",
+      "pair": "PPBPPPPPPPUUSUSSPPBP",
+      "joint": "PPPPPUPPPPUUSSSSPPBP",
+      "both": "PPBPPPPPPPUUSSSSPPBP"
+    },
+    {
+      "base": "PBPPPPSSPPUUBUBSBPPX",
+      "check": "PBPPPPSSPPUUPBSSBBPX",
+      "pair": "PNPPPPSSPPUUSUSSPBBP",
+      "joint": "PPPPPPSSPPUUSSBSPPPP",
+      "both": "PPPPPPSSPPSPSSSSSSBP"
+    },
+    {
+      "base": "PBBPPPPPPPUUBUBSBPBX",
+      "check": "PBPPPPPPPPUUSBBSBBBP",
+      "pair": "PPPPPPPPPPUPUPSSPPPP",
+      "joint": "PPUPPPPPPPUUSSSSPPPP",
+      "both": "PPUPPPPPPPUPSSSSPSPP"
+    },
+    {
+      "base": "PBUPPPPPPPUUBUSSXXPP",
+      "check": "PBPPPPPPPPUPBBSSPPBX",
+      "pair": "PPPPPPPPPPUPPPSSPPBP",
+      "joint": "PPPPPPPPPPUUSSSSPPPP",
+      "both": "PPPPPPPPPPUPSSSSPPPP"
+    },
+    {
+      "base": "PBBPPPSPPPUUUSBSPSBS",
+      "check": "PBUUUUPPPPUUUSBSBSBS",
+      "pair": "PPPPPPNPPPUPSSSSPSSB",
+      "joint": "PPPPPPPPPUUUSSSSSSSS",
+      "both": "PPPPPPPPPPUPSSSSSSSS"
+    }
+  ],
+  "gpt-6.2-sol": [
+    {
+      "base": "UPQPSSPPPPUPUPQSPPPP"
+    },
+    {
+      "base": "UPQPSSPPPPUUSSQSPPPP"
+    },
+    {
+      "base": "SSQQSSPPPPUUSSQSSPPP",
+      "check": "SSQQSSPSPPPUUSQSSPPP",
+      "pair": "PSPPSSPPPPPUPSSSSPPP",
+      "joint": "PSPPSPSPPPPPPPSSSPPP",
+      "both": "SSQPSSPPPPPUSSSSSPPP"
+    },
+    {
+      "base": "UPQPSSSPPPSSSSQQSBSS",
+      "check": "UPQPSSPPPPSSSSQQSSSS",
+      "pair": "UPPPSSPPPPSSSSSSBBSS",
+      "joint": "UPPPSSPPPPSSPPSSBBSS",
+      "both": "UPPPSSPPPPSSSSSSBBSS"
+    },
+    {
+      "base": "UPQQSSSSPPUUSSQSPPDP",
+      "check": "UPQPSSPPPPUUSSSSPPSP",
+      "pair": "PPPPSPSPPPUUSPSSPPPP",
+      "joint": "PPPPSPPPPPUUSPQSPPPP",
+      "both": "PPQPSSPSPPUUSPQSPPPP"
+    },
+    {
+      "base": "PPQPSSPPPPPPSSQQPPPP",
+      "check": "PPQPSSPPPPPPSSQSPPPP",
+      "pair": "PPPPSSPPPPPPSSSSPPPP",
+      "joint": "PPPPSSPPPPPPPPSSPPPP",
+      "both": "PPPPSSPPPPPSUSSSPPPP"
+    },
+    {
+      "base": "UUQQSSPPPPUUSPQSSPPP",
+      "check": "PPQPSSPSPPUPSSQSSPPP",
+      "pair": "PPPPSSSPPPUPSSSSSPPP",
+      "joint": "PPPPSPPSPPUPSSQSSPPP",
+      "both": "PPQPSSPPPPUPUPSSSPPP"
+    },
+    {
+      "base": "UPQPSSSPPPUUSSBSSSSS",
+      "check": "PPQPSSPPPPUUSSQQSSSS",
+      "pair": "PPPPSSPPPPUUUSSSSSSB",
+      "joint": "PPPPSSPPPPUPPPSSSSSS",
+      "both": "PPPPSSSPPPUUUSSSSSSB"
+    },
+    {
+      "base": "SSQQSSSPPPPPSSQSPPPP",
+      "check": "SSQPSSPPPPPUSSQQSPPS",
+      "pair": "PSPPSSSSPPPUPSQSPSPP",
+      "joint": "SSPPSSPPPPPUSPSSPPPP",
+      "both": "SSQPSSPPPPPUUSSSPPPP"
+    },
+    {
+      "base": "UUBPSSPSPPUPUSQSPPPP",
+      "check": "UPQPSSPPPPUPSPQSPPPP",
+      "pair": "UPPPSSPPPPPPPSSSBBPP",
+      "joint": "UPPPSSPPPPPPPPSSBBPP",
+      "both": "UPPPSSPSPPPPSSSSBBPP"
+    },
+    {
+      "base": "UPPPSSSPUPUUSSSQSPPP",
+      "check": "UPPPSSSPPPUUSSSSSPPP",
+      "pair": "PPQPSSPSPPUUUPQSSPPP",
+      "joint": "PPPPSSSPPPUUPPQSSPPP",
+      "both": "PPQPSSSSPPUUPPQSSPPP"
+    },
+    {
+      "base": "PPQPSSPSPPPPSSSSSSSB",
+      "check": "PPPQSSPSPPPPSPQQSSSB",
+      "pair": "PPPPSSPPPPPSSPSSSSSS",
+      "joint": "PPPPSSPPPPPPPSSSSSSS",
+      "both": "PPPPSSPSPPPPUSSSSSSS"
+    },
+    {
+      "base": "UPQQSSPPPPUUSPQSPPPP",
+      "check": "PPQPSSSPPPUPSSQSSPPP",
+      "pair": "PPPPSSPPPPUPSSSSSPPP",
+      "joint": "PPPPSSPPPPUPPPSSSPPP",
+      "both": "PPPPSSPPPPUPSUSSPPPP"
+    },
+    {
+      "base": "PPBPSSPPPPUPSSQSPSPP",
+      "check": "PPQQSSPPPPUUSSQQPPPP",
+      "pair": "PPPPSSPPPPUPUSSSPPPP",
+      "joint": "PPPPSSPPPPUUPPSSPPPP",
+      "both": "PPPPSSPSPPUUSSSSPPPP"
+    },
+    {
+      "base": "SSQQSSPSPSUPSSQSSPPP",
+      "check": "SPQPSSSSPPUPSSQQPSPP",
+      "pair": "SSPPPSPSPPUPSSSSSPPP",
+      "joint": "SPPPSSPPPPUPSSSSPPPP",
+      "both": "SSPPSSPSPPUPSSSSSPPP"
+    },
+    {
+      "base": "SSBPPSPPSSUUSSBSSSPS",
+      "check": "PPQPSSPPPSUUSSBSSBSS",
+      "pair": "PPPPSSPPPPUUSSSSBBPP",
+      "joint": "PPPPSSPPPPUPSSSSBBPP",
+      "both": "PSPPSSPPPPUUSSSSBBPS"
+    },
+    {
+      "base": "PPQQSSSSPSPSSSQQPUPS",
+      "check": "PPQQSSSPPPPSSSQSSUPB",
+      "pair": "PPQPSSSPPPPSSSSSPUPP",
+      "joint": "PPPPSSPPPPPSSSSSSSPS",
+      "both": "PPPPSSPPPPPSSSSSSPPS"
+    },
+    {
+      "base": "PPPPSSSSSSUPSSSSPSPP",
+      "check": "PPPPSSSSPSPPSSSSPSPP",
+      "pair": "PPPPSSSSPPPPSSSSPSPP",
+      "joint": "PPPPSSSPPPUPSSSSPSPP",
+      "both": "PPPPSSSSPPUPSSSSPSPP"
+    },
+    {
+      "base": "PUQPSSPPSSUPSSQSSSPP",
+      "check": "PPQPSSPPPSUPSSQSBSPP",
+      "pair": "UPQPSSSPPPPPSSSSPPPP",
+      "joint": "PPQPSSPSPPSPSSSSPPPP",
+      "both": "PPPPSSPPPPPPSSSSPPSP"
+    },
+    {
+      "base": "UPUPSSPSPSUPSSSSSSSS",
+      "check": "PPPPSSPSPSUPSSSSSSSS",
+      "pair": "PPPPSSPSPPUPSSSSSSSS",
+      "joint": "PPPPSSPPPPUPSSSSSSSS",
+      "both": "PSPPSSPPPPUPSSSSSSSS"
+    }
+  ]
+}

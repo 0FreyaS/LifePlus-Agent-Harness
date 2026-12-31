@@ -1,0 +1,170 @@
+{
+  "scope": "synthetic_oracle_rehearsal",
+  "model_calls_with_usage": 0,
+  "tool_calls": 0,
+  "groups": {
+    "oracle": {
+      "fit": {
+        "n": 1248,
+        "contract_valid": 1248,
+        "passed": 1248,
+        "local_predictions": {
+          "fixed": {
+            "abstained": 1248
+          },
+          "adaptive": {
+            "abstained": 1248
+          },
+          "transfer": {
+            "abstained": 1248
+          },
+          "expanded": {
+            "abstained": 1248
+          },
+          "packed_direct": {
+            "abstained": 1248
+          },
+          "packed": {
+            "abstained": 1248
+          },
+          "static": {
+            "correct": 1248
+          }
+        }
+      },
+      "test": {
+        "n": 480,
+        "contract_valid": 480,
+        "passed": 480,
+        "local_predictions": {
+          "fixed": {
+            "abstained": 288,
+            "correct": 192
+          },
+          "adaptive": {
+            "abstained": 224,
+            "correct": 256
+          },
+          "transfer": {
+            "correct": 256,
+            "abstained": 224
+          },
+          "expanded": {
+            "correct": 320,
+            "abstained": 160
+          },
+          "packed_direct": {
+            "abstained": 224,
+            "correct": 256
+          },
+          "packed": {
+            "correct": 320,
+            "abstained": 160
+          },
+          "static": {
+            "correct": 416,
+            "abstained": 64
+          }
+        },
+        "paired": {
+          "adaptation": {
+            "compared": 480,
+            "gained": {
+              "origin": 32,
+              "anchor": 32
+            },
+            "lost": {},
+            "new_errors": {},
+            "net_correct": 64
+          },
+          "transfer": {
+            "compared": 480,
+            "gained": {
+              "weather": 32,
+              "route": 16
+            },
+            "lost": {
+              "anchor": 16,
+              "poi_id": 16,
+              "route": 16
+            },
+            "new_errors": {},
+            "net_correct": 0
+          },
+          "packing": {
+            "compared": 480,
+            "gained": {
+              "anchor": 16,
+              "poi_id": 16,
+              "route": 32
+            },
+            "lost": {},
+            "new_errors": {},
+            "net_correct": 64
+          },
+          "versus_expanded": {
+            "compared": 480,
+            "gained": {},
+            "lost": {},
+            "new_errors": {},
+            "net_correct": 0
+          },
+          "transfer_packed": {
+            "compared": 480,
+            "gained": {
+              "weather": 32,
+              "route": 32
+            },
+            "lost": {},
+            "new_errors": {},
+            "net_correct": 64
+          }
+        }
+      },
+      "clean": {
+        "n": 480,
+        "contract_valid": 480,
+        "passed": 480,
+        "local_predictions": {},
+        "paired": {
+          "adaptation": {
+            "compared": 0,
+            "gained": {},
+            "lost": {},
+            "new_errors": {},
+            "net_correct": 0
+          },
+          "transfer": {
+            "compared": 0,
+            "gained": {},
+            "lost": {},
+            "new_errors": {},
+            "net_correct": 0
+          },
+          "packing": {
+            "compared": 0,
+            "gained": {},
+            "lost": {},
+            "new_errors": {},
+            "net_correct": 0
+          },
+          "versus_expanded": {
+            "compared": 0,
+            "gained": {},
+            "lost": {},
+            "new_errors": {},
+            "net_correct": 0
+          },
+          "transfer_packed": {
+            "compared": 0,
+            "gained": {},
+            "lost": {},
+            "new_errors": {},
+            "net_correct": 0
+          }
+        }
+      }
+    }
+  },
+  "stop_reason": "all_rounds_completed"
+}

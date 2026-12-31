@@ -6,7 +6,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from .freshness import expired, utcnow
-from .route_geometry import point
+from .route_geometry import point, valid_route_metrics
 from .travel_modes import explicit_travel_mode
 from .user_events import selection_index
 
@@ -35,7 +35,7 @@ async def save_reference(db, state: dict, freshness) -> None:
     if selected:
         payload["selected"] = {key: selected[key] for key in ("id", "name", "location", "address", "city", "singer") if key in selected}
     route = result.get("route_result") or (result if result.get("distance_m") else {})
-    if route.get("ok") is True and route.get("distance_m", 0) > 0 and route.get("duration_s", 0) > 0:
+    if route.get("ok") is True and valid_route_metrics(route):
         from .route_geometry import without_map_geometry
         payload["route"] = without_map_geometry(route)
     now = utcnow()

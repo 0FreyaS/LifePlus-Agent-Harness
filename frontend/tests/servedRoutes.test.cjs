@@ -10,6 +10,10 @@ test('the running Vite server serves route selectors, not an obsolete cached com
     ['/src/RoutePreview.tsx', ['route-planning-controls', 'route-mode-tabs', 'route-options', 'replan']],
     ['/src/App.tsx', ['routeSelections', 'route-selection-load-error']],
     ['/src/RoutePreview.css', ['route-mode-tabs', 'route-options']],
+    ['/src/LearningPage.tsx', ['learn-flow', 'rollbackLearning', 'clearLearning']],
+    ['/src/CandidateList.tsx', ['hintFor', 'onPick']],
+    ['/src/Practice.tsx', ['isDemoSelection', 'createSession']],
+    ['/src/PlannerLearningPage.tsx', ['plannerReplay', 'setPlannerLearning', 'counterexample']],
   ]) {
     const response = await fetch(new URL(file, origin), { signal: AbortSignal.timeout(4000) })
     assert.equal(response.status, 200, file)

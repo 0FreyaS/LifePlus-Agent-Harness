@@ -1,0 +1,3361 @@
+{
+  "by_target_columns": [
+    "correct",
+    "conflicting",
+    "target",
+    "wrong"
+  ],
+  "groups": [
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            1230,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1418,
+            0,
+            64,
+            0
+          ],
+          "training": [
+            1230,
+            0,
+            64,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            1227,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            988,
+            69,
+            64,
+            0
+          ],
+          "training": [
+            1227,
+            0,
+            64,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            1248,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            982,
+            69,
+            64,
+            0
+          ],
+          "training": [
+            1248,
+            0,
+            64,
+            0
+          ]
+        }
+      },
+      "compliance": 0,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "legacy": {
+          "fewer": 80,
+          "more": 0,
+          "same": 112
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 3705,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 3705,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 4800,
+          "retired": 0,
+          "silent": 1671,
+          "target": 192,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1792,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 192,
+          "conflicting": 138,
+          "correct": 3388,
+          "first_conflict": 80,
+          "first_split": 192,
+          "followed": 3388,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 4497,
+          "retired": 112,
+          "silent": 1850,
+          "target": 192,
+          "wrong": 0
+        },
+        "training": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 3705,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 3705,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 4800,
+          "retired": 0,
+          "silent": 1671,
+          "target": 192,
+          "wrong": 0
+        }
+      },
+      "noise": 0,
+      "scenario": "split"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            1230,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1418,
+            0,
+            64,
+            0
+          ],
+          "training": [
+            1230,
+            0,
+            64,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            1227,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            909,
+            96,
+            64,
+            0
+          ],
+          "training": [
+            1227,
+            0,
+            64,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            1248,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            907,
+            96,
+            64,
+            0
+          ],
+          "training": [
+            1248,
+            0,
+            64,
+            0
+          ]
+        }
+      },
+      "compliance": 1,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "legacy": {
+          "fewer": 80,
+          "more": 0,
+          "same": 112
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 3705,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 3705,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 4800,
+          "retired": 0,
+          "silent": 1671,
+          "target": 192,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1792,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 192,
+          "conflicting": 192,
+          "correct": 3234,
+          "first_conflict": 80,
+          "first_split": 192,
+          "followed": 3426,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 4305,
+          "retired": 112,
+          "silent": 1950,
+          "target": 192,
+          "wrong": 0
+        },
+        "training": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 3705,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 3705,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 4800,
+          "retired": 0,
+          "silent": 1671,
+          "target": 192,
+          "wrong": 0
+        }
+      },
+      "noise": 0,
+      "scenario": "split"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            567,
+            60,
+            35,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            833,
+            98,
+            42,
+            0
+          ],
+          "training": [
+            567,
+            60,
+            35,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            513,
+            50,
+            32,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            422,
+            92,
+            29,
+            0
+          ],
+          "training": [
+            513,
+            50,
+            32,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            542,
+            66,
+            31,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            407,
+            118,
+            29,
+            0
+          ],
+          "training": [
+            542,
+            66,
+            31,
+            0
+          ]
+        }
+      },
+      "compliance": 0,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 100,
+          "same": 92
+        },
+        "legacy": {
+          "fewer": 83,
+          "more": 21,
+          "same": 88
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 98,
+          "conflicting": 176,
+          "correct": 1622,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 1622,
+          "indistinguishable": 0,
+          "pending": 4,
+          "predicted": 3063,
+          "retired": 19,
+          "silent": 3578,
+          "target": 98,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1792,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 100,
+          "conflicting": 308,
+          "correct": 1662,
+          "first_conflict": 60,
+          "first_split": 192,
+          "followed": 1662,
+          "indistinguishable": 0,
+          "pending": 5,
+          "predicted": 3057,
+          "retired": 99,
+          "silent": 3406,
+          "target": 100,
+          "wrong": 0
+        },
+        "training": {
+          "active": 98,
+          "conflicting": 176,
+          "correct": 1622,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 1622,
+          "indistinguishable": 0,
+          "pending": 4,
+          "predicted": 3063,
+          "retired": 19,
+          "silent": 3578,
+          "target": 98,
+          "wrong": 0
+        }
+      },
+      "noise": 0.1,
+      "scenario": "split"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            587,
+            63,
+            39,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            873,
+            104,
+            46,
+            0
+          ],
+          "training": [
+            587,
+            63,
+            39,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            536,
+            54,
+            35,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            406,
+            119,
+            32,
+            0
+          ],
+          "training": [
+            536,
+            54,
+            35,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            591,
+            71,
+            38,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            344,
+            148,
+            29,
+            0
+          ],
+          "training": [
+            591,
+            71,
+            38,
+            0
+          ]
+        }
+      },
+      "compliance": 1,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 100,
+          "same": 92
+        },
+        "legacy": {
+          "fewer": 81,
+          "more": 21,
+          "same": 90
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 112,
+          "conflicting": 188,
+          "correct": 1714,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 1902,
+          "indistinguishable": 0,
+          "pending": 2,
+          "predicted": 3142,
+          "retired": 4,
+          "silent": 3474,
+          "target": 112,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1792,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 107,
+          "conflicting": 371,
+          "correct": 1623,
+          "first_conflict": 60,
+          "first_split": 192,
+          "followed": 1994,
+          "indistinguishable": 0,
+          "pending": 6,
+          "predicted": 2974,
+          "retired": 83,
+          "silent": 3382,
+          "target": 107,
+          "wrong": 0
+        },
+        "training": {
+          "active": 112,
+          "conflicting": 188,
+          "correct": 1714,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 1902,
+          "indistinguishable": 0,
+          "pending": 2,
+          "predicted": 3142,
+          "retired": 4,
+          "silent": 3474,
+          "target": 112,
+          "wrong": 0
+        }
+      },
+      "noise": 0.1,
+      "scenario": "split"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            1078,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1419,
+            0,
+            64,
+            0
+          ],
+          "training": [
+            1131,
+            0,
+            64,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            1076,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            703,
+            86,
+            62,
+            0
+          ],
+          "training": [
+            1115,
+            0,
+            64,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            1088,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            700,
+            99,
+            63,
+            0
+          ],
+          "training": [
+            1124,
+            0,
+            64,
+            0
+          ]
+        }
+      },
+      "compliance": 0,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "legacy": {
+          "fewer": 100,
+          "more": 0,
+          "same": 92
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 3242,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 3242,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 4448,
+          "retired": 0,
+          "silent": 2134,
+          "target": 192,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1769,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 189,
+          "conflicting": 185,
+          "correct": 2822,
+          "first_conflict": 60,
+          "first_split": 192,
+          "followed": 2822,
+          "indistinguishable": 0,
+          "pending": 3,
+          "predicted": 4018,
+          "retired": 119,
+          "silent": 2369,
+          "target": 189,
+          "wrong": 0
+        },
+        "training": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 3370,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 3370,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 4542,
+          "retired": 0,
+          "silent": 2006,
+          "target": 192,
+          "wrong": 0
+        }
+      },
+      "noise": 0,
+      "scenario": "intermittent"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            1078,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1419,
+            0,
+            64,
+            0
+          ],
+          "training": [
+            1131,
+            0,
+            64,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            1076,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            566,
+            185,
+            56,
+            0
+          ],
+          "training": [
+            1115,
+            0,
+            64,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            1088,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            517,
+            249,
+            49,
+            1
+          ],
+          "training": [
+            1124,
+            0,
+            64,
+            0
+          ]
+        }
+      },
+      "compliance": 1,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "legacy": {
+          "fewer": 100,
+          "more": 0,
+          "same": 92
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 3242,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 3242,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 4448,
+          "retired": 0,
+          "silent": 2134,
+          "target": 192,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1769,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 170,
+          "conflicting": 434,
+          "correct": 2502,
+          "first_conflict": 60,
+          "first_split": 192,
+          "followed": 2936,
+          "indistinguishable": 0,
+          "pending": 16,
+          "predicted": 3643,
+          "retired": 118,
+          "silent": 2440,
+          "target": 169,
+          "wrong": 1
+        },
+        "training": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 3370,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 3370,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 4542,
+          "retired": 0,
+          "silent": 2006,
+          "target": 192,
+          "wrong": 0
+        }
+      },
+      "noise": 0,
+      "scenario": "intermittent"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            410,
+            55,
+            30,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            805,
+            96,
+            40,
+            0
+          ],
+          "training": [
+            448,
+            59,
+            31,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            414,
+            52,
+            31,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            342,
+            83,
+            25,
+            0
+          ],
+          "training": [
+            438,
+            54,
+            31,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            438,
+            54,
+            30,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            272,
+            100,
+            24,
+            0
+          ],
+          "training": [
+            470,
+            55,
+            31,
+            0
+          ]
+        }
+      },
+      "compliance": 0,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 96,
+          "same": 96
+        },
+        "legacy": {
+          "fewer": 77,
+          "more": 24,
+          "same": 91
+        },
+        "training": {
+          "fewer": 12,
+          "more": 7,
+          "same": 173
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 91,
+          "conflicting": 161,
+          "correct": 1262,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 1262,
+          "indistinguishable": 2,
+          "pending": 3,
+          "predicted": 2738,
+          "retired": 18,
+          "silent": 3953,
+          "target": 91,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1762,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 89,
+          "conflicting": 279,
+          "correct": 1419,
+          "first_conflict": 42,
+          "first_split": 192,
+          "followed": 1419,
+          "indistinguishable": 0,
+          "pending": 5,
+          "predicted": 2800,
+          "retired": 98,
+          "silent": 3678,
+          "target": 89,
+          "wrong": 0
+        },
+        "training": {
+          "active": 93,
+          "conflicting": 168,
+          "correct": 1356,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 1356,
+          "indistinguishable": 0,
+          "pending": 3,
+          "predicted": 2806,
+          "retired": 19,
+          "silent": 3852,
+          "target": 93,
+          "wrong": 0
+        }
+      },
+      "noise": 0.1,
+      "scenario": "intermittent"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            449,
+            60,
+            35,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            877,
+            111,
+            47,
+            0
+          ],
+          "training": [
+            491,
+            64,
+            36,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            434,
+            56,
+            34,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            347,
+            153,
+            24,
+            1
+          ],
+          "training": [
+            461,
+            58,
+            35,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            469,
+            60,
+            36,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            275,
+            215,
+            17,
+            2
+          ],
+          "training": [
+            501,
+            61,
+            37,
+            0
+          ]
+        }
+      },
+      "compliance": 1,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 96,
+          "same": 96
+        },
+        "legacy": {
+          "fewer": 85,
+          "more": 18,
+          "same": 89
+        },
+        "training": {
+          "fewer": 13,
+          "more": 7,
+          "same": 172
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 105,
+          "conflicting": 176,
+          "correct": 1352,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 1528,
+          "indistinguishable": 1,
+          "pending": 2,
+          "predicted": 2821,
+          "retired": 2,
+          "silent": 3848,
+          "target": 105,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1762,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 91,
+          "conflicting": 479,
+          "correct": 1499,
+          "first_conflict": 42,
+          "first_split": 192,
+          "followed": 1978,
+          "indistinguishable": 0,
+          "pending": 5,
+          "predicted": 2793,
+          "retired": 83,
+          "silent": 3398,
+          "target": 88,
+          "wrong": 3
+        },
+        "training": {
+          "active": 108,
+          "conflicting": 183,
+          "correct": 1453,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 1636,
+          "indistinguishable": 0,
+          "pending": 1,
+          "predicted": 2895,
+          "retired": 2,
+          "silent": 3740,
+          "target": 108,
+          "wrong": 0
+        }
+      },
+      "noise": 0.1,
+      "scenario": "intermittent"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            919,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1165,
+            0,
+            64,
+            0
+          ],
+          "training": [
+            920,
+            0,
+            64,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            931,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            658,
+            72,
+            63,
+            0
+          ],
+          "training": [
+            935,
+            0,
+            64,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            955,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            668,
+            72,
+            64,
+            0
+          ],
+          "training": [
+            960,
+            0,
+            64,
+            0
+          ]
+        }
+      },
+      "compliance": 0,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "legacy": {
+          "fewer": 83,
+          "more": 0,
+          "same": 109
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 2805,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 2805,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 4677,
+          "retired": 0,
+          "silent": 2571,
+          "target": 192,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 2367,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 191,
+          "conflicting": 144,
+          "correct": 2491,
+          "first_conflict": 55,
+          "first_split": 192,
+          "followed": 2491,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 4306,
+          "retired": 112,
+          "silent": 2741,
+          "target": 191,
+          "wrong": 0
+        },
+        "training": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 2815,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 2815,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 4686,
+          "retired": 0,
+          "silent": 2561,
+          "target": 192,
+          "wrong": 0
+        }
+      },
+      "noise": 0,
+      "scenario": "missing"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            919,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1165,
+            0,
+            64,
+            0
+          ],
+          "training": [
+            920,
+            0,
+            64,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            931,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            571,
+            117,
+            62,
+            0
+          ],
+          "training": [
+            935,
+            0,
+            64,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            955,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            576,
+            118,
+            63,
+            0
+          ],
+          "training": [
+            960,
+            0,
+            64,
+            0
+          ]
+        }
+      },
+      "compliance": 1,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "legacy": {
+          "fewer": 83,
+          "more": 0,
+          "same": 109
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 2805,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 2805,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 4677,
+          "retired": 0,
+          "silent": 2571,
+          "target": 192,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 2367,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 189,
+          "conflicting": 235,
+          "correct": 2312,
+          "first_conflict": 55,
+          "first_split": 192,
+          "followed": 2547,
+          "indistinguishable": 0,
+          "pending": 2,
+          "predicted": 4043,
+          "retired": 113,
+          "silent": 2829,
+          "target": 189,
+          "wrong": 0
+        },
+        "training": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 2815,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 2815,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 4686,
+          "retired": 0,
+          "silent": 2561,
+          "target": 192,
+          "wrong": 0
+        }
+      },
+      "noise": 0,
+      "scenario": "missing"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            411,
+            38,
+            35,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            679,
+            75,
+            42,
+            0
+          ],
+          "training": [
+            411,
+            38,
+            35,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            401,
+            49,
+            32,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            306,
+            85,
+            29,
+            0
+          ],
+          "training": [
+            402,
+            48,
+            32,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            423,
+            56,
+            31,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            258,
+            90,
+            26,
+            0
+          ],
+          "training": [
+            423,
+            56,
+            31,
+            0
+          ]
+        }
+      },
+      "compliance": 0,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 83,
+          "same": 109
+        },
+        "legacy": {
+          "fewer": 81,
+          "more": 25,
+          "same": 86
+        },
+        "training": {
+          "fewer": 0,
+          "more": 1,
+          "same": 191
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 98,
+          "conflicting": 143,
+          "correct": 1235,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 1235,
+          "indistinguishable": 0,
+          "pending": 6,
+          "predicted": 3250,
+          "retired": 15,
+          "silent": 3998,
+          "target": 98,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 2284,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 97,
+          "conflicting": 250,
+          "correct": 1243,
+          "first_conflict": 36,
+          "first_split": 192,
+          "followed": 1243,
+          "indistinguishable": 0,
+          "pending": 8,
+          "predicted": 3171,
+          "retired": 93,
+          "silent": 3883,
+          "target": 97,
+          "wrong": 0
+        },
+        "training": {
+          "active": 98,
+          "conflicting": 142,
+          "correct": 1236,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 1236,
+          "indistinguishable": 0,
+          "pending": 6,
+          "predicted": 3252,
+          "retired": 15,
+          "silent": 3998,
+          "target": 98,
+          "wrong": 0
+        }
+      },
+      "noise": 0.1,
+      "scenario": "missing"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            415,
+            39,
+            37,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            715,
+            85,
+            47,
+            0
+          ],
+          "training": [
+            415,
+            39,
+            37,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            418,
+            50,
+            34,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            287,
+            111,
+            31,
+            0
+          ],
+          "training": [
+            419,
+            49,
+            34,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            457,
+            59,
+            38,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            241,
+            134,
+            29,
+            0
+          ],
+          "training": [
+            457,
+            59,
+            38,
+            0
+          ]
+        }
+      },
+      "compliance": 1,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 83,
+          "same": 109
+        },
+        "legacy": {
+          "fewer": 88,
+          "more": 21,
+          "same": 83
+        },
+        "training": {
+          "fewer": 0,
+          "more": 1,
+          "same": 191
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 109,
+          "conflicting": 148,
+          "correct": 1290,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 1438,
+          "indistinguishable": 0,
+          "pending": 4,
+          "predicted": 3295,
+          "retired": 3,
+          "silent": 3938,
+          "target": 109,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 2284,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 107,
+          "conflicting": 330,
+          "correct": 1243,
+          "first_conflict": 36,
+          "first_split": 192,
+          "followed": 1573,
+          "indistinguishable": 0,
+          "pending": 7,
+          "predicted": 3087,
+          "retired": 79,
+          "silent": 3803,
+          "target": 107,
+          "wrong": 0
+        },
+        "training": {
+          "active": 109,
+          "conflicting": 147,
+          "correct": 1291,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 1438,
+          "indistinguishable": 0,
+          "pending": 4,
+          "predicted": 3297,
+          "retired": 3,
+          "silent": 3938,
+          "target": 109,
+          "wrong": 0
+        }
+      },
+      "noise": 0.1,
+      "scenario": "missing"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1418,
+            0,
+            64,
+            0
+          ],
+          "training": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1418,
+            0,
+            0,
+            64
+          ],
+          "training": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1418,
+            0,
+            0,
+            64
+          ],
+          "training": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "compliance": 0,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "legacy": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 0,
+          "indistinguishable": 192,
+          "pending": 0,
+          "predicted": 1770,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1770,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 4254,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 4254,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 5343,
+          "retired": 0,
+          "silent": 1122,
+          "target": 64,
+          "wrong": 128
+        },
+        "training": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 0,
+          "indistinguishable": 192,
+          "pending": 0,
+          "predicted": 1770,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        }
+      },
+      "noise": 0,
+      "scenario": "aligned"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1418,
+            0,
+            64,
+            0
+          ],
+          "training": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1418,
+            0,
+            0,
+            64
+          ],
+          "training": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1418,
+            0,
+            0,
+            64
+          ],
+          "training": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "compliance": 1,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "legacy": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 0,
+          "indistinguishable": 192,
+          "pending": 0,
+          "predicted": 1770,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1770,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 4254,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 4254,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 5343,
+          "retired": 0,
+          "silent": 1122,
+          "target": 64,
+          "wrong": 128
+        },
+        "training": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 0,
+          "indistinguishable": 192,
+          "pending": 0,
+          "predicted": 1770,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        }
+      },
+      "noise": 0,
+      "scenario": "aligned"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            857,
+            91,
+            38,
+            4
+          ],
+          "training": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            857,
+            91,
+            4,
+            38
+          ],
+          "training": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            857,
+            91,
+            0,
+            42
+          ],
+          "training": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "compliance": 0,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "legacy": {
+          "fewer": 132,
+          "more": 0,
+          "same": 60
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 0,
+          "indistinguishable": 24,
+          "pending": 0,
+          "predicted": 1755,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1755,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 126,
+          "conflicting": 273,
+          "correct": 2571,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 2571,
+          "indistinguishable": 0,
+          "pending": 3,
+          "predicted": 3744,
+          "retired": 33,
+          "silent": 2532,
+          "target": 42,
+          "wrong": 84
+        },
+        "training": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 0,
+          "indistinguishable": 24,
+          "pending": 0,
+          "predicted": 1755,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        }
+      },
+      "noise": 0.1,
+      "scenario": "aligned"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            923,
+            98,
+            44,
+            4
+          ],
+          "training": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            923,
+            98,
+            4,
+            44
+          ],
+          "training": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            923,
+            98,
+            0,
+            48
+          ],
+          "training": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "compliance": 1,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "legacy": {
+          "fewer": 132,
+          "more": 0,
+          "same": 60
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 0,
+          "indistinguishable": 24,
+          "pending": 0,
+          "predicted": 1755,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1755,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 144,
+          "conflicting": 294,
+          "correct": 2769,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 3063,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 3921,
+          "retired": 6,
+          "silent": 2313,
+          "target": 48,
+          "wrong": 96
+        },
+        "training": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 0,
+          "followed": 0,
+          "indistinguishable": 24,
+          "pending": 0,
+          "predicted": 1755,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        }
+      },
+      "noise": 0.1,
+      "scenario": "aligned"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            1418,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1418,
+            0,
+            64,
+            0
+          ],
+          "training": [
+            1418,
+            0,
+            64,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            1415,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1415,
+            0,
+            64,
+            0
+          ],
+          "training": [
+            1415,
+            0,
+            64,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            1419,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1419,
+            0,
+            64,
+            0
+          ],
+          "training": [
+            1419,
+            0,
+            64,
+            0
+          ]
+        }
+      },
+      "compliance": 0,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "legacy": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 4252,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 4252,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 5353,
+          "retired": 0,
+          "silent": 1124,
+          "target": 192,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1792,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 4252,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 4252,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 5353,
+          "retired": 0,
+          "silent": 1124,
+          "target": 192,
+          "wrong": 0
+        },
+        "training": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 4252,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 4252,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 5353,
+          "retired": 0,
+          "silent": 1124,
+          "target": 192,
+          "wrong": 0
+        }
+      },
+      "noise": 0,
+      "scenario": "independent"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            1418,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1418,
+            0,
+            64,
+            0
+          ],
+          "training": [
+            1418,
+            0,
+            64,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            1415,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1415,
+            0,
+            64,
+            0
+          ],
+          "training": [
+            1415,
+            0,
+            64,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            1419,
+            0,
+            64,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1419,
+            0,
+            64,
+            0
+          ],
+          "training": [
+            1419,
+            0,
+            64,
+            0
+          ]
+        }
+      },
+      "compliance": 1,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "legacy": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 4252,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 4252,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 5353,
+          "retired": 0,
+          "silent": 1124,
+          "target": 192,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1792,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 4252,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 4252,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 5353,
+          "retired": 0,
+          "silent": 1124,
+          "target": 192,
+          "wrong": 0
+        },
+        "training": {
+          "active": 192,
+          "conflicting": 0,
+          "correct": 4252,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 4252,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 5353,
+          "retired": 0,
+          "silent": 1124,
+          "target": 192,
+          "wrong": 0
+        }
+      },
+      "noise": 0,
+      "scenario": "independent"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            850,
+            93,
+            42,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            850,
+            93,
+            42,
+            0
+          ],
+          "training": [
+            850,
+            93,
+            42,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            750,
+            83,
+            36,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            750,
+            83,
+            36,
+            0
+          ],
+          "training": [
+            750,
+            83,
+            36,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            941,
+            106,
+            47,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            941,
+            106,
+            47,
+            0
+          ],
+          "training": [
+            941,
+            106,
+            47,
+            0
+          ]
+        }
+      },
+      "compliance": 0,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 136,
+          "same": 56
+        },
+        "legacy": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 125,
+          "conflicting": 282,
+          "correct": 2541,
+          "first_conflict": 13,
+          "first_split": 192,
+          "followed": 2541,
+          "indistinguishable": 0,
+          "pending": 2,
+          "predicted": 3813,
+          "retired": 29,
+          "silent": 2553,
+          "target": 125,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1792,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 125,
+          "conflicting": 282,
+          "correct": 2541,
+          "first_conflict": 13,
+          "first_split": 192,
+          "followed": 2541,
+          "indistinguishable": 0,
+          "pending": 2,
+          "predicted": 3813,
+          "retired": 29,
+          "silent": 2553,
+          "target": 125,
+          "wrong": 0
+        },
+        "training": {
+          "active": 125,
+          "conflicting": 282,
+          "correct": 2541,
+          "first_conflict": 13,
+          "first_split": 192,
+          "followed": 2541,
+          "indistinguishable": 0,
+          "pending": 2,
+          "predicted": 3813,
+          "retired": 29,
+          "silent": 2553,
+          "target": 125,
+          "wrong": 0
+        }
+      },
+      "noise": 0.1,
+      "scenario": "independent"
+    },
+    {
+      "by_target": {
+        "cost": {
+          "both": [
+            916,
+            100,
+            48,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            916,
+            100,
+            48,
+            0
+          ],
+          "training": [
+            916,
+            100,
+            48,
+            0
+          ]
+        },
+        "distance": {
+          "both": [
+            815,
+            91,
+            43,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            815,
+            91,
+            43,
+            0
+          ],
+          "training": [
+            815,
+            91,
+            43,
+            0
+          ]
+        },
+        "rating": {
+          "both": [
+            1008,
+            115,
+            53,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            1008,
+            115,
+            53,
+            0
+          ],
+          "training": [
+            1008,
+            115,
+            53,
+            0
+          ]
+        }
+      },
+      "compliance": 1,
+      "conflicts_vs": {
+        "first": {
+          "fewer": 0,
+          "more": 136,
+          "same": 56
+        },
+        "legacy": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        },
+        "training": {
+          "fewer": 0,
+          "more": 0,
+          "same": 192
+        }
+      },
+      "methods": {
+        "both": {
+          "active": 144,
+          "conflicting": 306,
+          "correct": 2739,
+          "first_conflict": 13,
+          "first_split": 192,
+          "followed": 3045,
+          "indistinguishable": 0,
+          "pending": 1,
+          "predicted": 3978,
+          "retired": 4,
+          "silent": 2331,
+          "target": 144,
+          "wrong": 0
+        },
+        "first": {
+          "active": 0,
+          "conflicting": 0,
+          "correct": 0,
+          "first_conflict": 0,
+          "first_split": 192,
+          "followed": 0,
+          "indistinguishable": 0,
+          "pending": 0,
+          "predicted": 1792,
+          "retired": 0,
+          "silent": 5376,
+          "target": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "active": 144,
+          "conflicting": 306,
+          "correct": 2739,
+          "first_conflict": 13,
+          "first_split": 192,
+          "followed": 3045,
+          "indistinguishable": 0,
+          "pending": 1,
+          "predicted": 3978,
+          "retired": 4,
+          "silent": 2331,
+          "target": 144,
+          "wrong": 0
+        },
+        "training": {
+          "active": 144,
+          "conflicting": 306,
+          "correct": 2739,
+          "first_conflict": 13,
+          "first_split": 192,
+          "followed": 3045,
+          "indistinguishable": 0,
+          "pending": 1,
+          "predicted": 3978,
+          "retired": 4,
+          "silent": 2331,
+          "target": 144,
+          "wrong": 0
+        }
+      },
+      "noise": 0.1,
+      "scenario": "independent"
+    }
+  ],
+  "model_calls": 0,
+  "scored_per_user": 28,
+  "seeds": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443,
+    444,
+    445,
+    446,
+    447,
+    448,
+    449,
+    450,
+    451,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462,
+    463
+  ],
+  "simulated": true,
+  "tool_calls": 0,
+  "users": 192
+}

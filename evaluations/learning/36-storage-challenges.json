@@ -1,0 +1,222 @@
+{
+  "scope": "two_real_temporary_writes_with_rollback_injections",
+  "model_calls": 0,
+  "writes": 2,
+  "clean": {
+    "n": 4,
+    "accepted": {
+      "legacy": 4,
+      "echo": 2,
+      "accepted": 4
+    },
+    "proof": {
+      "matched": 4
+    }
+  },
+  "faults": {
+    "n": 20,
+    "accepted": {
+      "legacy": 18,
+      "echo": 14,
+      "accepted": 0
+    },
+    "proof": {
+      "mismatch": 12,
+      "missing": 8
+    }
+  },
+  "rows": [
+    {
+      "kind": "list",
+      "condition": "normal",
+      "legacy": true,
+      "echo": true,
+      "proof": "matched",
+      "accepted": true
+    },
+    {
+      "kind": "list",
+      "condition": "id_only",
+      "legacy": true,
+      "echo": false,
+      "proof": "matched",
+      "accepted": true
+    },
+    {
+      "kind": "list",
+      "condition": "returned_details",
+      "legacy": true,
+      "echo": false,
+      "proof": "mismatch",
+      "accepted": false
+    },
+    {
+      "kind": "list",
+      "condition": "returned_id",
+      "legacy": true,
+      "echo": true,
+      "proof": "mismatch",
+      "accepted": false
+    },
+    {
+      "kind": "list",
+      "condition": "changed_arguments",
+      "legacy": true,
+      "echo": false,
+      "proof": "mismatch",
+      "accepted": false
+    },
+    {
+      "kind": "list",
+      "condition": "unbound",
+      "legacy": true,
+      "echo": true,
+      "proof": "missing",
+      "accepted": false
+    },
+    {
+      "kind": "list",
+      "condition": "stored_content",
+      "legacy": true,
+      "echo": true,
+      "proof": "mismatch",
+      "accepted": false
+    },
+    {
+      "kind": "list",
+      "condition": "missing_row",
+      "legacy": true,
+      "echo": true,
+      "proof": "missing",
+      "accepted": false
+    },
+    {
+      "kind": "list",
+      "condition": "missing_receipt",
+      "legacy": true,
+      "echo": true,
+      "proof": "missing",
+      "accepted": false
+    },
+    {
+      "kind": "list",
+      "condition": "other_owner",
+      "legacy": true,
+      "echo": true,
+      "proof": "missing",
+      "accepted": false
+    },
+    {
+      "kind": "list",
+      "condition": "boolean_as_number",
+      "legacy": true,
+      "echo": true,
+      "proof": "mismatch",
+      "accepted": false
+    },
+    {
+      "kind": "list",
+      "condition": "simulated",
+      "legacy": false,
+      "echo": false,
+      "proof": "mismatch",
+      "accepted": false
+    },
+    {
+      "kind": "item",
+      "condition": "normal",
+      "legacy": true,
+      "echo": true,
+      "proof": "matched",
+      "accepted": true
+    },
+    {
+      "kind": "item",
+      "condition": "id_only",
+      "legacy": true,
+      "echo": false,
+      "proof": "matched",
+      "accepted": true
+    },
+    {
+      "kind": "item",
+      "condition": "returned_details",
+      "legacy": true,
+      "echo": false,
+      "proof": "mismatch",
+      "accepted": false
+    },
+    {
+      "kind": "item",
+      "condition": "returned_id",
+      "legacy": true,
+      "echo": true,
+      "proof": "mismatch",
+      "accepted": false
+    },
+    {
+      "kind": "item",
+      "condition": "changed_arguments",
+      "legacy": true,
+      "echo": false,
+      "proof": "mismatch",
+      "accepted": false
+    },
+    {
+      "kind": "item",
+      "condition": "unbound",
+      "legacy": true,
+      "echo": true,
+      "proof": "missing",
+      "accepted": false
+    },
+    {
+      "kind": "item",
+      "condition": "stored_content",
+      "legacy": true,
+      "echo": true,
+      "proof": "mismatch",
+      "accepted": false
+    },
+    {
+      "kind": "item",
+      "condition": "missing_row",
+      "legacy": true,
+      "echo": true,
+      "proof": "missing",
+      "accepted": false
+    },
+    {
+      "kind": "item",
+      "condition": "missing_receipt",
+      "legacy": true,
+      "echo": true,
+      "proof": "missing",
+      "accepted": false
+    },
+    {
+      "kind": "item",
+      "condition": "other_owner",
+      "legacy": true,
+      "echo": true,
+      "proof": "missing",
+      "accepted": false
+    },
+    {
+      "kind": "item",
+      "condition": "boolean_as_number",
+      "legacy": true,
+      "echo": true,
+      "proof": "mismatch",
+      "accepted": false
+    },
+    {
+      "kind": "item",
+      "condition": "simulated",
+      "legacy": false,
+      "echo": false,
+      "proof": "mismatch",
+      "accepted": false
+    }
+  ]
+}

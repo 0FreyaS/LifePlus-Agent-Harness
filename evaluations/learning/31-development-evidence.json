@@ -1,0 +1,13 @@
+{
+  "source": "1a46bb1cfaa06fd634ecd311e018fe1c2eac6b334f4c5dfd2d358e6b2b1ae34b",
+  "models": {
+    "gpt-5.6-luna": {
+      "semantic": 179,
+      "confirmed": []
+    },
+    "gpt-6.2-sol": {
+      "semantic": 406,
+      "confirmed": []
+    }
+  }
+}

@@ -1,0 +1,561 @@
+{
+  "scope": "synthetic_preference_simulation",
+  "model_calls": 0,
+  "tool_calls": 0,
+  "seeds_per_condition": 128,
+  "test_predictions_per_method_per_condition": 3072,
+  "conditions": [
+    {
+      "condition": "stable",
+      "noise": 0,
+      "compliance": 0,
+      "methods": {
+        "first": {
+          "predicted": 1002,
+          "visible": 0,
+          "followed": 0,
+          "conflicting": 0,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 0,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "always_visible": {
+          "predicted": 3072,
+          "visible": 3072,
+          "followed": 3072,
+          "conflicting": 0,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 128,
+          "retained_target": 128,
+          "target": 128,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "periodic_audit": {
+          "predicted": 3072,
+          "visible": 2451,
+          "followed": 2451,
+          "conflicting": 0,
+          "silent": 621,
+          "confirmed": 621,
+          "held": 128,
+          "retained_target": 128,
+          "target": 128,
+          "retired": 0,
+          "median_to_retire": null
+        }
+      }
+    },
+    {
+      "condition": "stable",
+      "noise": 0,
+      "compliance": 0.5,
+      "methods": {
+        "first": {
+          "predicted": 1002,
+          "visible": 0,
+          "followed": 0,
+          "conflicting": 0,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 0,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "always_visible": {
+          "predicted": 3072,
+          "visible": 3072,
+          "followed": 3072,
+          "conflicting": 0,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 128,
+          "retained_target": 128,
+          "target": 128,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "periodic_audit": {
+          "predicted": 3072,
+          "visible": 2451,
+          "followed": 2451,
+          "conflicting": 0,
+          "silent": 621,
+          "confirmed": 621,
+          "held": 128,
+          "retained_target": 128,
+          "target": 128,
+          "retired": 0,
+          "median_to_retire": null
+        }
+      }
+    },
+    {
+      "condition": "stable",
+      "noise": 0,
+      "compliance": 1,
+      "methods": {
+        "first": {
+          "predicted": 1002,
+          "visible": 0,
+          "followed": 0,
+          "conflicting": 0,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 0,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "always_visible": {
+          "predicted": 3072,
+          "visible": 3072,
+          "followed": 3072,
+          "conflicting": 0,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 128,
+          "retained_target": 128,
+          "target": 128,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "periodic_audit": {
+          "predicted": 3072,
+          "visible": 2451,
+          "followed": 2451,
+          "conflicting": 0,
+          "silent": 621,
+          "confirmed": 621,
+          "held": 128,
+          "retained_target": 128,
+          "target": 128,
+          "retired": 0,
+          "median_to_retire": null
+        }
+      }
+    },
+    {
+      "condition": "stable",
+      "noise": 0.1,
+      "compliance": 0,
+      "methods": {
+        "first": {
+          "predicted": 1015,
+          "visible": 0,
+          "followed": 0,
+          "conflicting": 0,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 0,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "always_visible": {
+          "predicted": 2207,
+          "visible": 2055,
+          "followed": 1861,
+          "conflicting": 194,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 90,
+          "retained_target": 74,
+          "target": 79,
+          "retired": 16,
+          "median_to_retire": 10.5
+        },
+        "periodic_audit": {
+          "predicted": 2207,
+          "visible": 1611,
+          "followed": 1453,
+          "conflicting": 158,
+          "silent": 444,
+          "confirmed": 408,
+          "held": 90,
+          "retained_target": 74,
+          "target": 79,
+          "retired": 16,
+          "median_to_retire": 10.5
+        }
+      }
+    },
+    {
+      "condition": "stable",
+      "noise": 0.1,
+      "compliance": 0.5,
+      "methods": {
+        "first": {
+          "predicted": 1015,
+          "visible": 0,
+          "followed": 0,
+          "conflicting": 0,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 0,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "always_visible": {
+          "predicted": 2341,
+          "visible": 2297,
+          "followed": 2182,
+          "conflicting": 220,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 95,
+          "retained_target": 90,
+          "target": 94,
+          "retired": 5,
+          "median_to_retire": 8
+        },
+        "periodic_audit": {
+          "predicted": 2317,
+          "visible": 1756,
+          "followed": 1667,
+          "conflicting": 170,
+          "silent": 490,
+          "confirmed": 448,
+          "held": 94,
+          "retained_target": 88,
+          "target": 92,
+          "retired": 6,
+          "median_to_retire": 7.5
+        }
+      }
+    },
+    {
+      "condition": "stable",
+      "noise": 0.1,
+      "compliance": 1,
+      "methods": {
+        "first": {
+          "predicted": 1015,
+          "visible": 0,
+          "followed": 0,
+          "conflicting": 0,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 0,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "always_visible": {
+          "predicted": 2428,
+          "visible": 2464,
+          "followed": 2464,
+          "conflicting": 240,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 100,
+          "retained_target": 100,
+          "target": 103,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "periodic_audit": {
+          "predicted": 2403,
+          "visible": 1888,
+          "followed": 1888,
+          "conflicting": 188,
+          "silent": 527,
+          "confirmed": 483,
+          "held": 99,
+          "retained_target": 98,
+          "target": 101,
+          "retired": 2,
+          "median_to_retire": 4.0
+        }
+      }
+    },
+    {
+      "condition": "switch",
+      "noise": 0,
+      "compliance": 0,
+      "methods": {
+        "first": {
+          "predicted": 1071,
+          "visible": 0,
+          "followed": 0,
+          "conflicting": 0,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 0,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "always_visible": {
+          "predicted": 990,
+          "visible": 256,
+          "followed": 0,
+          "conflicting": 256,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 128,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 128,
+          "median_to_retire": 2.0
+        },
+        "periodic_audit": {
+          "predicted": 990,
+          "visible": 144,
+          "followed": 0,
+          "conflicting": 144,
+          "silent": 112,
+          "confirmed": 0,
+          "held": 128,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 128,
+          "median_to_retire": 2.0
+        }
+      }
+    },
+    {
+      "condition": "switch",
+      "noise": 0,
+      "compliance": 0.5,
+      "methods": {
+        "first": {
+          "predicted": 1071,
+          "visible": 0,
+          "followed": 0,
+          "conflicting": 0,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 0,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "always_visible": {
+          "predicted": 833,
+          "visible": 687,
+          "followed": 334,
+          "conflicting": 687,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 128,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 127,
+          "median_to_retire": 4
+        },
+        "periodic_audit": {
+          "predicted": 958,
+          "visible": 167,
+          "followed": 76,
+          "conflicting": 167,
+          "silent": 180,
+          "confirmed": 0,
+          "held": 128,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 128,
+          "median_to_retire": 2.0
+        }
+      }
+    },
+    {
+      "condition": "switch",
+      "noise": 0,
+      "compliance": 1,
+      "methods": {
+        "first": {
+          "predicted": 1071,
+          "visible": 0,
+          "followed": 0,
+          "conflicting": 0,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 0,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "always_visible": {
+          "predicted": 0,
+          "visible": 3072,
+          "followed": 3072,
+          "conflicting": 3072,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 128,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "periodic_audit": {
+          "predicted": 927,
+          "visible": 193,
+          "followed": 193,
+          "conflicting": 193,
+          "silent": 256,
+          "confirmed": 0,
+          "held": 128,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 128,
+          "median_to_retire": 3.0
+        }
+      }
+    },
+    {
+      "condition": "switch",
+      "noise": 0.1,
+      "compliance": 0,
+      "methods": {
+        "first": {
+          "predicted": 1067,
+          "visible": 0,
+          "followed": 0,
+          "conflicting": 0,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 0,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "always_visible": {
+          "predicted": 1008,
+          "visible": 181,
+          "followed": 6,
+          "conflicting": 175,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 90,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 90,
+          "median_to_retire": 2.0
+        },
+        "periodic_audit": {
+          "predicted": 1008,
+          "visible": 119,
+          "followed": 3,
+          "conflicting": 116,
+          "silent": 62,
+          "confirmed": 3,
+          "held": 90,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 90,
+          "median_to_retire": 2.0
+        }
+      }
+    },
+    {
+      "condition": "switch",
+      "noise": 0.1,
+      "compliance": 0.5,
+      "methods": {
+        "first": {
+          "predicted": 1067,
+          "visible": 0,
+          "followed": 0,
+          "conflicting": 0,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 0,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "always_visible": {
+          "predicted": 892,
+          "visible": 553,
+          "followed": 283,
+          "conflicting": 526,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 95,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 94,
+          "median_to_retire": 4.0
+        },
+        "periodic_audit": {
+          "predicted": 976,
+          "visible": 159,
+          "followed": 75,
+          "conflicting": 155,
+          "silent": 123,
+          "confirmed": 5,
+          "held": 94,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 94,
+          "median_to_retire": 3.0
+        }
+      }
+    },
+    {
+      "condition": "switch",
+      "noise": 0.1,
+      "compliance": 1,
+      "methods": {
+        "first": {
+          "predicted": 1067,
+          "visible": 0,
+          "followed": 0,
+          "conflicting": 0,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 0,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "always_visible": {
+          "predicted": 342,
+          "visible": 2400,
+          "followed": 2400,
+          "conflicting": 2281,
+          "silent": 0,
+          "confirmed": 0,
+          "held": 100,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 0,
+          "median_to_retire": null
+        },
+        "periodic_audit": {
+          "predicted": 940,
+          "visible": 205,
+          "followed": 205,
+          "conflicting": 199,
+          "silent": 210,
+          "confirmed": 9,
+          "held": 99,
+          "retained_target": 0,
+          "target": 0,
+          "retired": 99,
+          "median_to_retire": 4
+        }
+      }
+    }
+  ]
+}

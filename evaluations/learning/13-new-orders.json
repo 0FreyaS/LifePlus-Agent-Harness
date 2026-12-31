@@ -1,0 +1,88 @@
+{
+  "scope": "synthetic_curriculum_search",
+  "model_calls": 0,
+  "tool_calls": 0,
+  "seeds": 32,
+  "shuffle_history": true,
+  "start_seed": 32,
+  "diagnosed_vs": {
+    "prior_ranking": {
+      "wins": 5,
+      "ties": 27,
+      "losses": 0
+    },
+    "random_miss": {
+      "wins": 3,
+      "ties": 29,
+      "losses": 0
+    }
+  },
+  "metrics": {
+    "initial": {
+      "mean_correct": 13.6875,
+      "min": 12,
+      "max": 15,
+      "errors": 0,
+      "labels": 0
+    },
+    "grammar_with_scope": {
+      "mean_correct": 39.0,
+      "min": 39,
+      "max": 39,
+      "errors": 0,
+      "labels": 0
+    },
+    "continuous": {
+      "mean_correct": 16.21875,
+      "min": 12,
+      "max": 21,
+      "errors": 0,
+      "labels": 512
+    },
+    "random_examples": {
+      "mean_correct": 14.34375,
+      "min": 12,
+      "max": 18,
+      "errors": 0,
+      "labels": 512
+    },
+    "random_topic": {
+      "mean_correct": 20.625,
+      "min": 15,
+      "max": 27,
+      "errors": 0,
+      "labels": 512
+    },
+    "unfiltered": {
+      "mean_correct": 23.0625,
+      "min": 18,
+      "max": 24,
+      "errors": 0,
+      "labels": 512
+    },
+    "random_miss": {
+      "mean_correct": 25.40625,
+      "min": 21,
+      "max": 27,
+      "errors": 0,
+      "labels": 512
+    },
+    "prior_ranking": {
+      "mean_correct": 24.75,
+      "min": 18,
+      "max": 27,
+      "errors": 0,
+      "labels": 512
+    },
+    "diagnosed": {
+      "mean_correct": 25.6875,
+      "min": 24,
+      "max": 27,
+      "errors": 0,
+      "labels": 512
+    }
+  },
+  "first_seed": {"seed": 32, "warmup": 23, "dev": 47, "per_gate": 47, "held_out": 60, "kinds": {"repair": 39, "valid": 13, "subset": 2, "no_cue": 6}, "scores": {"initial": {"uncovered": 24, "protected": 21, "correct": 15}, "grammar_with_scope": {"correct": 39, "protected": 21}, "continuous": {"validating": 15, "protected": 21, "correct": 15, "uncovered": 9}, "random_examples": {"uncovered": 24, "protected": 21, "correct": 15}, "random_topic": {"uncovered": 21, "protected": 21, "correct": 18}, "unfiltered": {"correct": 24, "protected": 21, "at_limit": 15}, "random_miss": {"correct": 27, "protected": 21, "at_limit": 12}, "prior_ranking": {"correct": 27, "protected": 21, "at_limit": 12}, "diagnosed": {"correct": 27, "protected": 21, "at_limit": 12}}, "changes": [{"id": "422000", "topic": ["destination", "name"], "before": "uncovered", "after": "correct"}, {"id": "422001", "topic": ["destination", "name"], "before": "uncovered", "after": "correct"}, {"id": "422002", "topic": ["destination", "name"], "before": "uncovered", "after": "correct"}, {"id": "422008", "topic": ["origin", "name"], "before": "uncovered", "after": "correct"}, {"id": "422009", "topic": ["origin", "name"], "before": "uncovered", "after": "correct"}, {"id": "422010", "topic": ["origin", "name"], "before": "uncovered", "after": "correct"}, {"id": "422016", "topic": ["anchor", "name"], "before": "uncovered", "after": "correct"}, {"id": "422017", "topic": ["anchor", "name"], "before": "uncovered", "after": "correct"}, {"id": "422018", "topic": ["anchor", "name"], "before": "uncovered", "after": "correct"}, {"id": "422032", "topic": ["weather", "result"], "before": "uncovered", "after": "correct"}, {"id": "422033", "topic": ["weather", "result"], "before": "uncovered", "after": "correct"}, {"id": "422034", "topic": ["weather", "result"], "before": "uncovered", "after": "correct"}, {"id": "422036", "topic": ["weather", "weather_result"], "before": "uncovered", "after": "at_limit"}, {"id": "422037", "topic": ["weather", "weather_result"], "before": "uncovered", "after": "at_limit"}, {"id": "422038", "topic": ["weather", "weather_result"], "before": "uncovered", "after": "at_limit"}, {"id": "422040", "topic": ["route", "content"], "before": "uncovered", "after": "at_limit"}, {"id": "422041", "topic": ["route", "content"], "before": "uncovered", "after": "at_limit"}, {"id": "422042", "topic": ["route", "content"], "before": "uncovered", "after": "at_limit"}, {"id": "422044", "topic": ["route", "result"], "before": "uncovered", "after": "at_limit"}, {"id": "422045", "topic": ["route", "result"], "before": "uncovered", "after": "at_limit"}, {"id": "422046", "topic": ["route", "result"], "before": "uncovered", "after": "at_limit"}, {"id": "422048", "topic": ["route", "route"], "before": "uncovered", "after": "at_limit"}, {"id": "422049", "topic": ["route", "route"], "before": "uncovered", "after": "at_limit"}, {"id": "422050", "topic": ["route", "route"], "before": "uncovered", "after": "at_limit"}], "search": {"continuous": {"teacher_labels": 16}, "random_examples": {"teacher_labels": 16, "history": [{"round": 1, "topics": [["destination", "location"], ["origin", "location"], ["origin", "name"], ["route", "result"]], "gained": 0, "lost": 0, "errors": 0, "accepted": false, "diagnosis": null}, {"round": 2, "topics": [["destination", "location"], ["poi_id", "id"], ["weather", "weather_result"]], "gained": 0, "lost": 0, "errors": 0, "accepted": false, "diagnosis": null}, {"round": 3, "topics": [["poi_id", "id"], ["route", "content"], ["route", "result"], ["route", "route"]], "gained": 0, "lost": 0, "errors": 0, "accepted": false, "diagnosis": null}, {"round": 4, "topics": [["anchor", "name"], ["destination", "location"], ["destination", "name"], ["weather", "weather_result"]], "gained": 0, "lost": 0, "errors": 0, "accepted": false, "diagnosis": null}]}, "random_topic": {"teacher_labels": 16, "history": [{"round": 1, "topics": [["destination", "location"]], "gained": 0, "lost": 0, "errors": 0, "accepted": false, "diagnosis": null}, {"round": 2, "topics": [["anchor", "name"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": null}, {"round": 3, "topics": [["origin", "location"]], "gained": 0, "lost": 0, "errors": 0, "accepted": false, "diagnosis": null}, {"round": 4, "topics": [["weather", "content"]], "gained": 0, "lost": 0, "errors": 0, "accepted": false, "diagnosis": null}]}, "unfiltered": {"teacher_labels": 16, "history": [{"round": 1, "topics": [["anchor", "name"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": null}, {"round": 2, "topics": [["destination", "name"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": null}, {"round": 3, "topics": [["origin", "name"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": null}, {"round": 4, "topics": [["route", "content"]], "gained": 0, "lost": 0, "errors": 0, "accepted": false, "diagnosis": null}]}, "random_miss": {"teacher_labels": 16, "history": [{"round": 1, "topics": [["destination", "name"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": null}, {"round": 2, "topics": [["origin", "name"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": null}, {"round": 3, "topics": [["route", "content"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": null}, {"round": 4, "topics": [["weather", "result"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": null}]}, "prior_ranking": {"teacher_labels": 16, "history": [{"round": 1, "topics": [["anchor", "name"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": null}, {"round": 2, "topics": [["destination", "name"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": null}, {"round": 3, "topics": [["origin", "name"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": null}, {"round": 4, "topics": [["weather", "result"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": null}]}, "diagnosed": {"teacher_labels": 16, "history": [{"round": 1, "topics": [["anchor", "name"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": {"topic": ["anchor", "name"], "misses": 2, "estimated_lessons": 3}}, {"round": 2, "topics": [["destination", "name"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": {"topic": ["destination", "name"], "misses": 2, "estimated_lessons": 3}}, {"round": 3, "topics": [["origin", "name"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": {"topic": ["origin", "name"], "misses": 2, "estimated_lessons": 3}}, {"round": 4, "topics": [["weather", "result"]], "gained": 2, "lost": 0, "errors": 0, "accepted": true, "diagnosis": {"topic": ["weather", "result"], "misses": 2, "estimated_lessons": 4}}]}}},
+  "practice_sha256": "8548cf1df290fe0d3f76af34f3da34faf68b456e5cdd934e202764d669ecbb00",
+  "paired_correct": [{"initial": 15, "grammar_with_scope": 39, "continuous": 15, "random_examples": 15, "random_topic": 18, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 12, "grammar_with_scope": 39, "continuous": 15, "random_examples": 12, "random_topic": 24, "unfiltered": 24, "random_miss": 24, "prior_ranking": 24, "diagnosed": 24}, {"initial": 12, "grammar_with_scope": 39, "continuous": 15, "random_examples": 15, "random_topic": 18, "unfiltered": 24, "random_miss": 24, "prior_ranking": 24, "diagnosed": 24}, {"initial": 12, "grammar_with_scope": 39, "continuous": 15, "random_examples": 12, "random_topic": 18, "unfiltered": 18, "random_miss": 24, "prior_ranking": 18, "diagnosed": 24}, {"initial": 15, "grammar_with_scope": 39, "continuous": 15, "random_examples": 15, "random_topic": 18, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 15, "grammar_with_scope": 39, "continuous": 18, "random_examples": 15, "random_topic": 24, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 12, "grammar_with_scope": 39, "continuous": 15, "random_examples": 12, "random_topic": 18, "unfiltered": 24, "random_miss": 24, "prior_ranking": 24, "diagnosed": 24}, {"initial": 15, "grammar_with_scope": 39, "continuous": 18, "random_examples": 15, "random_topic": 21, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 12, "grammar_with_scope": 39, "continuous": 15, "random_examples": 15, "random_topic": 18, "unfiltered": 24, "random_miss": 24, "prior_ranking": 24, "diagnosed": 24}, {"initial": 15, "grammar_with_scope": 39, "continuous": 18, "random_examples": 15, "random_topic": 18, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 12, "grammar_with_scope": 39, "continuous": 21, "random_examples": 15, "random_topic": 21, "unfiltered": 24, "random_miss": 24, "prior_ranking": 24, "diagnosed": 24}, {"initial": 15, "grammar_with_scope": 39, "continuous": 15, "random_examples": 15, "random_topic": 21, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 12, "grammar_with_scope": 39, "continuous": 15, "random_examples": 12, "random_topic": 18, "unfiltered": 18, "random_miss": 21, "prior_ranking": 18, "diagnosed": 24}, {"initial": 15, "grammar_with_scope": 39, "continuous": 18, "random_examples": 15, "random_topic": 21, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 12, "grammar_with_scope": 39, "continuous": 12, "random_examples": 12, "random_topic": 15, "unfiltered": 18, "random_miss": 21, "prior_ranking": 18, "diagnosed": 24}, {"initial": 12, "grammar_with_scope": 39, "continuous": 15, "random_examples": 15, "random_topic": 21, "unfiltered": 24, "random_miss": 24, "prior_ranking": 24, "diagnosed": 24}, {"initial": 12, "grammar_with_scope": 39, "continuous": 18, "random_examples": 15, "random_topic": 21, "unfiltered": 24, "random_miss": 24, "prior_ranking": 24, "diagnosed": 24}, {"initial": 12, "grammar_with_scope": 39, "continuous": 18, "random_examples": 18, "random_topic": 21, "unfiltered": 24, "random_miss": 24, "prior_ranking": 24, "diagnosed": 24}, {"initial": 15, "grammar_with_scope": 39, "continuous": 15, "random_examples": 15, "random_topic": 18, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 12, "grammar_with_scope": 39, "continuous": 12, "random_examples": 12, "random_topic": 21, "unfiltered": 18, "random_miss": 21, "prior_ranking": 18, "diagnosed": 24}, {"initial": 15, "grammar_with_scope": 39, "continuous": 18, "random_examples": 15, "random_topic": 27, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 15, "grammar_with_scope": 39, "continuous": 18, "random_examples": 15, "random_topic": 24, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 15, "grammar_with_scope": 39, "continuous": 15, "random_examples": 15, "random_topic": 24, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 15, "grammar_with_scope": 39, "continuous": 18, "random_examples": 15, "random_topic": 18, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 12, "grammar_with_scope": 39, "continuous": 15, "random_examples": 12, "random_topic": 21, "unfiltered": 24, "random_miss": 24, "prior_ranking": 24, "diagnosed": 24}, {"initial": 15, "grammar_with_scope": 39, "continuous": 18, "random_examples": 15, "random_topic": 24, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 15, "grammar_with_scope": 39, "continuous": 15, "random_examples": 15, "random_topic": 21, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 12, "grammar_with_scope": 39, "continuous": 12, "random_examples": 12, "random_topic": 18, "unfiltered": 18, "random_miss": 24, "prior_ranking": 18, "diagnosed": 24}, {"initial": 15, "grammar_with_scope": 39, "continuous": 18, "random_examples": 15, "random_topic": 24, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 15, "grammar_with_scope": 39, "continuous": 18, "random_examples": 15, "random_topic": 24, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 15, "grammar_with_scope": 39, "continuous": 21, "random_examples": 15, "random_topic": 21, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}, {"initial": 15, "grammar_with_scope": 39, "continuous": 15, "random_examples": 15, "random_topic": 21, "unfiltered": 24, "random_miss": 27, "prior_ranking": 27, "diagnosed": 27}]
+}

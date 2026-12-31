@@ -1,10 +1,12 @@
+import type { PlannerMode, PlannerState, Replay } from './plannerLearning'
+import type { Mode, Domain, Profile, Suggestion } from './learning'
 import { fetchEventSource } from '@microsoft/fetch-event-source'
 
 export type Session = { id: string; title: string; created_at: string; updated_at: string }
 export type InputResponse = { task_id: string; status: string; created_task_id?: string; additional_task_error?: { message: string; query: string } }
 export type Review = { is_bad_case: boolean; category: string; root_cause: string; expected_answer: string; note: string; updated_at?: string }
 export type Task = { id: string; session_id: string; user_id?: string; query: string; status: string; mode: string; answer?: string; domain?: string; review?: Review | null; interrupt_json?: string; interrupt?: Interrupt; last_seq: number; created_at: string; children?: Task[]; parent_task_id?: string; plan_json?: string; can_retry?: boolean }
-export type Interrupt = { id: string; kind: 'clarification' | 'selection' | 'approval'; question: string; domain?: string; field?: string; arguments?: Record<string, unknown>; candidates?: Record<string, unknown>[]; operation_key?: string; issued_at?: string; expires_at?: string; expired?: boolean }
+export type Interrupt = { learning?: { version: number; suggestion: Suggestion | null }; id: string; kind: 'clarification' | 'selection' | 'approval'; question: string; domain?: string; field?: string; arguments?: Record<string, unknown>; candidates?: Record<string, unknown>[]; operation_key?: string; issued_at?: string; expires_at?: string; expired?: boolean }
 export type RunEvent = { seq: number; event_id: string; task_id: string; type: string; created_at: string; [key: string]: any }
 export type Health = { status: string; default_task_mode: string; model_configured: boolean; model_name?: string | null; maps_configured: boolean; checkpoint_backend?: string; session_cache?: string; long_term_memory?: string; rag_backend?: string }
 export type LifeState = { itineraries: { id: string; title: string; created_at: string }[]; reminders: { id: string; title: string; remind_at: string; status: string }[] }
@@ -24,7 +26,24 @@ async function request<T>(url: string, init: RequestInit = {}): Promise<T> {
   return response.json()
 }
 
+const plannerPath = '/api/learning/planner'
 export const api = {
+  plannerReplay: (counterexample: boolean) => request<Replay>(plannerPath + '/replay?counterexample=' + counterexample),
+  plannerLearning: () => request<PlannerState>(plannerPath + '/state'),
+  setPlannerLearning: (state: PlannerMode) => request<PlannerState>(plannerPath + '/state', {
+    method: 'PUT', body: JSON.stringify({ state }),
+  }),
+  clearPlannerLearning: () => request<PlannerState>(plannerPath + '/state', { method: 'DELETE' }),
+  rollbackPlanner: (version: number) => request<PlannerState>(plannerPath + '/rollback', {
+    method: 'POST', body: JSON.stringify({ version }),
+  }),
+  learning: (mode: Mode) => request<Profile>(`/api/learning/${mode}`),
+  configureLearning: (mode: Mode, enabled: boolean) => request<Profile>(`/api/learning/${mode}`, {
+    method: 'PUT', body: JSON.stringify({ enabled }),
+  }),
+  clearLearning: (mode: Mode) => request<Profile>(`/api/learning/${mode}`, { method: 'DELETE' }),
+  rollbackLearning: (mode: Mode, domain: Domain, version: number) =>
+    request<Profile>(`/api/learning/${mode}/${domain}/rollback`, { method: 'POST', body: JSON.stringify({ version }) }),
   health: () => request<Health>('/api/health'),
   sessions: () => request<Session[]>('/api/sessions'),
   createSession: () => request<Session>('/api/sessions', { method: 'POST' }),

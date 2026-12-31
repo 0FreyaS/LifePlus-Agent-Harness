@@ -2,8 +2,22 @@ from typing import Annotated, Any, Literal
 import unicodedata
 
 from langgraph.graph.message import add_messages
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, StrictBool, field_validator
 from typing_extensions import NotRequired, TypedDict
+
+
+class TaskReview(BaseModel):
+    is_bad_case: StrictBool = False
+    category: Literal["intent", "slot", "memory", "skill", "tool", "knowledge", "policy",
+                      "response_quality", "latency", "other", ""] = ""
+    root_cause: str = Field(default="", max_length=4000)
+    expected_answer: str = Field(default="", max_length=4000)
+    note: str = Field(default="", max_length=4000)
+
+    @field_validator("category", "root_cause", "expected_answer", "note", mode="before")
+    @classmethod
+    def trim_fields(cls, value):
+        return value.strip() if isinstance(value, str) else value
 
 
 class ChatRequest(BaseModel):

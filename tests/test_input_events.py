@@ -156,6 +156,20 @@ async def pending_music(client, live=False):
     return session, task
 
 
+@pytest.mark.asyncio
+async def test_waiting_single_task_keeps_domain_for_qualified_cancel(client):
+    session, music = await pending_music(client)
+    assert music["domain"] == "music"
+    url = f"/api/sessions/{session}/messages"
+    other = await client.post(url, json={"message": "导航去西湖", "mode": "demo"})
+    place = await until(client, other.json()["task_id"], "waiting_user")
+    assert place["domain"] == "navigation"
+    response = await client.post(url, json={"message": "取消音乐搜索", "mode": "demo"})
+    assert response.status_code == 200
+    assert (await client.get(f"/api/tasks/{music['id']}")).json()["status"] == "cancelled"
+    assert (await client.get(f"/api/tasks/{place['id']}")).json()["status"] == "waiting_user"
+
+
 def install_model(task_id, **kwargs):
     model = Model({"route": "resume", "task_id": task_id, "answer": "第二个吧", "new_query": "杭州那边的天气也帮我看看"}, **kwargs)
     app.state.context.llm = model

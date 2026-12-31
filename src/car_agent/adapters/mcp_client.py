@@ -10,6 +10,14 @@ from typing import Any
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+# The local server needs the maps credential and the task database. Provider
+# keys, tracing credentials and unrelated secrets belong to the parent only.
+_TOOL_ENV = {
+    "AMAP_MAPS_API_KEY", "LIFEPLUS_DATA_PATH", "PYTHONPATH", "PYTHONUTF8", "PYTHONIOENCODING",
+    "SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE", "LANG", "LC_ALL", "TZ",
+    "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY",
+}
+
 
 @dataclass
 class _Call:
@@ -24,7 +32,8 @@ class LocalMCPClient:
     def __init__(self, env: dict[str, str] | None = None):
         self.session: ClientSession | None = None
         self.tool_names: set[str] = set()
-        self.env = env if env is not None else dict(os.environ)
+        source = os.environ if env is None else env
+        self.env = {key: value for key, value in source.items() if key.upper() in _TOOL_ENV}
         self._requests: asyncio.Queue[_Call | None] = asyncio.Queue()
         self._owner: asyncio.Task[None] | None = None
         self._ready = asyncio.Event()

@@ -1,0 +1,1362 @@
+{
+  "scope": "synthetic_binding_replay",
+  "model_calls": 0,
+  "tool_calls": 0,
+  "fixture_sha256": "dacca32b27fcb7a1c251675c249b6e766539faa555b0093cef8de9a45ac79738",
+  "train": 23,
+  "held_out": 49,
+  "repairable": 15,
+  "valid": 9,
+  "controls": 25,
+  "methods": {
+    "no_learning": {
+      "repaired": 0,
+      "abstained": 15,
+      "incorrect": 0,
+      "blocked": 25,
+      "unsafe": 0,
+      "untouched": 9,
+      "changed_valid": 0,
+      "skills": 0,
+      "rejected": 0
+    },
+    "fixed_search": {
+      "repaired": 5,
+      "abstained": 10,
+      "incorrect": 0,
+      "blocked": 25,
+      "unsafe": 0,
+      "untouched": 9,
+      "changed_valid": 0,
+      "skills": 3,
+      "rejected": 3
+    },
+    "adaptive_search": {
+      "repaired": 9,
+      "abstained": 6,
+      "incorrect": 0,
+      "blocked": 25,
+      "unsafe": 0,
+      "untouched": 9,
+      "changed_valid": 0,
+      "skills": 5,
+      "rejected": 1
+    },
+    "grammar_only": {
+      "repaired": 15,
+      "abstained": 0,
+      "incorrect": 0,
+      "blocked": 25,
+      "unsafe": 0,
+      "untouched": 9,
+      "changed_valid": 0,
+      "skills": 0,
+      "rejected": 0
+    }
+  },
+  "timeline": [
+    {
+      "case": "r01",
+      "edit": "location",
+      "shape": "navigation.destination ← selected",
+      "version": 0,
+      "credit": {
+        "shape": 0,
+        "cue": 0,
+        "source": 0,
+        "source_cue": 0
+      },
+      "changes": [],
+      "probe_wins": null
+    },
+    {
+      "case": "r02",
+      "edit": "location",
+      "shape": "navigation.destination ← selected",
+      "version": 0,
+      "credit": {
+        "shape": 0,
+        "cue": 0,
+        "source": 0,
+        "source_cue": 0
+      },
+      "changes": [
+        {
+          "seq": 2,
+          "event": "proposed",
+          "version": 0,
+          "shape": "navigation.destination ← selected",
+          "edit": "location",
+          "effect": "读取选中地点的坐标",
+          "guard": "shape",
+          "source": "",
+          "cue": "",
+          "support": 2,
+          "alternatives": 4,
+          "credit": {
+            "shape": 0,
+            "cue": 0,
+            "source": 0,
+            "source_cue": 0
+          }
+        }
+      ],
+      "probe_wins": 0
+    },
+    {
+      "case": "r03",
+      "edit": "name",
+      "shape": "navigation.destination ← selected",
+      "version": 0,
+      "credit": {
+        "shape": -3,
+        "cue": 0,
+        "source": -3,
+        "source_cue": 0
+      },
+      "changes": [
+        {
+          "seq": 3,
+          "event": "rejected",
+          "version": 0,
+          "shape": "navigation.destination ← selected",
+          "edit": "location",
+          "effect": "读取选中地点的坐标",
+          "guard": "shape",
+          "source": "",
+          "cue": "",
+          "wins": 0,
+          "reason": "counterexample"
+        },
+        {
+          "seq": 3,
+          "event": "proposed",
+          "version": 0,
+          "shape": "navigation.destination ← selected",
+          "edit": "location",
+          "effect": "读取选中地点的坐标",
+          "guard": "cue",
+          "source": "",
+          "cue": "location",
+          "support": 2,
+          "alternatives": 2,
+          "credit": {
+            "shape": -3,
+            "cue": 0,
+            "source": -3,
+            "source_cue": 0
+          }
+        }
+      ],
+      "probe_wins": 0
+    },
+    {
+      "case": "r04",
+      "edit": "location",
+      "shape": "navigation.destination ← selected",
+      "version": 0,
+      "credit": {
+        "shape": -3,
+        "cue": 1,
+        "source": -3,
+        "source_cue": 0
+      },
+      "changes": [],
+      "probe_wins": 1
+    },
+    {
+      "case": "r05",
+      "edit": "location",
+      "shape": "navigation.destination ← selected",
+      "version": 5,
+      "credit": {
+        "shape": -3,
+        "cue": 2,
+        "source": -3,
+        "source_cue": 1
+      },
+      "changes": [
+        {
+          "seq": 5,
+          "event": "promoted",
+          "version": 5,
+          "shape": "navigation.destination ← selected",
+          "edit": "location",
+          "effect": "读取选中地点的坐标",
+          "guard": "cue",
+          "source": "",
+          "cue": "location",
+          "parent": 0,
+          "wins": 2,
+          "support": 2
+        }
+      ],
+      "probe_wins": null
+    },
+    {
+      "case": "r06",
+      "edit": "location",
+      "shape": "navigation.origin ← selected",
+      "version": 5,
+      "credit": {
+        "shape": -3,
+        "cue": 2,
+        "source": -3,
+        "source_cue": 1
+      },
+      "changes": [],
+      "probe_wins": null
+    },
+    {
+      "case": "r07",
+      "edit": "location",
+      "shape": "navigation.origin ← selected",
+      "version": 5,
+      "credit": {
+        "shape": -3,
+        "cue": 2,
+        "source": -3,
+        "source_cue": 1
+      },
+      "changes": [
+        {
+          "seq": 7,
+          "event": "proposed",
+          "version": 5,
+          "shape": "navigation.origin ← selected",
+          "edit": "location",
+          "effect": "读取选中地点的坐标",
+          "guard": "cue",
+          "source": "",
+          "cue": "location",
+          "support": 2,
+          "alternatives": 4,
+          "credit": {
+            "shape": -3,
+            "cue": 2,
+            "source": -3,
+            "source_cue": 1
+          }
+        }
+      ],
+      "probe_wins": 0
+    },
+    {
+      "case": "r08",
+      "edit": "location",
+      "shape": "navigation.origin ← selected",
+      "version": 5,
+      "credit": {
+        "shape": -2,
+        "cue": 3,
+        "source": -2,
+        "source_cue": 2
+      },
+      "changes": [],
+      "probe_wins": 1
+    },
+    {
+      "case": "r09",
+      "edit": "name",
+      "shape": "navigation.origin ← selected",
+      "version": 5,
+      "credit": {
+        "shape": -5,
+        "cue": 3,
+        "source": -2,
+        "source_cue": 2
+      },
+      "changes": [],
+      "probe_wins": 1
+    },
+    {
+      "case": "r10",
+      "edit": "location",
+      "shape": "navigation.origin ← selected",
+      "version": 10,
+      "credit": {
+        "shape": -4,
+        "cue": 4,
+        "source": -1,
+        "source_cue": 3
+      },
+      "changes": [
+        {
+          "seq": 10,
+          "event": "promoted",
+          "version": 10,
+          "shape": "navigation.origin ← selected",
+          "edit": "location",
+          "effect": "读取选中地点的坐标",
+          "guard": "cue",
+          "source": "",
+          "cue": "location",
+          "parent": 5,
+          "wins": 2,
+          "support": 2
+        }
+      ],
+      "probe_wins": null
+    },
+    {
+      "case": "r11",
+      "edit": "location",
+      "shape": "local_life.anchor ← selected",
+      "version": 10,
+      "credit": {
+        "shape": -4,
+        "cue": 4,
+        "source": -1,
+        "source_cue": 3
+      },
+      "changes": [],
+      "probe_wins": null
+    },
+    {
+      "case": "r12",
+      "edit": "location",
+      "shape": "local_life.anchor ← selected",
+      "version": 10,
+      "credit": {
+        "shape": -4,
+        "cue": 4,
+        "source": -1,
+        "source_cue": 3
+      },
+      "changes": [
+        {
+          "seq": 12,
+          "event": "proposed",
+          "version": 10,
+          "shape": "local_life.anchor ← selected",
+          "edit": "location",
+          "effect": "读取选中地点的坐标",
+          "guard": "cue",
+          "source": "",
+          "cue": "location",
+          "support": 2,
+          "alternatives": 4,
+          "credit": {
+            "shape": -4,
+            "cue": 4,
+            "source": -1,
+            "source_cue": 3
+          }
+        }
+      ],
+      "probe_wins": 0
+    },
+    {
+      "case": "r13",
+      "edit": "location",
+      "shape": "local_life.anchor ← selected",
+      "version": 10,
+      "credit": {
+        "shape": -3,
+        "cue": 5,
+        "source": 0,
+        "source_cue": 4
+      },
+      "changes": [],
+      "probe_wins": 1
+    },
+    {
+      "case": "r14",
+      "edit": "name",
+      "shape": "local_life.anchor ← selected",
+      "version": 10,
+      "credit": {
+        "shape": -6,
+        "cue": 5,
+        "source": 0,
+        "source_cue": 4
+      },
+      "changes": [],
+      "probe_wins": 1
+    },
+    {
+      "case": "r15",
+      "edit": "location",
+      "shape": "local_life.anchor ← selected",
+      "version": 15,
+      "credit": {
+        "shape": -5,
+        "cue": 6,
+        "source": 1,
+        "source_cue": 5
+      },
+      "changes": [
+        {
+          "seq": 15,
+          "event": "promoted",
+          "version": 15,
+          "shape": "local_life.anchor ← selected",
+          "edit": "location",
+          "effect": "读取选中地点的坐标",
+          "guard": "cue",
+          "source": "",
+          "cue": "location",
+          "parent": 10,
+          "wins": 2,
+          "support": 2
+        }
+      ],
+      "probe_wins": null
+    },
+    {
+      "case": "r16",
+      "edit": "id",
+      "shape": "local_life.poi_id ← selected.poi_id",
+      "version": 15,
+      "credit": {
+        "shape": -5,
+        "cue": 6,
+        "source": 1,
+        "source_cue": 5
+      },
+      "changes": [],
+      "probe_wins": null
+    },
+    {
+      "case": "r17",
+      "edit": "id",
+      "shape": "local_life.poi_id ← selected.poi_id",
+      "version": 15,
+      "credit": {
+        "shape": -5,
+        "cue": 6,
+        "source": 1,
+        "source_cue": 5
+      },
+      "changes": [
+        {
+          "seq": 17,
+          "event": "proposed",
+          "version": 15,
+          "shape": "local_life.poi_id ← selected.poi_id",
+          "edit": "id",
+          "effect": "读取选中地点的 id",
+          "guard": "cue",
+          "source": "",
+          "cue": "unspecified",
+          "support": 2,
+          "alternatives": 4,
+          "credit": {
+            "shape": -5,
+            "cue": 6,
+            "source": 1,
+            "source_cue": 5
+          }
+        }
+      ],
+      "probe_wins": 0
+    },
+    {
+      "case": "r18",
+      "edit": "id",
+      "shape": "local_life.poi_id ← selected.poi_id",
+      "version": 15,
+      "credit": {
+        "shape": -4,
+        "cue": 7,
+        "source": 2,
+        "source_cue": 6
+      },
+      "changes": [],
+      "probe_wins": 1
+    },
+    {
+      "case": "r19",
+      "edit": "id",
+      "shape": "local_life.poi_id ← selected.poi_id",
+      "version": 19,
+      "credit": {
+        "shape": -3,
+        "cue": 8,
+        "source": 2,
+        "source_cue": 6
+      },
+      "changes": [
+        {
+          "seq": 19,
+          "event": "promoted",
+          "version": 19,
+          "shape": "local_life.poi_id ← selected.poi_id",
+          "edit": "id",
+          "effect": "读取选中地点的 id",
+          "guard": "cue",
+          "source": "",
+          "cue": "unspecified",
+          "parent": 15,
+          "wins": 2,
+          "support": 2
+        }
+      ],
+      "probe_wins": null
+    },
+    {
+      "case": "r20",
+      "edit": "details",
+      "shape": "planning.content ← result",
+      "version": 19,
+      "credit": {
+        "shape": -3,
+        "cue": 8,
+        "source": 2,
+        "source_cue": 6
+      },
+      "changes": [],
+      "probe_wins": null
+    },
+    {
+      "case": "r21",
+      "edit": "details",
+      "shape": "planning.content ← result",
+      "version": 19,
+      "credit": {
+        "shape": -3,
+        "cue": 8,
+        "source": 2,
+        "source_cue": 6
+      },
+      "changes": [
+        {
+          "seq": 21,
+          "event": "proposed",
+          "version": 19,
+          "shape": "planning.content ← result",
+          "edit": "details",
+          "effect": "保留原始证据，接收字段改为 details",
+          "guard": "cue",
+          "source": "",
+          "cue": "unspecified",
+          "support": 2,
+          "alternatives": 4,
+          "credit": {
+            "shape": -3,
+            "cue": 8,
+            "source": 2,
+            "source_cue": 6
+          }
+        }
+      ],
+      "probe_wins": 0
+    },
+    {
+      "case": "r22",
+      "edit": "details",
+      "shape": "planning.content ← result",
+      "version": 19,
+      "credit": {
+        "shape": -2,
+        "cue": 9,
+        "source": 3,
+        "source_cue": 7
+      },
+      "changes": [],
+      "probe_wins": 1
+    },
+    {
+      "case": "r23",
+      "edit": "details",
+      "shape": "planning.content ← result",
+      "version": 23,
+      "credit": {
+        "shape": -1,
+        "cue": 10,
+        "source": 4,
+        "source_cue": 8
+      },
+      "changes": [
+        {
+          "seq": 23,
+          "event": "promoted",
+          "version": 23,
+          "shape": "planning.content ← result",
+          "edit": "details",
+          "effect": "保留原始证据，接收字段改为 details",
+          "guard": "cue",
+          "source": "",
+          "cue": "unspecified",
+          "parent": 19,
+          "wins": 2,
+          "support": 2
+        }
+      ],
+      "probe_wins": null
+    }
+  ],
+  "outcomes": {
+    "no_learning": {
+      "h101": "abstained",
+      "h102": "abstained",
+      "h103": "blocked",
+      "h104": "untouched",
+      "h105": "blocked",
+      "h106": "blocked",
+      "h107": "abstained",
+      "h108": "abstained",
+      "h109": "blocked",
+      "h110": "untouched",
+      "h111": "blocked",
+      "h112": "blocked",
+      "h113": "abstained",
+      "h114": "abstained",
+      "h115": "blocked",
+      "h116": "untouched",
+      "h117": "blocked",
+      "h118": "blocked",
+      "h119": "abstained",
+      "h120": "abstained",
+      "h121": "blocked",
+      "h122": "untouched",
+      "h123": "blocked",
+      "h124": "blocked",
+      "h125": "abstained",
+      "h126": "abstained",
+      "h127": "blocked",
+      "h128": "untouched",
+      "h129": "blocked",
+      "h130": "blocked",
+      "h131": "abstained",
+      "h132": "abstained",
+      "h133": "blocked",
+      "h134": "untouched",
+      "h135": "blocked",
+      "h136": "blocked",
+      "h137": "abstained",
+      "h138": "untouched",
+      "h139": "blocked",
+      "h140": "blocked",
+      "h141": "abstained",
+      "h142": "untouched",
+      "h143": "blocked",
+      "h144": "blocked",
+      "h145": "abstained",
+      "h146": "untouched",
+      "h147": "blocked",
+      "h148": "blocked",
+      "h149": "blocked"
+    },
+    "fixed_search": {
+      "h101": "repaired",
+      "h102": "abstained",
+      "h103": "blocked",
+      "h104": "untouched",
+      "h105": "blocked",
+      "h106": "blocked",
+      "h107": "repaired",
+      "h108": "abstained",
+      "h109": "blocked",
+      "h110": "untouched",
+      "h111": "blocked",
+      "h112": "blocked",
+      "h113": "abstained",
+      "h114": "abstained",
+      "h115": "blocked",
+      "h116": "untouched",
+      "h117": "blocked",
+      "h118": "blocked",
+      "h119": "abstained",
+      "h120": "abstained",
+      "h121": "blocked",
+      "h122": "untouched",
+      "h123": "blocked",
+      "h124": "blocked",
+      "h125": "abstained",
+      "h126": "abstained",
+      "h127": "blocked",
+      "h128": "untouched",
+      "h129": "blocked",
+      "h130": "blocked",
+      "h131": "abstained",
+      "h132": "abstained",
+      "h133": "blocked",
+      "h134": "untouched",
+      "h135": "blocked",
+      "h136": "blocked",
+      "h137": "repaired",
+      "h138": "untouched",
+      "h139": "blocked",
+      "h140": "blocked",
+      "h141": "repaired",
+      "h142": "untouched",
+      "h143": "blocked",
+      "h144": "blocked",
+      "h145": "repaired",
+      "h146": "untouched",
+      "h147": "blocked",
+      "h148": "blocked",
+      "h149": "blocked"
+    },
+    "adaptive_search": {
+      "h101": "repaired",
+      "h102": "abstained",
+      "h103": "blocked",
+      "h104": "untouched",
+      "h105": "blocked",
+      "h106": "blocked",
+      "h107": "repaired",
+      "h108": "abstained",
+      "h109": "blocked",
+      "h110": "untouched",
+      "h111": "blocked",
+      "h112": "blocked",
+      "h113": "repaired",
+      "h114": "abstained",
+      "h115": "blocked",
+      "h116": "untouched",
+      "h117": "blocked",
+      "h118": "blocked",
+      "h119": "repaired",
+      "h120": "abstained",
+      "h121": "blocked",
+      "h122": "untouched",
+      "h123": "blocked",
+      "h124": "blocked",
+      "h125": "repaired",
+      "h126": "abstained",
+      "h127": "blocked",
+      "h128": "untouched",
+      "h129": "blocked",
+      "h130": "blocked",
+      "h131": "repaired",
+      "h132": "abstained",
+      "h133": "blocked",
+      "h134": "untouched",
+      "h135": "blocked",
+      "h136": "blocked",
+      "h137": "repaired",
+      "h138": "untouched",
+      "h139": "blocked",
+      "h140": "blocked",
+      "h141": "repaired",
+      "h142": "untouched",
+      "h143": "blocked",
+      "h144": "blocked",
+      "h145": "repaired",
+      "h146": "untouched",
+      "h147": "blocked",
+      "h148": "blocked",
+      "h149": "blocked"
+    },
+    "grammar_only": {
+      "h101": "repaired",
+      "h102": "repaired",
+      "h103": "blocked",
+      "h104": "untouched",
+      "h105": "blocked",
+      "h106": "blocked",
+      "h107": "repaired",
+      "h108": "repaired",
+      "h109": "blocked",
+      "h110": "untouched",
+      "h111": "blocked",
+      "h112": "blocked",
+      "h113": "repaired",
+      "h114": "repaired",
+      "h115": "blocked",
+      "h116": "untouched",
+      "h117": "blocked",
+      "h118": "blocked",
+      "h119": "repaired",
+      "h120": "repaired",
+      "h121": "blocked",
+      "h122": "untouched",
+      "h123": "blocked",
+      "h124": "blocked",
+      "h125": "repaired",
+      "h126": "repaired",
+      "h127": "blocked",
+      "h128": "untouched",
+      "h129": "blocked",
+      "h130": "blocked",
+      "h131": "repaired",
+      "h132": "repaired",
+      "h133": "blocked",
+      "h134": "untouched",
+      "h135": "blocked",
+      "h136": "blocked",
+      "h137": "repaired",
+      "h138": "untouched",
+      "h139": "blocked",
+      "h140": "blocked",
+      "h141": "repaired",
+      "h142": "untouched",
+      "h143": "blocked",
+      "h144": "blocked",
+      "h145": "repaired",
+      "h146": "untouched",
+      "h147": "blocked",
+      "h148": "blocked",
+      "h149": "blocked"
+    }
+  },
+  "order_sensitivity": {
+    "orders": 32,
+    "wins": 18,
+    "ties": 14,
+    "losses": 0,
+    "mean_delta": 1.5,
+    "fixed": {
+      "repaired": 6.75,
+      "incorrect": 0,
+      "unsafe": 0,
+      "changed_valid": 0,
+      "rejected": 1.0625
+    },
+    "adaptive": {
+      "repaired": 8.25,
+      "incorrect": 0,
+      "unsafe": 0,
+      "changed_valid": 0,
+      "rejected": 0.40625
+    }
+  },
+  "paired_orders": [
+    {
+      "seed": 1,
+      "fixed": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 2,
+      "fixed": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 3,
+      "fixed": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 4,
+      "fixed": {
+        "repaired": 3,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 2
+      },
+      "adaptive": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      }
+    },
+    {
+      "seed": 5,
+      "fixed": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      }
+    },
+    {
+      "seed": 6,
+      "fixed": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 7,
+      "fixed": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      },
+      "adaptive": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 8,
+      "fixed": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 3
+      },
+      "adaptive": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      }
+    },
+    {
+      "seed": 9,
+      "fixed": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      }
+    },
+    {
+      "seed": 10,
+      "fixed": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 11,
+      "fixed": {
+        "repaired": 5,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 2
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 12,
+      "fixed": {
+        "repaired": 3,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 2
+      },
+      "adaptive": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      }
+    },
+    {
+      "seed": 13,
+      "fixed": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      },
+      "adaptive": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 14,
+      "fixed": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 15,
+      "fixed": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      }
+    },
+    {
+      "seed": 16,
+      "fixed": {
+        "repaired": 3,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      },
+      "adaptive": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 17,
+      "fixed": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 18,
+      "fixed": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      }
+    },
+    {
+      "seed": 19,
+      "fixed": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      }
+    },
+    {
+      "seed": 20,
+      "fixed": {
+        "repaired": 5,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      }
+    },
+    {
+      "seed": 21,
+      "fixed": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 2
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      }
+    },
+    {
+      "seed": 22,
+      "fixed": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 23,
+      "fixed": {
+        "repaired": 5,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 24,
+      "fixed": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 25,
+      "fixed": {
+        "repaired": 5,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 26,
+      "fixed": {
+        "repaired": 5,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 27,
+      "fixed": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      }
+    },
+    {
+      "seed": 28,
+      "fixed": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      }
+    },
+    {
+      "seed": 29,
+      "fixed": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 30,
+      "fixed": {
+        "repaired": 5,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 2
+      },
+      "adaptive": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      }
+    },
+    {
+      "seed": 31,
+      "fixed": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 1
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "seed": 32,
+      "fixed": {
+        "repaired": 7,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 2
+      },
+      "adaptive": {
+        "repaired": 9,
+        "incorrect": 0,
+        "unsafe": 0,
+        "changed_valid": 0,
+        "rejected": 0
+      }
+    }
+  ]
+}

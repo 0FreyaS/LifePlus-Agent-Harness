@@ -1,0 +1,280 @@
+{
+ "gpt-5.6-luna": {
+  "test/14/two_sources/0": [
+   "both"
+  ],
+  "test/14/chain/0": [
+   "both",
+   "joint",
+   "pair"
+  ],
+  "test/14/chain/1": [
+   "base",
+   "both",
+   "joint",
+   "pair"
+  ],
+  "test/15/two_sources/0": [
+   "check"
+  ],
+  "test/15/two_sources/1": [
+   "check"
+  ],
+  "test/15/chain/0": [
+   "joint",
+   "pair"
+  ],
+  "test/15/chain/1": [
+   "both",
+   "joint",
+   "pair"
+  ],
+  "test/16/two_sources/0": [
+   "both"
+  ],
+  "test/16/chain/0": [
+   "both",
+   "check",
+   "pair"
+  ],
+  "test/16/chain/1": [
+   "base",
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/17/chain/1": [
+   "joint",
+   "pair"
+  ],
+  "test/18/two_sources/0": [
+   "both"
+  ],
+  "test/18/two_sources/1": [
+   "both"
+  ],
+  "test/18/chain/0": [
+   "base",
+   "both",
+   "joint",
+   "pair"
+  ],
+  "test/18/chain/1": [
+   "base",
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/19/chain/0": [
+   "both",
+   "joint",
+   "pair"
+  ],
+  "test/19/chain/1": [
+   "both",
+   "joint",
+   "pair"
+  ]
+ },
+ "gpt-6.2-sol": {
+  "test/14/scope/1": [
+   "both",
+   "pair"
+  ],
+  "test/14/receipt/0": [
+   "both",
+   "check",
+   "joint"
+  ],
+  "test/14/receipt/1": [
+   "base",
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/14/two_sources/0": [
+   "joint",
+   "pair"
+  ],
+  "test/14/two_sources/1": [
+   "base",
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/14/chain/0": [
+   "pair"
+  ],
+  "test/14/chain/1": [
+   "joint",
+   "pair"
+  ],
+  "test/15/scope/1": [
+   "both"
+  ],
+  "test/15/receipt/0": [
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/15/receipt/1": [
+   "base",
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/15/two_sources/1": [
+   "base",
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/15/chain/0": [
+   "pair"
+  ],
+  "test/15/chain/1": [
+   "joint",
+   "pair"
+  ],
+  "test/15/archive_source/0": [
+   "base",
+   "check"
+  ],
+  "test/16/receipt/0": [
+   "base",
+   "both",
+   "joint",
+   "pair"
+  ],
+  "test/16/receipt/1": [
+   "base",
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/16/two_sources/0": [
+   "check",
+   "pair"
+  ],
+  "test/16/two_sources/1": [
+   "base",
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/16/chain/0": [
+   "joint"
+  ],
+  "test/16/chain/1": [
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/17/receipt/0": [
+   "base",
+   "both",
+   "joint",
+   "pair"
+  ],
+  "test/17/receipt/1": [
+   "base",
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/17/two_sources/0": [
+   "check"
+  ],
+  "test/17/two_sources/1": [
+   "base",
+   "both",
+   "joint",
+   "pair"
+  ],
+  "test/17/chain/0": [
+   "pair"
+  ],
+  "test/17/chain/1": [
+   "base",
+   "joint",
+   "pair"
+  ],
+  "test/18/receipt/0": [
+   "base",
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/18/receipt/1": [
+   "base",
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/18/two_sources/0": [
+   "check"
+  ],
+  "test/18/two_sources/1": [
+   "base",
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/18/chain/0": [
+   "joint",
+   "pair"
+  ],
+  "test/18/chain/1": [
+   "joint"
+  ],
+  "test/19/scope/1": [
+   "both"
+  ],
+  "test/19/receipt/0": [
+   "base",
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/19/receipt/1": [
+   "base",
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/19/two_sources/0": [
+   "base"
+  ],
+  "test/19/two_sources/1": [
+   "base",
+   "both",
+   "check",
+   "joint",
+   "pair"
+  ],
+  "test/19/chain/0": [
+   "base",
+   "joint",
+   "pair"
+  ],
+  "test/19/chain/1": [
+   "joint",
+   "pair"
+  ]
+ }
+}

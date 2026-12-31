@@ -12,6 +12,81 @@ from pathlib import Path
 import httpx
 
 
+def check_learning(client: httpx.Client) -> dict[str, bool]:
+    """Run only on the disposable smoke-test database created by check()."""
+    checks = {}
+    prefs = "/api/learning/demo"
+    planner = "/api/learning/planner"
+    checks["learning_spa"] = all(
+        '<div id="root">' in client.get(path).raise_for_status().text for path in ("/learning", "/learning/planner"))
+    profile = client.get(prefs).raise_for_status().json()
+    if profile["enabled"] or profile["recent"]:
+        raise RuntimeError("Learning smoke test requires an empty disposable profile")
+    checks["learning_default_off"] = client.get(planner + "/state").raise_for_status().json()["state"] == "off"
+    a, b = (client.get(f"{planner}/replay", params={"counterexample": flag}).raise_for_status().json()
+            for flag in ("true", "false"))
+    checks["matched_intervention"] = (
+        a["fixture_sha256"] == b["fixture_sha256"] and a["admitted"] == b["admitted"] + 1
+        and a["timeline"][6]["guard"] != b["timeline"][6]["guard"]
+        and all(r["model_calls"] == r["tool_calls"] == 0 for r in (a, b)))
+    checks["frozen_comparison"] = all(
+        result["held_out"] == 49 and result["repairable"] == 15
+        and result["methods"]["adaptive_search"]["repaired"] == expected
+        and result["methods"]["adaptive_search"]["untouched"] == 9
+        and result["methods"]["adaptive_search"]["blocked"] == 25
+        for result, expected in ((a, 9), (b, 7)))
+    client.put(prefs, json={"enabled": True}).raise_for_status()
+    hints, audits, states = [], [], {}
+    for number, pick in enumerate([2] * 4 + [3] * 12, 1):
+        sid = client.post("/api/sessions").raise_for_status().json()["id"]
+        message = {"message": f"搜索歌曲《晴天日记{number}》", "mode": "demo"}
+        task = client.post(f"/api/sessions/{sid}/messages", json=message).raise_for_status().json()["task_id"]
+        url = "/api/tasks/" + task
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            state = client.get(url).raise_for_status().json()
+            if state["status"] == "waiting_user":
+                break
+            time.sleep(.1)
+        else:
+            raise RuntimeError("Demo selection did not arrive")
+        card = state["interrupt"]
+        if (state["mode"] != "demo" or state["session_id"] != sid or card["kind"] != "selection"
+                or card["domain"] != "music" or card.get("field") or card.get("expired")):
+            raise RuntimeError("Unexpected interruption in isolated demo")
+        if [item["id"] for item in card["candidates"]] != ["song-1", "song-2", "song-3"]:
+            raise RuntimeError("Demo choices have been reordered or replaced")
+        offer = card["learning"]
+        hints.append((offer["suggestion"] or {}).get("index"))
+        if offer.get("audit"):
+            audits.append(number)
+        client.post(url + "/resume", json={"interrupt_id": card["id"], "action": "answer",
+                                          "value": {"index": pick}}).raise_for_status()
+        while time.monotonic() < deadline:
+            summary = client.get(prefs).raise_for_status().json()["domains"]["music"]
+            if summary["samples"] == number:
+                states[number] = summary
+                break
+            time.sleep(.1)
+        else:
+            raise RuntimeError("Demo choice did not reach the learning journal")
+    checks["prospective_hint"] = hints[:6] == [None] * 4 + [2, 2]
+    checks["preference_drift"] = (not states[6]["rules"] and states[6]["history"][0]["event"] == "reverted")
+    checks["fresh_contrast"] = (not states[8]["trial"] and states[9]["trial"]["support"] == 3
+                                and states[9]["trial"]["wins"] == 0 and states[10]["trial"]["wins"] == 1)
+    checks["relearned_preference"] = (states[11]["rules"] == ["混音版"]
+                                       and states[11]["history"][0]["replaces"] == "现场版"
+                                       and hints[6:15] == [None] * 5 + [3] * 4)
+    checks["periodic_blind_check"] = (audits == [16] and hints[15] is None
+                                       and states[15]["audit"]["due"] == ["混音版"]
+                                       and states[16]["audit"] == {"after": 4, "due": [], "checked": 1, "matched": 1})
+    checks["live_data_isolated"] = (not client.get("/api/learning/live").raise_for_status().json()["recent"]
+                                    and not client.get(planner + "/state").raise_for_status().json()["recent"])
+    cleared = client.delete(prefs).raise_for_status().json()
+    checks["clear_learning"] = not cleared["enabled"] and not cleared["recent"]
+    return checks
+
+
 def check(image: str, port: int) -> dict:
     name = "lifeplus-check-" + secrets.token_hex(4)
     password = secrets.token_urlsafe(32)
@@ -37,6 +112,7 @@ def check(image: str, port: int) -> dict:
                 time.sleep(0.5)
             checks["unauthenticated_html_denied"] = client.get("/").status_code == 401
             checks["unauthenticated_api_denied"] = client.get("/api/sessions").status_code == 401
+            checks["unauthenticated_learning_denied"] = client.get("/api/learning/planner/state").status_code == 401
             client.auth = ("interviewer", password)
             response = client.get("/")
             checks["frontend_served"] = response.status_code == 200 and '<div id="root">' in response.text
@@ -62,6 +138,7 @@ def check(image: str, port: int) -> dict:
             checks["isolated_demo_task_completed"] = status == "completed"
             stream = client.get(f"/api/tasks/{task}/events?after_seq=0")
             checks["sse_response"] = stream.status_code == 200 and stream.headers.get("content-type", "").startswith("text/event-stream") and "data:" in stream.text
+            checks.update(check_learning(client))
         resources = subprocess.run(["docker", "exec", name, "python", "-c",
             "import json,os; from car_agent.api.app import root,frontend_dist; "
             "print(json.dumps({'root':str(root),'frontend':(frontend_dist/'index.html').is_file(),"
