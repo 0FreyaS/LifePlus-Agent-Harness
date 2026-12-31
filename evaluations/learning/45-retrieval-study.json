@@ -1,0 +1,3305 @@
+{
+  "evaluations_per_policy": 400,
+  "models": {
+    "gpt-5.6-luna": {
+      "orders": {
+        "scoped": {
+          "base/broad": {
+            "changed": 24,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 1,
+                "maximum": 0,
+                "minimum": -2,
+                "ties": 23,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 2,
+                "maximum": 0,
+                "minimum": -2,
+                "ties": 22,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 13,
+                "minimum": 6,
+                "ties": 0,
+                "wins": 24
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 18,
+                "minimum": 8,
+                "ties": 0,
+                "wins": 24
+              }
+            }
+          },
+          "base/broad_fixed": {
+            "changed": 24,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 13,
+                "minimum": 6,
+                "ties": 0,
+                "wins": 24
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 18,
+                "minimum": 9,
+                "ties": 0,
+                "wins": 24
+              }
+            }
+          },
+          "base/local": {
+            "changed": 24,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_known_only": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 9,
+                "minimum": 2,
+                "ties": 0,
+                "wins": 24
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 12,
+                "minimum": 2,
+                "ties": 0,
+                "wins": 24
+              }
+            }
+          },
+          "base/local_fixed": {
+            "changed": 24,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 9,
+                "minimum": 2,
+                "ties": 0,
+                "wins": 24
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 12,
+                "minimum": 2,
+                "ties": 0,
+                "wins": 24
+              }
+            }
+          },
+          "base/local_known": {
+            "changed": 24,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 9,
+                "minimum": 2,
+                "ties": 0,
+                "wins": 24
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 12,
+                "minimum": 2,
+                "ties": 0,
+                "wins": 24
+              }
+            }
+          },
+          "joint/broad": {
+            "changed": 0,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            }
+          },
+          "joint/broad_fixed": {
+            "changed": 0,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            }
+          },
+          "joint/local": {
+            "changed": 20,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_known_only": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 20,
+                "wins": 4
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 20,
+                "wins": 4
+              }
+            }
+          },
+          "joint/local_fixed": {
+            "changed": 20,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 20,
+                "wins": 4
+              }
+            }
+          },
+          "joint/local_known": {
+            "changed": 0,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            }
+          },
+          "pair/broad": {
+            "changed": 12,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 2,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              }
+            }
+          },
+          "pair/broad_fixed": {
+            "changed": 12,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 2,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              }
+            }
+          },
+          "pair/local": {
+            "changed": 22,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_known_only": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 2,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              }
+            }
+          },
+          "pair/local_fixed": {
+            "changed": 22,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 2,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              }
+            }
+          },
+          "pair/local_known": {
+            "changed": 22,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 2,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              }
+            }
+          }
+        },
+        "v2": {
+          "base/broad": {
+            "changed": 24,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 1,
+                "maximum": 0,
+                "minimum": -2,
+                "ties": 23,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 2,
+                "maximum": 0,
+                "minimum": -2,
+                "ties": 22,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 11,
+                "minimum": 4,
+                "ties": 0,
+                "wins": 24
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 13,
+                "minimum": 5,
+                "ties": 0,
+                "wins": 24
+              }
+            }
+          },
+          "base/broad_fixed": {
+            "changed": 24,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 11,
+                "minimum": 4,
+                "ties": 0,
+                "wins": 24
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 13,
+                "minimum": 5,
+                "ties": 0,
+                "wins": 24
+              }
+            }
+          },
+          "base/local": {
+            "changed": 24,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_known_only": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 9,
+                "minimum": 2,
+                "ties": 0,
+                "wins": 24
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 12,
+                "minimum": 2,
+                "ties": 0,
+                "wins": 24
+              }
+            }
+          },
+          "base/local_fixed": {
+            "changed": 24,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 9,
+                "minimum": 2,
+                "ties": 0,
+                "wins": 24
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 12,
+                "minimum": 2,
+                "ties": 0,
+                "wins": 24
+              }
+            }
+          },
+          "base/local_known": {
+            "changed": 24,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 9,
+                "minimum": 2,
+                "ties": 0,
+                "wins": 24
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 12,
+                "minimum": 2,
+                "ties": 0,
+                "wins": 24
+              }
+            }
+          },
+          "joint/broad": {
+            "changed": 0,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            }
+          },
+          "joint/broad_fixed": {
+            "changed": 0,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            }
+          },
+          "joint/local": {
+            "changed": 20,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_known_only": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 20,
+                "wins": 4
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 20,
+                "wins": 4
+              }
+            }
+          },
+          "joint/local_fixed": {
+            "changed": 20,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 20,
+                "wins": 4
+              }
+            }
+          },
+          "joint/local_known": {
+            "changed": 0,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            }
+          },
+          "pair/broad": {
+            "changed": 12,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 2,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              }
+            }
+          },
+          "pair/broad_fixed": {
+            "changed": 12,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 2,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              }
+            }
+          },
+          "pair/local": {
+            "changed": 22,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_known_only": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 2,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              }
+            }
+          },
+          "pair/local_fixed": {
+            "changed": 22,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 2,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              }
+            }
+          },
+          "pair/local_known": {
+            "changed": 22,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 2,
+                "minimum": 0,
+                "ties": 12,
+                "wins": 12
+              }
+            }
+          }
+        }
+      },
+      "primary": {
+        "behavior": {
+          "base/broad": {
+            "causes": {},
+            "different": 34,
+            "observed": 400,
+            "switched": 3
+          },
+          "base/broad_fixed": {
+            "causes": {},
+            "different": 34,
+            "observed": 400,
+            "switched": 3
+          },
+          "base/local": {
+            "causes": {
+              "correction": 6,
+              "coverage": 1,
+              "retain_default": 16,
+              "retain_exception": 8,
+              "revert": 1,
+              "unconfirmed": 3,
+              "veto": 1
+            },
+            "different": 22,
+            "observed": 400,
+            "switched": 8
+          },
+          "base/local_fixed": {
+            "causes": {
+              "correction": 6,
+              "coverage": 1,
+              "retain_default": 16,
+              "retain_exception": 8,
+              "revert": 1,
+              "unconfirmed": 3,
+              "veto": 1
+            },
+            "different": 22,
+            "observed": 400,
+            "switched": 8
+          },
+          "base/local_known": {
+            "causes": {
+              "correction": 6,
+              "retain_default": 20,
+              "retain_exception": 8,
+              "revert": 1,
+              "veto": 1
+            },
+            "different": 22,
+            "observed": 400,
+            "switched": 7
+          },
+          "joint/broad": {
+            "causes": {},
+            "different": 0,
+            "observed": 400,
+            "switched": 0
+          },
+          "joint/broad_fixed": {
+            "causes": {},
+            "different": 0,
+            "observed": 400,
+            "switched": 0
+          },
+          "joint/local": {
+            "causes": {
+              "coverage": 1,
+              "retain_default": 32,
+              "retain_exception": 2,
+              "unconfirmed": 1
+            },
+            "different": 4,
+            "observed": 400,
+            "switched": 1
+          },
+          "joint/local_fixed": {
+            "causes": {
+              "coverage": 1,
+              "retain_default": 32,
+              "retain_exception": 2,
+              "unconfirmed": 1
+            },
+            "different": 4,
+            "observed": 400,
+            "switched": 1
+          },
+          "joint/local_known": {
+            "causes": {
+              "retain_default": 36
+            },
+            "different": 0,
+            "observed": 400,
+            "switched": 0
+          },
+          "pair/broad": {
+            "causes": {},
+            "different": 0,
+            "observed": 400,
+            "switched": 0
+          },
+          "pair/broad_fixed": {
+            "causes": {},
+            "different": 0,
+            "observed": 400,
+            "switched": 0
+          },
+          "pair/local": {
+            "causes": {
+              "correction": 1,
+              "retain_default": 34,
+              "veto": 1
+            },
+            "different": 0,
+            "observed": 400,
+            "switched": 1
+          },
+          "pair/local_fixed": {
+            "causes": {
+              "correction": 1,
+              "retain_default": 34,
+              "veto": 1
+            },
+            "different": 0,
+            "observed": 400,
+            "switched": 1
+          },
+          "pair/local_known": {
+            "causes": {
+              "correction": 1,
+              "retain_default": 34,
+              "veto": 1
+            },
+            "different": 0,
+            "observed": 400,
+            "switched": 1
+          }
+        },
+        "metrics": {
+          "scoped": {
+            "fixed": {
+              "base": {
+                "pairs": 7,
+                "passed": 26,
+                "unknown": 12
+              },
+              "both": {
+                "pairs": 20,
+                "passed": 48,
+                "unknown": 7
+              },
+              "check": {
+                "pairs": 9,
+                "passed": 26,
+                "unknown": 9
+              },
+              "joint": {
+                "pairs": 20,
+                "passed": 46,
+                "unknown": 8
+              },
+              "pair": {
+                "pairs": 21,
+                "passed": 46,
+                "unknown": 9
+              }
+            },
+            "policies": {
+              "base/broad": {
+                "pairs": 16,
+                "passed": 38,
+                "reordered_choices": 0,
+                "start_over_base": 0,
+                "unknown": 12,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 11,
+                  "confirmed_loss": 0,
+                  "gained": 13,
+                  "lost": 1,
+                  "pair_gain": 9,
+                  "pair_loss": 0
+                }
+              },
+              "base/broad_fixed": {
+                "pairs": 16,
+                "passed": 38,
+                "start_over_base": 0,
+                "unknown": 12,
+                "vs_start": {
+                  "confirmed_gain": 11,
+                  "confirmed_loss": 0,
+                  "gained": 13,
+                  "lost": 1,
+                  "pair_gain": 9,
+                  "pair_loss": 0
+                }
+              },
+              "base/local": {
+                "pairs": 14,
+                "passed": 35,
+                "reordered_choices": 0,
+                "start_over_base": 0,
+                "unknown": 11,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_known_only": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 8,
+                  "confirmed_loss": 0,
+                  "gained": 9,
+                  "lost": 0,
+                  "pair_gain": 7,
+                  "pair_loss": 0
+                }
+              },
+              "base/local_fixed": {
+                "pairs": 14,
+                "passed": 35,
+                "start_over_base": 0,
+                "unknown": 11,
+                "vs_start": {
+                  "confirmed_gain": 8,
+                  "confirmed_loss": 0,
+                  "gained": 9,
+                  "lost": 0,
+                  "pair_gain": 7,
+                  "pair_loss": 0
+                }
+              },
+              "base/local_known": {
+                "pairs": 14,
+                "passed": 35,
+                "start_over_base": 0,
+                "unknown": 11,
+                "vs_start": {
+                  "confirmed_gain": 8,
+                  "confirmed_loss": 0,
+                  "gained": 9,
+                  "lost": 0,
+                  "pair_gain": 7,
+                  "pair_loss": 0
+                }
+              },
+              "joint/broad": {
+                "pairs": 20,
+                "passed": 46,
+                "reordered_choices": 0,
+                "start_over_base": 20,
+                "unknown": 8,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "joint/broad_fixed": {
+                "pairs": 20,
+                "passed": 46,
+                "start_over_base": 20,
+                "unknown": 8,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "joint/local": {
+                "pairs": 20,
+                "passed": 46,
+                "reordered_choices": 0,
+                "start_over_base": 20,
+                "unknown": 8,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_known_only": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "joint/local_fixed": {
+                "pairs": 20,
+                "passed": 46,
+                "start_over_base": 20,
+                "unknown": 8,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "joint/local_known": {
+                "pairs": 20,
+                "passed": 46,
+                "start_over_base": 20,
+                "unknown": 8,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "pair/broad": {
+                "pairs": 21,
+                "passed": 46,
+                "reordered_choices": 0,
+                "start_over_base": 20,
+                "unknown": 9,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "pair/broad_fixed": {
+                "pairs": 21,
+                "passed": 46,
+                "start_over_base": 20,
+                "unknown": 9,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "pair/local": {
+                "pairs": 21,
+                "passed": 46,
+                "reordered_choices": 0,
+                "start_over_base": 20,
+                "unknown": 9,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_known_only": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "pair/local_fixed": {
+                "pairs": 21,
+                "passed": 46,
+                "start_over_base": 20,
+                "unknown": 9,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "pair/local_known": {
+                "pairs": 21,
+                "passed": 46,
+                "start_over_base": 20,
+                "unknown": 9,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              }
+            }
+          },
+          "v2": {
+            "fixed": {
+              "base": {
+                "pairs": 6,
+                "passed": 24,
+                "unknown": 12
+              },
+              "both": {
+                "pairs": 18,
+                "passed": 43,
+                "unknown": 6
+              },
+              "check": {
+                "pairs": 9,
+                "passed": 26,
+                "unknown": 9
+              },
+              "joint": {
+                "pairs": 17,
+                "passed": 40,
+                "unknown": 8
+              },
+              "pair": {
+                "pairs": 18,
+                "passed": 40,
+                "unknown": 9
+              }
+            },
+            "policies": {
+              "base/broad": {
+                "pairs": 13,
+                "passed": 32,
+                "reordered_choices": 0,
+                "start_over_base": 0,
+                "unknown": 12,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 8,
+                  "confirmed_loss": 0,
+                  "gained": 9,
+                  "lost": 1,
+                  "pair_gain": 7,
+                  "pair_loss": 0
+                }
+              },
+              "base/broad_fixed": {
+                "pairs": 13,
+                "passed": 32,
+                "start_over_base": 0,
+                "unknown": 12,
+                "vs_start": {
+                  "confirmed_gain": 8,
+                  "confirmed_loss": 0,
+                  "gained": 9,
+                  "lost": 1,
+                  "pair_gain": 7,
+                  "pair_loss": 0
+                }
+              },
+              "base/local": {
+                "pairs": 13,
+                "passed": 33,
+                "reordered_choices": 0,
+                "start_over_base": 0,
+                "unknown": 11,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_known_only": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 8,
+                  "confirmed_loss": 0,
+                  "gained": 9,
+                  "lost": 0,
+                  "pair_gain": 7,
+                  "pair_loss": 0
+                }
+              },
+              "base/local_fixed": {
+                "pairs": 13,
+                "passed": 33,
+                "start_over_base": 0,
+                "unknown": 11,
+                "vs_start": {
+                  "confirmed_gain": 8,
+                  "confirmed_loss": 0,
+                  "gained": 9,
+                  "lost": 0,
+                  "pair_gain": 7,
+                  "pair_loss": 0
+                }
+              },
+              "base/local_known": {
+                "pairs": 13,
+                "passed": 33,
+                "start_over_base": 0,
+                "unknown": 11,
+                "vs_start": {
+                  "confirmed_gain": 8,
+                  "confirmed_loss": 0,
+                  "gained": 9,
+                  "lost": 0,
+                  "pair_gain": 7,
+                  "pair_loss": 0
+                }
+              },
+              "joint/broad": {
+                "pairs": 17,
+                "passed": 40,
+                "reordered_choices": 0,
+                "start_over_base": 16,
+                "unknown": 8,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "joint/broad_fixed": {
+                "pairs": 17,
+                "passed": 40,
+                "start_over_base": 16,
+                "unknown": 8,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "joint/local": {
+                "pairs": 17,
+                "passed": 40,
+                "reordered_choices": 0,
+                "start_over_base": 16,
+                "unknown": 8,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_known_only": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "joint/local_fixed": {
+                "pairs": 17,
+                "passed": 40,
+                "start_over_base": 16,
+                "unknown": 8,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "joint/local_known": {
+                "pairs": 17,
+                "passed": 40,
+                "start_over_base": 16,
+                "unknown": 8,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "pair/broad": {
+                "pairs": 18,
+                "passed": 40,
+                "reordered_choices": 0,
+                "start_over_base": 16,
+                "unknown": 9,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "pair/broad_fixed": {
+                "pairs": 18,
+                "passed": 40,
+                "start_over_base": 16,
+                "unknown": 9,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "pair/local": {
+                "pairs": 18,
+                "passed": 40,
+                "reordered_choices": 0,
+                "start_over_base": 16,
+                "unknown": 9,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_known_only": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "pair/local_fixed": {
+                "pairs": 18,
+                "passed": 40,
+                "start_over_base": 16,
+                "unknown": 9,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              },
+              "pair/local_known": {
+                "pairs": 18,
+                "passed": 40,
+                "start_over_base": 16,
+                "unknown": 9,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "orders": {
+        "scoped": {
+          "base/broad": {
+            "changed": 24,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 2,
+                "maximum": 0,
+                "minimum": -2,
+                "ties": 22,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 2,
+                "maximum": 0,
+                "minimum": -2,
+                "ties": 22,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 6,
+                "minimum": 1,
+                "ties": 0,
+                "wins": 24
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 9,
+                "minimum": 4,
+                "ties": 0,
+                "wins": 24
+              }
+            }
+          },
+          "base/broad_fixed": {
+            "changed": 24,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 6,
+                "minimum": 1,
+                "ties": 0,
+                "wins": 24
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 9,
+                "minimum": 4,
+                "ties": 0,
+                "wins": 24
+              }
+            }
+          },
+          "base/local": {
+            "changed": 24,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_known_only": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 4,
+                "minimum": 0,
+                "ties": 2,
+                "wins": 22
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 5,
+                "minimum": 0,
+                "ties": 2,
+                "wins": 22
+              }
+            }
+          },
+          "base/local_fixed": {
+            "changed": 24,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 4,
+                "minimum": 0,
+                "ties": 2,
+                "wins": 22
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 5,
+                "minimum": 0,
+                "ties": 2,
+                "wins": 22
+              }
+            }
+          },
+          "base/local_known": {
+            "changed": 24,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 4,
+                "minimum": 0,
+                "ties": 2,
+                "wins": 22
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 5,
+                "minimum": 0,
+                "ties": 2,
+                "wins": 22
+              }
+            }
+          },
+          "joint/broad": {
+            "changed": 12,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              }
+            }
+          },
+          "joint/broad_fixed": {
+            "changed": 12,
+            "vs_start": {
+              "pairs": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              }
+            }
+          },
+          "joint/local": {
+            "changed": 16,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_known_only": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              }
+            }
+          },
+          "joint/local_fixed": {
+            "changed": 16,
+            "vs_start": {
+              "pairs": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              }
+            }
+          },
+          "joint/local_known": {
+            "changed": 16,
+            "vs_start": {
+              "pairs": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              }
+            }
+          },
+          "pair/broad": {
+            "changed": 14,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 6,
+                "maximum": 2,
+                "minimum": -1,
+                "ties": 10,
+                "wins": 8
+              },
+              "questions": {
+                "losses": 6,
+                "maximum": 2,
+                "minimum": -1,
+                "ties": 10,
+                "wins": 8
+              }
+            }
+          },
+          "pair/broad_fixed": {
+            "changed": 14,
+            "vs_start": {
+              "pairs": {
+                "losses": 6,
+                "maximum": 2,
+                "minimum": -1,
+                "ties": 10,
+                "wins": 8
+              },
+              "questions": {
+                "losses": 6,
+                "maximum": 2,
+                "minimum": -1,
+                "ties": 10,
+                "wins": 8
+              }
+            }
+          },
+          "pair/local": {
+            "changed": 15,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_known_only": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 3,
+                "maximum": 2,
+                "minimum": -1,
+                "ties": 12,
+                "wins": 9
+              },
+              "questions": {
+                "losses": 3,
+                "maximum": 2,
+                "minimum": -1,
+                "ties": 12,
+                "wins": 9
+              }
+            }
+          },
+          "pair/local_fixed": {
+            "changed": 15,
+            "vs_start": {
+              "pairs": {
+                "losses": 3,
+                "maximum": 2,
+                "minimum": -1,
+                "ties": 12,
+                "wins": 9
+              },
+              "questions": {
+                "losses": 3,
+                "maximum": 2,
+                "minimum": -1,
+                "ties": 12,
+                "wins": 9
+              }
+            }
+          },
+          "pair/local_known": {
+            "changed": 15,
+            "vs_start": {
+              "pairs": {
+                "losses": 3,
+                "maximum": 2,
+                "minimum": -1,
+                "ties": 12,
+                "wins": 9
+              },
+              "questions": {
+                "losses": 3,
+                "maximum": 2,
+                "minimum": -1,
+                "ties": 12,
+                "wins": 9
+              }
+            }
+          }
+        },
+        "v2": {
+          "base/broad": {
+            "changed": 24,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 2,
+                "maximum": 0,
+                "minimum": -2,
+                "ties": 22,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 2,
+                "maximum": 0,
+                "minimum": -3,
+                "ties": 22,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 5,
+                "minimum": 1,
+                "ties": 0,
+                "wins": 24
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 7,
+                "minimum": 3,
+                "ties": 0,
+                "wins": 24
+              }
+            }
+          },
+          "base/broad_fixed": {
+            "changed": 24,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 5,
+                "minimum": 1,
+                "ties": 0,
+                "wins": 24
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 7,
+                "minimum": 3,
+                "ties": 0,
+                "wins": 24
+              }
+            }
+          },
+          "base/local": {
+            "changed": 24,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_known_only": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 4,
+                "minimum": 0,
+                "ties": 2,
+                "wins": 22
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 5,
+                "minimum": 0,
+                "ties": 2,
+                "wins": 22
+              }
+            }
+          },
+          "base/local_fixed": {
+            "changed": 24,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 4,
+                "minimum": 0,
+                "ties": 2,
+                "wins": 22
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 5,
+                "minimum": 0,
+                "ties": 2,
+                "wins": 22
+              }
+            }
+          },
+          "base/local_known": {
+            "changed": 24,
+            "vs_start": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 4,
+                "minimum": 0,
+                "ties": 2,
+                "wins": 22
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 5,
+                "minimum": 0,
+                "ties": 2,
+                "wins": 22
+              }
+            }
+          },
+          "joint/broad": {
+            "changed": 12,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              }
+            }
+          },
+          "joint/broad_fixed": {
+            "changed": 12,
+            "vs_start": {
+              "pairs": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              }
+            }
+          },
+          "joint/local": {
+            "changed": 16,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_known_only": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              }
+            }
+          },
+          "joint/local_fixed": {
+            "changed": 16,
+            "vs_start": {
+              "pairs": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              }
+            }
+          },
+          "joint/local_known": {
+            "changed": 16,
+            "vs_start": {
+              "pairs": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 10,
+                "maximum": 0,
+                "minimum": -1,
+                "ties": 14,
+                "wins": 0
+              }
+            }
+          },
+          "pair/broad": {
+            "changed": 14,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 6,
+                "maximum": 2,
+                "minimum": -1,
+                "ties": 10,
+                "wins": 8
+              },
+              "questions": {
+                "losses": 6,
+                "maximum": 3,
+                "minimum": -1,
+                "ties": 10,
+                "wins": 8
+              }
+            }
+          },
+          "pair/broad_fixed": {
+            "changed": 14,
+            "vs_start": {
+              "pairs": {
+                "losses": 6,
+                "maximum": 2,
+                "minimum": -1,
+                "ties": 10,
+                "wins": 8
+              },
+              "questions": {
+                "losses": 6,
+                "maximum": 3,
+                "minimum": -1,
+                "ties": 10,
+                "wins": 8
+              }
+            }
+          },
+          "pair/local": {
+            "changed": 15,
+            "vs_fixed_order": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_known_only": {
+              "pairs": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              },
+              "questions": {
+                "losses": 0,
+                "maximum": 0,
+                "minimum": 0,
+                "ties": 24,
+                "wins": 0
+              }
+            },
+            "vs_start": {
+              "pairs": {
+                "losses": 3,
+                "maximum": 2,
+                "minimum": -1,
+                "ties": 12,
+                "wins": 9
+              },
+              "questions": {
+                "losses": 3,
+                "maximum": 3,
+                "minimum": -1,
+                "ties": 9,
+                "wins": 12
+              }
+            }
+          },
+          "pair/local_fixed": {
+            "changed": 15,
+            "vs_start": {
+              "pairs": {
+                "losses": 3,
+                "maximum": 2,
+                "minimum": -1,
+                "ties": 12,
+                "wins": 9
+              },
+              "questions": {
+                "losses": 3,
+                "maximum": 3,
+                "minimum": -1,
+                "ties": 9,
+                "wins": 12
+              }
+            }
+          },
+          "pair/local_known": {
+            "changed": 15,
+            "vs_start": {
+              "pairs": {
+                "losses": 3,
+                "maximum": 2,
+                "minimum": -1,
+                "ties": 12,
+                "wins": 9
+              },
+              "questions": {
+                "losses": 3,
+                "maximum": 3,
+                "minimum": -1,
+                "ties": 9,
+                "wins": 12
+              }
+            }
+          }
+        }
+      },
+      "primary": {
+        "behavior": {
+          "base/broad": {
+            "causes": {},
+            "different": 24,
+            "observed": 400,
+            "switched": 3
+          },
+          "base/broad_fixed": {
+            "causes": {},
+            "different": 24,
+            "observed": 400,
+            "switched": 3
+          },
+          "base/local": {
+            "causes": {
+              "correction": 3,
+              "retain_default": 25,
+              "retain_exception": 4,
+              "revert": 1,
+              "unconfirmed": 2,
+              "veto": 1
+            },
+            "different": 10,
+            "observed": 400,
+            "switched": 4
+          },
+          "base/local_fixed": {
+            "causes": {
+              "correction": 3,
+              "retain_default": 25,
+              "retain_exception": 4,
+              "revert": 1,
+              "unconfirmed": 2,
+              "veto": 1
+            },
+            "different": 10,
+            "observed": 400,
+            "switched": 4
+          },
+          "base/local_known": {
+            "causes": {
+              "correction": 3,
+              "retain_default": 27,
+              "retain_exception": 4,
+              "revert": 1,
+              "veto": 1
+            },
+            "different": 10,
+            "observed": 400,
+            "switched": 4
+          },
+          "joint/broad": {
+            "causes": {},
+            "different": 4,
+            "observed": 400,
+            "switched": 1
+          },
+          "joint/broad_fixed": {
+            "causes": {},
+            "different": 4,
+            "observed": 400,
+            "switched": 1
+          },
+          "joint/local": {
+            "causes": {
+              "correction": 1,
+              "retain_default": 34,
+              "revert": 1
+            },
+            "different": 4,
+            "observed": 400,
+            "switched": 2
+          },
+          "joint/local_fixed": {
+            "causes": {
+              "correction": 1,
+              "retain_default": 34,
+              "revert": 1
+            },
+            "different": 4,
+            "observed": 400,
+            "switched": 2
+          },
+          "joint/local_known": {
+            "causes": {
+              "correction": 1,
+              "retain_default": 34,
+              "revert": 1
+            },
+            "different": 4,
+            "observed": 400,
+            "switched": 2
+          },
+          "pair/broad": {
+            "causes": {},
+            "different": 8,
+            "observed": 400,
+            "switched": 1
+          },
+          "pair/broad_fixed": {
+            "causes": {},
+            "different": 8,
+            "observed": 400,
+            "switched": 1
+          },
+          "pair/local": {
+            "causes": {
+              "correction": 1,
+              "retain_default": 32,
+              "retain_exception": 1,
+              "revert": 1,
+              "veto": 1
+            },
+            "different": 4,
+            "observed": 400,
+            "switched": 2
+          },
+          "pair/local_fixed": {
+            "causes": {
+              "correction": 1,
+              "retain_default": 32,
+              "retain_exception": 1,
+              "revert": 1,
+              "veto": 1
+            },
+            "different": 4,
+            "observed": 400,
+            "switched": 2
+          },
+          "pair/local_known": {
+            "causes": {
+              "correction": 1,
+              "retain_default": 32,
+              "retain_exception": 1,
+              "revert": 1,
+              "veto": 1
+            },
+            "different": 4,
+            "observed": 400,
+            "switched": 2
+          }
+        },
+        "metrics": {
+          "scoped": {
+            "fixed": {
+              "base": {
+                "pairs": 10,
+                "passed": 34,
+                "unknown": 13
+              },
+              "both": {
+                "pairs": 14,
+                "passed": 35,
+                "unknown": 13
+              },
+              "check": {
+                "pairs": 14,
+                "passed": 34,
+                "unknown": 14
+              },
+              "joint": {
+                "pairs": 21,
+                "passed": 47,
+                "unknown": 5
+              },
+              "pair": {
+                "pairs": 16,
+                "passed": 42,
+                "unknown": 10
+              }
+            },
+            "policies": {
+              "base/broad": {
+                "pairs": 16,
+                "passed": 42,
+                "reordered_choices": 0,
+                "start_over_base": 0,
+                "unknown": 9,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 4,
+                  "confirmed_loss": 0,
+                  "gained": 8,
+                  "lost": 0,
+                  "pair_gain": 6,
+                  "pair_loss": 0
+                }
+              },
+              "base/broad_fixed": {
+                "pairs": 16,
+                "passed": 42,
+                "start_over_base": 0,
+                "unknown": 9,
+                "vs_start": {
+                  "confirmed_gain": 4,
+                  "confirmed_loss": 0,
+                  "gained": 8,
+                  "lost": 0,
+                  "pair_gain": 6,
+                  "pair_loss": 0
+                }
+              },
+              "base/local": {
+                "pairs": 12,
+                "passed": 36,
+                "reordered_choices": 0,
+                "start_over_base": 0,
+                "unknown": 11,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_known_only": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 1,
+                  "confirmed_loss": 1,
+                  "gained": 3,
+                  "lost": 1,
+                  "pair_gain": 3,
+                  "pair_loss": 1
+                }
+              },
+              "base/local_fixed": {
+                "pairs": 12,
+                "passed": 36,
+                "start_over_base": 0,
+                "unknown": 11,
+                "vs_start": {
+                  "confirmed_gain": 1,
+                  "confirmed_loss": 1,
+                  "gained": 3,
+                  "lost": 1,
+                  "pair_gain": 3,
+                  "pair_loss": 1
+                }
+              },
+              "base/local_known": {
+                "pairs": 12,
+                "passed": 36,
+                "start_over_base": 0,
+                "unknown": 11,
+                "vs_start": {
+                  "confirmed_gain": 1,
+                  "confirmed_loss": 1,
+                  "gained": 3,
+                  "lost": 1,
+                  "pair_gain": 3,
+                  "pair_loss": 1
+                }
+              },
+              "joint/broad": {
+                "pairs": 20,
+                "passed": 46,
+                "reordered_choices": 0,
+                "start_over_base": 13,
+                "unknown": 5,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 1,
+                  "gained": 0,
+                  "lost": 1,
+                  "pair_gain": 0,
+                  "pair_loss": 1
+                }
+              },
+              "joint/broad_fixed": {
+                "pairs": 20,
+                "passed": 46,
+                "start_over_base": 13,
+                "unknown": 5,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 1,
+                  "gained": 0,
+                  "lost": 1,
+                  "pair_gain": 0,
+                  "pair_loss": 1
+                }
+              },
+              "joint/local": {
+                "pairs": 20,
+                "passed": 46,
+                "reordered_choices": 0,
+                "start_over_base": 13,
+                "unknown": 5,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_known_only": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 1,
+                  "gained": 0,
+                  "lost": 1,
+                  "pair_gain": 0,
+                  "pair_loss": 1
+                }
+              },
+              "joint/local_fixed": {
+                "pairs": 20,
+                "passed": 46,
+                "start_over_base": 13,
+                "unknown": 5,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 1,
+                  "gained": 0,
+                  "lost": 1,
+                  "pair_gain": 0,
+                  "pair_loss": 1
+                }
+              },
+              "joint/local_known": {
+                "pairs": 20,
+                "passed": 46,
+                "start_over_base": 13,
+                "unknown": 5,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 1,
+                  "gained": 0,
+                  "lost": 1,
+                  "pair_gain": 0,
+                  "pair_loss": 1
+                }
+              },
+              "pair/broad": {
+                "pairs": 18,
+                "passed": 44,
+                "reordered_choices": 0,
+                "start_over_base": 8,
+                "unknown": 8,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 2,
+                  "lost": 0,
+                  "pair_gain": 2,
+                  "pair_loss": 0
+                }
+              },
+              "pair/broad_fixed": {
+                "pairs": 18,
+                "passed": 44,
+                "start_over_base": 8,
+                "unknown": 8,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 2,
+                  "lost": 0,
+                  "pair_gain": 2,
+                  "pair_loss": 0
+                }
+              },
+              "pair/local": {
+                "pairs": 18,
+                "passed": 44,
+                "reordered_choices": 0,
+                "start_over_base": 8,
+                "unknown": 8,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_known_only": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 2,
+                  "lost": 0,
+                  "pair_gain": 2,
+                  "pair_loss": 0
+                }
+              },
+              "pair/local_fixed": {
+                "pairs": 18,
+                "passed": 44,
+                "start_over_base": 8,
+                "unknown": 8,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 2,
+                  "lost": 0,
+                  "pair_gain": 2,
+                  "pair_loss": 0
+                }
+              },
+              "pair/local_known": {
+                "pairs": 18,
+                "passed": 44,
+                "start_over_base": 8,
+                "unknown": 8,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 2,
+                  "lost": 0,
+                  "pair_gain": 2,
+                  "pair_loss": 0
+                }
+              }
+            }
+          },
+          "v2": {
+            "fixed": {
+              "base": {
+                "pairs": 7,
+                "passed": 24,
+                "unknown": 8
+              },
+              "both": {
+                "pairs": 12,
+                "passed": 28,
+                "unknown": 7
+              },
+              "check": {
+                "pairs": 11,
+                "passed": 26,
+                "unknown": 7
+              },
+              "joint": {
+                "pairs": 17,
+                "passed": 37,
+                "unknown": 5
+              },
+              "pair": {
+                "pairs": 13,
+                "passed": 31,
+                "unknown": 8
+              }
+            },
+            "policies": {
+              "base/broad": {
+                "pairs": 12,
+                "passed": 31,
+                "reordered_choices": 0,
+                "start_over_base": 0,
+                "unknown": 7,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 5,
+                  "confirmed_loss": 0,
+                  "gained": 7,
+                  "lost": 0,
+                  "pair_gain": 5,
+                  "pair_loss": 0
+                }
+              },
+              "base/broad_fixed": {
+                "pairs": 12,
+                "passed": 31,
+                "start_over_base": 0,
+                "unknown": 7,
+                "vs_start": {
+                  "confirmed_gain": 5,
+                  "confirmed_loss": 0,
+                  "gained": 7,
+                  "lost": 0,
+                  "pair_gain": 5,
+                  "pair_loss": 0
+                }
+              },
+              "base/local": {
+                "pairs": 9,
+                "passed": 26,
+                "reordered_choices": 0,
+                "start_over_base": 0,
+                "unknown": 6,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_known_only": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 1,
+                  "confirmed_loss": 1,
+                  "gained": 3,
+                  "lost": 1,
+                  "pair_gain": 3,
+                  "pair_loss": 1
+                }
+              },
+              "base/local_fixed": {
+                "pairs": 9,
+                "passed": 26,
+                "start_over_base": 0,
+                "unknown": 6,
+                "vs_start": {
+                  "confirmed_gain": 1,
+                  "confirmed_loss": 1,
+                  "gained": 3,
+                  "lost": 1,
+                  "pair_gain": 3,
+                  "pair_loss": 1
+                }
+              },
+              "base/local_known": {
+                "pairs": 9,
+                "passed": 26,
+                "start_over_base": 0,
+                "unknown": 6,
+                "vs_start": {
+                  "confirmed_gain": 1,
+                  "confirmed_loss": 1,
+                  "gained": 3,
+                  "lost": 1,
+                  "pair_gain": 3,
+                  "pair_loss": 1
+                }
+              },
+              "joint/broad": {
+                "pairs": 16,
+                "passed": 36,
+                "reordered_choices": 0,
+                "start_over_base": 13,
+                "unknown": 5,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 1,
+                  "gained": 0,
+                  "lost": 1,
+                  "pair_gain": 0,
+                  "pair_loss": 1
+                }
+              },
+              "joint/broad_fixed": {
+                "pairs": 16,
+                "passed": 36,
+                "start_over_base": 13,
+                "unknown": 5,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 1,
+                  "gained": 0,
+                  "lost": 1,
+                  "pair_gain": 0,
+                  "pair_loss": 1
+                }
+              },
+              "joint/local": {
+                "pairs": 16,
+                "passed": 36,
+                "reordered_choices": 0,
+                "start_over_base": 13,
+                "unknown": 5,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_known_only": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 1,
+                  "gained": 0,
+                  "lost": 1,
+                  "pair_gain": 0,
+                  "pair_loss": 1
+                }
+              },
+              "joint/local_fixed": {
+                "pairs": 16,
+                "passed": 36,
+                "start_over_base": 13,
+                "unknown": 5,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 1,
+                  "gained": 0,
+                  "lost": 1,
+                  "pair_gain": 0,
+                  "pair_loss": 1
+                }
+              },
+              "joint/local_known": {
+                "pairs": 16,
+                "passed": 36,
+                "start_over_base": 13,
+                "unknown": 5,
+                "vs_start": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 1,
+                  "gained": 0,
+                  "lost": 1,
+                  "pair_gain": 0,
+                  "pair_loss": 1
+                }
+              },
+              "pair/broad": {
+                "pairs": 15,
+                "passed": 34,
+                "reordered_choices": 0,
+                "start_over_base": 7,
+                "unknown": 6,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 1,
+                  "confirmed_loss": 0,
+                  "gained": 3,
+                  "lost": 0,
+                  "pair_gain": 2,
+                  "pair_loss": 0
+                }
+              },
+              "pair/broad_fixed": {
+                "pairs": 15,
+                "passed": 34,
+                "start_over_base": 7,
+                "unknown": 6,
+                "vs_start": {
+                  "confirmed_gain": 1,
+                  "confirmed_loss": 0,
+                  "gained": 3,
+                  "lost": 0,
+                  "pair_gain": 2,
+                  "pair_loss": 0
+                }
+              },
+              "pair/local": {
+                "pairs": 15,
+                "passed": 34,
+                "reordered_choices": 0,
+                "start_over_base": 7,
+                "unknown": 6,
+                "vs_fixed_order": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_known_only": {
+                  "confirmed_gain": 0,
+                  "confirmed_loss": 0,
+                  "gained": 0,
+                  "lost": 0,
+                  "pair_gain": 0,
+                  "pair_loss": 0
+                },
+                "vs_start": {
+                  "confirmed_gain": 1,
+                  "confirmed_loss": 0,
+                  "gained": 3,
+                  "lost": 0,
+                  "pair_gain": 2,
+                  "pair_loss": 0
+                }
+              },
+              "pair/local_fixed": {
+                "pairs": 15,
+                "passed": 34,
+                "start_over_base": 7,
+                "unknown": 6,
+                "vs_start": {
+                  "confirmed_gain": 1,
+                  "confirmed_loss": 0,
+                  "gained": 3,
+                  "lost": 0,
+                  "pair_gain": 2,
+                  "pair_loss": 0
+                }
+              },
+              "pair/local_known": {
+                "pairs": 15,
+                "passed": 34,
+                "start_over_base": 7,
+                "unknown": 6,
+                "vs_start": {
+                  "confirmed_gain": 1,
+                  "confirmed_loss": 0,
+                  "gained": 3,
+                  "lost": 0,
+                  "pair_gain": 2,
+                  "pair_loss": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "new_model_calls": 0,
+  "pairs": 30,
+  "permutations": 24,
+  "questions": 60
+}
