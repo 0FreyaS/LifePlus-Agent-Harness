@@ -10,6 +10,7 @@ from ..persistence import Database
 from .features import ACTIONS, signals
 from .journal import MAX_HISTORY, RETENTION_DAYS, compact, cutoff
 from .policy import MIN_SUPPORT, VALIDATION_WINS, Choice, Policy
+from .selection import confirmed_choice, same_value
 
 TOOLS = {"music": "search_music", "navigation": "maps_search", "local_life": "maps_local_search"}
 
@@ -179,7 +180,8 @@ class LearningStore:
                 or card.get("domain") != domain or expired(card)):
             return None
         receipt = state.get("tool_result") or {}
-        if card.get("candidates") != receipt.get("items") or not _verified_list(receipt, task["mode"], domain):
+        if not _verified_list(receipt, task["mode"], domain) or not same_value(
+                card.get("candidates"), receipt.get("items")):
             return None
         async with self.db.transaction() as conn:
             profile = await _preferences(conn, task["user_id"], task["mode"])
@@ -213,11 +215,12 @@ class LearningStore:
                 return None
             # The only ticket trusted here is the one the host issued before the choice.
             cursor = await conn.execute(
-                "SELECT e.data_json FROM events e JOIN tasks t ON t.id=e.task_id "
+                "SELECT e.seq,e.data_json FROM events e JOIN tasks t ON t.id=e.task_id "
                 "WHERE t.id=? AND t.user_id=? AND t.mode=? AND t.domain=? AND t.status='completed' "
+                "AND t.session_id=? AND t.thread_id=? AND t.query=? "
                 "AND e.type='interrupt.required' AND json_extract(e.data_json,'$.kind')='selection' "
                 "AND json_extract(e.data_json,'$.field') IS NULL ORDER BY e.seq DESC LIMIT 1",
-                (task["id"], *scope))
+                (task["id"], *scope, task["session_id"], task["thread_id"], task["query"]))
             row = await cursor.fetchone()
             card = json.loads(row["data_json"]) if row else {}
             offer = card.get("learning")
@@ -228,9 +231,8 @@ class LearningStore:
             choice = slots.get("selection")
             result = state["tool_result"]
             original = items[choice - 1] if type(choice) is int and 1 <= choice <= len(items) else None
-            returned = result.get("items") or []
             if (not original or not _verified_list(result, task["mode"], domain)
-                    or [item.get("id") for item in returned] != [item.get("id") for item in items]):
+                    or not await confirmed_choice(conn, task["id"], row["seq"], card, state, TOOLS[domain])):
                 return None
             features = signals(domain, items, slots, task["query"], profile["salt"])
             if not features:

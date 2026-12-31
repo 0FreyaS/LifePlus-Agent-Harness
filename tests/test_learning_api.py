@@ -1,4 +1,5 @@
 import asyncio
+from copy import deepcopy
 import json
 
 import httpx
@@ -502,6 +503,96 @@ async def test_expired_or_mismatched_receipts_cannot_be_observed(client):
                             "_freshness": {"source": "search_music", "expires_at": card["expires_at"]}}
     assert not await app.state.learning.record(task, state)
     assert not (await profile(client))["recent"]
+
+
+@pytest.mark.parametrize("query,domain", [
+    ("搜索歌曲《花灯》", "music"), ("导航去西湖", "navigation"), ("找附近的咖啡店", "local_life"),
+])
+async def test_selection_credit_needs_the_displayed_card_host_choice_and_queued_result(
+        client, monkeypatch, query, domain):
+    await enable(client)
+    task = await offer(client, await session(client), query)
+    actual = app.state.learning.record
+    snapshots = []
+    received = asyncio.Event()
+
+    async def hold(row, state):
+        snapshots.append((row, deepcopy(state)))
+        received.set()
+
+    monkeypatch.setattr(app.state.learning, "record", hold)
+    done = await choose(client, task)
+    assert done["status"] == "completed"
+    await asyncio.wait_for(received.wait(), timeout=3)
+    (row, good), = snapshots
+    assert good["slots"]["selection"] == 2
+    for bad_index in (1, True, 2.0):
+        corrupt = deepcopy(good)
+        corrupt["slots"]["selection"] = bad_index
+        assert await actual(row, corrupt) is None
+    for index in (1, 0):
+        corrupt = deepcopy(good)
+        corrupt["tool_result"]["items"][index]["name"] = "同一 ID 的另一个名字"
+        assert await actual(row, corrupt) is None
+    if domain == "local_life":
+        # A forged overlay cannot be supported by repeating it in both snapshots.
+        corrupt = deepcopy(good)
+        corrupt["tool_result"]["detail_result"]["item"]["rating"] = 1.01
+        corrupt["tool_result"]["items"][1]["rating"] = 1.01
+        assert await actual(row, corrupt) is None
+        corrupt = deepcopy(good)
+        corrupt["slots"]["poi_id"] = task["interrupt"]["candidates"][0]["id"]
+        assert await actual(row, corrupt) is None
+    assert not (await profile(client))["recent"]
+    assert await actual(row, good)
+    assert not await actual(row, good)
+    stored = (await profile(client))["recent"]
+    assert len(stored) == 1 and stored[0]["picked"] == 2 and stored[0]["domain"] == domain
+
+
+@pytest.mark.parametrize("fault", ["no_answer", "wrong_choice", "no_job", "queued_name", "card_and_result"])
+async def test_malformed_or_missing_selection_evidence_does_not_revoke_business_result(
+        client, monkeypatch, fault):
+    await enable(client)
+    db = app.state.db
+    original = app.state.learning.record
+    captured = []
+    checked = asyncio.Event()
+
+    async def damaged(task, state):
+        tid = task["id"]
+        if fault == "no_answer":
+            await db.execute("DELETE FROM events WHERE task_id=? AND type='user.resumed'", (tid,))
+        elif fault == "wrong_choice":
+            await db.execute("UPDATE events SET data_json=json_set(data_json,'$.selection',1) WHERE task_id=? "
+                             "AND type='node.completed' AND json_extract(data_json,'$.node')='music.select'", (tid,))
+        elif fault == "no_job":
+            await db.execute("DELETE FROM tool_jobs WHERE task_id=?", (tid,))
+        elif fault == "queued_name":
+            await db.execute("UPDATE tool_jobs SET result_json=json_set(result_json,'$.items[1].name','different') "
+                             "WHERE task_id=?", (tid,))
+        elif fault == "card_and_result":
+            state = deepcopy(state)
+            state["tool_result"]["items"][1]["name"] = "different"
+            await db.execute("UPDATE events SET data_json=json_set(data_json,'$.candidates[1].name','different') "
+                             "WHERE task_id=? AND type='interrupt.required'", (tid,))
+        captured.append(await original(task, state))
+        checked.set()
+
+    monkeypatch.setattr(app.state.learning, "record", damaged)
+    task = await offer(client, await session(client))
+    result = await choose(client, task)
+    await asyncio.wait_for(checked.wait(), timeout=3)
+    assert result["status"] == "completed" and captured == [None]
+    assert not (await profile(client))["recent"]
+
+
+def test_choice_evidence_preserves_json_types_but_not_mapping_order():
+    from car_agent.learning.selection import same_value
+    assert same_value([{"rating": 1, "id": "a"}], [{"id": "a", "rating": 1}])
+    assert not same_value([{"cost": True}], [{"cost": 1}])
+    assert not same_value([1, 2], [2, 1])
+    assert not same_value(float("nan"), float("nan"))
 
 
 async def test_failed_transaction_leaves_profile_intact(client):
