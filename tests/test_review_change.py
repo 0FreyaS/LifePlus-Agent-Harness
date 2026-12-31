@@ -62,3 +62,25 @@ def test_hidden_variants_share_initial_observations_and_do_not_disclose_the_swit
             for item, original in zip(stream[wave], reference[wave], strict=True):
                 assert item[0] == original[0]
                 assert (item[2] == "unknown") == (original[2] == "unknown")
+
+
+def test_frozen_transfer_summaries_match_every_seed_and_replay_one_per_regime():
+    import json
+    from evaluations.review_transfer import DEFAULT, ENVIRONMENTS, METHODS, SEEDS, load, run_one
+
+    cohort = load(DEFAULT)
+    data = json.loads((DEFAULT.parent/"38-change-transfer.json").read_text())
+    for mode in ENVIRONMENTS:
+        section = data["environments"][mode]
+        rows = [dict(zip(data["columns"], row, strict=True)) for row in section["by_seed"]]
+        assert [r["seed"] for r in rows] == list(SEEDS)
+        for name in METHODS:
+            tally = section["scores"][name]
+            assert tally["found"] == sum(r[name] for r in rows)
+            assert tally["found"] + tally["missed"] == sum(r["issues"] for r in rows)
+            assert tally["gained"] - tally["lost"] == sum(r["mixture"] - r[name] for r in rows)
+            assert tally.get("wins", 0) == sum(r["mixture"] > r[name] for r in rows)
+            assert tally.get("ties", 0) == sum(r["mixture"] == r[name] for r in rows)
+            assert tally.get("losses", 0) == sum(r["mixture"] < r[name] for r in rows)
+        checked = run_one(cohort, mode, SEEDS[0])
+        assert all(checked["scores"][name]["found"] == rows[0][name] for name in METHODS)
